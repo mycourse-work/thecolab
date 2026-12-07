@@ -17,7 +17,7 @@ An export can contain far more than the columns you need. Think about:
 
 A replacement such as [Employee A] may not be enough if a person can still be identified from the surrounding details. Work from a clean copy in your approved firm system. For a draft about payroll procedures, a blank template usually does the job.
 
-![A laptop displaying an indistinct spreadsheet beside a closed navy folder and a hand placing a blank note on the desk.](./assets/records-and-drafts.png)
+![A laptop displaying an indistinct spreadsheet beside a closed navy folder and a hand placing a blank note on the desk](./assets/records-and-drafts.png)
 
 ## What the information privacy principles cover
 

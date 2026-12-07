@@ -2,7 +2,7 @@
 
 A client may understand that expenses have risen but still want to know what drove the change and what it means for cash. AI can help you organise a report explanation. The accounting work behind the explanation needs to come from your checked records and professional judgement.
 
-In this lesson you will separate an observed movement from its cause, draft commentary around verified evidence, and review each statement before sharing it.
+In this lesson you will separate an observed movement from its cause, draft commentary around verified evidence and review each statement before sharing it.
 
 ## Start with the comparison
 
@@ -17,7 +17,7 @@ Keep the checked report and supporting workpapers in the approved practice syste
 | Direction and amount | Which value is higher or lower, and by how much? |
 | Cause | What evidence supports the explanation? |
 | Impact | What can the data support about profit or cash? |
-| Next step | What does the responsible person want checked or discussed? |
+| Next step | What does the qualified reviewer want checked or discussed? |
 
 ![Separate sheets with grey text lines and an unlabelled blue bar chart, beside a magnifying glass and pencil](./assets/check-report.png)
 
@@ -53,11 +53,11 @@ new values, add causes, predict future performance or
 infer cash position. Keep the placeholders unchanged.
 ```
 
-A response should have room for the report comparison, the confirmed reason or uncertainty, and the agreed action. If the tool produces a cause that is not in the prompt, delete it. If it turns "under review" into an assurance that the issue is temporary, correct it.
+A response should have room for the report comparison, the confirmed reason or uncertainty and the agreed action. If the tool produces a cause that is not in the prompt, delete it. If it turns "under review" into an assurance that the issue is temporary, correct it.
 
 ## Review the explanation
 
-Work through the draft alongside the source report. Confirm the relevant period and comparison, reconcile each inserted amount to the approved value, and verify the meaning of each sign. Check whether a movement relates to income, expense, profit or cash. Keep those concepts separate. Ask the qualified person responsible for the report to approve any interpretation or advice before it reaches the client.
+Work through the draft alongside the source report. Confirm the relevant period and comparison, reconcile each inserted amount to the approved value and verify the meaning of each sign. Check whether a movement relates to income, expense, profit or cash. Keep those concepts separate. Ask the qualified reviewer to approve any interpretation or advice before it reaches the client.
 
 A reader should be able to tell what changed, which facts are known, what remains to be checked and what happens next. If you cannot explain why a sentence is supported by the report or workpaper, remove it or record the question for review.
 

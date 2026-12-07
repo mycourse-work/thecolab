@@ -6,7 +6,7 @@ A small firm may not have a dedicated risk team. Everyone still needs to know wh
 
 Copy and adapt the template below in your firm documents. It is a proposed starting policy, not a statement of all legal or professional requirements. The firm owner should approve it after checking the applicable law, standards and engagement terms. The privacy officer and people responsible for the work should be involved.
 
-![Two colleagues at a meeting table with a blank checklist and a closed laptop, reviewing the checklist together.](./assets/policy-review.png)
+![Two colleagues at a meeting table with a blank checklist and a closed laptop, reviewing the checklist together](./assets/policy-review.png)
 
 ### Firm AI policy template
 

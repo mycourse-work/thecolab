@@ -2,7 +2,7 @@
 
 At month end, a full ledger export can contain far more information than you need to investigate a difference. Before using AI, decide what the task actually requires. A generic checklist may need no figures at all.
 
-By the end of this lesson, you can prepare a limited working extract, identify information that must stay in the practice system, and check that an extract still means what you think it means.
+By the end of this lesson, you can prepare a limited working extract, identify information that must stay in the practice system and check that an extract still means what you think it means.
 
 ## Start in the accounting system
 
@@ -27,15 +27,15 @@ Inspect the working copy locally. Removing the customer name column may leave th
 
 Use neutral row labels such as [ROW A] and [ROW B]. Keep any mapping to the original records in the approved practice system. A label alone does not make an extract anonymous. If you cannot establish that sharing the information is permitted and safe, use the approved process without AI.
 
-The [Office of the Privacy Commissioner's guidance on generative AI](https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/generative-artificial-intelligence/) notes the risk that a provider retains or discloses information submitted to its tools. The Commissioner expects agencies to avoid entering personal or confidential data unless they have explicitly confirmed that the provider will do neither. It suggests removing information that would allow re-identification as an alternative, and checking output for re-identification risk. Your firm's restrictions may be stricter.
+The [Office of the Privacy Commissioner's guidance on generative AI](https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/generative-artificial-intelligence/) notes the risk that a provider retains or discloses information submitted to its tools. The Commissioner expects agencies to avoid entering personal or confidential data unless they have explicitly confirmed that the provider will do neither. It suggests removing information that would allow re-identification as an alternative and checking output for re-identification risk. Your firm's restrictions may be stricter.
 
 ## Confirm the meaning of the columns
 
 A report total can differ because you selected the wrong period or compared amounts on different bases. Before comparing anything, check the source report and its settings:
 
 - Confirm the cut-off date and whether a transaction date or posting date controls inclusion.
-- Check the currency, whether amounts include GST, and how the report expresses debits, credits and reversals.
-- Check the exported row count and relevant totals locally against the report. Look for duplicate headers, totals included as transaction rows, and blanks that are not zero.
+- Check the currency, whether amounts include GST and how the report expresses debits, credits and reversals.
+- Check the exported row count and relevant totals locally against the report. Look for duplicate headers, totals included as transaction rows and blanks that are not zero.
 
 Do not ask an AI tool to fix a malformed export by filling missing amounts or dates. Return to the source. If the scope or data changes, run your checks again.
 
@@ -56,4 +56,4 @@ A vague request such as "reconcile my export" gives the tool no boundary and inv
 
 ## Practise
 
-Choose a month-end report you use regularly. Without uploading it, write down the question you need to answer, the fields strictly needed for that question, and the fields that would have to be removed. If the task is drafting a checklist, see whether a description of the column names is enough. Ask the responsible person at your firm to confirm the permitted approach before using any real extract.
+Choose a month-end report you use regularly. Without uploading it, write down the question you need to answer, the fields strictly needed for that question and the fields that would have to be removed. If the task is drafting a checklist, see whether a description of the column names is enough. Ask the qualified reviewer at your firm to confirm the permitted approach before using any real extract.

@@ -14,7 +14,7 @@ ChatGPT, Claude and Microsoft Copilot can help you identify search terms, summar
 
 Before using an approved AI tool, write down the question in general terms. For GST research, you might need to know the taxable period, registration status, accounting basis, type of supply and what records exist. Work out which of those details could change the answer. Keep actual client information in the approved practice system. Do not enter names, IRD numbers, account credentials, financial exports or correspondence into a general-purpose chat.
 
-![A blue arrow leads from a laptop to a paper document under a magnifying glass, with two stacks of papers and Auckland's Sky Tower in the background.](./assets/source-check.png)
+![A blue arrow leads from a laptop to a paper document under a magnifying glass, with two stacks of papers and Auckland's Sky Tower in the background](./assets/source-check.png)
 
 ## Build an evidence trail
 

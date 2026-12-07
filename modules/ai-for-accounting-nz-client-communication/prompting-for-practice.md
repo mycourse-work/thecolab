@@ -8,7 +8,7 @@ By the end of this lesson, you can prepare a safe prompt for routine practice wo
 
 ChatGPT, Claude and Microsoft Copilot are examples of AI tools you can use for the exercises in this module, subject to your firm's approval of the tool and its use. The same prompts work as briefs you can adapt to any of these tools. The exercises use placeholders instead of actual client information.
 
-Useful tasks include rewriting a request for documents, improving the order of an email, and turning approved accounting commentary into language a business owner can understand. Leave decisions about tax treatment, accounting adjustments and engagement terms with the qualified person responsible for the work.
+Useful tasks include rewriting a request for documents, improving the order of an email and turning approved accounting commentary into language a business owner can understand. Leave decisions about tax treatment, accounting adjustments and engagement terms with the qualified reviewer.
 
 ## Prepare the input
 

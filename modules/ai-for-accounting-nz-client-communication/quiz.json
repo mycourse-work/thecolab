@@ -10,19 +10,19 @@
       "answers": [
         {
           "id": "q1_a",
-          "text": "The client ledger export and full contact details.",
+          "text": "The client ledger export and full contact details",
           "correct": false,
           "feedback": "A defined task and placeholders give the tool a usable brief without exposing records or inviting guesses."
         },
         {
           "id": "q1_b",
-          "text": "The task, audience, permitted facts, placeholders and limits.",
+          "text": "The task, audience, permitted facts, placeholders and limits",
           "correct": true,
           "feedback": "A defined task and placeholders give the tool a usable brief without exposing records or inviting guesses."
         },
         {
           "id": "q1_c",
-          "text": "A request to infer the missing period and delivery method.",
+          "text": "A request to infer the missing period and delivery method",
           "correct": false,
           "feedback": "A defined task and placeholders give the tool a usable brief without exposing records or inviting guesses."
         }
@@ -66,22 +66,22 @@
           "id": "q3_a",
           "text": "Accept the stronger wording because it sounds professional.",
           "correct": false,
-          "feedback": "A stronger verb can change the agreed responsibility. The engagement owner must resolve changes before release."
+          "feedback": "A stronger verb can change the agreed responsibility. The qualified reviewer must resolve changes before release."
         },
         {
           "id": "q3_b",
           "text": "Send both terms for the client to choose.",
           "correct": false,
-          "feedback": "A stronger verb can change the agreed responsibility. The engagement owner must resolve changes before release."
+          "feedback": "A stronger verb can change the agreed responsibility. The qualified reviewer must resolve changes before release."
         },
         {
           "id": "q3_c",
-          "text": "Compare it with the approved terms and ask the engagement owner to resolve the change.",
+          "text": "Compare it with the approved terms and ask the qualified reviewer to resolve the change.",
           "correct": true,
-          "feedback": "A stronger verb can change the agreed responsibility. The engagement owner must resolve changes before release."
+          "feedback": "A stronger verb can change the agreed responsibility. The qualified reviewer must resolve changes before release."
         }
       ],
-      "feedback": "A stronger verb can change the agreed responsibility. The engagement owner must resolve changes before release.",
+      "feedback": "A stronger verb can change the agreed responsibility. The qualified reviewer must resolve changes before release.",
       "questionNumber": 3
     },
     {
@@ -118,19 +118,19 @@
       "answers": [
         {
           "id": "q5_a",
-          "text": "The AI's revised explanation.",
+          "text": "The AI's revised explanation",
           "correct": false,
           "feedback": "Check the actual and comparison figures, calculation and sign convention against the approved report."
         },
         {
           "id": "q5_b",
-          "text": "The approved report and your checked calculation.",
+          "text": "The approved report and your checked calculation",
           "correct": true,
           "feedback": "Check the actual and comparison figures, calculation and sign convention against the approved report."
         },
         {
           "id": "q5_c",
-          "text": "The previous email draft.",
+          "text": "The previous email draft",
           "correct": false,
           "feedback": "Check the actual and comparison figures, calculation and sign convention against the approved report."
         }
@@ -147,22 +147,22 @@
           "id": "q6_a",
           "text": "Allow the AI tool to fill the gaps from context.",
           "correct": false,
-          "feedback": "The qualified person responsible for the work checks the completed draft against the records and approves release."
+          "feedback": "The qualified reviewer checks the completed draft against the records and approves release."
         },
         {
           "id": "q6_b",
           "text": "Send it with placeholders so the client can correct it.",
           "correct": false,
-          "feedback": "The qualified person responsible for the work checks the completed draft against the records and approves release."
+          "feedback": "The qualified reviewer checks the completed draft against the records and approves release."
         },
         {
           "id": "q6_c",
-          "text": "Insert verified details in the approved practice system, check the recipient and attachments, and obtain the responsible person's approval.",
+          "text": "Insert verified details in the approved practice system. Check the recipient and attachments and obtain the qualified reviewer's approval.",
           "correct": true,
-          "feedback": "The qualified person responsible for the work checks the completed draft against the records and approves release."
+          "feedback": "The qualified reviewer checks the completed draft against the records and approves release."
         }
       ],
-      "feedback": "The qualified person responsible for the work checks the completed draft against the records and approves release.",
+      "feedback": "The qualified reviewer checks the completed draft against the records and approves release.",
       "questionNumber": 6
     }
   ]

@@ -10,7 +10,7 @@ Allow about three minutes for this video.
 
 ## Text summary
 
-Keep the original accounting reports in the approved practice system. Use a minimal working copy and remove anything that could identify a person, or work with placeholders instead. Ask AI to suggest investigation steps rather than match or post entries. Confirm each exception using the source records. For variance commentary, check the report basis, recalculate the difference and distinguish the observed movement from its verified cause. Have the qualified person responsible for the work review the result before sign-off.
+Keep the original accounting reports in the approved practice system. Use a minimal working copy and remove anything that could identify a person, or work with placeholders instead. Ask AI to suggest investigation steps rather than match or post entries. Confirm each exception using the source records. For variance commentary, check the report basis, recalculate the difference and distinguish the observed movement from its verified cause. Have the qualified reviewer check the result before sign-off.
 
 ## By the end of this module
 

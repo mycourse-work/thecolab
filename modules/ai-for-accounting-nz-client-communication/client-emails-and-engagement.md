@@ -30,7 +30,7 @@ The revised wording avoids assuming a missed deadline, asking for credentials or
 
 An engagement letter records what the practice and client agree to. Work from your firm's approved template and agreed instructions. AI can help you make a paragraph easier to read, prepare a cover email or identify awkward wording for review.
 
-Do not ask a tool to generate a complete binding agreement from scratch or decide the scope, liability, fees, exclusions or responsibilities. Keep approved terms intact unless the responsible professional authorises a change. Even a small wording change can alter the meaning.
+Do not ask a tool to generate a complete binding agreement from scratch or decide the scope, liability, fees, exclusions or responsibilities. Keep approved terms intact unless the qualified reviewer authorises a change. Even a small wording change can alter the meaning.
 
 For example, take a blank section in an approved template that describes a service and an exclusion. Practise with placeholders, not the actual signed letter.
 
@@ -54,7 +54,7 @@ you. If you have questions about the proposed terms, please
 contact us before accepting the letter.
 ```
 
-Where AI helps with wording inside the letter itself, compare the revised paragraph with the approved original. Watch for a changed verb such as "review" becoming "verify", or "assist with" becoming "ensure". Ask the engagement owner to resolve any difference. Do not substitute your draft for the approved template.
+Where AI helps with wording inside the letter itself, compare the revised paragraph with the approved original. Watch for a changed verb such as "review" becoming "verify", or "assist with" becoming "ensure". Ask the qualified reviewer to resolve any difference. Do not substitute your draft for the approved template.
 
 ## Before sending
 
@@ -65,7 +65,7 @@ Use the original records and agreed terms to check the draft, not the AI respons
 - Compare all promises and responsibilities with the approved engagement.
 - Replace placeholders within the approved practice system.
 - Check the secure delivery instructions and the intended attachments.
-- Have the qualified person responsible for the work review the final text and approve release.
+- Have the qualified reviewer check the final text and approve release.
 
 Retain the final communication in the practice's usual file location according to its procedures. Do not send directly from the AI conversation.
 

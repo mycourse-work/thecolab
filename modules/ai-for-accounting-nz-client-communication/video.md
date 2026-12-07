@@ -10,7 +10,7 @@ Allow about three minutes for this video.
 
 ## Text summary
 
-Keep client records in the approved practice system. Use placeholders and a clear brief for AI drafting. Specify the reader, purpose, facts and boundaries. For engagement correspondence, compare the wording with the approved terms. For report commentary, confirm the amount and comparison, then separate observed movements from verified causes. Insert checked details locally and have the qualified person responsible for the work review the final draft before release.
+Keep client records in the approved practice system. Use placeholders and a clear brief for AI drafting. Specify the reader, purpose, facts and boundaries. For engagement correspondence, compare the wording with the approved terms. For report commentary, confirm the amount and comparison, then separate observed movements from verified causes. Insert checked details locally and have the qualified reviewer check the final draft before release.
 
 ## By the end of this module
 

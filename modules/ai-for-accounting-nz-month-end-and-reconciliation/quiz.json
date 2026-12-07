@@ -10,19 +10,19 @@
       "answers": [
         {
           "id": "q1_a",
-          "text": "The entire ledger, with names removed.",
+          "text": "The entire ledger, with names removed",
           "correct": false,
           "feedback": "A checklist can be drafted from the task and column descriptions. Keep original records local and minimise the information shared."
         },
         {
           "id": "q1_b",
-          "text": "A description of the task and necessary column names, without transaction rows.",
+          "text": "A description of the task and necessary column names, without transaction rows",
           "correct": true,
           "feedback": "A checklist can be drafted from the task and column descriptions. Keep original records local and minimise the information shared."
         },
         {
           "id": "q1_c",
-          "text": "The original bank statement and a request to ignore sensitive fields.",
+          "text": "The original bank statement and a request to ignore sensitive fields",
           "correct": false,
           "feedback": "A checklist can be drafted from the task and column descriptions. Keep original records local and minimise the information shared."
         }
@@ -91,19 +91,19 @@
       "answers": [
         {
           "id": "q4_a",
-          "text": "Positive.",
+          "text": "Positive",
           "correct": false,
           "feedback": "Under that stated convention, subtracting the larger comparison from the smaller actual gives a negative variance. Confirm the report convention before interpreting the sign."
         },
         {
           "id": "q4_b",
-          "text": "Negative.",
+          "text": "Negative",
           "correct": true,
           "feedback": "Under that stated convention, subtracting the larger comparison from the smaller actual gives a negative variance. Confirm the report convention before interpreting the sign."
         },
         {
           "id": "q4_c",
-          "text": "Zero.",
+          "text": "Zero",
           "correct": false,
           "feedback": "Under that stated convention, subtracting the larger comparison from the smaller actual gives a negative variance. Confirm the report convention before interpreting the sign."
         }
@@ -120,49 +120,49 @@
           "id": "q5_a",
           "text": "Report the percentage as zero.",
           "correct": false,
-          "feedback": "Division by zero is undefined. Verify the absolute movement and follow the firm's reporting method for a zero comparison."
+          "feedback": "Division by zero is undefined. Verify the signed movement and follow the firm's reporting method for a zero comparison."
         },
         {
           "id": "q5_b",
           "text": "Report the percentage if the AI also gives the amount.",
           "correct": false,
-          "feedback": "Division by zero is undefined. Verify the absolute movement and follow the firm's reporting method for a zero comparison."
+          "feedback": "Division by zero is undefined. Verify the signed movement and follow the firm's reporting method for a zero comparison."
         },
         {
           "id": "q5_c",
           "text": "Reject the percentage and check the reporting method.",
           "correct": true,
-          "feedback": "Division by zero is undefined. Verify the absolute movement and follow the firm's reporting method for a zero comparison."
+          "feedback": "Division by zero is undefined. Verify the signed movement and follow the firm's reporting method for a zero comparison."
         }
       ],
-      "feedback": "Division by zero is undefined. Verify the absolute movement and follow the firm's reporting method for a zero comparison.",
+      "feedback": "Division by zero is undefined. Verify the signed movement and follow the firm's reporting method for a zero comparison.",
       "questionNumber": 5
     },
     {
       "id": "q6",
       "type": "MULTIPLE_CHOICE",
-      "question": "An AI draft says an expense exceeded budget because a supplier raised prices. The report confirms the variance but you have not checked the cause. What should go to the reviewer?",
+      "question": "An AI draft says an expense exceeded budget because a supplier raised prices. The report confirms the variance but you have not checked the cause. What should go to the qualified reviewer?",
       "answers": [
         {
           "id": "q6_a",
-          "text": "The checked variance and a note that the cause remains under review.",
+          "text": "The checked variance and a note that the cause remains under review",
           "correct": true,
-          "feedback": "The report shows a movement. A cause needs supporting evidence. Keep the uncertainty visible and obtain professional review before releasing commentary."
+          "feedback": "The report shows a movement. A cause needs supporting evidence. Keep the uncertainty visible and obtain approval from the qualified reviewer before releasing commentary."
         },
         {
           "id": "q6_b",
-          "text": "The AI's explanation, marked as confirmed.",
+          "text": "The AI's explanation, marked as confirmed",
           "correct": false,
-          "feedback": "The report shows a movement. A cause needs supporting evidence. Keep the uncertainty visible and obtain professional review before releasing commentary."
+          "feedback": "The report shows a movement. A cause needs supporting evidence. Keep the uncertainty visible and obtain approval from the qualified reviewer before releasing commentary."
         },
         {
           "id": "q6_c",
-          "text": "A proposed journal to eliminate the variance.",
+          "text": "A proposed journal to eliminate the variance",
           "correct": false,
-          "feedback": "The report shows a movement. A cause needs supporting evidence. Keep the uncertainty visible and obtain professional review before releasing commentary."
+          "feedback": "The report shows a movement. A cause needs supporting evidence. Keep the uncertainty visible and obtain approval from the qualified reviewer before releasing commentary."
         }
       ],
-      "feedback": "The report shows a movement. A cause needs supporting evidence. Keep the uncertainty visible and obtain professional review before releasing commentary.",
+      "feedback": "The report shows a movement. A cause needs supporting evidence. Keep the uncertainty visible and obtain approval from the qualified reviewer before releasing commentary.",
       "questionNumber": 6
     }
   ]

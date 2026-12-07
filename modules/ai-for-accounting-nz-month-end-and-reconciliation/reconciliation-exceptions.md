@@ -1,14 +1,14 @@
 # Investigate reconciliation exceptions
 
-A bank receipt can appear to match an invoice in the ledger and still be the wrong transaction. The customer may have paid several invoices together, the payment may include a fee, or the dates may refer to different reporting periods. A matching amount is a clue rather than proof.
+A bank receipt can appear to match an invoice in the ledger and still be the wrong transaction. The customer may have paid several invoices together, the payment may include a fee or the dates may refer to different reporting periods. A matching amount is a clue. Confirm the transaction using the source evidence.
 
 By the end of this lesson, you can ask AI for a plan to investigate exceptions and use the original records to decide what can be resolved.
 
 ## Keep the source of truth clear
 
-Work from the bank statement and the ledger in your approved accounting workspace. Perform the reconciliation there using your firm's process. AI can suggest checks, organise open questions or draft notes for the reviewer. It cannot confirm a match without reliable evidence.
+Work from the bank statement and the ledger in your approved accounting workspace. Perform the reconciliation there using your firm's process. AI can suggest checks, organise open questions or draft notes for the qualified reviewer. It cannot confirm a match without reliable evidence.
 
-For each exception, keep an internal record of the items considered, the evidence you inspected, the decision or unresolved question, and who checked it. Do not send the record to an AI tool if it contains information that is not permitted for that purpose.
+For each exception, keep an internal record of the items considered, the evidence you inspected, the decision or unresolved question and who checked it. Do not send the record to an AI tool if it contains information that is not permitted for that purpose.
 
 ## Work through a possible match
 
@@ -44,7 +44,7 @@ A useful response might list a timing difference and ask you to check the statem
 
 For a bank reconciliation, check opening and closing balances against the relevant records. Recalculate the reconciliation under your firm's sign convention, including outstanding items and any approved adjustments. Confirm each item appears in the correct period and is counted once. An apparent zero difference alone does not establish that the entries are correct.
 
-If the AI suggests an adjustment to make the totals agree, stop. Find the evidence of the error and obtain the appropriate review before any change to the records. Never accept an unverified match, create a journal or change a GST code because the AI suggests it. Leave unresolved exceptions visible for the reviewer.
+If the AI suggests an adjustment to make the totals agree, stop. Find the evidence of the error and obtain the approval from the qualified reviewer before any change to the records. Never accept an unverified match, create a journal or change a GST code because the AI suggests it. Leave unresolved exceptions visible for the qualified reviewer.
 
 ## Prepare a review note
 
@@ -55,9 +55,9 @@ Exception: [INTERNAL REFERENCE]
 Evidence checked: [SOURCE AND VERSION]
 Result: [CONFIRMED FINDING OR OPEN QUESTION]
 Action proposed: [NEXT CHECK OR REVIEW REQUEST]
-Reviewer: [RESPONSIBLE PERSON]
+Qualified reviewer: [QUALIFIED REVIEWER]
 ```
 
-Insert checked details locally. Ask the qualified person responsible for the reconciliation to review the evidence and resolve or approve outstanding items before sign-off.
+Insert checked details locally. Ask the qualified reviewer to check the evidence and resolve or approve outstanding items before sign-off.
 
 For practice, pick a generic exception such as a possible duplicate payment. Write the two records you would need to compare, an additional source you would check and the question you would leave open if the evidence were inconclusive. No actual transaction details are needed.

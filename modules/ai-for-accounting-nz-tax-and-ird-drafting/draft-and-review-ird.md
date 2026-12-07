@@ -54,7 +54,7 @@ This is a working draft. The bracketed internal note must be resolved before the
 
 ## Review in the approved practice system
 
-![An accountant seen from behind holds a printed page and turns through a stack of papers beside a laptop.](./assets/review-draft.png)
+![An accountant seen from behind holds a printed page and turns through a stack of papers beside a laptop](./assets/review-draft.png)
 
 Insert actual details locally. Keep clear links between the statements in the draft and the underlying working papers. If factual uncertainty remains, mark it so the qualified reviewer can see it.
 
