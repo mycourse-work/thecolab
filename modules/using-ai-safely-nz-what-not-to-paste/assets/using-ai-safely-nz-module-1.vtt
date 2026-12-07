@@ -42,150 +42,162 @@ copies up to 30 days.
 Never paste private records.
 
 10
-00:00:38.630 --> 00:00:40.680
+00:00:38.650 --> 00:00:40.730
 Keep four categories out:
 
 11
-00:00:40.680 --> 00:00:45.820
-passwords, API keys,
-and IRD or health details.
+00:00:40.730 --> 00:00:44.810
+passwords and API keys,
+IRD or health details,
 
 12
-00:00:46.850 --> 00:00:49.470
-Exclude client contracts and payroll.
+00:00:45.290 --> 00:00:47.410
+client contracts, and payroll.
 
 13
-00:00:50.730 --> 00:00:55.140
-New Zealand's Privacy Act 2020
+00:00:48.630 --> 00:00:53.040
+New Zealand’s Privacy Act 2020
 has no AI exemption.
 
 14
-00:00:56.170 --> 00:01:00.210
+00:00:54.070 --> 00:00:58.110
 Even without a name,
 unique details still identify someone.
 
 15
-00:01:01.530 --> 00:01:06.000
+00:00:59.330 --> 00:01:03.800
 Principle 5 requires reasonable
 safeguards for personal information.
 
 16
-00:01:07.030 --> 00:01:11.460
-Take reasonable steps to stop
-providers misusing or disclosing it.
+00:01:04.830 --> 00:01:07.270
+Take reasonable steps to stop providers
 
 17
-00:01:12.730 --> 00:01:17.950
-Principle 11 limits disclosure to
-the collected purpose, or with permission.
+00:01:07.270 --> 00:01:10.590
+misusing it or disclosing it
+without authority.
 
 18
-00:01:18.980 --> 00:01:22.450
+00:01:11.830 --> 00:01:14.420
+Principle 11 generally limits disclosure
+
+19
+00:01:14.420 --> 00:01:17.320
+to the collected purpose,
+or with permission.
+
+20
+00:01:18.350 --> 00:01:21.820
 Delivery addresses
 do not belong in consumer AI.
 
-19
-00:01:23.730 --> 00:01:28.110
+21
+00:01:23.030 --> 00:01:27.410
 Under section 11,
 an overseas provider acting only for you
 
-20
-00:01:28.110 --> 00:01:32.540
+22
+00:01:27.410 --> 00:01:31.840
 does not trigger Principle 12.
 Principle 5 still applies.
 
-21
-00:01:33.570 --> 00:01:37.290
-If it can train,
-Principle 12 applies in full.
-
-22
-00:01:38.530 --> 00:01:40.710
-Strip identifiers first.
-
 23
-00:01:41.820 --> 00:01:44.970
-Remove the name, email, phone, address,
+00:01:32.870 --> 00:01:37.050
+If it can train,
+Principles 11 and 12 both apply.
 
 24
-00:01:44.970 --> 00:01:47.820
-and invoice number, keeping plain facts.
+00:01:38.230 --> 00:01:40.410
+Strip identifiers first.
 
 25
-00:01:49.130 --> 00:01:53.400
+00:01:41.520 --> 00:01:44.670
+Remove the name, email, phone, address,
+
+26
+00:01:44.670 --> 00:01:47.520
+and invoice number, keeping plain facts.
+
+27
+00:01:48.730 --> 00:01:53.000
 Unsure? Try the “Should I paste this?”
 checker in the next lesson.
 
-26
-00:01:54.430 --> 00:01:58.270
+28
+00:01:54.030 --> 00:01:57.870
 Draft with placeholders,
 finish in your app, and verify.
 
-27
-00:01:59.530 --> 00:02:02.540
+29
+00:01:59.130 --> 00:02:02.140
 If someone slips, speak up immediately.
 
-28
-00:02:03.590 --> 00:02:06.630
-Then follow the Privacy Commissioner's
+30
+00:02:03.190 --> 00:02:06.230
+Then follow the Privacy Commissioner’s
 breach steps:
 
-29
-00:02:06.630 --> 00:02:10.130
+31
+00:02:06.230 --> 00:02:09.730
 contain, assess, notify, and reflect.
 
-30
-00:02:11.430 --> 00:02:15.580
+32
+00:02:10.930 --> 00:02:15.080
 First, contain:
 stop the chat and skip feedback.
 
-31
-00:02:16.610 --> 00:02:21.120
+33
+00:02:16.110 --> 00:02:20.620
 Delete it, check saved memory,
 and rotate pasted credentials.
 
-32
-00:02:22.350 --> 00:02:26.400
+34
+00:02:21.850 --> 00:02:25.970
 Next, assess serious harm
-under section 113.
+under section 113,
 
-33
-00:02:29.130 --> 00:02:31.100
+35
+00:02:25.970 --> 00:02:29.060
+using OPC’s NotifyUs self-assessment.
+
+36
+00:02:30.330 --> 00:02:32.300
 If serious harm is likely,
 
-34
-00:02:31.100 --> 00:02:36.180
+37
+00:02:32.300 --> 00:02:37.380
 notify OPC via NotifyUs and tell
 affected people promptly.
 
-35
-00:02:37.210 --> 00:02:40.700
-OPC expects notice within 72 hours.
+38
+00:02:38.410 --> 00:02:42.050
+OPC’s guide is notice within 72 hours.
 
-36
-00:02:41.830 --> 00:02:43.780
+39
+00:02:43.180 --> 00:02:45.060
 Without reasonable excuse,
 
-37
-00:02:43.780 --> 00:02:47.620
-failing to notify carries
-a fine up to $10,000.
+40
+00:02:45.060 --> 00:02:49.610
+failing to notify OPC
+carries a fine up to $10,000.
 
-38
-00:02:48.930 --> 00:02:52.680
+41
+00:02:50.830 --> 00:02:54.580
 Pause, strip identifiers,
 protect credentials,
 
-39
-00:02:52.680 --> 00:02:56.350
+42
+00:02:54.580 --> 00:02:58.250
 and Contain, Assess, Notify, Reflect.
 
-40
-00:02:57.380 --> 00:03:00.650
+43
+00:02:59.280 --> 00:03:02.550
 General information only,
 not legal advice.
 
-41
-00:03:01.680 --> 00:03:05.790
+44
+00:03:03.580 --> 00:03:07.690
 Continue to the next lesson and try
 the “Should I paste this?” checker.
