@@ -54,7 +54,7 @@ Help the privacy officer assess who is affected, who may have gained access and 
 
 ## 14. Know when to notify
 
-A breach is notifiable if it is reasonable to believe it has caused or is likely to cause serious harm. Notify the Privacy Commissioner as soon as practicable and affected people subject to the Act's notification provisions.
+A breach is notifiable if it is reasonable to believe it has caused or is likely to cause serious harm. Notify the Privacy Commissioner as soon as practicable and affected people, subject to the Act's notification provisions.
 
 ## 15. Write down the decision
 

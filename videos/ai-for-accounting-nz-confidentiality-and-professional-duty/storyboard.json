@@ -20,7 +20,7 @@
     "title": "Start with the task",
     "mode": "compare",
     "labels": [
-      "Keep in practice system",
+      "Keep in firm system",
       "Give the AI"
     ],
     "lines": [
@@ -30,9 +30,10 @@
     "vo": "If you only need a template, keep the spreadsheet in your practice system. Ask for a generic draft with placeholders for the period and documents required.",
     "id": "s02",
     "marks": [
-      0,
+      1.8333333333333333,
       4.1
-    ]
+    ],
+    "intro": "A generic template"
   },
   {
     "chapter": "01  Decide before sharing",
@@ -49,7 +50,8 @@
       4.2,
       5.1,
       7.2
-    ]
+    ],
+    "intro": "Indirect identifiers"
   },
   {
     "id": "s14",
@@ -66,7 +68,8 @@
       3.7,
       5.1,
       7.7
-    ]
+    ],
+    "intro": "Check the whole file"
   },
   {
     "chapter": "01  Decide before sharing",
@@ -100,7 +103,8 @@
       4.8,
       6.5,
       8.3
-    ]
+    ],
+    "intro": "Privacy Act 2020"
   },
   {
     "id": "s13",
@@ -108,16 +112,16 @@
     "title": "Collecting from another source",
     "mode": "compare",
     "labels": [
-      "From the person",
+      "Collection check",
       "From another source"
     ],
     "lines": [
-      "Check IPP 3.",
+      "Where did it come from?",
       "Check IPP 3A."
     ],
     "vo": "There is also a collection check. If you collect employee information from a client's payroll system, ask whether the indirect collection notification rules apply and whether an exception is available.",
     "marks": [
-      0,
+      0.16666666666666666,
       7.2
     ]
   },
@@ -185,15 +189,17 @@
       "Qualified reviewer"
     ],
     "lines": [
-      "Professional competence and due care",
+      "Confidentiality\nProfessional competence and due care",
       "Check the evidence."
     ],
     "vo": "If you're a C A A N Z member, confidentiality and professional competence and due care are fundamental principles. Protect the information and have the qualified reviewer verify the facts and calculations before using the draft.",
     "id": "s08",
     "marks": [
-      0,
+      3.88,
       9.9
-    ]
+    ],
+    "intro": "CA ANZ members",
+    "bodySize": 76
   },
   {
     "chapter": "03  Respond and prepare",
@@ -210,7 +216,8 @@
       3.3,
       5.3,
       9.0
-    ]
+    ],
+    "intro": "Mistaken payroll upload"
   },
   {
     "chapter": "03  Respond and prepare",
@@ -227,14 +234,15 @@
       1.9,
       3.1,
       5.2
-    ]
+    ],
+    "intro": "Privacy officer assessment"
   },
   {
     "chapter": "03  Respond and prepare",
     "title": "Know when to notify",
     "mode": "compare",
     "labels": [
-      "Caused or likely",
+      "Notifiable if",
       "Notifiable breach"
     ],
     "lines": [

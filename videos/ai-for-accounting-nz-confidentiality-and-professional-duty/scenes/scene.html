@@ -9,7 +9,7 @@ const photo=s.photo?await new Promise((ok,no)=>{const i=new Image();i.onload=()=
 const rect=(x,y,w,h,r,fill)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()};
 function tx(str,x,y,size=88,opts={}){return S.text(str,x,y,{size,color:C.ink,baseline:'top',maxW:1728,...opts})}
 function wrapped(str,x,y,size,width,opts={}){
-  const lines=S.wrap(str,opts.kind||'body',size,width);
+  const lines=str.split('\n').flatMap(part=>S.wrap(part,opts.kind||'body',size,width));
   lines.forEach((l,j)=>tx(l,x,y+j*size*1.12,size,{maxW:width,...opts}));
   return lines.length;
 }
@@ -25,7 +25,10 @@ window.renderAt=t=>{
  tx(s.chapter,96,78,64,{color:C.accent,maxW:1450});
  tx(String(n+1).padStart(2,'0')+' / '+all.length,1824,78,64,{align:'right',color:C.muted,maxW:240});
  tx(s.title,96,158,104,{kind:'display'});
- if(s.mode==='photo'){
+ if(s.intro && t < Math.min(...s.marks)){
+   // Set the context before the first spoken teaching point.
+   tx(s.intro,96,334,88,{color:C.accent});
+ } else if(s.mode==='photo'){
    rect(96,panelY,960,panelH,22,C.dark);cover(photo,1104,panelY,720,panelH);
    const ys=s.lines.length===3?[352,509,666]:[411,575];
    s.lines.forEach((l,i)=>{
@@ -39,7 +42,7 @@ window.renderAt=t=>{
      rect(x,panelY,panelW,panelH,26,fill);
      rect(x,panelY,panelW,13,6,accent);
      wrapped(s.labels[i],x+40,342,64,panelW-80,{color:accent,bg:fill});
-     wrapped(s.lines[i],x+40,516,88,panelW-80,{bg:fill});
+     wrapped(s.lines[i],x+40,s.bodySize?438:516,s.bodySize??88,panelW-80,{bg:fill});
    }
  } else {
    const traffic=s.mode==='traffic';

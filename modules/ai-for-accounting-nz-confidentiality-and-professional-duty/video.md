@@ -10,7 +10,7 @@ Allow about three minutes for this video.
 
 ## Text summary
 
-Keep original records in the approved practice system. Check the information, the purpose and the specific AI tool and feature. Use a blank template if the work does not need client details. Get specific approval if confidential or personal information is needed. Check the provider's data handling, including overseas disclosure where applicable. The qualified reviewer checks facts and approves the final output. If information is exposed, stop further sharing and inform the privacy officer promptly so the firm can contain, assess and respond.
+Keep original records in the approved firm system. Check the information, the purpose and the specific AI tool and feature. Use a blank template if the work does not need client details. Get specific approval if confidential or personal information is needed. Check the provider's data handling, including overseas disclosure where applicable. The qualified reviewer checks facts and approves the final output. If information is exposed, stop further sharing and inform the privacy officer promptly so the firm can contain, assess and respond.
 
 ## By the end of this module
 

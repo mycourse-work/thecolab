@@ -10,6 +10,7 @@
 *{box-sizing:border-box}html{background:var(--bg)}body{min-height:100vh;margin:0;padding:10px;background:var(--bg);color:var(--ink);font:1rem/1.25 system-ui,sans-serif}
 main{max-width:32rem;margin:auto}h1{font-size:1.35rem;margin:0 0 .25rem}p{margin:.2rem 0 .4rem}
 label{display:block;font-weight:650;margin:.4rem 0 .2rem}select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);width:100%;min-height:44px;padding:.5rem .65rem}
+@media(max-width:375px){select{padding-inline:4px;font-size:.94rem}}
 select:focus-visible,button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
 .result{margin-top:9px;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:9px;display:flex;gap:10px;align-items:flex-start}
 .result[data-state=green]{border-color:#268456}.result[data-state=amber]{border-color:#b87816}.result[data-state=red]{border-color:#b33c39}
@@ -27,7 +28,7 @@ strong{display:block;font-size:1.1rem}.result p{margin:.25rem 0 0}button{margin-
 <select id="data" required>
 <option value="">Choose category</option>
 <option value="generic">Public / template</option>
-<option value="uncertain">Identity uncertain</option>
+<option value="uncertain">Might identify someone</option>
 <option value="restricted">Client / personal</option>
 <option value="secret">Passwords / secrets</option>
 </select>
@@ -41,7 +42,7 @@ strong{display:block;font-size:1.1rem}.result p{margin:.25rem 0 0}button{margin-
 <div class="result" id="result" role="status" aria-live="polite" data-state="neutral"><span class="dot" aria-hidden="true"></span><div><strong id="decision">Choose both options</strong><p id="reason">The result will show your next step.</p></div></div>
 <button type="reset">Reset</button>
 </form>
-<small>Practice policy exercise, not legal clearance.</small>
+<small>Firm policy exercise, not legal clearance.</small>
 <button id="done" type="button" hidden>Done</button>
 </main>
 <script>
@@ -52,9 +53,10 @@ const data=document.querySelector('#data'),approval=document.querySelector('#app
 function set(state,title,copy){result.dataset.state=state;decision.textContent=title;reason.textContent=copy;resize()}
 function update(){
  const d=data.value,a=approval.value;
- if(d==='secret') return set('red','Red: stop and escalate','Keep credentials out of AI chats. Use the approved practice system.');
+ if(d==='secret') return set('red','Red: stop and escalate','Never enter credentials into any AI tool. Use the approved firm system.');
  if(!d||!a)return set('neutral','Choose both options','The result will show your next step.');
- if(d==='restricted'&&a==='no')return set('red','Red: stop and escalate','Keep records in the practice system. Seek specific approval.');
+ if(d==='restricted'&&a==='no')return set('red','Red: stop and escalate','Keep records in the firm system. Seek specific approval.');
+ if(d==='restricted'&&a==='yes')return set('amber','Amber: pause and check','Confirm the approval covers this purpose and file, then use only the minimum needed.');
  if(d!=='generic'||a!=='yes')return set('amber','Amber: pause and check','Do not paste yet. Check identity risk, confidentiality, purpose and approval.');
  return set('green','Green: generic and approved','Use only approved, non-confidential material. Check the result before release.');
 }

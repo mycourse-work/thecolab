@@ -39,7 +39,7 @@
         },
         {
           "id": "q2_b",
-          "text": "Check the actual provider purposes and safeguards; the practice remains responsible for information an agent holds on its behalf.",
+          "text": "Check the actual provider purposes and safeguards; the firm remains responsible for information an agent holds on its behalf.",
           "correct": true
         },
         {
@@ -48,7 +48,7 @@
           "correct": false
         }
       ],
-      "feedback": "Processing on behalf of the practice is distinct from disclosure to a foreign recipient. Review section 11, IPPs 11 and 12 and the actual arrangements."
+      "feedback": "Processing on behalf of the firm is distinct from disclosure to a foreign recipient. Review section 11 of the Privacy Act, IPPs 11 and 12 and the actual arrangements."
     },
     {
       "id": "q3",
@@ -58,22 +58,22 @@
       "answers": [
         {
           "id": "q3_a",
-          "text": "The intended purpose and data categories.",
+          "text": "The intended purpose and data categories",
           "correct": true
         },
         {
           "id": "q3_b",
-          "text": "Provider access, retention, purposes and overseas arrangements.",
+          "text": "Provider access, retention, purposes and overseas arrangements",
           "correct": true
         },
         {
           "id": "q3_c",
-          "text": "Whether the tool produces fluent paragraphs.",
+          "text": "The fluency of generated paragraphs",
           "correct": false
         },
         {
           "id": "q3_d",
-          "text": "Who checks outputs and handles incidents.",
+          "text": "Responsibility for reviewing outputs and handling incidents",
           "correct": true
         }
       ],
@@ -135,7 +135,7 @@
       "answers": [
         {
           "id": "q6_a",
-          "text": "Only telling the AI provider.",
+          "text": "Tell only the AI provider.",
           "correct": false
         },
         {
@@ -145,7 +145,7 @@
         },
         {
           "id": "q6_c",
-          "text": "Only reviewing the policy at the next meeting.",
+          "text": "Review the policy only at the next meeting.",
           "correct": false
         }
       ],
