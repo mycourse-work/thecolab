@@ -27,7 +27,7 @@ Never upload a CSV export or screenshot of your open home register into ChatGPT,
 Buyers ask direct questions about defects, pricing, consents, and offer terms. Under REA Generative AI guidance (paragraphs 16, 17, and 19), you remain responsible for every statement sent to a customer and for making sure required guidance reaches them. Check every AI-drafted buyer email against four Code of Conduct rules:
 
 - **Rule 6.4 (No misleading statements or withheld information):** Never let an AI draft gloss over a known issue, guess at a zoning rule, or give a vague reassurance like "everything looks solid".
-- **Rule 10.7 (Disclosing known defects and suspected risks):** You must disclose known defects to a customer. Where hidden or underlying defects appear likely to a reasonably competent licensee, you must either hold evidence-backed confirmation from the vendor that no defect exists, or ensure the buyer is informed of the significant potential risk so they can seek expert advice. Under REA disclosure guidance, buyers must receive material information before an offer is drawn up and submitted, and verbal disclosures should be followed up in writing.
+- **Rule 10.7 (Disclosing known defects and suspected risks):** You must disclose known defects to a customer, whether or not the vendor wants them shared. Where hidden or underlying defects appear likely to a reasonably competent licensee, you must either hold evidence-backed confirmation from the vendor that no defect exists, or ensure the buyer is informed of the significant potential risk so they can seek expert advice. Under REA disclosure guidance, buyers must receive material information before an offer is drawn up and submitted, and verbal disclosures should be followed up in writing.
 - **Rule 9.4 (Price expectations):** Never let an AI follow-up quote a casual bargain hint or undercut the vendor's actual price expectations.
 - **Rule 9.7 (Recommending legal and technical advice):** Before a customer signs a sale and purchase agreement or other contractual document, recommend legal advice, make sure they know they can seek technical or other advice (such as a building inspection or LIM review), and allow a reasonable opportunity to obtain it.
 
@@ -59,7 +59,7 @@ Draft a clear, helpful open home follow-up email in plain New Zealand English fo
 De-identified facts to include:
 - Property: [Property address], offered by [Sale method and closing date]
 - Buyer question raised at the open home: noticed a water stain on the laundry ceiling and asked about pricing expectations.
-- Verified status of the ceiling stain (approved by vendor for disclosure): the vendor advised an old roof flashing leak was repaired in [Year], and [has / does not have] written invoice records on file. We cannot confirm whether any residual moisture remains.
+- Known issue requiring disclosure under Rule 10.7: the vendor advised an old roof flashing leak was repaired in [Year], and [has / does not have] written invoice records on file. We cannot confirm whether any residual moisture remains.
 - Pricing note: the vendor has not authorised a price guide; buyers are welcome to submit any written offer for the vendor's consideration.
 - Documents attached or linked: [Property information pack link] (including Record of Title and vendor disclosure notes).
 
@@ -91,7 +91,7 @@ Rules:
 Rather than prompting from scratch for every single visitor, build three short agency-approved templates in ChatGPT, Claude, or Microsoft Copilot (using placeholders throughout), then store them in your CRM:
 
 1. **General open home thank-you:** thanks the visitor, links the verified property pack, states the authorised sale method, and offers a private viewing time.
-2. **Interested buyer requesting documents:** lists each attached document accurately, confirms any written disclosures agreed with the vendor, and notes that buyers should seek independent legal and technical advice before offering.
+2. **Interested buyer requesting documents:** lists each attached document accurately, confirms any required written disclosures (including known defects under Rule 10.7), and notes that buyers should seek independent legal and technical advice before offering.
 3. **Post-viewing check-in:** a short, low-pressure message asking if they have further questions or want to inspect again, with a clear option to let you know if the property is not right for them.
 
 ## Try it yourself

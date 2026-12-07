@@ -72,7 +72,7 @@
           "id": "q3_b",
           "text": "Rewrite the draft so it states the verified activity numbers and includes the honest price feedback plainly, then arrange a call or meeting to discuss next steps.",
           "correct": true,
-          "feedback": "Correct. Under Rules 5.1, 6.4, and 9.3, you must keep clients accurately and regularly informed without misleading them or withholding relevant market feedback."
+          "feedback": "Correct. Under Rules 5.1, 6.4, and 9.3, you must communicate regularly in a timely manner and keep clients well informed without misleading them or withholding relevant market feedback."
         },
         {
           "id": "q3_c",
@@ -93,7 +93,7 @@
           "id": "q4_a",
           "text": "It dismisses a potential defect without evidence, pressures the buyer, and fails to recommend independent building and legal advice before offering.",
           "correct": true,
-          "feedback": "Correct. Under Rules 6.4, 9.2, 9.7, and 10.7, you must not mislead buyers, put them under unfair pressure, or downplay potential defects. Share verified vendor-approved facts, follow up disclosures in writing, and recommend independent technical and legal advice."
+          "feedback": "Correct. Under Rules 6.4, 9.2, 9.7, and 10.7, you must not mislead buyers, put them under unfair pressure, or downplay potential defects. Disclose known defects in writing whether or not the vendor agrees, follow up verbal disclosures in writing, and recommend independent technical and legal advice."
         },
         {
           "id": "q4_b",
@@ -157,7 +157,7 @@
         },
         {
           "id": "q6_b",
-          "text": "Confirm that no photo has been AI-altered to misrepresent the property and that any virtual staging is clearly labelled alongside unedited originals.",
+          "text": "Confirm that no photo has been AI-altered to misrepresent the property and that any virtual staging is clearly labelled (and as best practice shown beside the unedited original).",
           "correct": true,
           "feedback": "REA marketing guidance prohibits photo edits that misrepresent physical features or conceal defects, and virtual staging must be clearly disclosed."
         },
@@ -171,7 +171,7 @@
           "id": "q6_d",
           "text": "Skip vendor pre-approval because social media posts are informal updates rather than formal advertising.",
           "correct": false,
-          "feedback": "Under REA marketing guidance and Rules 9.6 and 10.9, social media marketing requires client authorisation and pre-approval, and must be removed if a listing ends unsold."
+          "feedback": "Under REA marketing guidance and Rules 9.6 and 10.9, social media marketing requires client authorisation and approval, and listing posts must be removed if the agency agreement ends without a sale."
         }
       ],
       "feedback": "Social posts are regulated advertising. Always verify every AI-generated claim against your file, avoid misleading AI photo edits, display required section 121 licence information accurately, and secure client pre-approval."

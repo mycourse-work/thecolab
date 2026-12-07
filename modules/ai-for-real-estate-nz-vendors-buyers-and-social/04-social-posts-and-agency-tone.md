@@ -17,9 +17,9 @@ Setting a simple written tone guide inside your prompt keeps your posts sounding
 Before publishing any AI-drafted social post, run it through the same compliance lens you use for portal listings:
 
 - **Fact-check every listing claim:** Under section 12A and section 14 of the Fair Trading Act 1986, you must not make false, misleading, or unsubstantiated representations about land, and you must hold reasonable grounds at the time you publish. As REA Generative AI guidance stresses, an AI error is never a defence.
-- **No AI-altered photos that misrepresent a property:** Under REA marketing guidance, basic enhancements such as brightening an image or replacing an overcast sky are acceptable if they do not misrepresent the property, but you must never alter photos in a way that misleads buyers (such as adding green grass over concrete or hiding defects). If you post virtually staged images, label them clearly and show unedited originals alongside them. If a property is tenanted, obtain the tenants' permission before taking and publishing photos of their personal possessions.
+- **No AI-altered photos that misrepresent a property:** Under REA marketing guidance, basic enhancements such as brightening an image or replacing an overcast sky are acceptable if they do not misrepresent the property, but you must never alter photos in a way that misleads buyers (such as adding green grass over concrete or hiding defects). If you post virtually staged images, label them clearly; as best practice, show the unedited original beside any virtually staged image. If a property is tenanted, obtain the tenants' permission before taking and publishing photos of their personal possessions.
 - **Display required licence information:** Under **section 121 of the Real Estate Agents Act 2008**, REA guidance on marketing as an individual or company requires business websites and social media used for agency work to display prominently: the name of the agent, the fact that the agent is licensed under the Real Estate Agents Act 2008 (REAA 2008), and the trading name if different. Remember that a licensed salesperson may say "licensed salesperson" or "real estate agent selling this property", but must not write "licensed real estate agent".
-- **Authorisation and removal:** Under **Rule 9.6** and **Rule 10.9**, you must not market a property on social media without an agency agreement and client authorisation, and you must remove social media marketing if a listing ends unsold.
+- **Authorisation and removal:** Under **Rule 9.6** and **Rule 10.9**, you must not market a property on social media without an agency agreement and client authorisation, and you must remove listing posts if the agency agreement ends without a sale.
 - **Client and buyer privacy:** Never post a client's personal story, sale price (unless authorised and accurate), or identifiable customer feedback on social media without clear written consent (Privacy Act 2020 IPP 10 and IPP 11; Code of Conduct Rule 9.17).
 
 ![A New Zealand real estate salesperson and branch manager lean over a timber desk reviewing an exterior photograph of a white weatherboard villa on a laptop beside a smartphone and coffee mug](./assets/social-post-review.png)
@@ -34,7 +34,7 @@ Agency tone rules:
 - Calm, helpful, local tone. Write the way a trusted salesperson talks at an open home.
 - Short sentences and clear facts. Zero ALL CAPS, zero hype clichés ("dream home", "won't last long", "rare gem"), and at most one exclamation mark per post.
 - Never invent distances, school zones, subdivision potential, or rental returns.
-- End with one clear next step (open home time, viewing booking, or link to full listing) plus our required agency licence line placeholder: [Agency name, Licensed under the REAA 2008].
+- End with one clear next step (open home time, viewing booking, or link to full listing) plus our required agency licence line placeholder: [Name], Licensed Salesperson | [Agency], Licensed under the REAA 2008.
 ```
 
 ## Worked example: before and after
@@ -73,7 +73,7 @@ Verified listing facts (stick strictly to these facts, pre-approved by vendor):
 Tone and compliance rules:
 - Follow our NZ agency tone: warm, grounded, factual, short paragraphs, zero hype words, zero ALL CAPS, no exclamation marks.
 - Stick strictly to the verified facts above. Do not invent school zones, walking times, Airbnb yields, or subdivision options.
-- Include the required licence footer placeholder: [Salesperson name, Licensed Salesperson | Agency name, Licensed under the REAA 2008].
+- Include the required licence footer placeholder: [Name], Licensed Salesperson | [Agency], Licensed under the REAA 2008.
 - Keep the Facebook/Instagram post under 90 words and the LinkedIn post under 110 words.
 ```
 
@@ -85,7 +85,7 @@ Tone and compliance rules:
 >
 > Offered by [Authorised price method]. Come through at this weekend's open home on [Day and time], or view the full details and property documents here: [Verified portal URL].
 >
-> [Salesperson name, Licensed Salesperson | Agency name, Licensed under the REAA 2008]
+> [Name], Licensed Salesperson | [Agency], Licensed under the REAA 2008
 
 **Reviewed AI draft (LinkedIn):**
 
@@ -95,17 +95,17 @@ Tone and compliance rules:
 >
 > View the full listing and property information pack at [Verified portal URL], or get in touch to arrange a viewing outside our open home on [Day and time].
 >
-> [Salesperson name, Licensed Salesperson | Agency name, Licensed under the REAA 2008]
+> [Name], Licensed Salesperson | [Agency], Licensed under the REAA 2008
 
 ## Social media pre-publish checklist
 
 Run this 60-second check before scheduling any AI-assisted social post:
 
 1. **Facts:** every room count, title type, heating detail, and open home time matches the approved listing file.
-2. **Photos:** no AI-altered imagery that misrepresents the property; any virtual staging is clearly labelled alongside the unedited original; tenant permission is recorded if tenanted.
+2. **Photos:** no AI-altered imagery that misrepresents the property; any virtual staging is clearly labelled (best practice: show the unedited original beside it); tenant permission is recorded if tenanted.
 3. **Licence display:** the post and profile display your agency name and REAA 2008 licence status per section 121, and use "licensed salesperson" (never "licensed real estate agent") for a salesperson.
-4. **Privacy and consent:** vendor pre-approval is in place, and no private client details or unauthorised testimonials appear.
-5. **Cleanup plan:** note where the listing is posted so all social posts are removed promptly under Rule 9.6 if the agency agreement ends unsold.
+4. **Privacy and consent:** vendor approval of each post is in place (Rules 9.6 and 10.9), and no private client details or unauthorised testimonials appear.
+5. **Cleanup plan:** note where the listing is posted so listing posts are removed promptly under Rule 9.6 if the agency agreement ends without a sale.
 
 ## Try it yourself
 
