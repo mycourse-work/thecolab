@@ -40,7 +40,7 @@ flowchart LR
     A[Export 3 months of card and expense lines] --> B[Flag AI vendors and add-on apps]
     B --> C{Needed for work?}
     C -->|No or duplicate| D[Cancel and remove auto-renew]
-    C -->|Yes| E[Move onto one central work workspace]
+    C -->|Yes| E[Move onto one central workspace]
     E --> F[Log owner, seat count, and monthly cap]
 ```
 
@@ -74,6 +74,8 @@ Keep a simple one-sheet AI register (a basic spreadsheet is plenty) listing each
 ## Official sources
 
 - [OpenAI: Managing billing for ChatGPT and the API platform](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform)
+- [OpenAI: Managing billing and seats in ChatGPT Business](https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business)
+- [OpenAI: Managing credits and spend controls in ChatGPT Business](https://help.openai.com/en/articles/20001155-managing-credits-and-spend-controls-in-chatgpt-business)
 - [OpenAI: Setting up and managing prepaid API billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing)
 - [Anthropic: What is the Team plan?](https://support.claude.com/en/articles/9266767-what-is-the-team-plan)
 - [Anthropic: Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)

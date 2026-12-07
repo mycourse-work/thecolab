@@ -11,14 +11,14 @@ Writing a one-page policy and tidying up your billing only help if the whole tea
 Small businesses move faster than corporates when they keep rollout lightweight. Use this four-week sequence to move from draft to everyday habit:
 
 ### Week 1: Provision accounts and finalise the page
-- Confirm your policy owner (normally your privacy officer or office manager) and get the business owner to sign off the one-page draft you built in Lesson 1.
+- Confirm your policy owner (normally your privacy officer or office manager) and get the business owner to sign off the one-page draft you built in Write a one-page AI use policy.
 - Set up your approved commercial workspace (such as ChatGPT Business, Claude Team, or Microsoft Copilot on work accounts), turn on multi-factor authentication (MFA), verify model-training opt-outs, and set any API or credit caps.
 - Complete a short [Privacy Impact Assessment (PIA)](https://www.privacy.org.nz/responsibilities/privacy-impact-assessments/) if you plan to connect AI to systems holding customer or staff personal information.
 
 ### Week 2: Run a 30-minute team walkthrough
 - Share the one-page policy ahead of a short team meeting, not as a surprise compliance memo.
 - Start with what staff **can** do safely (drafting replies from anonymised notes, summarising internal procedures, building checklists) before walking through the red lines.
-- Practice one real before-and-after redaction example together and show staff how to sign in to the approved work tool so nobody defaults to a free account out of convenience.
+- Practise one real before-and-after redaction example together and show staff how to sign in to the approved work tool so nobody defaults to a free account out of convenience.
 
 ### Week 3: Open a simple new-tool request path
 - New AI apps and browser extensions appear every week. If staff have no clear way to ask for a tool, they will sign up privately and shadow AI returns.
@@ -60,7 +60,7 @@ Before moving to the quiz, write down the first concrete action your business wi
 <div class="reflection-prompt">Who will own your AI use policy, which approved workspace or billing check will you tackle first, and when will you hold your 30-minute team walkthrough?</div>
 <div class="reflection-answer">
 
-**Model response:** Our office manager (who is also our privacy officer) will own the one-page AI policy. This week we will export three months of company card statements to spot any duplicate AI subscriptions, move active users onto one central work workspace with MFA enabled, and book a 30-minute team walkthrough next Tuesday to cover redaction rules and our new-tool request process. We will set a calendar reminder to review seats and policy settings every six months.
+**Model response:** Our office manager (who is also our privacy officer) will own the one-page AI policy. This week we will export three months of company card statements to spot any duplicate AI subscriptions, move active users onto one central workspace with MFA enabled, and book a 30-minute team walkthrough next Tuesday to cover redaction rules and our new-tool request process. We will set a calendar reminder to review seats and policy settings every six months.
 
 </div>
 </div>

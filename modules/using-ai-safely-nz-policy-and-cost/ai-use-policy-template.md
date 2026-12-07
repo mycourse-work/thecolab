@@ -15,7 +15,7 @@ Keep your one-page policy to six plain sections:
 | Policy section | What it decides in plain language | Why skipping it creates risk |
 |---|---|---|
 | 1. Owner and review date | Names one person (often the owner, office manager, or privacy officer) who answers questions and reviews the policy every 3 to 6 months. | Without an owner, staff guess who to ask and rules go stale after one tool update. |
-| 2. Approved tools and accounts | Lists the exact work workspaces staff may use (for example ChatGPT Business, Claude Team, or Microsoft Copilot on work accounts) and states the rule on personal or free accounts. | Staff default to personal free accounts where prompts may be used for model training and data leaves business control. |
+| 2. Approved tools and accounts | Lists the exact workspaces staff may use (for example ChatGPT Business, Claude Team, or Microsoft Copilot on work accounts) and states the rule on personal or free accounts. | Staff default to personal free accounts where prompts may be used for model training and data leaves business control. |
 | 3. Data and privacy rules | Names what stays out completely (passwords, API keys, bank logins) and how personal, health, HR, and confidential client records must be anonymised or restricted. | One accidental paste of customer records can trigger Privacy Act 2020 security, disclosure, or breach-notification duties. |
 | 4. Human review and disclosure | States that a person checks every AI output for accuracy, tone, and bias before sending, and notes when to tell clients AI was used. | Unchecked AI drafts can invent clauses, prices, or legal claims that your business still owns once sent. |
 | 5. Spend and access rules | Keeps paid subscriptions and API keys on central business billing with MFA enabled and no shared logins. | Scattered personal card expenses create duplicate bills and lingering access when staff leave. |
@@ -23,11 +23,11 @@ Keep your one-page policy to six plain sections:
 
 ## Build your draft policy now
 
-Use the four-step builder below to draft a tailored one-page AI use policy for your business. Enter your own business name, policy owner, approved tools, and rules, or tap **Try illustrative example** to see how a completed draft reads. On step 4 you can copy the finished text or download it as a `.txt` file.
+Use the four-step builder below to draft a tailored one-page AI use policy for your business. Enter your own business name, policy owner, approved tools, and rules, or tap **Try illustrative example** to see how a completed draft reads. On step 4 you can copy the finished text into your own document (or download a `.txt` copy where your browser allows file downloads).
 
 :::widget ai-policy-builder
 title: AI Use Policy Builder
-description: Build a tailored one-page workplace AI use policy in four steps and copy or download it as text.
+description: Build a tailored one-page workplace AI use policy in four steps and copy it as plain text.
 :::
 
 ## Plain-text starter template
@@ -85,7 +85,7 @@ do not click thumbs-up or thumbs-down, revoke any exposed key, and notify
 Compare a vague rule with a usable rule for a small New Zealand service firm:
 
 - **Too vague:** "Use AI responsibly and keep customer data secure." (Two staff members will interpret this two different ways.)
-- **Clear and usable:** "Use our approved work workspace only. Remove customer names, addresses, and invoice numbers before drafting replies, and check every figure yourself before pressing Send."
+- **Clear and usable:** "Use our approved workspace only. Remove customer names, addresses, and invoice numbers before drafting replies, and check every figure yourself before pressing Send."
 
 ## Key takeaways
 

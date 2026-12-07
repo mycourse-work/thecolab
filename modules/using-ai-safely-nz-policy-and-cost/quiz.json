@@ -15,7 +15,7 @@
         },
         {
           "id": "q1_b",
-          "text": "Publish a one-page policy naming an owner, listing approved work workspaces, setting clear data and human-review rules, and offering a blame-free way to ask questions or report mistakes.",
+          "text": "Publish a one-page policy naming an owner, listing approved workspaces, setting clear data and human-review rules, and offering a blame-free way to ask questions or report mistakes.",
           "correct": true,
           "feedback": "Correct. A short, plain-language policy paired with approved work tools and a safe reporting route gives staff clear boundaries they can follow day to day."
         },

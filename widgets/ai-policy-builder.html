@@ -108,7 +108,7 @@
   }
   .label {
     display: block;
-    font-size: 0.77rem;
+    font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.02em;
     text-transform: uppercase;
@@ -136,7 +136,7 @@
     gap: 6px;
   }
   .choice-btn {
-    flex: 1 1 95px;
+    flex: 1 1 110px;
     padding: 8px 9px;
     border: 1.5px solid var(--line);
     border-radius: 9px;
@@ -164,12 +164,12 @@
     gap: 9px;
     width: 100%;
     text-align: left;
-    padding: 8px 10px;
+    padding: 7px 10px;
     border: 1.5px solid var(--line);
     border-radius: 9px;
     background: var(--surface);
     color: var(--ink);
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     line-height: 1.3;
     cursor: pointer;
   }
@@ -219,27 +219,32 @@
   }
   .policy-out {
     width: 100%;
-    height: 290px;
+    height: 265px;
     padding: 10px 11px;
     border: 1.5px solid var(--line);
     border-radius: 10px;
     background: var(--surface-soft);
     color: var(--ink);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     line-height: 1.45;
     resize: none;
     white-space: pre-wrap;
     word-break: break-word;
   }
-  .export-row {
+  .export-stack {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+    margin-top: 9px;
+  }
+  .export-secondary {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-top: 10px;
+    gap: 7px;
   }
-  @media (max-width: 340px) {
-    .export-row { grid-template-columns: 1fr; }
+  @media (max-width: 310px) {
+    .export-secondary { grid-template-columns: 1fr; }
   }
   .btn-primary, .btn-secondary {
     padding: 9px 12px;
@@ -262,21 +267,23 @@
     border: 1.5px solid var(--line);
     background: var(--surface);
     color: var(--ink);
+    font-size: 0.81rem;
+    padding: 8px 10px;
   }
   .btn-secondary:hover {
     border-color: var(--accent);
     color: var(--accent);
   }
   .status-msg {
-    min-height: 1.25em;
+    min-height: 1.3em;
     margin-top: 6px;
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     font-weight: 600;
     color: var(--ok-fg);
   }
   .nav-row {
-    margin-top: 12px;
-    padding-top: 10px;
+    margin-top: 10px;
+    padding-top: 9px;
     border-top: 1px solid var(--line);
     display: flex;
     align-items: center;
@@ -304,7 +311,7 @@
   }
   .foot-note {
     margin-top: 8px;
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     color: var(--ink-2);
   }
 </style>
@@ -339,15 +346,14 @@
 
     <div class="field">
       <label class="label" for="ownerRole">Policy owner / privacy contact</label>
-      <input type="text" id="ownerRole" placeholder="e.g. Office Manager (Privacy Officer)" autocomplete="off">
+      <input type="text" id="ownerRole" placeholder="e.g. Office Manager / Privacy Officer" autocomplete="off">
     </div>
 
     <div class="field">
-      <span class="label">Review cycle</span>
+      <span class="label">Review cycle (recommended: 3 to 6 months)</span>
       <div class="pill-row" id="reviewGroup">
-        <button type="button" class="choice-btn" data-val="Every 3 months" aria-pressed="false">3 months</button>
-        <button type="button" class="choice-btn" data-val="Every 6 months" aria-pressed="true">6 months</button>
-        <button type="button" class="choice-btn" data-val="Every 12 months" aria-pressed="false">12 months</button>
+        <button type="button" class="choice-btn" data-val="3" aria-pressed="false">Every 3 months</button>
+        <button type="button" class="choice-btn" data-val="6" aria-pressed="true">Every 6 months</button>
       </div>
     </div>
   </section>
@@ -391,36 +397,57 @@
 
   <section class="panel" data-panel="2" aria-label="Step 3: Data, review, and spend rules">
     <div class="field">
-      <span class="label">Personal and client data in prompts</span>
-      <div class="pill-row" id="dataGroup">
-        <button type="button" class="choice-btn" data-val="redact" aria-pressed="true">Remove identifiers first</button>
-        <button type="button" class="choice-btn" data-val="approved" aria-pressed="false">Approved tools after privacy check</button>
+      <span class="label">Data and privacy rules (select all that apply)</span>
+      <div class="opt-list" id="dataRuleOptions">
+        <button type="button" class="opt-btn" data-rule="redact" aria-pressed="true">
+          <span class="box" aria-hidden="true"></span>
+          <span>Remove personal and client identifiers first</span>
+        </button>
+        <button type="button" class="opt-btn" data-rule="privacyCheck" aria-pressed="true">
+          <span class="box" aria-hidden="true"></span>
+          <span>Approved workspaces only after a privacy check</span>
+        </button>
       </div>
     </div>
 
     <div class="field">
       <span class="label">Human checks and disclosure</span>
-      <div class="pill-row" id="reviewRuleGroup">
-        <button type="button" class="choice-btn" data-val="disclose" aria-pressed="true">Review all + disclose when relevant</button>
-        <button type="button" class="choice-btn" data-val="check" aria-pressed="false">Review all before sharing</button>
+      <div class="opt-list" id="reviewRuleOptions">
+        <button type="button" class="opt-btn" data-rule="humanCheck" aria-pressed="true">
+          <span class="box" aria-hidden="true"></span>
+          <span>Human checks every output before sharing</span>
+        </button>
+        <button type="button" class="opt-btn" data-rule="disclose" aria-pressed="true">
+          <span class="box" aria-hidden="true"></span>
+          <span>Disclose AI use when it shapes client work</span>
+        </button>
       </div>
     </div>
 
     <div class="field">
       <span class="label">Subscriptions and API spend</span>
-      <div class="pill-row" id="costGroup">
-        <button type="button" class="choice-btn" data-val="central" aria-pressed="true">Central billing + hard API caps</button>
-        <button type="button" class="choice-btn" data-val="preapprove" aria-pressed="false">Pre-approval before any paid tool</button>
+      <div class="opt-list" id="costRuleOptions">
+        <button type="button" class="opt-btn" data-rule="centralCaps" aria-pressed="true">
+          <span class="box" aria-hidden="true"></span>
+          <span>Central business billing + hard API spend caps</span>
+        </button>
+        <button type="button" class="opt-btn" data-rule="preapprove" aria-pressed="true">
+          <span class="box" aria-hidden="true"></span>
+          <span>Written pre-approval before any new paid tool</span>
+        </button>
       </div>
     </div>
   </section>
 
   <section class="panel" data-panel="3" aria-label="Step 4: Finished policy text">
-    <label class="label" for="policyOut">Your draft AI use policy (ready to copy or save)</label>
+    <label class="label" for="policyOut">Your draft AI use policy (copy into your document)</label>
     <textarea class="policy-out" id="policyOut" readonly></textarea>
-    <div class="export-row">
+    <div class="export-stack">
       <button type="button" class="btn-primary" id="copyBtn">Copy text</button>
-      <button type="button" class="btn-secondary" id="downloadBtn">Download .txt</button>
+      <div class="export-secondary">
+        <button type="button" class="btn-secondary" id="selectBtn">Select all</button>
+        <button type="button" class="btn-secondary" id="downloadBtn">Download .txt</button>
+      </div>
     </div>
     <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
   </section>
@@ -437,17 +464,21 @@
 (function () {
   let step = 0;
   const stepLabels = ['Details', 'Tools', 'Rules', 'Policy'];
+  const NZ_MONTHS = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+
+  const DEFAULT_RULES = ['redact', 'privacyCheck', 'humanCheck', 'disclose', 'centralCaps', 'preapprove'];
 
   const state = {
     bizName: '',
     ownerRole: '',
-    reviewCycle: 'Every 6 months',
+    reviewMonths: '6',
     tools: new Set(['ChatGPT Business or Enterprise', 'Microsoft Copilot (work account)']),
     otherTool: '',
     personalRule: 'blocked',
-    dataRule: 'redact',
-    reviewRule: 'disclose',
-    costRule: 'central'
+    rules: new Set(DEFAULT_RULES)
   };
 
   const panels = Array.from(document.querySelectorAll('.panel'));
@@ -456,20 +487,46 @@
   const ownerInput = document.getElementById('ownerRole');
   const otherToolInput = document.getElementById('otherTool');
   const toolBtns = Array.from(document.querySelectorAll('#toolOptions .opt-btn'));
+  const ruleBtns = Array.from(document.querySelectorAll('[data-rule]'));
   const reviewBtns = Array.from(document.querySelectorAll('#reviewGroup .choice-btn'));
   const personalBtns = Array.from(document.querySelectorAll('#personalGroup .choice-btn'));
-  const dataBtns = Array.from(document.querySelectorAll('#dataGroup .choice-btn'));
-  const reviewRuleBtns = Array.from(document.querySelectorAll('#reviewRuleGroup .choice-btn'));
-  const costBtns = Array.from(document.querySelectorAll('#costGroup .choice-btn'));
   const policyOut = document.getElementById('policyOut');
   const statusMsg = document.getElementById('statusMsg');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
   const copyBtn = document.getElementById('copyBtn');
+  const selectBtn = document.getElementById('selectBtn');
   const downloadBtn = document.getElementById('downloadBtn');
   const presetBtn = document.getElementById('presetBtn');
   const resetBtn = document.getElementById('resetBtn');
   const doneBtn = document.getElementById('doneBtn');
+
+  function formatNZDate(date) {
+    return date.getDate() + ' ' + NZ_MONTHS[date.getMonth()] + ' ' + date.getFullYear();
+  }
+
+  function addMonths(date, months) {
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const targetMonth = d.getMonth() + months;
+    const origDay = d.getDate();
+    d.setDate(1);
+    d.setMonth(targetMonth);
+    const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    d.setDate(Math.min(origDay, lastDay));
+    return d;
+  }
+
+  function isDownloadBlockedBySandbox() {
+    try {
+      if (window.frameElement && window.frameElement.hasAttribute('sandbox')) {
+        const tokens = (window.frameElement.getAttribute('sandbox') || '').split(/\s+/);
+        return !tokens.includes('allow-downloads');
+      }
+    } catch (_) {
+      // Cross-origin frame: sandbox attribute cannot be inspected directly
+    }
+    return false;
+  }
 
   function syncChoices(btns, currentVal) {
     btns.forEach((b) => {
@@ -488,11 +545,14 @@
       b.querySelector('.box').textContent = on ? '✓' : '';
     });
 
-    syncChoices(reviewBtns, state.reviewCycle);
+    ruleBtns.forEach((b) => {
+      const on = state.rules.has(b.dataset.rule);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.querySelector('.box').textContent = on ? '✓' : '';
+    });
+
+    syncChoices(reviewBtns, state.reviewMonths);
     syncChoices(personalBtns, state.personalRule);
-    syncChoices(dataBtns, state.dataRule);
-    syncChoices(reviewRuleBtns, state.reviewRule);
-    syncChoices(costBtns, state.costRule);
 
     panels.forEach((p, idx) => {
       p.classList.toggle('active', idx === step);
@@ -520,7 +580,10 @@
 
   function buildPolicyText() {
     const biz = state.bizName.trim() || '[Business Name]';
-    const owner = state.ownerRole.trim() || '[Policy Owner / Privacy Officer]';
+    const rawOwner = state.ownerRole.trim();
+    const ownerHeader = rawOwner || '[Policy Owner / Privacy Officer]';
+    const ownerRef = rawOwner ? 'the policy owner (' + rawOwner + ')' : 'the policy owner';
+
     const toolList = Array.from(state.tools);
     if (state.otherTool.trim()) toolList.push(state.otherTool.trim());
     const toolsText = toolList.length
@@ -531,24 +594,46 @@
       ? 'Do not use personal or free AI accounts for work tasks or business information.'
       : 'Personal or free AI accounts may only be used for general, public, non-confidential drafting, never with business or personal data.';
 
-    const dataLine = state.dataRule === 'redact'
-      ? 'Remove names, contact details, IRD numbers, health notes, and unique client identifiers before pasting into any AI tool.'
-      : 'Enter personal or client information only into approved commercial workspaces after a privacy check and in line with our Privacy Act 2020 obligations.';
+    const dataBullets = [
+      '- Never paste passwords, API keys, bank logins, or recovery codes into any AI tool.'
+    ];
+    if (state.rules.has('redact') || !state.rules.has('privacyCheck')) {
+      dataBullets.push('- Remove names, contact details, IRD numbers, health notes, and unique client identifiers before pasting into any AI tool.');
+    }
+    if (state.rules.has('privacyCheck')) {
+      dataBullets.push('- Enter personal or client information only into approved commercial workspaces after a privacy check and in line with our Privacy Act 2020 obligations.');
+    }
+    dataBullets.push('- Keep confidential contracts, unpublished pricing, payroll, and sensitive HR or health records out of general AI chats unless explicitly approved.');
 
-    const reviewLine = state.reviewRule === 'disclose'
-      ? 'A human must check every AI output for accuracy, tone, and bias before use, and be transparent with clients when AI materially shapes advice or deliverables.'
-      : 'A human must check every AI output for accuracy, tone, and bias before sending or publishing it. Staff remain responsible for work they send.';
+    const reviewBullets = [];
+    if (state.rules.has('humanCheck') || !state.rules.has('disclose')) {
+      reviewBullets.push('- A human must check every AI output for accuracy, tone, and bias before sending or publishing it. Staff remain responsible for work they send.');
+    }
+    if (state.rules.has('disclose')) {
+      reviewBullets.push('- Be transparent with clients when AI materially shapes advice or deliverables.');
+    }
+    reviewBullets.push('- Do not let AI make final employment, legal, health, or financial decisions on its own.');
 
-    const costLine = state.costRule === 'central'
-      ? 'All paid AI seats and API keys must sit on central business billing with documented spend caps. Do not expense personal AI subscriptions without prior approval.'
-      : 'Get written approval from ' + owner + ' before buying a new AI subscription, upgrading a seat, or connecting a paid API key.';
+    const costBullets = [];
+    if (state.rules.has('centralCaps') || !state.rules.has('preapprove')) {
+      costBullets.push('- All paid AI seats and API keys must sit on central business billing with hard monthly spend caps. Do not expense personal AI subscriptions without prior approval.');
+    }
+    if (state.rules.has('preapprove')) {
+      costBullets.push('- Get written approval from ' + ownerRef + ' before buying a new AI subscription, upgrading a seat, or connecting a paid API key.');
+    }
+    costBullets.push('- Use work email logins with multi-factor authentication (MFA) and never share logins.');
+    costBullets.push('- Remove AI seats and revoke API keys on the day a staff member or contractor leaves.');
 
-    const today = new Date().toISOString().slice(0, 10);
+    const now = new Date();
+    const months = Number(state.reviewMonths) === 3 ? 3 : 6;
+    const draftedStr = formatNZDate(now);
+    const nextReviewStr = formatNZDate(addMonths(now, months));
 
     return [
       biz.toUpperCase() + ' - AI USE POLICY (DRAFT)',
-      'Policy owner: ' + owner,
-      'Review cycle: ' + state.reviewCycle + ' (drafted ' + today + ')',
+      'Policy owner: ' + ownerHeader,
+      'Review cycle: Every ' + months + ' months (drafted ' + draftedStr + ')',
+      'Next review: ' + nextReviewStr,
       '',
       '1. PURPOSE',
       'This policy sets clear rules so our team can use AI tools safely while protecting customer privacy, business data, and budgets.',
@@ -556,24 +641,22 @@
       '2. APPROVED AI TOOLS',
       toolsText,
       personalLine,
-      'Ask ' + owner + ' before trialling any new AI app, browser extension, or connector.',
+      'Ask ' + ownerRef + ' before trialling any new AI app, browser extension, or connector.',
       '',
       '3. DATA AND PRIVACY RULES (PRIVACY ACT 2020)',
-      '- Never paste passwords, API keys, bank logins, or recovery codes into any AI tool.',
-      '- ' + dataLine,
-      '- Keep confidential contracts, unpublished pricing, payroll, and sensitive HR or health records out of general AI chats unless explicitly approved.',
+      dataBullets.join('\n'),
       '',
       '4. HUMAN REVIEW AND ACCOUNTABILITY',
-      '- ' + reviewLine,
-      '- Do not let AI make final employment, legal, health, or financial decisions on its own.',
+      reviewBullets.join('\n'),
       '',
       '5. COST CONTROL AND ACCOUNTS',
-      '- ' + costLine,
-      '- Use work email logins with multi-factor authentication (MFA) and never share logins.',
-      '- Remove AI seats and revoke API keys on the day a staff member or contractor leaves.',
+      costBullets.join('\n'),
       '',
       '6. INCIDENTS AND QUESTIONS',
-      'If sensitive data is pasted by mistake, stop using the chat, do not rate the reply, revoke any exposed key, and alert ' + owner + ' straight away so we can contain and assess the incident.',
+      'If sensitive data is pasted by mistake, stop using the chat, do not rate the reply, revoke any exposed key, and alert ' + ownerRef + ' straight away so we can contain and assess the incident.',
+      '',
+      'Approved by: ________________________',
+      'Date: _______________________________',
       '',
       'Note: General workplace starter draft only, not legal advice.'
     ].join('\n');
@@ -592,6 +675,15 @@
     });
   });
 
+  ruleBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      const r = b.dataset.rule;
+      if (state.rules.has(r)) state.rules.delete(r);
+      else state.rules.add(r);
+      syncUI();
+    });
+  });
+
   function bindChoiceGroup(btns, key) {
     btns.forEach((b) => {
       b.addEventListener('click', () => {
@@ -600,11 +692,8 @@
       });
     });
   }
-  bindChoiceGroup(reviewBtns, 'reviewCycle');
+  bindChoiceGroup(reviewBtns, 'reviewMonths');
   bindChoiceGroup(personalBtns, 'personalRule');
-  bindChoiceGroup(dataBtns, 'dataRule');
-  bindChoiceGroup(reviewRuleBtns, 'reviewRule');
-  bindChoiceGroup(costBtns, 'costRule');
 
   stepPills.forEach((p) => {
     p.addEventListener('click', () => {
@@ -632,8 +721,8 @@
 
   presetBtn.addEventListener('click', () => {
     state.bizName = 'Example Trades NZ Ltd (Illustrative)';
-    state.ownerRole = 'Office Manager (Privacy Officer)';
-    state.reviewCycle = 'Every 6 months';
+    state.ownerRole = 'Office Manager';
+    state.reviewMonths = '6';
     state.tools = new Set([
       'ChatGPT Business or Enterprise',
       'Microsoft Copilot (work account)',
@@ -641,22 +730,18 @@
     ]);
     state.otherTool = 'Canva AI (marketing team)';
     state.personalRule = 'blocked';
-    state.dataRule = 'redact';
-    state.reviewRule = 'disclose';
-    state.costRule = 'central';
+    state.rules = new Set(DEFAULT_RULES);
     syncUI();
   });
 
   resetBtn.addEventListener('click', () => {
     state.bizName = '';
     state.ownerRole = '';
-    state.reviewCycle = 'Every 6 months';
+    state.reviewMonths = '6';
     state.tools = new Set();
     state.otherTool = '';
     state.personalRule = 'blocked';
-    state.dataRule = 'redact';
-    state.reviewRule = 'disclose';
-    state.costRule = 'central';
+    state.rules = new Set(DEFAULT_RULES);
     statusMsg.textContent = '';
     syncUI();
   });
@@ -676,30 +761,53 @@
     try {
       policyOut.focus();
       policyOut.select();
+      policyOut.setSelectionRange(0, text.length);
       const ok = document.execCommand('copy');
-      statusMsg.textContent = ok ? 'Policy copied to clipboard.' : 'Select the text above and press Ctrl+C / Cmd+C.';
+      statusMsg.textContent = ok
+        ? 'Policy copied to clipboard.'
+        : 'Text selected. Press Ctrl+C / Cmd+C to copy.';
     } catch (_) {
-      statusMsg.textContent = 'Select the text above and press Ctrl+C / Cmd+C.';
+      statusMsg.textContent = 'Text selected. Press Ctrl+C / Cmd+C to copy.';
     }
+  });
+
+  selectBtn.addEventListener('click', () => {
+    const text = buildPolicyText();
+    policyOut.value = text;
+    policyOut.focus();
+    policyOut.select();
+    policyOut.setSelectionRange(0, text.length);
+    statusMsg.textContent = 'All text selected. Press Ctrl+C / Cmd+C to copy.';
   });
 
   downloadBtn.addEventListener('click', () => {
     const text = buildPolicyText();
     policyOut.value = text;
-    const slug = (state.bizName.trim() || 'workplace')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '') || 'workplace';
-    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = slug + '-ai-use-policy.txt';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    statusMsg.textContent = 'Downloaded ' + a.download + '.';
+    if (isDownloadBlockedBySandbox()) {
+      policyOut.focus();
+      policyOut.select();
+      policyOut.setSelectionRange(0, text.length);
+      statusMsg.textContent = 'File downloads are blocked in this player. Use Copy text above.';
+      return;
+    }
+    try {
+      const slug = (state.bizName.trim() || 'workplace')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '') || 'workplace';
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = slug + '-ai-use-policy.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      statusMsg.textContent = 'If no file appeared, use Copy text above.';
+    } catch (_) {
+      statusMsg.textContent = 'Could not start download. Use Copy text above.';
+    }
   });
 
   doneBtn.addEventListener('click', () => {
