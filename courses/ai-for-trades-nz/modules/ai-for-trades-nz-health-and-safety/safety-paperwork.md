@@ -4,7 +4,7 @@ Allow 9 minutes. A builder has a job starting at a fictional Lower Hutt renovati
 
 ## Know where AI fits
 
-A PCBU (person conducting a business or undertaking) has a primary duty under section 36 of the Health and Safety at Work Act 2015 to protect workers and others from work-related risks, so far as is reasonably practicable. Section 31 says duties cannot be transferred. Read the [Act](https://www.legislation.govt.nz/act/public/2015/70/en/latest/sections/DLM5977163/) and [WorkSafe's risk management guidance](https://www.worksafe.govt.nz/managing-health-and-safety/managing-risks/how-to-manage-work-risks/) for the detail that applies to your work.
+The Health and Safety at Work Act 2015 sets duties for businesses. Under [section 36](https://www.legislation.govt.nz/act/public/2015/70/en/latest/sections/DLM5976895/), a PCBU (person conducting a business or undertaking) must protect the health and safety of its workers and others affected by its work, so far as is reasonably practicable. Section 31 says duties cannot be transferred. [WorkSafe's risk management guidance](https://www.worksafe.govt.nz/managing-health-and-safety/managing-risks/how-to-manage-work-risks/) explains that risks should be eliminated where reasonably practicable, and otherwise minimised as far as reasonably practicable. An AI draft cannot establish whether this has been done.
 
 A job safety analysis (JSA) or safe work method statement (SWMS) may be the name your company or contractor uses for task-level safety paperwork. Use the required job template; don't assume an overseas template or a document name establishes NZ compliance. The site safety plan covers the wider site arrangements. The people doing and supervising the work need to agree the real hazards, controls and responsibilities before relying on the paperwork.
 
@@ -70,5 +70,6 @@ Use the same prompt with fictional notes: a plumber is arranging access to a sha
 
 ### References
 
-- [Health and Safety at Work Act 2015, sections 31 and 36](https://www.legislation.govt.nz/act/public/2015/70/en/latest/sections/DLM5977163/)
+- [Health and Safety at Work Act 2015, section 36](https://www.legislation.govt.nz/act/public/2015/70/en/latest/sections/DLM5976895/)
+- [Health and Safety at Work Act 2015, contents including section 31](https://www.legislation.govt.nz/act/public/2015/70/en/latest/sections/DLM5977163/)
 - [WorkSafe: How to manage work risks](https://www.worksafe.govt.nz/managing-health-and-safety/managing-risks/how-to-manage-work-risks/)

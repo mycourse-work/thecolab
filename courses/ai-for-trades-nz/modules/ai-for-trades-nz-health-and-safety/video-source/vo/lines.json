@@ -1,0 +1,98 @@
+[
+  {
+    "id": "s01",
+    "tts": "Can artificial intelligence help draft safety paperwork without making the decisions? At a fictional Lower Hutt renovation, the crew needs to move boxed fittings through a shared passage.",
+    "dur": 11.466666666666667,
+    "start": 0.0
+  },
+  {
+    "id": "s02",
+    "tts": "The supervisor records that another trade uses the passage. Access needs coordination, and the other trade hasn't confirmed its schedule. The crew still needs to assess the task.",
+    "dur": 11.3,
+    "start": 11.466666666666667
+  },
+  {
+    "id": "s03",
+    "tts": "In your approved assistant, ask for a draft job safety analysis or safe work method statement. Supply checked notes, and tell it to leave unresolved arrangements pending.",
+    "dur": 11.066666666666666,
+    "start": 22.766666666666666
+  },
+  {
+    "id": "s04",
+    "tts": "Suppose the draft says access is clear, low risk, and work can proceed. None of those conclusions follows from the notes. Keep the access question open.",
+    "dur": 11.066666666666666,
+    "start": 33.833333333333336
+  },
+  {
+    "id": "s05",
+    "tts": "For a wider site safety plan, use confirmed arrangements. If the emergency meeting point is unknown, mark it pending. The site lead must confirm the real location.",
+    "dur": 11.933333333333334,
+    "start": 44.9
+  },
+  {
+    "id": "s06",
+    "tts": "The painter raises a concern about the passage. Ask A I to draft questions for a toolbox talk. The supervisor listens to the workers and records their actual decisions.",
+    "dur": 11.466666666666667,
+    "start": 56.833333333333336
+  },
+  {
+    "id": "s07",
+    "tts": "A list of names isn't proof that everyone attended or agreed. Record who was there, what they said, and which actions need a person to follow up.",
+    "dur": 9.8,
+    "start": 68.3
+  },
+  {
+    "id": "s08",
+    "tts": "If conditions change, pause affected work while the responsible people review the change. Update the relevant safety records and brief the crew before the affected activity resumes.",
+    "dur": 11.7,
+    "start": 78.1
+  },
+  {
+    "id": "s09",
+    "tts": "Now imagine a worker reports a box fell in the passage. Follow the site response procedure straight away. Don't wait for an A I draft to deal with an incident.",
+    "dur": 10.266666666666667,
+    "start": 89.8
+  },
+  {
+    "id": "s10",
+    "tts": "For a potentially notifiable event, the responsible person checks the current WorkSafe notification guidance and applicable duties. Never ask A I to decide whether to notify the regulator.",
+    "dur": 12.433333333333334,
+    "start": 100.06666666666666
+  },
+  {
+    "id": "s11",
+    "tts": "Once the immediate response is being handled, use fictional notes for this exercise. A worker reported a falling box in the morning. The supervisor was informed. The cause is unknown.",
+    "dur": 12.333333333333334,
+    "start": 112.5
+  },
+  {
+    "id": "s12",
+    "tts": "The assistant might fill in a cause or say nobody was injured. Remove those claims unless the evidence supports them. Keep the original statements in your approved records.",
+    "dur": 11.4,
+    "start": 124.83333333333333
+  },
+  {
+    "id": "s13",
+    "tts": "Suppose the assistant says the job complies with the building code. Look up the applicable current documents yourself, then have the responsible competent person check the actual work.",
+    "dur": 11.533333333333333,
+    "start": 136.23333333333332
+  },
+  {
+    "id": "s14",
+    "tts": "Keep private client details, worker statements and identifiable photographs in approved systems. Practise with fictional information, and check your business's permissions before sharing any real job data.",
+    "dur": 13.633333333333333,
+    "start": 147.76666666666668
+  },
+  {
+    "id": "s15",
+    "tts": "Before releasing a draft, compare it with the notes. Check which claims are supported, resolve open questions, and get the appropriate person to review the document.",
+    "dur": 11.0,
+    "start": 161.4
+  },
+  {
+    "id": "s16",
+    "tts": "Try the checklist in this module with invented job details. An assistant can make the paperwork easier to read. The people on the job remain responsible for the safety and compliance decisions.",
+    "dur": 13.933333333333334,
+    "start": 172.4
+  }
+]

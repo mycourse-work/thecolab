@@ -39,7 +39,7 @@ Have the supervisor review the agenda and run the talk. Add the real comments an
 
 > **Warning:** Respond to the incident immediately using your site procedures. Get emergency assistance if needed and protect people from further harm. Do not wait for an AI-generated report.
 
-Sections 55 to 57 of the Act cover site preservation, notification and recordkeeping for notifiable events. WorkSafe explains what qualifies and the applicable duties, including exceptions to preserving a site for assistance or essential safety actions. A PCBU must inform the regulator promptly when a notifiable event occurs. Use the regulator's current instructions and get appropriate advice if uncertain. Do not ask AI whether an event is notifiable or let a draft delay required notification.
+Sections 55 to 57 of the Act cover site preservation, notification and recordkeeping for notifiable events. WorkSafe explains what qualifies and the applicable duties, including exceptions to preserving a site for assistance or essential safety actions. A PCBU must ensure the regulator is told without delay after learning of a notifiable event arising from its business or undertaking. Use the regulator's current instructions and get appropriate advice if uncertain. Do not ask AI whether an event is notifiable or let a draft delay required notification.
 
 - [WorkSafe: What events need to be notified?](https://www.worksafe.govt.nz/notifications/what-events-need-to-be-notified/)
 - [WorkSafe: Notify WorkSafe](https://www.worksafe.govt.nz/notifications/notify-worksafe/)
@@ -76,5 +76,8 @@ A fictional worker reports a loose item near a work area. Nobody has yet confirm
 
 ### References
 
-- [Health and Safety at Work Act 2015, sections 55 to 60](https://www.legislation.govt.nz/act/public/2015/70/en/latest/sections/DLM5977163/)
+- [Health and Safety at Work Act 2015, section 55 (preservation)](https://www.legislation.govt.nz/act/public/2015/70/en/latest/sections/DLM6544142/)
+- [Section 56 (notification)](https://www.legislation.govt.nz/act/public/2015/70/en/latest/sections/DLM6544144/)
+- [Section 57 (records)](https://www.legislation.govt.nz/act/public/2015/70/en/latest/sections/DLM6544145/)
+- [Section 58 (worker engagement)](https://www.legislation.govt.nz/act/public/2015/70/en/latest/sections/DLM5976956/)
 - [WorkSafe: How to manage work risks](https://www.worksafe.govt.nz/managing-health-and-safety/managing-risks/how-to-manage-work-risks/)

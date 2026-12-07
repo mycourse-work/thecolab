@@ -17,3 +17,9 @@ If the video is unavailable, this summary and the following lessons cover the le
 ## By the end of this module
 
 You can draft safety paperwork and toolbox talk agendas from supplied notes, organise an incident record without inventing details, and identify unsupported compliance claims or privacy risks before a document leaves the office.
+
+### References
+
+- [WorkSafe: How to manage work risks](https://www.worksafe.govt.nz/managing-health-and-safety/managing-risks/how-to-manage-work-risks/)
+- [WorkSafe: What events need to be notified?](https://www.worksafe.govt.nz/notifications/what-events-need-to-be-notified/)
+- [Building Performance: Building Code compliance](https://www.building.govt.nz/building-code-compliance)
