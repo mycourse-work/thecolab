@@ -46,7 +46,7 @@ Below is an invented practice blurb generated from loose notes, followed by the 
 
 **Before (contains unsubstantiated and risky claims):**
 
-> Rare home and income opportunity! Set on a subdividable 810 m2 site with Buyer Enquiry Over $690,000 (well below the $820,000 RV), this 4-bedroom home includes a self-contained sleepout ready to rent out.
+> Rare home and income opportunity! Set on a subdividable 810 m² site with Buyer Enquiry Over $690,000 (well below the $820,000 RV), this 4-bedroom home includes a self-contained sleepout ready to rent out.
 
 **File check findings:**
 
@@ -57,7 +57,7 @@ Below is an invented practice blurb generated from loose notes, followed by the 
 
 **After (accurate, substantiated, and clear):**
 
-> Set on an 810 m2 freehold section at [Address], this three-bedroom home offers practical family living plus a separate detached utility room (unconsented; buyers should make their own enquiries with the council). A restrictive covenant is registered on the Record of Title; request the property information pack for full title details. Buyer Enquiry Over $740,000.
+> Set on an 810 m² freehold section at [Address], this three-bedroom home offers practical family living plus a separate detached utility room (unconsented; buyers should make their own enquiries with the council). A restrictive covenant is registered on the Record of Title; request the property information pack for full title details. Buyer Enquiry Over $740,000.
 
 ## Practise with the Listing Claim Checker
 

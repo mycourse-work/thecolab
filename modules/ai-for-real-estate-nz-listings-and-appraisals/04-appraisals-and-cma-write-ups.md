@@ -24,7 +24,7 @@ REA appraisal guidance adds three points that directly affect how you use AI:
 
 1. **You must inspect the property:** unless exceptional circumstances apply, physically viewing the property is necessary to meet Rule 5.1 (skill, care, competence, and diligence). Relying solely on an automated estimate or looking through windows falls short.
 2. **You cannot rely solely on electronic appraisals:** automated market estimates can help you gather initial data, but they do not replace a physical inspection and a formal written appraisal with supporting comparable sales.
-3. **An appraisal is not a valuation:** under the Valuers Act 1948, only a registered and certified public valuer may produce a valuation of land for the public. Check every AI-generated appraisal write-up and remove the word "valuation" if the model slips it in.
+3. **An appraisal is not a valuation:** under the Valuers Act 1948, only a registered valuer can provide a valuation. Check every AI-generated appraisal write-up and remove the word "valuation" if the model slips it in.
 
 ![A white single-storey New Zealand weatherboard house with a corrugated iron roof, timber front porch, concrete driveway to a detached single garage, and green front lawn](./assets/cma-appraisal-walkthrough.png)
 
@@ -65,16 +65,16 @@ Strict rules:
 - Keep the tone balanced, respectful, and realistic (180 to 230 words).
 
 Subject Property (physically inspected [Date]):
-- 1960s 3-bedroom weatherboard house, 110 m2 floor area, 620 m2 flat freehold section
+- 1960s 3-bedroom weatherboard house, 110 m² floor area, 620 m² flat freehold section
 - Tidy original kitchen, single garage, heat pump, exterior paint due within 2-3 years
 - Licensee's appraised range: [insert your researched range, e.g. $X to $Y]
 
 Included comparables (verified recent sales in the same suburb):
-- Comparable A: sold [Month], $685,000; 3-bedroom 1960s weatherboard, 108 m2 on 610 m2, similar original kitchen, double garage (slightly stronger garaging than Subject Property).
-- Comparable B: sold [Month], $730,000; 3-bedroom 1960s weatherboard, 115 m2 on 635 m2, renovated kitchen and bathroom, freshly painted exterior (stronger presentation than Subject Property).
+- Comparable A: sold [Month], $685,000; 3-bedroom 1960s weatherboard, 108 m² on 610 m², similar original kitchen, double garage (slightly stronger garaging than Subject Property).
+- Comparable B: sold [Month], $730,000; 3-bedroom 1960s weatherboard, 115 m² on 635 m², renovated kitchen and bathroom, freshly painted exterior (stronger presentation than Subject Property).
 
 Excluded nearby sale (for vendor context):
-- Sale C: sold [Month], $810,000; same street, but 4 bedrooms, 155 m2 renovated home with double-glazing throughout and a double internal-access garage (excluded from the core range because floor area and specification are significantly higher).
+- Sale C: sold [Month], $810,000; same street, but 4 bedrooms, 155 m² renovated home with double-glazing throughout and a double internal-access garage (excluded from the core range because floor area and specification are significantly higher).
 ```
 
 **Reviewed AI draft (ready for your final check):**
@@ -85,11 +85,11 @@ Excluded nearby sale (for vendor context):
 >
 > **How recent sales compare**
 >
-> Comparable A ($685,000, sold [Month]) is the closest match in age, floor area (108 m2 on 610 m2), and original kitchen condition, though it benefits from a double garage compared with the single garage here. Comparable B ($730,000, sold [Month]) sits on a similar 635 m2 site with a comparable 115 m2 footprint, but achieved a higher price following a kitchen and bathroom renovation and recent exterior repaint. Because your home has a tidy original kitchen and exterior painting due within two to three years, it sits below Comparable B's renovated benchmark.
+> Comparable A ($685,000, sold [Month]) is the closest match in age, floor area (108 m² on 610 m²), and original kitchen condition, though it benefits from a double garage compared with the single garage here. Comparable B ($730,000, sold [Month]) sits on a similar 635 m² site with a comparable 115 m² footprint, but achieved a higher price following a kitchen and bathroom renovation and recent exterior repaint. Because your home has a tidy original kitchen and exterior painting due within two to three years, it sits below Comparable B's renovated benchmark.
 >
 > **Why one nearby sale was excluded**
 >
-> You may have seen Sale C on the same street sell for $810,000 in [Month]. We excluded it from your core comparison range because it is a larger four-bedroom, 155 m2 renovated home with full double-glazing and an internal-access double garage.
+> You may have seen Sale C on the same street sell for $810,000 in [Month]. We excluded it from your core comparison range because it is a larger four-bedroom, 155 m² renovated home with full double-glazing and an internal-access double garage.
 
 This draft reflects the physical condition honestly, explains both included and excluded sales, avoids the word "valuation", and keeps pricing judgement with the licensee.
 

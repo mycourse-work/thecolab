@@ -45,171 +45,165 @@ Record of Title, council zoning
 information, and site inspection notes.
 
 10
-00:00:39.704 --> 00:00:44.301
+00:00:39.704 --> 00:00:44.710
 Keep vendor names, phone numbers, and
-street addresses out of public AI
+street addresses out of public AI tools.
 
 11
-00:00:44.321 --> 00:00:44.710
-tools.
-
-12
 00:00:45.800 --> 00:00:50.152
 A loose prompt invites guesswork, like
 invented school zones, recent
 
-13
+12
 00:00:50.172 --> 00:00:52.412
 renovations, or subdivision claims.
 
-14
+13
 00:00:52.432 --> 00:00:57.168
 Lock your prompt to verified notes, and
 instruct the tool to insert square
 
-15
+14
 00:00:57.188 --> 00:00:59.620
 brackets whenever a detail is missing.
 
-16
+15
 00:01:00.800 --> 00:01:04.930
 Chapter 2: Fact-checking under New
 Zealand marketing rules.
 
-17
+16
 00:01:06.300 --> 00:01:11.484
 Under section 12A of the Fair Trading
 Act, you need reasonable grounds
 
-18
+17
 00:01:11.504 --> 00:01:16.392
 before you publish a property claim,
 even if it proves true later.
 
-19
+18
 00:01:16.412 --> 00:01:21.300
 Penalties reach $200,000 for licensees,
 and $600,000 for agencies.
 
-20
+19
 00:01:22.300 --> 00:01:25.972
 Check every price headline against your
 written authority.
 
-21
+20
 00:01:25.992 --> 00:01:30.107
 Any Buyer Enquiry Over figure must be an
 amount your vendor would
 
-22
+21
 00:01:30.127 --> 00:01:34.685
 seriously consider. Approach rateable
 value with caution, and get vendor
 
-23
+22
 00:01:34.705 --> 00:01:38.060
 sign-off and supervisor oversight before
 publication.
 
-24
+23
 00:01:39.300 --> 00:01:42.990
 Chapter 3: Property photos and virtual
 staging.
 
-25
+24
 00:01:44.300 --> 00:01:49.169
 REA guidance allows basic presentation
 fixes, such as brightening a dark
 
-26
+25
 00:01:49.189 --> 00:01:52.030
 room or adding a blue sky on a cloudy
 day.
 
-27
+26
 00:01:52.050 --> 00:01:57.055
 You cannot edit a photo to misrepresent
 the property, such as adding grass
 
-28
+27
 00:01:57.075 --> 00:01:59.780
 over concrete or hiding visible defects.
 
-29
+28
 00:02:00.800 --> 00:02:05.693
 If you use AI virtual staging, label
 every staged image clearly, show the
 
-30
+29
 00:02:05.713 --> 00:02:09.801
 unedited room alongside it, and keep
 original photos on file.
 
-31
-00:02:09.821 --> 00:02:14.781
+30
+00:02:09.821 --> 00:02:14.350
 Mark aerial boundary lines as
 indicative, and get tenant permission
-before
+
+31
+00:02:14.370 --> 00:02:17.080
+before photographing personal belongings.
 
 32
-00:02:14.801 --> 00:02:17.080
-photographing personal belongings.
-
-33
 00:02:18.300 --> 00:02:21.850
 Chapter 4: Appraisals and CMA write-ups.
 
-34
+33
 00:02:23.300 --> 00:02:27.930
 An electronic estimate alone cannot
 replace a written appraisal.
 
-35
+34
 00:02:27.950 --> 00:02:33.158
 Under Code Rules 5.1 and 10.2, inspect
 the property in person, back your
 
-36
+35
 00:02:33.178 --> 00:02:38.170
 range with comparable sales, and never
 call an appraisal a valuation.
 
-37
+36
 00:02:39.300 --> 00:02:44.092
 Once you have chosen your comparable
 sales and removed personal vendor
 
-38
+37
 00:02:44.112 --> 00:02:48.698
 details, use ChatGPT, Claude, or
 Microsoft Copilot to draft a clear
 
-39
-00:02:48.718 --> 00:02:53.784
+38
+00:02:48.718 --> 00:02:53.300
 explanation of why each sale was
 included or excluded, and note any
-scarce
+
+39
+00:02:53.320 --> 00:02:55.310
+scarce sales data in writing.
 
 40
-00:02:53.804 --> 00:02:55.310
-sales data in writing.
-
-41
 00:02:56.300 --> 00:03:01.480
 Keep four habits: lock prompts to facts,
 check evidence before publishing,
 
-42
+41
 00:03:01.500 --> 00:03:06.120
 label virtual staging clearly, and
 inspect before every appraisal.
 
-43
+42
 00:03:06.140 --> 00:03:09.080
 This is independent training by The
 Colab.
 
-44
+43
 00:03:09.100 --> 00:03:12.810
 Open lesson one to try the prompts and
 claim checker.

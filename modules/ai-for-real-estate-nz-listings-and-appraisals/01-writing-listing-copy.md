@@ -60,7 +60,7 @@ Verified facts (use ONLY these facts):
 - Property type: 1960s single-storey weatherboard house, freehold title (checked against Record of Title)
 - Layout: 3 double bedrooms, 1 bathroom with separate toilet, open-plan kitchen and dining, separate living room
 - Heating and glazing: heat pump in living room, partially double-glazed (bedrooms only)
-- Outdoor space: timber rear deck, single detached garage, fenced lawn (section size [insert verified m2 from title])
+- Outdoor space: timber rear deck, single detached garage, fenced lawn (section size [insert verified m² from title])
 - Condition note to keep accurate: original 1960s kitchen joinery in tidy working order; do not describe as renovated or modernised
 - Price method: [insert authorised method and price]
 
@@ -73,7 +73,7 @@ Rules:
 
 **Reviewed AI draft (ready for your fact check and vendor sign-off):**
 
-> This 1960s single-storey weatherboard home sits on a freehold section of [insert verified m2 from title] at [Address]. Inside, the practical layout offers three double bedrooms, one bathroom with a separate toilet, a separate living room with a heat pump, and an open-plan kitchen and dining space. The original 1960s kitchen joinery is in tidy working order, and the bedrooms are double-glazed.
+> This 1960s single-storey weatherboard home sits on a freehold section of [insert verified m² from title] at [Address]. Inside, the practical layout offers three double bedrooms, one bathroom with a separate toilet, a separate living room with a heat pump, and an open-plan kitchen and dining space. The original 1960s kitchen joinery is in tidy working order, and the bedrooms are double-glazed.
 >
 > Outdoors, a timber rear deck overlooks a fenced lawn, with a single detached garage providing off-street storage. [Check: confirm floor area and chattels list before publishing.]
 >
