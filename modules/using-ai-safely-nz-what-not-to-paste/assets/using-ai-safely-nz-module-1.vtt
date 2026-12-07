@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:05.678
+Pause before you paste work data into an
+AI chat. Welcome to Using AI Safely at
+
+2
+00:00:05.678 --> 00:00:10.715
+Work from The Colab. Here is what stays
+out, how New Zealand's Privacy Act
+
+3
+00:00:10.715 --> 00:00:13.710
+applies, and what to do if someone slips
+up.
+
+4
+00:00:14.800 --> 00:00:19.764
+Every prompt in ChatGPT, Claude, or
+Microsoft Copilot leaves your office for
+
+5
+00:00:19.764 --> 00:00:25.315
+external servers. Consumer plans can reuse
+chats for training unless you opt out, and
+
+6
+00:00:25.315 --> 00:00:28.450
+commercial plans still log traffic for
+security.
+
+7
+00:00:29.800 --> 00:00:34.824
+Temporary and incognito chats stay out of
+your history and model training, yet
+
+8
+00:00:34.824 --> 00:00:39.977
+providers can keep a copy for up to 30
+days for safety checks. Temporary chat is
+
+9
+00:00:39.977 --> 00:00:42.360
+never permission for private records.
+
+10
+00:00:43.800 --> 00:00:49.016
+Keep four categories out of everyday
+prompts. Passwords and API keys never
+
+11
+00:00:49.016 --> 00:00:54.514
+belong in any chat. Keep out identifiable
+personal details like IRD numbers or
+
+12
+00:00:54.514 --> 00:00:59.730
+health notes, confidential client
+contracts, and payroll or banking files.
+
+13
+00:01:00.800 --> 00:01:06.236
+New Zealand has no separate AI privacy
+law. The Privacy Act 2020 applies whenever
+
+14
+00:01:06.236 --> 00:01:11.538
+personal information is involved. Even
+without a name, a unique role or address
+
+15
+00:01:11.538 --> 00:01:14.290
+in a small town still identifies someone.
+
+16
+00:01:15.300 --> 00:01:20.254
+Information Privacy Principle 5 covers
+storage and security. You must protect
+
+17
+00:01:20.254 --> 00:01:25.208
+personal information with reasonable
+safeguards, and take reasonable steps to
+
+18
+00:01:25.208 --> 00:01:29.390
+stop service providers using or disclosing
+it without permission.
+
+19
+00:01:30.800 --> 00:01:36.137
+Principle 11 limits disclosure. Generally,
+you may share personal information only
+
+20
+00:01:36.137 --> 00:01:41.214
+for the purpose you collected it, or with
+permission. A customer sharing their
+
+21
+00:01:41.214 --> 00:01:45.250
+address for delivery does not expect it in
+a consumer AI tool.
+
+22
+00:01:46.300 --> 00:01:51.726
+Principle 12 covers overseas disclosure.
+Under section 11, an overseas provider
+
+23
+00:01:51.726 --> 00:01:57.220
+acting strictly on your behalf does not
+trigger Principle 12, though Principle 5
+
+24
+00:01:57.220 --> 00:02:02.577
+still applies. If it can train models on
+your prompts, Principle 12 applies in
+
+25
+00:02:02.577 --> 00:02:02.920
+full.
+
+26
+00:02:04.300 --> 00:02:09.299
+The quickest safeguard is stripping
+identifiers first. Take an illustrative
+
+27
+00:02:09.299 --> 00:02:14.897
+customer complaint email. Remove the name,
+email, phone, street address, and invoice
+
+28
+00:02:14.897 --> 00:02:17.430
+number, and keep only the plain facts.
+
+29
+00:02:18.800 --> 00:02:24.193
+When unsure, run the Should I Paste This
+checker in this module. Let the AI draft a
+
+30
+00:02:24.193 --> 00:02:29.391
+reply with placeholders, add real details
+back in your own email app, and verify
+
+31
+00:02:29.391 --> 00:02:31.080
+every line before sending.
+
+32
+00:02:32.300 --> 00:02:37.896
+Slips happen in busy offices. Tell your
+team to speak up immediately instead of
+
+33
+00:02:37.896 --> 00:02:43.209
+closing the tab quietly, then follow the
+Privacy Commissioner's four steps:
+
+34
+00:02:43.209 --> 00:02:45.830
+Contain, Assess, Notify, and Reflect.
+
+35
+00:02:47.300 --> 00:02:53.479
+First, contain. Stop using the chat, skip
+thumbs up or down feedback, delete the
+
+36
+00:02:53.479 --> 00:02:59.735
+chat and any saved memory, and immediately
+rotate any pasted password or API key.
+
+37
+00:02:59.735 --> 00:03:03.520
+Next, assess serious harm risk under
+section 113.
+
+38
+00:03:04.800 --> 00:03:10.962
+If serious harm is likely, sections 114
+and 115 require notifying the Commissioner
+
+39
+00:03:10.962 --> 00:03:17.050
+via NotifyUs and telling affected people
+promptly. The Commissioner's guide is 72
+
+40
+00:03:17.050 --> 00:03:22.686
+hours, and failing to notify without
+reasonable excuse carries a fine up to
+
+41
+00:03:22.686 --> 00:03:24.640
+$10,000 under section 118.
+
+42
+00:03:25.800 --> 00:03:31.371
+Pause, strip identifiers, never paste
+credentials, and use Contain, Assess,
+
+43
+00:03:31.371 --> 00:03:36.645
+Notify, Reflect if something slips.
+General information only, not legal
+
+44
+00:03:36.645 --> 00:03:42.736
+advice; check privacy.org.nz or a lawyer.
+Continue to lesson one and try the paste
+
+45
+00:03:42.736 --> 00:03:43.330
+checker.
