@@ -1,284 +1,191 @@
 WEBVTT
 
 1
-00:00:00.150 --> 00:00:03.502
-Pause before you paste
-work data into an AI chat.
+00:00:00.430 --> 00:00:02.480
+Pause before you paste.
 
 2
-00:00:03.502 --> 00:00:06.923
+00:00:03.510 --> 00:00:07.260
 Welcome to Using AI Safely
 at Work from The Colab.
 
 3
-00:00:06.923 --> 00:00:11.165
-Here is what stays out,
-how New Zealand's Privacy Act applies,
+00:00:08.290 --> 00:00:13.090
+Learn what stays out,
+Privacy Act rules, redaction, and slips.
 
 4
-00:00:11.165 --> 00:00:13.560
-and what to do if someone slips up.
+00:00:14.330 --> 00:00:20.080
+ChatGPT, Claude, and Microsoft Copilot
+send prompts to external servers.
 
 5
-00:00:14.050 --> 00:00:16.150
-Every prompt in ChatGPT, Claude,
+00:00:21.110 --> 00:00:24.130
+Consumer plans can train
+unless you opt out.
 
 6
-00:00:16.150 --> 00:00:20.153
-or Microsoft Copilot leaves your
-office for external servers.
+00:00:24.410 --> 00:00:26.760
+Commercial plans still log traffic.
 
 7
-00:00:20.153 --> 00:00:24.288
-Consumer plans can reuse chats
-for training unless you opt out,
+00:00:28.030 --> 00:00:31.110
+Temporary chats skip history and training,
 
 8
-00:00:24.288 --> 00:00:27.700
-and commercial plans still
-log traffic for security.
+00:00:31.110 --> 00:00:33.990
+yet providers can keep
+copies up to 30 days.
 
 9
-00:00:28.150 --> 00:00:32.916
-Temporary and incognito chats stay out
-of your history and model training,
+00:00:35.020 --> 00:00:37.360
+Never paste private records.
 
 10
-00:00:32.916 --> 00:00:37.167
-yet providers can keep a copy for
-up to 30 days for safety checks.
+00:00:38.630 --> 00:00:40.680
+Keep four categories out:
 
 11
-00:00:37.167 --> 00:00:40.710
-Temporary chat is never
-permission for private records.
+00:00:40.680 --> 00:00:45.820
+passwords, API keys,
+and IRD or health details.
 
 12
-00:00:41.150 --> 00:00:44.336
-Keep four categories
-out of everyday prompts.
+00:00:46.850 --> 00:00:49.470
+Exclude client contracts and payroll.
 
 13
-00:00:44.336 --> 00:00:47.734
-Passwords and API keys
-never belong in any chat.
+00:00:50.730 --> 00:00:55.140
+New Zealand's Privacy Act 2020
+has no AI exemption.
 
 14
-00:00:47.734 --> 00:00:52.832
-Keep out identifiable personal details
-like IRD numbers or health notes,
+00:00:56.170 --> 00:01:00.210
+Even without a name,
+unique details still identify someone.
 
 15
-00:00:52.832 --> 00:00:57.080
-confidential client contracts,
-and payroll or banking files.
+00:01:01.530 --> 00:01:06.000
+Principle 5 requires reasonable
+safeguards for personal information.
 
 16
-00:00:57.550 --> 00:01:00.450
-New Zealand has no separate
-AI privacy law.
+00:01:07.030 --> 00:01:11.460
+Take reasonable steps to stop
+providers misusing or disclosing it.
 
 17
-00:01:00.450 --> 00:01:05.239
-The Privacy Act 2020 applies whenever
-personal information is involved.
+00:01:12.730 --> 00:01:17.950
+Principle 11 limits disclosure to
+the collected purpose, or with permission.
 
 18
-00:01:05.239 --> 00:01:06.588
-Even without a name,
+00:01:18.980 --> 00:01:22.450
+Delivery addresses
+do not belong in consumer AI.
 
 19
-00:01:06.588 --> 00:01:11.040
-a unique role or address in a small
-town still identifies someone.
+00:01:23.730 --> 00:01:28.110
+Under section 11,
+an overseas provider acting only for you
 
 20
-00:01:11.550 --> 00:01:15.950
-Information Privacy Principle 5
-covers storage and security.
+00:01:28.110 --> 00:01:32.540
+does not trigger Principle 12.
+Principle 5 still applies.
 
 21
-00:01:15.950 --> 00:01:20.160
-You must protect personal information
-with reasonable safeguards,
+00:01:33.570 --> 00:01:37.290
+If it can train,
+Principle 12 applies in full.
 
 22
-00:01:20.160 --> 00:01:22.090
-and take reasonable steps to stop
+00:01:38.530 --> 00:01:40.710
+Strip identifiers first.
 
 23
-00:01:22.090 --> 00:01:25.650
-service providers using or disclosing
-it without permission.
+00:01:41.820 --> 00:01:44.970
+Remove the name, email, phone, address,
 
 24
-00:01:26.150 --> 00:01:28.970
-Principle 11 limits disclosure.
+00:01:44.970 --> 00:01:47.820
+and invoice number, keeping plain facts.
 
 25
-00:01:28.970 --> 00:01:31.500
-Generally, you may share
-personal information
+00:01:49.130 --> 00:01:53.400
+Unsure? Try the “Should I paste this?”
+checker in the next lesson.
 
 26
-00:01:31.500 --> 00:01:33.990
-only for the purpose you collected it,
+00:01:54.430 --> 00:01:58.270
+Draft with placeholders,
+finish in your app, and verify.
 
 27
-00:01:33.990 --> 00:01:35.400
-or with permission.
+00:01:59.530 --> 00:02:02.540
+If someone slips, speak up immediately.
 
 28
-00:01:35.400 --> 00:01:38.090
-A customer sharing their
-address for delivery
+00:02:03.590 --> 00:02:06.630
+Then follow the Privacy Commissioner's
+breach steps:
 
 29
-00:01:38.090 --> 00:01:40.610
-does not expect it in a
-consumer AI tool.
-
-30
-00:01:41.050 --> 00:01:44.090
-Principle 12 covers overseas disclosure.
-
-31
-00:01:44.090 --> 00:01:48.770
-Under section 11, an overseas provider
-acting strictly on your behalf
-
-32
-00:01:48.770 --> 00:01:53.280
-does not trigger Principle 12,
-though Principle 5 still applies.
-
-33
-00:01:53.280 --> 00:01:57.690
-If it can train models on your
-prompts, Principle 12 applies in full.
-
-34
-00:01:58.150 --> 00:02:01.767
-The quickest safeguard is
-stripping identifiers first.
-
-35
-00:02:01.767 --> 00:02:04.849
-Take an illustrative
-customer complaint email.
-
-36
-00:02:04.849 --> 00:02:07.931
-Remove the name, email,
-phone, street address,
-
-37
-00:02:07.931 --> 00:02:11.280
-and invoice number, and
-keep only the plain facts.
-
-38
-00:02:11.750 --> 00:02:14.450
-When unsure, run the
-“Should I paste this?” checker
-
-39
-00:02:14.450 --> 00:02:15.850
-in the next lesson.
-
-40
-00:02:15.850 --> 00:02:18.870
-Let the AI draft a reply
-with placeholders,
-
-41
-00:02:18.870 --> 00:02:24.030
-add real details back in your own email
-app, and verify every line before sending.
-
-42
-00:02:24.450 --> 00:02:26.518
-Slips happen in busy offices.
-
-43
-00:02:26.518 --> 00:02:31.794
-Tell your team to speak up immediately
-instead of closing the tab quietly,
-
-44
-00:02:31.794 --> 00:02:35.502
-then follow the Privacy
-Commissioner's breach steps:
-
-45
-00:02:35.502 --> 00:02:38.140
+00:02:06.630 --> 00:02:10.130
 contain, assess, notify, and reflect.
 
-46
-00:02:38.650 --> 00:02:39.820
-First, contain.
+30
+00:02:11.430 --> 00:02:15.580
+First, contain:
+stop the chat and skip feedback.
 
-47
-00:02:39.820 --> 00:02:43.953
-Stop using the chat, skip
-thumbs up or down feedback,
+31
+00:02:16.610 --> 00:02:21.120
+Delete it, check saved memory,
+and rotate pasted credentials.
 
-48
-00:02:43.953 --> 00:02:46.838
-delete the chat and any saved memory,
-
-49
-00:02:46.838 --> 00:02:51.049
-and immediately rotate any
-pasted password or API key.
-
-50
-00:02:51.049 --> 00:02:54.870
+32
+00:02:22.350 --> 00:02:26.400
 Next, assess serious harm
-risk under section 113.
+under section 113.
 
-51
-00:02:57.850 --> 00:02:59.670
+33
+00:02:29.130 --> 00:02:31.100
 If serious harm is likely,
 
-52
-00:02:59.670 --> 00:03:05.410
-sections 114 and 115 require
-notifying the Commissioner via NotifyUs
+34
+00:02:31.100 --> 00:02:36.180
+notify OPC via NotifyUs and tell
+affected people promptly.
 
-53
-00:03:05.410 --> 00:03:07.870
-and telling affected people promptly.
+35
+00:02:37.210 --> 00:02:40.700
+OPC expects notice within 72 hours.
 
-54
-00:03:07.870 --> 00:03:10.940
-The Commissioner's guide is 72 hours,
+36
+00:02:41.830 --> 00:02:43.780
+Without reasonable excuse,
 
-55
-00:03:10.940 --> 00:03:14.700
-and failing to notify without
-reasonable excuse carries
+37
+00:02:43.780 --> 00:02:47.620
+failing to notify carries
+a fine up to $10,000.
 
-56
-00:03:14.700 --> 00:03:17.710
-a fine up to $10,000 under section 118.
-
-57
-00:03:18.150 --> 00:03:22.170
+38
+00:02:48.930 --> 00:02:52.680
 Pause, strip identifiers,
-never paste credentials,
+protect credentials,
 
-58
-00:03:22.170 --> 00:03:26.810
-and use Contain, Assess, Notify,
-Reflect if something slips.
+39
+00:02:52.680 --> 00:02:56.350
+and Contain, Assess, Notify, Reflect.
 
-59
-00:03:26.810 --> 00:03:33.170
-General information only, not legal
-advice; check privacy.org.nz or a lawyer.
+40
+00:02:57.380 --> 00:03:00.650
+General information only,
+not legal advice.
 
-60
-00:03:33.170 --> 00:03:37.010
+41
+00:03:01.680 --> 00:03:05.790
 Continue to the next lesson and try
 the “Should I paste this?” checker.

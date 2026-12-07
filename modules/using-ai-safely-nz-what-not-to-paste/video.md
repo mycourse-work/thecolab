@@ -10,15 +10,17 @@ Allow 3 minutes for the video. Read the summary below before continuing.
 
 ## Text summary
 
-Every prompt you paste into ChatGPT, Claude, or Microsoft Copilot leaves your computer and is processed on external servers. Switching off model training or opening a temporary chat reduces reuse for training, yet the text is still processed and can be retained for safety or audit logs.
+Prompts in ChatGPT, Claude, and Microsoft Copilot leave your office for external servers. Consumer plans can train on chats unless you opt out, and commercial plans still log traffic for security. Temporary chats skip history and model training, yet providers can keep copies for up to 30 days, so never paste private records.
 
-Under New Zealand's Privacy Act 2020, there is no exemption for AI. Information Privacy Principle 5 requires reasonable security safeguards, Principle 11 limits disclosure, and Principle 12 sets extra rules when personal information is disclosed to an overseas organisation that uses it for its own purposes. Strip names, IRD numbers, and unique details before you paste, never paste passwords or API keys, and follow the Office of the Privacy Commissioner's breach steps (Contain, Assess, Notify, Reflect) if sensitive information is pasted by mistake.
+Under New Zealand's Privacy Act 2020, there is no AI exemption, and unique details can still identify someone without a name. Information Privacy Principle 5 requires reasonable safeguards and reasonable steps to stop providers misusing or disclosing personal information. Principle 11 limits disclosure to the collected purpose or with permission, and Principle 12 applies in full if an overseas provider can train on prompts rather than acting strictly on your behalf under section 11.
 
-> **Important:** General information only, not legal advice. Check with your privacy officer, a lawyer, or the Office of the Privacy Commissioner if you are unsure.
+Keep four categories out of everyday prompts: passwords and API keys, identifiable personal details like IRD numbers or health notes, client contracts, and payroll data. Strip identifiers before you paste, draft with placeholders, and finish and verify in your own app. If someone slips, speak up immediately and follow the Office of the Privacy Commissioner's breach steps: Contain, Assess (section 113), Notify (via NotifyUs and tell affected people promptly if serious harm is likely; OPC expects notice within 72 hours, and failing to notify without reasonable excuse carries a fine up to $10,000), and Reflect.
+
+> **Important:** General information only, not legal advice. Check with your privacy officer, a lawyer, or the Office of the Privacy Commissioner at privacy.org.nz if you are unsure.
 
 ## By the end of this module
 - Decide in seconds whether a piece of text is safe to paste, needs redacting, or must stay out of AI tools.
 - Explain how Privacy Act 2020 IPP 5, IPP 11, and IPP 12 apply to everyday AI prompts in a New Zealand business.
 - Follow the Contain, Assess, Notify, Reflect steps if a colleague pastes personal or confidential data into an AI chat by mistake.
 
-If the video does not load, read this summary and continue to the next lesson.
+If the video does not load, read this summary and continue to the next lesson to try the “Should I paste this?” checker.
