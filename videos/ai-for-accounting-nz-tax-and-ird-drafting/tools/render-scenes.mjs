@@ -5,6 +5,7 @@ import {serve,launch} from './cdp.mjs';
 const root=resolve(new URL('..',import.meta.url).pathname);
 const plan=JSON.parse(await readFile(root+'/build/timing.json'));
 const beats=JSON.parse(await readFile(root+'/vo/beats.json'));
+const heroes=JSON.parse(await readFile(root+'/vo/hero-beats.json'));
 const server=await serve(root),chrome=await launch();
 const command=args=>{const p=spawnSync(process.env.FFMPEG || `${process.env.HOME}/.local/bin/ffmpeg`,['-hide_banner','-loglevel','error','-y',...args],{stdio:'inherit'});if(p.status!==0)throw Error('ffmpeg failed: '+JSON.stringify({status:p.status,signal:p.signal,error:p.error?.message}))};
 function contrast(hex1,hex2){
@@ -20,7 +21,7 @@ try{
   await page.goto(server.url+'/scenes/scene.html?scene='+i);
   await page.eval('(async()=>{for(let i=0;i<2000&&!window.__ready;i++)await new Promise(r=>setTimeout(r,20));if(!window.__ready)throw Error("not ready");return true})()');
   const points=new Set([0,plan[i].frames-1]);
-  for(const b of beats[i])for(let f=Math.round(b*30);f<=Math.round(b*30)+12;f++)if(f<plan[i].frames)points.add(f);
+  for(const b of [heroes[i],...beats[i]])for(let f=Math.round(b*30);f<=Math.round(b*30)+12;f++)if(f<plan[i].frames)points.add(f);
   const frames=[...points].sort((a,b)=>a-b);let list=[];
   for(let j=0;j<frames.length;j++){
    const f=frames[j],png=await page.frame(f/30);

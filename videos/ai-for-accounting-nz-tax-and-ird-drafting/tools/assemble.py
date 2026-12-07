@@ -7,7 +7,7 @@ story=json.loads((root/'storyboard.json').read_text())
 def run(*args):
     subprocess.run(args,check=True)
 def ff(*args):
-    run(os.environ.get("FFMPEG", str(pathlib.Path.home()/".local/bin/ffmpeg")),"-hide_banner","-loglevel","error","-y",*map(str,args))
+    run(os.environ.get("FFMPEG", str(pathlib.Path.home()/".local/bin/ffmpeg")),"-hide_banner","-loglevel","error","-y","-threads","1","-filter_threads","1","-filter_complex_threads","1",*map(str,args))
 def ts(t):
     ms=round(t*1000);return f"{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d}.{ms%1000:03d}"
 timings=[];absolute=0;captions=['WEBVTT',''];voice=[]
@@ -38,29 +38,10 @@ for line in (root/'vo/aligned-transcript.txt').read_text().splitlines():
     match=re.fullmatch(r"\[([0-9:.]+) -> ([0-9:.]+)\] (.+)",line)
     if not match:raise ValueError(line)
     a0,a1=map(secs,match.group(1,2));words=match.group(3).split()
-    # One-line cues maximise the safe area above native controls on narrow
-    # phones. Choose balanced splits at words, preferring punctuation.
-    limit=42
-    from functools import lru_cache
-    @lru_cache(None)
-    def split(i):
-        if i==len(words):return (0,[])
-        best=(float('inf'),[])
-        for j in range(i+1,len(words)+1):
-            cue=' '.join(words[i:j])
-            if len(cue)>limit:break
-            cost,rest=split(j)
-            penalty=1000+(limit-len(cue))**2
-            if j<len(words) and words[j-1].endswith((',', '.', '?', ';')):penalty-=60
-            if cost+penalty<best[0]:best=(cost+penalty,[cue]+rest)
-        return best
-    _,parts=split(0)
-    if not parts:raise ValueError('Caption word exceeds line limit: '+line)
-    weights=[len(c.replace(' ','')) for c in parts];total=sum(weights);elapsed=0
-    for cue,w in zip(parts,weights):
-        b0=a0+(a1-a0)*elapsed/total;elapsed+=w
-        b1=a0+(a1-a0)*elapsed/total
-        captions.extend([f'{ts(b0)} --> {ts(b1)}',cue,''])
+    cue=match.group(3)
+    if len(cue)>42 or a1-a0<1.199:
+        raise ValueError('Cue exceeds native single-line limit or is too brief: '+line)
+    captions.extend([f'{ts(a0)} --> {ts(a1)}',cue,''])
 (build/'tax-and-ird-drafting.vtt').write_text('\n'.join(captions).rstrip()+'\n')
 print(f'Storyboard: {len(timings)} scenes, {absolute:.2f}s, {sum(x["narration"] for x in timings):.2f}s speech')
 if '--timing-only' in sys.argv:sys.exit()
@@ -68,4 +49,4 @@ if '--timing-only' in sys.argv:sys.exit()
 run(sys.executable,str(root/'tools/music.py'),str(absolute),str(build/'music.wav'))
 ff('-f','concat','-safe','0','-i',build/'video-list.txt','-c','copy',build/'picture.mp4')
 ff('-i',build/'picture.mp4','-i',build/'voice.wav','-i',build/'music.wav','-filter_complex','[1:a]volume=1.0[v];[2:a]volume=0.085[m];[v][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,volume=-0.5dB[a]','-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-t',absolute,'-movflags','+faststart',build/'tax-and-ird-drafting.mp4')
-ff('-ss','0.5','-i',build/'tax-and-ird-drafting.mp4','-frames:v','1','-q:v','3',build/'tax-and-ird-drafting-poster.jpg')
+ff('-ss',str(timings[0]['duration']-.15),'-i',build/'tax-and-ird-drafting.mp4','-frames:v','1','-q:v','3',build/'tax-and-ird-drafting-poster.jpg')

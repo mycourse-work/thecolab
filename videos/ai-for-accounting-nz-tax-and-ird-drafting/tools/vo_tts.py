@@ -33,7 +33,7 @@ for id in args:
         print(id, 'FAILED', p.stdout[-300:], p.stderr[-300:]); continue
     open(f'{J}/vo/chars.log', 'a').write(f'{id} t{take} {MODEL} {len(r["tts"])}\n')
     wav = mp3[:-4] + '.wav'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-ac', '1', '-ar', '44100', wav], check=True)
+    subprocess.run([os.environ.get('FFMPEG', os.path.expanduser('~/.local/bin/ffmpeg')),'-threads','1', '-v', 'error', '-y', '-i', mp3, '-ac', '1', '-ar', '44100', wav], check=True)
     s, e, tot = speech_bounds(wav)
     win = r['dur'] - 0.7
     print(f'{id:4} t{take} speech {e-s:5.2f}s (lead {s:.2f} tail {tot-e:.2f}) window {win:.1f} {"OK" if e-s <= win else "LONG by %.2f" % (e-s-win)}', flush=True)

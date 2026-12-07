@@ -9,7 +9,10 @@
     ],
     "kind": "intro",
     "narration": "An A I draft can sound like a tax expert, even when its facts are wrong. How can you use it for Inland Revenue work without passing on an error?",
-    "take": "s01"
+    "take": "s01",
+    "facts": [
+      0
+    ]
   },
   {
     "chapter": "Research",
@@ -21,7 +24,7 @@
       "List gaps for review."
     ],
     "kind": "steps",
-    "narration": "Use Chat G P T, Claude, or Microsoft Copilot to organise questions and summarise public material. Keep client records in the approved system, and ask the tool to mark anything it cannot verify.",
+    "narration": "Use Chat G P T, Claude or Microsoft Copilot to organise questions and summarise public material. Keep client records in the approved system and ask the tool to mark anything it cannot verify.",
     "take": "s02"
   },
   {
@@ -34,7 +37,7 @@
       "Record the passage."
     ],
     "kind": "source",
-    "narration": "Open the original Inland Revenue page yourself. A convincing reference or search snippet is not enough. Read the surrounding text, check when it applies, and record the passage with the link.",
+    "narration": "Open the original Inland Revenue page yourself. A convincing reference or search snippet is not enough. Read the surrounding text, check when it applies and record the passage with the link.",
     "take": "s03"
   },
   {
@@ -52,51 +55,65 @@
   },
   {
     "chapter": "Research",
-    "title": "Check the wording date",
-    "hero": "Taxable supply information",
+    "title": "GST invoice rules changed",
+    "hero": "From 1 April 2023",
     "lines": [
+      "Taxable supply information",
       "Tax invoices may still be used.",
       "Required information varies by supply."
     ],
     "kind": "source",
-    "narration": "For example, Inland Revenue explains that taxable supply information replaced the old tax invoice requirement from April twenty twenty three. Tax invoices can still be used. Check what information is required for the particular supply.",
-    "take": "s13"
+    "narration": "For example, Inland Revenue explains that taxable supply information replaced the old tax invoice requirement from the first of April twenty twenty three. Tax invoices can still be used. Check what information is required for the particular supply.",
+    "take": "s13",
+    "facts": [
+      0,
+      1,
+      2
+    ]
   },
   {
     "chapter": "Check the claims",
     "title": "A due date can be wrong",
     "hero": "“Always the 28th”",
     "lines": [
-      "Unsupported generalisation.",
+      "Unsupported generalisation",
       "Check the specific taxable period."
     ],
     "kind": "warning",
-    "narration": "Suppose a draft says every G S T return is due on the twenty eighth. Inland Revenue's paying G S T page lists exceptions, including periods ending in March and November.",
-    "take": "s05"
+    "narration": "Suppose a draft says every G S T return and payment is due on the twenty eighth. Inland Revenue’s Paying G S T page lists two exceptions: periods ending thirty one March and thirty November.",
+    "take": "s05",
+    "facts": [
+      0
+    ]
   },
   {
     "chapter": "Check the claims",
     "title": "Keep exceptions visible",
-    "hero": "31 March → 7 May",
+    "hero": "Two exceptions",
     "lines": [
+      "31 March → 7 May",
       "30 November → 15 January",
-      "Confirm the actual year's due date."
+      "Confirm the actual year’s due date."
     ],
     "kind": "compare",
-    "narration": "The page gives seven May for a period ending thirty one March, and fifteen January for one ending thirty November. Confirm the actual date for the relevant year before sending a reminder.",
-    "take": "s06"
+    "narration": "The page gives seven May for a period ending thirty one March and fifteen January for one ending thirty November. Confirm the actual date for the relevant year before sending a reminder.",
+    "take": "s06",
+    "facts": [
+      0,
+      1
+    ]
   },
   {
     "chapter": "Check the claims",
     "title": "Check the figures",
-    "hero": "[verified amount]",
+    "hero": "[amount to verify]",
     "lines": [
-      "Leave unverified amounts blank.",
+      "Use a placeholder until verified.",
       "Reconcile to approved records.",
       "Review tax treatment separately."
     ],
     "kind": "steps",
-    "narration": "Leave an amount as a placeholder until you have checked it against the ledger, return working papers, and calculation. A correctly added column still does not prove the tax treatment is right.",
+    "narration": "Leave an amount as a placeholder until you have checked it against the ledger, return working papers and calculation. A correctly added column still does not prove the tax treatment is right.",
     "take": "s07"
   },
   {
@@ -108,7 +125,7 @@
       "Check whether tax is included."
     ],
     "kind": "compare",
-    "narration": "Read the figures in context. Does the amount represent a liability, a credit, or an estimate? Check the entity, taxable period, and whether the number includes tax before writing the explanation.",
+    "narration": "Read the figures in context. Does the amount represent a liability, a credit or an estimate? Check the entity, taxable period and whether the number includes tax before writing the explanation.",
     "take": "s14"
   },
   {
@@ -116,17 +133,17 @@
     "title": "Ask for evidence in the draft",
     "hero": "Claim  |  Source  |  Gap",
     "lines": [
-      "List gaps in each claim.",
+      "Show the source for each claim.",
       "Use supplied public text.",
       "Leave tax decisions for review."
     ],
     "kind": "steps",
-    "narration": "Prompt for a short table with each claim, its supporting passage, and any gap. Tell the tool to use the public text you have supplied and leave uncertain conclusions for the reviewer.",
+    "narration": "Prompt for a short table with each claim, its supporting passage and any gap. Tell the tool to use the public text you have supplied and leave uncertain conclusions for the qualified reviewer.",
     "take": "s08"
   },
   {
     "chapter": "Draft and review",
-    "title": "Draft an IRD response",
+    "title": "Draft an Inland Revenue response",
     "hero": "[facts to confirm]",
     "lines": [
       "List facts to check.",
@@ -134,7 +151,7 @@
       "Keep unresolved points visible."
     ],
     "kind": "document",
-    "narration": "For a response to an Inland Revenue enquiry, start with placeholders and a neutral outline. State the facts that need checking, list supporting records, and flag anything that remains unresolved.",
+    "narration": "For a response to an Inland Revenue enquiry, start with placeholders and a neutral outline. State the facts that need checking, list supporting records and flag anything that remains unresolved.",
     "take": "s09"
   },
   {
@@ -147,12 +164,12 @@
       "Approve final wording."
     ],
     "kind": "review",
-    "narration": "Insert the verified details locally. The qualified person responsible for the work checks the sources, dates, figures, and context, then resolves open tax questions before approving the final wording.",
+    "narration": "Insert the verified details locally. The qualified reviewer checks the sources, dates, figures and context, then resolves open tax questions before approving the final wording.",
     "take": "s10"
   },
   {
     "chapter": "Draft and review",
-    "title": "Check the outward reply",
+    "title": "Check the outgoing reply",
     "hero": "Ready to send?",
     "lines": [
       "Resolve drafting notes.",
@@ -160,7 +177,7 @@
       "Confirm approval."
     ],
     "kind": "review",
-    "narration": "Before sending, resolve all internal notes and placeholders. Check the recipient, channel, and attachments in the approved practice system. Hold the reply until the person responsible has approved it.",
+    "narration": "Before sending, resolve all internal notes and placeholders. Check the recipient, channel and attachments in the approved practice system. Hold the reply until the qualified reviewer has approved it.",
     "take": "s15"
   },
   {
@@ -168,13 +185,18 @@
     "title": "Keep a review trail",
     "hero": "Working paper",
     "lines": [
-      "Source link and version.",
-      "Evidence and decisions.",
-      "Approval and final draft."
+      "Source version or date",
+      "Supporting records",
+      "Approval"
     ],
     "kind": "document",
-    "narration": "In your practice file, keep a record of what was checked, the version or date of each source, the supporting records, and the approval. This helps the next person understand the reasoning.",
-    "take": "s11"
+    "narration": "In your practice file, keep a record of what was checked, the version or date of each source, the supporting records and the approval. This helps the next person understand the reasoning.",
+    "take": "s11",
+    "facts": [
+      0,
+      1,
+      2
+    ]
   },
   {
     "chapter": "Recap",
@@ -185,7 +207,7 @@
       "Stop if the evidence is missing."
     ],
     "kind": "intro",
-    "narration": "Use artificial intelligence to organise research and prepare wording. Trace every claim and figure back to evidence, and keep uncertainties visible. If the evidence is missing, stop and ask the responsible person.",
+    "narration": "Use artificial intelligence to organise research and prepare wording. Trace every claim and figure back to evidence and keep uncertainties visible. If the evidence is missing, stop and ask the qualified reviewer.",
     "take": "s12"
   }
 ]
