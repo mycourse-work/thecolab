@@ -1,0 +1,53 @@
+[00:00:00.0 -> 00:00:03.7] How can AI help you with month-end without changing the records?
+[00:00:04.4 -> 00:00:11.4] Start with a question you can check, such as why two entries appear to match, or how a variance was calculated.
+[00:00:12.3 -> 00:00:14.6] Keep the decision with the accountant or bookkeeper.
+[00:00:15.5 -> 00:00:20.1] Whether you work with Xero or MYOB, start with the approved report.
+[00:00:20.6 -> 00:00:22.6] Keep that original in your practice system.
+[00:00:23.4 -> 00:00:29.7] ChatGPT, Claude and Microsoft Copilot can help draft a checklist, subject to your firm's approval.
+[00:00:30.6 -> 00:00:37.0] Make a limited working copy. Remove names, bank details, invoice references, and identifying
+[00:00:37.0 -> 00:00:42.8] descriptions. Check hidden sheets and unusual combinations of fields. If people could still
+[00:00:42.8 -> 00:00:50.2] be recognised, stop. A checklist may need no transaction rows at all. Before comparing reports,
+[00:00:50.2 -> 00:00:57.9] check the period, account, currency, and GST basis. Confirm the sign convention. Check the row count
+[00:00:57.9 -> 00:01:03.8] and relevant totals against the original. If the export is incomplete, return to the source
+[00:01:03.8 -> 00:01:10.0] rather than asking AI to fill gaps. Consider a bank receipt and a ledger entry that appear to have
+[00:01:10.0 -> 00:01:16.1] equal amounts but different dates. That is a possible match. There might be a timing difference
+[00:01:16.1 -> 00:01:22.9] a duplicate, or a different payment. The amount alone cannot establish the match. Brief the tool
+[00:01:22.9 -> 00:01:29.0] using placeholders. Ask for possible explanations, the records you should inspect, and the questions
+[00:01:29.0 -> 00:01:35.1] that remain open. Tell it not to declare a match or suggest a journal. You want a list of checks
+[00:01:35.1 -> 00:01:41.0] to do locally. Compare the original bank reference with the ledger entry and supporting remittance
+[00:01:41.0 -> 00:01:46.5] or invoice. Check other possible matches. If the evidence does not settle the question,
+[00:01:47.0 -> 00:01:52.0] leave the item open. Do not post an adjustment just to make a difference disappear.
+[00:01:52.9 -> 00:01:56.7] For variance commentary, compare like with like.
+[00:01:56.7 -> 00:01:58.9] In this exercise, the signed difference
+[00:01:58.9 -> 00:02:01.4] is actual minus comparison.
+[00:02:01.4 -> 00:02:04.1] Recalculate it yourself from the reports.
+[00:02:04.1 -> 00:02:06.6] If the actual is smaller than the comparison,
+[00:02:06.6 -> 00:02:08.3] the result is negative.
+[00:02:08.3 -> 00:02:11.3] Other reports may reverse the convention.
+[00:02:11.3 -> 00:02:14.0] Compare the claimed variance with your own result,
+[00:02:14.0 -> 00:02:15.8] including its sign.
+[00:02:15.8 -> 00:02:19.3] If a percentage uses the comparison as its denominator,
+[00:02:19.3 -> 00:02:22.4] a zero comparison makes it undefined.
+[00:02:22.4 -> 00:02:24.9] Follow your firm's reporting method.
+[00:02:24.9 -> 00:02:26.7] The practice widget lets you rehearse
+[00:02:26.7 -> 00:02:28.9] the absolute difference.
+[00:02:28.9 -> 00:02:31.9] An expense above budget is an observation.
+[00:02:31.9 -> 00:02:35.8] A statement that supplier prices increased needs evidence.
+[00:02:35.8 -> 00:02:39.5] Check the relevant invoices, quantities, or cut-off.
+[00:02:39.5 -> 00:02:41.5] Until you have established the cause,
+[00:02:41.5 -> 00:02:43.2] say it is under review.
+[00:02:43.2 -> 00:02:45.6] Do not add a forecast.
+[00:02:45.6 -> 00:02:47.6] Ask the tool to draft a short note
+[00:02:47.6 -> 00:02:50.5] using the line item, period, comparison,
+[00:02:50.5 -> 00:02:52.4] and verified difference.
+[00:02:52.4 -> 00:02:54.5] Use placeholders where needed.
+[00:02:54.5 -> 00:02:57.8] Insert the checked figures in the approved workspace.
+[00:02:57.8 -> 00:03:00.0] Read the final wording against the report
+[00:03:00.0 -> 00:03:02.9] and keep unknown causes visible.
+[00:03:02.9 -> 00:03:06.7] At sign-off, check every number, period, and conclusion
+[00:03:06.7 -> 00:03:08.8] against the original records.
+[00:03:08.8 -> 00:03:11.9] Keep your calculation and exception notes together.
+[00:03:11.9 -> 00:03:14.3] Have the qualified person responsible for the work
+[00:03:14.3 -> 00:03:15.5] review them.
+[00:03:15.5 -> 00:03:18.0] Use AI to help organise the work
+[00:03:18.0 -> 00:03:20.3] and keep accounting judgement with people.

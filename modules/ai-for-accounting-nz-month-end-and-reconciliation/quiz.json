@@ -1,0 +1,169 @@
+{
+  "title": "Month-end and reconciliation quiz",
+  "type": "quiz",
+  "passingScore": 80,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "You need a checklist to investigate unmatched receipts in a Xero or MYOB export. What should you give an approved AI tool?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "The entire ledger, with names removed.",
+          "correct": false,
+          "feedback": "A checklist can be drafted from the task and column descriptions. Keep original records local and minimise the information shared."
+        },
+        {
+          "id": "q1_b",
+          "text": "A description of the task and necessary column names, without transaction rows.",
+          "correct": true,
+          "feedback": "A checklist can be drafted from the task and column descriptions. Keep original records local and minimise the information shared."
+        },
+        {
+          "id": "q1_c",
+          "text": "The original bank statement and a request to ignore sensitive fields.",
+          "correct": false,
+          "feedback": "A checklist can be drafted from the task and column descriptions. Keep original records local and minimise the information shared."
+        }
+      ],
+      "feedback": "A checklist can be drafted from the task and column descriptions. Keep original records local and minimise the information shared.",
+      "questionNumber": 1
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "An export has no names but contains distinctive bank descriptions and amounts that identify a person. What should you do?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Do not share it unless the information can be made safe and the use is permitted.",
+          "correct": true,
+          "feedback": "Removing names alone may leave people identifiable. Do not share the extract if re-identification or confidentiality risks cannot be resolved."
+        },
+        {
+          "id": "q2_b",
+          "text": "Upload it because the name column is absent.",
+          "correct": false,
+          "feedback": "Removing names alone may leave people identifiable. Do not share the extract if re-identification or confidentiality risks cannot be resolved."
+        },
+        {
+          "id": "q2_c",
+          "text": "Replace the filename with a generic label and upload it.",
+          "correct": false,
+          "feedback": "Removing names alone may leave people identifiable. Do not share the extract if re-identification or confidentiality risks cannot be resolved."
+        }
+      ],
+      "feedback": "Removing names alone may leave people identifiable. Do not share the extract if re-identification or confidentiality risks cannot be resolved.",
+      "questionNumber": 2
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "The AI suggests matching a bank receipt with a ledger entry because the amounts are equal. What is the next step?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Mark both entries reconciled.",
+          "correct": false,
+          "feedback": "An equal amount is a clue. Check the original evidence for the identity of the payment and leave the exception open if the evidence is inconclusive."
+        },
+        {
+          "id": "q3_b",
+          "text": "Ask the AI to confirm its confidence.",
+          "correct": false,
+          "feedback": "An equal amount is a clue. Check the original evidence for the identity of the payment and leave the exception open if the evidence is inconclusive."
+        },
+        {
+          "id": "q3_c",
+          "text": "Check the bank reference, ledger link and supporting evidence for the match.",
+          "correct": true,
+          "feedback": "An equal amount is a clue. Check the original evidence for the identity of the payment and leave the exception open if the evidence is inconclusive."
+        }
+      ],
+      "feedback": "An equal amount is a clue. Check the original evidence for the identity of the payment and leave the exception open if the evidence is inconclusive.",
+      "questionNumber": 3
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your report defines signed variance as actual minus comparison. The actual expense is lower than budget, and expenses are positive values. What is the sign?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Positive.",
+          "correct": false,
+          "feedback": "Under that stated convention, subtracting the larger comparison from the smaller actual gives a negative variance. Confirm the report convention before interpreting the sign."
+        },
+        {
+          "id": "q4_b",
+          "text": "Negative.",
+          "correct": true,
+          "feedback": "Under that stated convention, subtracting the larger comparison from the smaller actual gives a negative variance. Confirm the report convention before interpreting the sign."
+        },
+        {
+          "id": "q4_c",
+          "text": "Zero.",
+          "correct": false,
+          "feedback": "Under that stated convention, subtracting the larger comparison from the smaller actual gives a negative variance. Confirm the report convention before interpreting the sign."
+        }
+      ],
+      "feedback": "Under that stated convention, subtracting the larger comparison from the smaller actual gives a negative variance. Confirm the report convention before interpreting the sign.",
+      "questionNumber": 4
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "The comparison figure is zero. AI supplies a percentage variance using actual minus comparison divided by comparison. What should you do?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Report the percentage as zero.",
+          "correct": false,
+          "feedback": "Division by zero is undefined. Verify the absolute movement and follow the firm's reporting method for a zero comparison."
+        },
+        {
+          "id": "q5_b",
+          "text": "Report the percentage if the AI also gives the amount.",
+          "correct": false,
+          "feedback": "Division by zero is undefined. Verify the absolute movement and follow the firm's reporting method for a zero comparison."
+        },
+        {
+          "id": "q5_c",
+          "text": "Reject the percentage and check the reporting method.",
+          "correct": true,
+          "feedback": "Division by zero is undefined. Verify the absolute movement and follow the firm's reporting method for a zero comparison."
+        }
+      ],
+      "feedback": "Division by zero is undefined. Verify the absolute movement and follow the firm's reporting method for a zero comparison.",
+      "questionNumber": 5
+    },
+    {
+      "id": "q6",
+      "type": "MULTIPLE_CHOICE",
+      "question": "An AI draft says an expense exceeded budget because a supplier raised prices. The report confirms the variance but you have not checked the cause. What should go to the reviewer?",
+      "answers": [
+        {
+          "id": "q6_a",
+          "text": "The checked variance and a note that the cause remains under review.",
+          "correct": true,
+          "feedback": "The report shows a movement. A cause needs supporting evidence. Keep the uncertainty visible and obtain professional review before releasing commentary."
+        },
+        {
+          "id": "q6_b",
+          "text": "The AI's explanation, marked as confirmed.",
+          "correct": false,
+          "feedback": "The report shows a movement. A cause needs supporting evidence. Keep the uncertainty visible and obtain professional review before releasing commentary."
+        },
+        {
+          "id": "q6_c",
+          "text": "A proposed journal to eliminate the variance.",
+          "correct": false,
+          "feedback": "The report shows a movement. A cause needs supporting evidence. Keep the uncertainty visible and obtain professional review before releasing commentary."
+        }
+      ],
+      "feedback": "The report shows a movement. A cause needs supporting evidence. Keep the uncertainty visible and obtain professional review before releasing commentary.",
+      "questionNumber": 6
+    }
+  ]
+}
