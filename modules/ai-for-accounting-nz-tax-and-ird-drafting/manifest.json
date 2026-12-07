@@ -1,0 +1,38 @@
+{
+  "id": "ai-for-accounting-nz-tax-and-ird-drafting",
+  "title": "AI for tax and Inland Revenue drafting",
+  "description": "Research tax questions using primary sources, check dates and figures, and prepare Inland Revenue correspondence for qualified review.",
+  "estimatedDuration": "30 minutes",
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Research, check, and draft",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "research-primary-sources",
+      "title": "Research tax questions using primary sources",
+      "type": "content",
+      "markdownPath": "research-primary-sources.md"
+    },
+    {
+      "id": "check-numbers-and-law",
+      "title": "Check tax dates, amounts, and law",
+      "type": "content",
+      "markdownPath": "check-numbers-and-law.md"
+    },
+    {
+      "id": "draft-and-review-ird",
+      "title": "Draft Inland Revenue correspondence and review it",
+      "type": "content",
+      "markdownPath": "draft-and-review-ird.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Tax and Inland Revenue drafting quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

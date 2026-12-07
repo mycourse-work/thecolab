@@ -1,0 +1,71 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>body{margin:0;background:#F4F1EA}canvas{display:block}</style>
+<canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+const ctx=await S.setup();
+const i=Number(new URLSearchParams(location.search).get('scene'));
+const story=await (await fetch('../storyboard.json')).json(), plan=await (await fetch('../build/timing.json')).json();
+const row=story[i], time=plan[i], beats=(await (await fetch('../vo/beats.json')).json())[i];
+const photoName=row.kind==='source'&&i===2?'source-check.png':row.kind==='review'&&row.take==='s10'?'review-draft.png':null;
+const photo=photoName?await new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src='../assets/'+photoName}):null;
+const ink='#263341',blue='#036DA0',paper='#F4F1EA',white='#FFFFFF',dark='#173749',amber='#854B11';
+function rect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
+function fit(str,x,y,size,maxW,color=ink,kind='body',align='left',bg=paper){
+  let z=size;ctx.font=S.font(kind,z);
+  while(ctx.measureText(str).width>maxW&&z>48){z-=2;ctx.font=S.font(kind,z);}
+  if(ctx.measureText(str).width>maxW)throw Error('Cannot fit '+str);
+  S.text(str,x,y,{size:z,kind,color,maxW,align,baseline:'top',bg});
+}
+function check(x,y,p,checkedColor=blue){
+  rect(x,y,58,58,15,p>0.02?checkedColor:'#D9E1E3');
+  if(p>0){ctx.save();ctx.globalAlpha=p;ctx.strokeStyle=white;ctx.lineWidth=8;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x+14,y+29);ctx.lineTo(x+25,y+41);ctx.lineTo(x+44,y+17);ctx.stroke();ctx.restore();}
+}
+function photoCrop(x,y,w,h){
+ ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,24);ctx.clip();
+ const scale=Math.max(w/photo.width,h/photo.height);ctx.drawImage(photo,x+(w-photo.width*scale)/2,y+(h-photo.height*scale)/2,photo.width*scale,photo.height*scale);ctx.restore();
+}
+window.SCENE={duration:time.duration};
+window.renderAt=(t)=>{
+ S.begin();
+ // Persistent chapter rail, content panel, and caption-safe band are identical across scenes.
+ rect(0,0,1920,30,0,blue);
+ const idx=['Research','Check the claims','Draft and review','Recap'].indexOf(row.chapter);
+ const stepW=425; for(let j=0;j<4;j++)rect(96+j*(stepW+9),66,stepW,10,5,j<=idx?blue:'#D7D9D3');
+ fit(row.title,96,100,112,1728,ink,'display');
+ ctx.strokeStyle='#D0CBBF';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(96,228);ctx.lineTo(1824,228);ctx.stroke();
+ // Wide hero block, followed by large, static check lines. Blue ticks build with narration.
+ const warning=row.kind==='warning';
+ if(photo){
+  photoCrop(96,247,700,491);
+  fit(row.hero,842,254,82,982,blue,'body');
+  const sy=365, space=116;
+  row.lines.forEach((line,j)=>{
+    const p=S.appear(t,beats[j],0.38);check(842,sy+j*space+4,p);
+    let parts=S.wrap(line,'body',66,900);
+    if(parts.length>2)throw Error('Photo row too long');
+    parts.forEach((s,k)=>fit(s,922,sy+j*space+k*70,66,900,ink,'body'));
+  });
+ }else{
+  const heroColor=warning?amber:dark;
+  rect(96,247,1728,166,26,heroColor);
+  fit(row.hero,960,277,112,1632,white,'body','center',heroColor);
+  // For two-line states use wider rows; three-line states use tighter but still phone-sized rows.
+  const n=row.lines.length, start=n===2?458:440, space=n===2?144:103;
+  row.lines.forEach((line,j)=>{
+   const y=start+j*space;
+   rect(96,y,1728,n===2?120:94,20,'#FFFFFF');
+   let p=S.appear(t,beats[j],0.38);
+   if(warning){
+    rect(119,y+17,58,58,15,p>0.02?amber:'#E6DECF');
+    fit('!',148,y+14,48,58,p>0.02?white:amber,'body','center',p>0.02?amber:'#E6DECF');
+   } else check(119,y+17,p);
+   fit(line,208,y+(n===2?22:8),80,1580,ink,'body','left',white);
+  });
+ }
+ // The last 330 px are intentionally empty for native captions and controls on narrow players.
+ // Progress decoration stays above the caption band.
+};
+window.renderAt(0);window.__ready=true;
+</script>
