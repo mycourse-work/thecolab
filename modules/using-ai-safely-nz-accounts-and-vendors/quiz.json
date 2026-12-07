@@ -9,19 +9,19 @@
       "answers": [
         {
           "id": "q1_a",
-          "text": "The AI replies become slower when five staff members sign in from the same office network.",
+          "text": "The AI replies become noticeably slower when five staff members sign in at the same time from one New Zealand office connection.",
           "correct": false,
           "feedback": "Network speed is not the primary risk. The real problem is losing MFA, audit trails, chat separation, and clean offboarding."
         },
         {
           "id": "q1_b",
-          "text": "It removes MFA protection, mixes every user's chats together, hides who accessed what, and makes offboarding messy when someone leaves.",
+          "text": "It breaks MFA, mixes every user's chats together, hides who ran what, and ruins offboarding.",
           "correct": true,
           "feedback": "Correct. Shared logins undermine MFA, mix confidential drafts across staff, remove individual audit trails, and force password resets for everyone on offboarding."
         },
         {
           "id": "q1_c",
-          "text": "Shared logins are completely safe as long as the office changes the password once every twelve months.",
+          "text": "Shared logins remain secure as long as the office manager updates the shared password and tells all five staff once a year.",
           "correct": false,
           "feedback": "Changing a shared password once a year still leaves MFA broken, exposes mixed chat histories, and leaves departing staff with access for months."
         }
@@ -67,19 +67,19 @@
       "answers": [
         {
           "id": "q3_a",
-          "text": "Ban all AI use across the business immediately and discipline anyone who admits using a tool.",
+          "text": "Issue a blanket ban on every AI website across office computers and discipline any staff member who admits trying a free tool.",
           "correct": false,
           "feedback": "Blanket bans and blame usually drive AI usage onto personal phones and private accounts where the business has zero visibility."
         },
         {
           "id": "q3_b",
-          "text": "Ignore the free tools because they cost nothing and save staff time during busy weeks.",
+          "text": "Leave the free tools alone because they cost the company nothing and help busy team members finish client summaries faster.",
           "correct": false,
           "feedback": "Unvetted free tools and unannounced meeting bots can expose client files, request excessive OAuth permissions, and breach Privacy Act 2020 collection and security principles."
         },
         {
           "id": "q3_c",
-          "text": "Run a no-blame tool check-in, give staff an approved commercial AI workspace, set clear rules on meeting bots and extensions, and publish a short request process.",
+          "text": "Run a no-blame check-in, supply an approved commercial tool, set bot rules, and add a fast request path.",
           "correct": true,
           "feedback": "Correct. Combining an approved commercial tool with an honest check-in, clear meeting-bot and extension rules, and a fast vetting path brings shadow AI into view safely."
         }
@@ -121,19 +121,19 @@
       "answers": [
         {
           "id": "q5_a",
-          "text": "Approve it for all client quotes as long as staff use a strong password.",
+          "text": "Approve it for everyday client quotes provided every estimator creates a unique passphrase and turns on browser autofill.",
           "correct": false,
           "feedback": "A strong password cannot compensate for a vendor with missing privacy terms, unknown sub-processors, and no deletion commitments."
         },
         {
           "id": "q5_b",
-          "text": "Keep it out of work data (Tier 3) until the vendor provides verifiable commercial privacy terms, sub-processor details, and deletion commitments.",
+          "text": "Classify it Tier 3 (not allowed for work data) until it publishes verifiable terms, sub-processors, and deletion rules.",
           "correct": true,
           "feedback": "Correct. Marketing reassurance is not enough; without verifiable terms, sub-processors, and retention rules, business and client data should stay out."
         },
         {
           "id": "q5_c",
-          "text": "Approve it for customer personal information because overseas wrappers are exempt from New Zealand's Privacy Act 2020.",
+          "text": "Approve it for customer personal details because overseas AI startups are exempt from New Zealand's Privacy Act 2020 obligations.",
           "correct": false,
           "feedback": "New Zealand businesses remain responsible under IPP 5 and, where overseas own-purpose use applies, IPP 12 of the Privacy Act 2020."
         }
