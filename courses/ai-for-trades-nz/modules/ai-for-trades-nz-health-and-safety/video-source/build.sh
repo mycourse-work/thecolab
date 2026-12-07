@@ -16,5 +16,5 @@ TIMES=$(python3 -c 'import json; r=json.load(open("vo/lines.json")); print(",".j
 python3 tools/music-upbeat-chapters.py
 python3 tools/mix.py
 "$NODE_BIN" tools/render.mjs m3
-ffmpeg -hide_banner -loglevel error -y -threads 2 -filter_threads 1 -i out/scenes/m3.mp4 -i out/mix-pre.wav -map 0:v -map 1:a -c:v copy -af 'loudnorm=I=-14:TP=-1.5:LRA=11' -ar 48000 -c:a aac -threads 2 -b:a 192k -movflags +faststart -shortest out/m3.mp4
+ffmpeg -hide_banner -loglevel error -y -threads 2 -filter_threads 1 -i out/scenes/m3.mp4 -i out/mix-pre.wav -map 0:v -map 1:a -c:v copy -af 'loudnorm=I=-13.7:TP=-3:LRA=11,aresample=48000,alimiter=limit=0.66:level=false:latency=true' -ar 48000 -c:a aac -threads 2 -b:a 192k -movflags +faststart -shortest out/m3.mp4
 ffmpeg -hide_banner -loglevel error -y -threads 2 -filter_threads 1 -ss 2 -i out/m3.mp4 -frames:v 1 -threads 2 -q:v 2 out/m3-poster.jpg
