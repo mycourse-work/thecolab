@@ -10,7 +10,7 @@ Allow 3 minutes for the video. Read the summary below before continuing.
 
 ## Text summary
 
-Use ChatGPT, Claude, or Microsoft Copilot to draft routine tenancy letters, inspection messages, arrears check-ins, repair updates, and file summaries while keeping statutory responsibility in human hands. Leave tenant names, bank details, and street addresses out of public chats. Check every notice period, delivery service time, and right-of-entry rule directly against Tenancy Services guidance and the Residential Tenancies Act 1986 before anything goes out, use official Tenancy Services templates for formal notices, keep rental listings and photos accurate under the Fair Trading Act 1986 and REA rules while avoiding tenant belongings in inspection photos, and retain accurate tenancy, rent, bond, and healthy homes records.
+Use ChatGPT, Claude, or Microsoft Copilot to draft routine tenancy letters, inspection messages, arrears check-ins, repair updates, and file summaries while keeping statutory responsibility in human hands. Leave tenant names, bank details, and street addresses out of public chats. Check every notice period, delivery service time, and right-of-entry rule directly against Tenancy Services guidance and the Residential Tenancies Act 1986 before anything goes out, use official Tenancy Services templates for formal notices, keep rental listings and photos accurate under the Fair Trading Act 1986 while avoiding tenant belongings in inspection photos, and retain accurate tenancy, rent, bond, and healthy homes records.
 
 ## By the end of this module
 

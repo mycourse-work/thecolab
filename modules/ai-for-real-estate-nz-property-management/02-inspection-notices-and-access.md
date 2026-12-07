@@ -10,7 +10,7 @@ ChatGPT, Claude, and Microsoft Copilot can help you write clear, courteous inspe
 
 - Match each reason for entry to the correct Residential Tenancies Act 1986 notice period, time window, or permission rule.
 - Draft routine inspection notices and access permission requests in ChatGPT, Claude, or Microsoft Copilot without overstepping tenant rights.
-- Apply Tenancy Services guidance on inspection photos, and keep rental listings and marketing photos accurate under the Fair Trading Act 1986 and REA rules.
+- Apply Tenancy Services guidance on inspection photos, and keep rental listings and marketing photos accurate under the Fair Trading Act 1986.
 
 ## Right-of-entry rules to check before you prompt
 
@@ -36,7 +36,7 @@ Two additional rules from Tenancy Services Access guidance apply to every visit:
 
 Under Tenancy Services Inspections guidance, bring a camera and the initial property inspection report to routine inspections so you can compare condition accurately, and be careful not to include the tenant's personal belongings where possible.
 
-When advertising a rental property or preparing marketing copy, different rules govern honesty in advertising. Under the **Fair Trading Act 1986** (sections 9, 12A, 13, and 14) and Commerce Commission guidance on AI, agencies in trade remain legally responsible if AI-generated listings or altered photos mislead prospective tenants or make unsubstantiated claims. For licensed real estate professionals, the **Real Estate Agents Act (Professional Conduct and Client Care) Rules 2012** (Code of Conduct) and REA marketing and advertising guidance also require accurate marketing and forbid editing photos in ways that misrepresent a property. Fact-check every AI-drafted rental listing against the actual property file, never use AI-altered photos that hide wear, dampness, or damage, and obtain the tenant's permission before photographing or publishing images that show their possessions.
+When advertising a rental property or preparing marketing copy, different rules govern honesty in advertising. Under the **Fair Trading Act 1986** (sections 9, 12A, 13, and 14) and Commerce Commission guidance on AI, agencies in trade remain legally responsible if AI-generated listings or altered photos mislead prospective tenants or make unsubstantiated claims. Fact-check every AI-drafted rental listing against the actual property file, never use AI-altered photos that hide wear, dampness, or damage, and obtain the tenant's permission before photographing or publishing images that show their possessions.
 
 ## Worked example: before and after
 
@@ -130,5 +130,3 @@ Open ChatGPT, Claude, or Microsoft Copilot. Write a prompt to draft a 24-hour ne
 - [Residential Tenancies Act 1986 (New Zealand Legislation)](https://www.legislation.govt.nz/act/public/1986/0120/latest/DLM94278.html)
 - [Fair Trading Act 1986 (New Zealand Legislation)](https://www.legislation.govt.nz/act/public/1986/0121/latest/DLM96439.html)
 - [Commerce Commission: AI and the Fair Trading Act](https://www.comcom.govt.nz/business/your-obligations-as-a-business/ai-guidance-for-businesses/ai-and-the-fair-trading-act/)
-- [Real Estate Authority (REA): Marketing and advertising guidance](https://www.rea.govt.nz/real-estate-professionals/industry-guidance-and-information/listing-a-property/marketing-and-advertising/)
-- [Real Estate Authority (REA): Code of Conduct (Professional Conduct and Client Care Rules 2012)](https://www.rea.govt.nz/real-estate-professionals/obligations/the-code-of-conduct/)
