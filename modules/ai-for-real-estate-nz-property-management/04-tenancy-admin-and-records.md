@@ -2,14 +2,14 @@
 
 Allow 7 minutes.
 
-Good property management runs on clean records: chronological communication logs, clear landlord inspection updates, signed tenancy statements, and enforceable agreement clauses. ChatGPT, Claude, and Microsoft Copilot can save serious admin time when tidying rough field notes into structured diary entries or owner reports.
+Good property management runs on clean records: chronological communication logs, clear landlord inspection updates, signed tenancy statements, and enforceable agreement clauses. ChatGPT, Claude, and Microsoft Copilot are useful for tidying rough field notes into structured diary entries or owner reports.
 
 That same speed creates compliance traps if you let AI draft tenancy agreement clauses, fill in healthy homes statements without physical evidence, or process identifiable tenant files inside public tools. Know what New Zealand law requires you to sign, keep, and exclude.
 
 ## Learning outcomes
 
 - Use ChatGPT, Claude, or Microsoft Copilot to turn rough call and inspection notes into factual tenancy diary entries and owner summaries without exposing personal data.
-- Spot common unenforceable clauses that AI tools trained on overseas leases often invent.
+- Spot common unenforceable clauses that conflict with the Residential Tenancies Act 1986 before anything is signed.
 - Verify mandatory signed tenancy statements and New Zealand record-retention timeframes before filing or signing.
 
 ## Record-keeping and response deadlines you must meet
@@ -39,7 +39,7 @@ The landlord or property manager acting as agent must make and sign these statem
 
 ## Watch for unenforceable clauses from AI tools
 
-If you ask an AI tool to "add extra landlord protection clauses" to a tenancy agreement, it frequently generates clauses borrowed from United States, United Kingdom, or Australian templates that are **unenforceable** under the Residential Tenancies Act 1986 and can amount to unlawful acts.
+If you ask an AI tool to "add extra landlord protection clauses" to a tenancy agreement, it can generate clauses that conflict with the Residential Tenancies Act 1986. Clauses that conflict with the Act are **unenforceable** and can amount to unlawful acts.
 
 Tenancy Services explicitly lists these common clauses as likely to be unenforceable in New Zealand:
 
@@ -83,7 +83,7 @@ Here is an email thread with Mia Patel (mia.patel@example.nz, 021-555-0199) at 8
 Turn the redacted field notes below into two clean outputs in plain New Zealand English for an invented practice tenancy file [File Ref]:
 
 1. A chronological tenancy diary log (date, channel, factual action, next step) suitable for a tenancy record.
-2. A brief, neutral update email to [Owner Name] (under 110 words) summarising the routine inspection and next actions.
+2. A short, neutral update email to [Owner Name] summarising the routine inspection and next actions.
 
 Redacted notes (use ONLY these facts):
 - 10 March, 2:15pm: Tenant reported left front oven element stopped heating during normal cooking. Logged in maintenance register.

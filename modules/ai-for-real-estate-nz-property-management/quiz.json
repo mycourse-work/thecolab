@@ -165,10 +165,10 @@
           "id": "q6_d",
           "text": "Let the AI tool fill out and auto-sign the healthy homes compliance statement from an old listing description without checking physical records.",
           "correct": false,
-          "feedback": "The landlord or property manager must verify and sign accurate healthy homes, insulation, and insurance statements; missing or false statements carry penalties up to $500 per tenancy, and non-compliance carries penalties up to $7,200."
+          "feedback": "The landlord or property manager must verify and sign accurate healthy homes, insulation, and insurance statements; missing or false insulation or compliance statements carry penalties up to $500 per tenancy, and breaching healthy homes standards carries penalties up to $7,200."
         }
       ],
-      "feedback": "Keep identifiable personal details out of public AI tools, remove unenforceable overseas clauses (such as mandatory professional carpet cleaning or tenant-paid worn elements), retain general records for 12 months post-tenancy and rent/bond records for 7 years after the tax year, supply healthy homes records within 10 working days if requested, and verify and sign mandatory tenancy statements from real physical records."
+      "feedback": "Keep identifiable personal details out of public AI tools, cut unenforceable clauses that conflict with the Residential Tenancies Act 1986 (such as mandatory professional carpet cleaning or tenant-paid worn elements), retain general records for 12 months post-tenancy and rent/bond records for 7 years after the tax year, supply healthy homes records within 10 working days if requested, and verify and sign mandatory tenancy statements from real physical records."
     }
   ]
 }

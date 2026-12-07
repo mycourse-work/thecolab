@@ -21,8 +21,8 @@ Tenancy Services recommends talking to the tenant first to check whether they kn
 If self-resolution does not resolve the arrears, check which formal pathway applies before preparing any official notice from Tenancy Services:
 
 - **14-day notice to remedy (rent arrears under 21 days):** gives the tenant 14 calendar days (plus delivery service time) to pay the overdue rent. Use the official Tenancy Services template and check your ledger dates and amounts carefully.
-- **21 days or more overdue (section 55):** a landlord may apply directly to the Tenancy Tribunal to end the tenancy without issuing a 14-day notice to remedy first.
-- **Repeated missed rent in a periodic tenancy (section 55(1)(aa)):** if rent due remains unpaid for at least **5 working days** on **3 separate occasions within a 90-day period**, and on each occasion the landlord serves a written **Notice of overdue rent** stating the overdue amount, overdue dates, the tenant's right to challenge the notice at the Tenancy Tribunal, and how many other qualifying notices were given in that 90-day period, the landlord may apply to the Tenancy Tribunal within **28 days** after the third notice.
+- **21 days or more unpaid (section 55(1)(a)):** a landlord may apply directly to the Tenancy Tribunal to end the tenancy without issuing a 14-day notice to remedy first.
+- **Repeated missed rent in a periodic tenancy only (section 55(1)(aa)):** if rent due remains unpaid for at least **5 working days** on **3 separate occasions within a 90-day period**, and on each occasion the landlord serves a written **Notice of overdue rent** stating the overdue amount, overdue dates, the tenant's right to challenge the notice at the Tenancy Tribunal, and how many other qualifying notices were given in that 90-day period, the landlord may apply to the Tenancy Tribunal within **28 days** after the third notice.
 
 Never ask an AI tool to generate a formal 14-day notice to remedy or section 55(1)(aa) Notice of overdue rent from scratch. Use the official Tenancy Services templates so mandatory legal statements (such as the tenant's right to challenge a notice) are never omitted.
 

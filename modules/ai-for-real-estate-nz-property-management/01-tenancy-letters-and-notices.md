@@ -4,7 +4,7 @@ Allow 7 minutes.
 
 Property managers spend hours every week writing tenancy letters: rent increase cover emails, fixed-term renewal options, and tenancy ending confirmations. ChatGPT, Claude, and Microsoft Copilot can produce a clear, polite first draft in seconds.
 
-General-purpose AI tools are unreliable on New Zealand tenancy dates and statutory rules. Models trained on overseas leases or older New Zealand law can quote outdated notice periods, ignore delivery service times, or confuse working days with calendar days. Treat AI as a drafting assistant only: a human checks every notice period, service time, and legal requirement against Tenancy Services and the Residential Tenancies Act 1986 before anything is sent.
+General-purpose AI tools are unreliable on New Zealand tenancy dates and statutory rules. They can quote outdated notice periods, ignore delivery service times, or confuse working days with calendar days. Treat AI as a drafting assistant only: a human checks every notice period, service time, and legal requirement against Tenancy Services and the Residential Tenancies Act 1986 before anything is sent.
 
 ## Learning outcomes
 
@@ -37,7 +37,7 @@ Tenancy Services explains that the other party is not notified until they receiv
 - **Posted to the address or PO box:** received on the 4th working day after posting.
 - **Sent to an electronic address for service listed on the tenancy agreement:** sent before 5pm is received that same day; sent after 5pm is received the next working day.
 
-Check the difference between **calendar days** and **working days**. Termination notices, notices to remedy, and rent increase notices are counted in calendar days (Monday to Sunday). Service times, lodging a bond online, and notifying a change of address for service are counted in working days (excluding weekends and relevant public or provincial holidays defined in the Residential Tenancies Act 1986).
+Check the difference between **calendar days** and **working days**. Termination notices, notices to remedy, and rent increase notices are counted in calendar days (Monday to Sunday). Service times, lodging a bond online, and notifying a change of address for service are counted in working days (excluding weekends, public and provincial holidays, Good Friday through Easter Tuesday, and 24 December to 3 January inclusive under section 2 of the Residential Tenancies Act 1986).
 
 ![A property manager at a sunlit timber desk checks a spiral desk calendar with a pen beside a printed document folder, ceramic mug, and open laptop overlooking a leafy New Zealand suburb](./assets/tenancy-notice-review.png)
 
