@@ -12,6 +12,8 @@ Allow 3 minutes for the video. Read the summary below before continuing.
 
 Use AI to format checked notes, mark gaps and draft discussion questions. Have the supervisor and crew assess the actual site, confirm the safety arrangements and review the paperwork. For an incident, attend to the immediate response and applicable regulator requirements before drafting a report. Preserve uncertainty in the record and never invent findings. Check compliance claims against current official sources and actual job evidence. Use fictional practice data and keep sensitive records in approved systems.
 
+The health and safety law changes on 1 April 2027. See [WorkSafe's guidance on the changes](https://www.worksafe.govt.nz/laws-and-regulations/acts/changes/understanding-the-changes-to-health-and-safety-law/) and check the current Act before applying these lessons to real work.
+
 If the video is unavailable, this summary and the following lessons cover the learning points.
 
 ## By the end of this module

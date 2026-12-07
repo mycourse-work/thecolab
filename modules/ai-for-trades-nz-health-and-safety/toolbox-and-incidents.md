@@ -6,7 +6,7 @@ Allow 9 minutes. You can use AI to turn the supervisor's notes into a discussion
 
 Section 58 of the [Health and Safety at Work Act 2015](https://www.legislation.govt.nz/act/public/2015/70/en/latest/sections/DLM5976956/) deals with engagement with workers about health and safety matters that affect them. WorkSafe's [risk management guidance](https://www.worksafe.govt.nz/managing-health-and-safety/managing-risks/how-to-manage-work-risks/) explains how workers can contribute to identifying and managing risks.
 
-![Five workers in high visibility clothing and hard hats discussing a sheet of paper around an outdoor table](./assets/toolbox-talk.png)
+![Five workers in high visibility clothing and hard hats discussing a sheet of paper around an outdoor table](./assets/toolbox-talk.jpg)
 
 A toolbox talk agenda can help the supervisor invite questions and listen to workers' suggestions. A list of attendees or a neatly written talk does not show what was discussed or decided.
 
@@ -39,12 +39,12 @@ Have the supervisor review the agenda and run the talk. Add the real comments an
 
 > **Warning:** Respond to the incident immediately using your site procedures. Get emergency assistance if needed and protect people from further harm. Do not wait for an AI-generated report.
 
-Sections 55 to 57 of the Act cover site preservation, notification and recordkeeping for notifiable events. WorkSafe explains what qualifies and the applicable duties, including exceptions to preserving a site for assistance or essential safety actions. A PCBU must ensure the regulator is told without delay after learning of a notifiable event arising from its business or undertaking. Use the regulator's current instructions and get appropriate advice if uncertain. Do not ask AI whether an event is notifiable or let a draft delay required notification.
+Sections 55 to 57 of the Act cover site preservation, notification and recordkeeping for notifiable events. WorkSafe explains what qualifies and the applicable duties, including exceptions to preserving a site for assistance or essential safety actions. A PCBU must ensure the regulator is told as soon as possible after becoming aware of a notifiable event arising from its business or undertaking. The [Health and Safety at Work Amendment Act 2026](https://www.legislation.govt.nz/act/public/2026/38/en/latest/) changes the definition of notifiable injury or illness from 1 April 2027. Use the regulator's current instructions and get appropriate advice if uncertain. Do not ask AI whether an event is notifiable or let a draft delay required notification.
 
 - [WorkSafe: What events need to be notified?](https://www.worksafe.govt.nz/notifications/what-events-need-to-be-notified/)
 - [WorkSafe: Notify WorkSafe](https://www.worksafe.govt.nz/notifications/notify-worksafe/)
 
-![Closed black binder, blank clipboard, pen and smartphone on a desk overlooking a renovation](./assets/incident-record.png)
+![Closed black binder, blank clipboard, pen and smartphone on a desk overlooking a renovation](./assets/incident-record.jpg)
 
 Once the immediate response and notification responsibilities are being handled by the appropriate people, you can draft a factual internal record. Retain the original statements and evidence in the authorised system. Use fictional details here.
 

@@ -2,7 +2,7 @@
 
 Allow 8 minutes. In the fictional laundry job, the crew has taken a photo of the replacement door. The office needs a brief photo register and a draft handover checklist, so the person returning to site knows what's missing.
 
-![Two white cupboard doors below a laundry sink, with a silver handle on the left door and no handle on the right](./assets/cabinet-detail.png)
+![Two white cupboard doors below a laundry sink, with a silver handle on the left door and no handle on the right](./assets/cabinet-detail.jpg)
 
 ## Decide what the photo can tell you
 
@@ -44,7 +44,7 @@ Check that each reference in the register corresponds to the correct source. Do 
 
 ## Assemble the pack in your job system
 
-![Plain job folder, loose sheets, notebook and phone on an office desk overlooking a parked work van](./assets/handover-folder.png)
+![Plain job folder, loose sheets, notebook and phone on an office desk overlooking a parked work van](./assets/handover-folder.jpg)
 
 The actual handover pack might contain the approved scope, visit reports, the original photo register, product information, applicable test or inspection records, outstanding items and the actual customer acknowledgement. Which documents belong in the pack depends on the job and your agreed handover process.
 

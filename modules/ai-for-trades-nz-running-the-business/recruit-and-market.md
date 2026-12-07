@@ -4,7 +4,7 @@ Allow 8 minutes. You need an extra plumber and would like to show a recent laund
 
 ## Write an ad from an approved role description
 
-![Orange high-vis vest, work boots, hand tools and a closed notebook laid out on a wooden workshop bench](./assets/recruiting.png)
+![Orange high-vis vest, work boots, hand tools and a closed notebook laid out on a wooden workshop bench](./assets/recruiting.jpg)
 
 Collect the actual duties, location, qualifications, hours, pay and application process from the manager before asking for an ad. Use job-related requirements. Keep applicant CVs, contact details and interview notes out of the prompt. An assistant should not select or reject candidates.
 
@@ -43,7 +43,7 @@ Have the manager confirm the requirements and all placeholders before posting. I
 
 ## Write a social post using verified work
 
-![White laundry cabinet with a stainless steel tub and tap beside a washing machine, with a phone on the counter](./assets/laundry.png)
+![White laundry cabinet with a stainless steel tub and tap beside a washing machine, with a phone on the counter](./assets/laundry.jpg)
 
 In this fictional example, the crew replaced the laundry tub and fitted the agreed cabinet. The job record says the work is complete. The business has permission to share a non-identifying photo, but has no customer testimonial.
 

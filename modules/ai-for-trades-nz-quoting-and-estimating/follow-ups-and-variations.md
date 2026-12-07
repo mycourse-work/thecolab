@@ -2,7 +2,7 @@
 
 Allow 8 minutes. In the fictional Lower Hutt job, the estimator has now issued an approved quote for replacing the identified deck boards. The customer has accepted it through the firm's usual process. The crew has lifted the damaged boards and found an area of deteriorated framing.
 
-![Stacked removed boards beside an opening in a deck, exposing a visibly deteriorated timber joist](./assets/hidden-damage.png)
+![Stacked removed boards beside an opening in a deck, exposing a visibly deteriorated timber joist](./assets/hidden-damage.jpg)
 
 ## Follow up an outstanding quote
 

@@ -2,7 +2,7 @@
 
 Allow 8 minutes. The fictional job L-17 has an outstanding handle and the customer has asked when the joiner will be back. The office has checked the supplier's message: the handle has been ordered but no delivery date is confirmed. The customer would like an answer today.
 
-![Open laptop, closed notebook and mug on a desk near a hanging high-vis jacket](./assets/client-update.png)
+![Open laptop, closed notebook and mug on a desk near a hanging high-vis jacket](./assets/client-update.jpg)
 
 ## Draft an update from facts you can stand behind
 

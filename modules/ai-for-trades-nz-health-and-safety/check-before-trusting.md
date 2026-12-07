@@ -4,7 +4,7 @@ Allow 8 minutes. An AI answer to a compliance question can sound like it was wri
 
 ## Find the evidence yourself
 
-![Laptop with indistinct rows, plan sheets, ruler and closed folder on a desk beside a high visibility vest](./assets/check-sources.png)
+![Laptop with indistinct rows, plan sheets, ruler and closed folder on a desk beside a high visibility vest](./assets/check-sources.jpg)
 
 For NZ health and safety questions, start with the current legislation and WorkSafe guidance. For Building Code questions, start with [MBIE's Building Performance site](https://www.building.govt.nz/building-code-compliance) and the applicable project documents. Ask the responsible competent person to check the applicable requirements and evidence against the actual work. If consent or regulatory interpretation is unclear, seek advice from the relevant authority or appropriate professional.
 
@@ -60,7 +60,7 @@ In your actual workflow, keep the approved document, source references and revis
 
 ### References
 
-- [New Zealand Legislation: Health and Safety at Work Act 2015](https://www.legislation.govt.nz/act/public/2015/70/en/latest/sections/DLM5977163/)
+- [New Zealand Legislation: Health and Safety at Work Act 2015](https://www.legislation.govt.nz/act/public/2015/70/en/latest/)
 - [WorkSafe: How to manage work risks](https://www.worksafe.govt.nz/managing-health-and-safety/managing-risks/how-to-manage-work-risks/)
 - [Building Performance: How the Building Code works](https://www.building.govt.nz/building-code-compliance/how-the-building-code-works)
 - [Office of the Privacy Commissioner: AI and the information privacy principles](https://www.privacy.org.nz/assets/New-order/Resources-/Publications/Guidance-resources/AI-Guidance-Resources-/AI-and-the-Information-Privacy-Principles.pdf)

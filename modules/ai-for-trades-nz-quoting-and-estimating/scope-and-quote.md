@@ -4,7 +4,7 @@ Allow 8 minutes, including practice. All jobs and notes in this module are ficti
 
 You've been out to look at a deck in Lower Hutt. Back at the office, you need to get a quote out before the next job. Your notebook contains a mix of observations and things the customer has asked about. An AI assistant can help organise those notes into something the customer can read. Keep the actual estimating and approval in your usual quoting system.
 
-![Two deteriorated boards near a weatherboard house doorway, beside a tape measure and closed notebook](./assets/deck-visit.png)
+![Two deteriorated boards near a weatherboard house doorway, beside a tape measure and closed notebook](./assets/deck-visit.jpg)
 
 ## What you'll practise
 
@@ -62,7 +62,7 @@ Ask the assistant to list each proposed sentence alongside the corresponding ori
 
 Use the firm's quoting template for the business and customer details, itemised scope, exclusions, confirmed pricing, GST treatment, validity and payment arrangements. The assistant can help with wording once the responsible person has supplied those details. A polished estimate with a wrong total is still a wrong estimate.
 
-![Closed laptop, folder, clipboard and tape measure on a desk overlooking a parked white work van](./assets/quote-review.png)
+![Closed laptop, folder, clipboard and tape measure on a desk overlooking a parked white work van](./assets/quote-review.jpg)
 
 Keep the approved version in the job folder. Add the client information back in the quoting system, where it belongs. Have the authorised person issue the quote through the normal channel, and keep a copy of exactly what the customer received.
 

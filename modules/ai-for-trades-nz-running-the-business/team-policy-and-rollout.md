@@ -2,7 +2,7 @@
 
 Allow 10 minutes, including practice. You've already used fictional notes to practise quoting, writing job reports, drafting safety paperwork and handling office work. Now decide how the business will use those techniques when there is a real customer or crew involved.
 
-![Open blank notebook and pencils on a meeting table with coffee mugs, a closed laptop and a work van visible outside](./assets/team-policy.png)
+![Open blank notebook and pencils on a meeting table with coffee mugs, a closed laptop and a work van visible outside](./assets/team-policy.jpg)
 
 ## Draw up a policy staff can use
 
@@ -20,7 +20,7 @@ Use the following example as a starting point for a team discussion. These are p
 
 Name an owner who can answer questions about the policy. List the actual accounts and tools the business has approved. Do not assume that a personal ChatGPT, Claude or Microsoft Copilot account has the same permissions or data handling as your work account. Check how the service retains and uses inputs, what connected files it can see and who can access them before permitting live information. Turn off unneeded integrations; keep automatic sending, posting and booking changes outside the trial.
 
-If someone shares something they shouldn't, stop using the affected conversation or workflow, notify the designated owner promptly and follow the firm's incident process. Don't paste the same material into another assistant to ask what to do. The owner works out who needs to be told and what steps are appropriate.
+If someone shares something they shouldn't, stop using the affected conversation or workflow, notify the designated owner promptly and follow the firm's incident process. Don't paste the same material into another assistant to ask what to do. The owner works out who needs to be told and what steps are appropriate. If personal information was disclosed, the owner checks whether it is a notifiable privacy breach under the Privacy Act 2020, using the [Privacy Commissioner's breach guidance](https://www.privacy.org.nz/responsibilities/poupou-matatapu-doing-privacy-well/breach-management/).
 
 ## Draft the one-page policy
 
@@ -58,7 +58,7 @@ These periods are a suggested plan, not a required schedule. If a trial produces
 
 ## Measure the whole job, including corrections
 
-For a fictional quote follow-up, suppose the usual draft and check take 10 minutes. The office spends 2 minutes preparing the prompt and getting the draft, but the office spends 5 more checking and editing it. The assisted task takes 7 minutes in total, a difference of 3 minutes for this example. Record the full time including the prompt, checking and corrections. Don't estimate savings from generation time alone or use this example as a prediction for your business.
+For a fictional quote follow-up, suppose the usual draft and check take 10 minutes. The office spends 2 minutes preparing the prompt and getting the draft, and 5 more minutes checking and editing it. The assisted task takes 7 minutes in total, a difference of 3 minutes for this example. Record the full time including the prompt, checking and corrections. Don't estimate savings from generation time alone or use this example as a prediction for your business.
 
 For each trial, keep a short log without client or staff details:
 

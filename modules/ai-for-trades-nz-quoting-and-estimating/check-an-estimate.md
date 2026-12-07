@@ -6,7 +6,7 @@ Allow 8 minutes. You're going to use AI to question a list of materials and chec
 
 Use the measured site record or current drawing revision, your approved material specification, product information from the supplier and the firm's estimating spreadsheet. The estimator decides the quantities and allowances. The assistant can help spot missing units, possible duplicate entries, unexplained assumptions and arithmetic discrepancies.
 
-![A perspective sketch of a rectangular deck beside three timber samples, a pencil and a calculator](./assets/takeoff-check.png)
+![A perspective sketch of a rectangular deck beside three timber samples, a pencil and a calculator](./assets/takeoff-check.jpg)
 
 Suppose the estimator has copied this small batch of repair notes from the job record. The lengths are invented for the exercise.
 

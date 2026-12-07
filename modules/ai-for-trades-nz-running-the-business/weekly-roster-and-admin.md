@@ -4,7 +4,7 @@ Allow 8 minutes, including practice. All jobs, staff references, times and examp
 
 It's Monday morning at a small plumbing business in Christchurch. The office has a job booking, a materials collection and a follow-up to put in the diary. One crew member is unavailable in the afternoon. You can ask an AI assistant to arrange the notes and flag conflicts before anyone gets sent to the wrong job.
 
-![A blank weekly grid with blue and yellow sticky notes and a pencil, on an office desk overlooking a white van in the rain](./assets/weekly-planner.png)
+![A blank weekly grid with blue and yellow sticky notes and a pencil, on an office desk overlooking a white van in the rain](./assets/weekly-planner.jpg)
 
 ## What you'll practise
 
@@ -53,7 +53,7 @@ A possible unchecked response is shown alongside a corrected draft.
 | Crew B: collect materials at 3 pm | Collection time pending. Crew B unavailable at 3 pm. |
 | Office: send confirmation to Job B | Phone the customer to agree an available time before sending confirmation. |
 
-The suggestion of 10.30 am for Job B accounts for travel on paper. It may still be unsuitable if there is a break, parking, preparation time, a longer first job or another booking. Check the calendar, actual journey, staffing, qualifications, workload, rest and access requirements. The scheduler updates the job system only after the necessary people have confirmed the change.
+If the assistant suggests 10.30 am for Job B, that accounts for travel on paper. It may still be unsuitable if there is a break, parking, preparation time, a longer first job or another booking. Check the calendar, actual journey, staffing, qualifications, workload, rest and access requirements. The scheduler updates the job system only after the necessary people have confirmed the change.
 
 An assistant can format a whole week's diary from approved information, but it may drop a booking or duplicate a worker across tasks. Compare the result to your actual calendar, including travel and any overnight or out-of-town work. Leave reasons for absence out of the prompt. The owner checks any employment arrangements and changes to hours through the usual process.
 
