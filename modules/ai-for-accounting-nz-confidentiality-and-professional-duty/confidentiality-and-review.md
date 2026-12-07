@@ -12,9 +12,9 @@ In practice, use the principles to guide each draft:
 
 - Integrity: do not present an unchecked AI-generated explanation as an established fact.
 - Objectivity: consider alternatives and evidence rather than accepting the tool's recommendation because it sounds confident.
-- Due care: have the qualified reviewer check the work, including the underlying calculations and sources.
+- Professional competence and due care: work within your competence, act diligently and escalate questions beyond it. Have the qualified reviewer check the work, including the underlying calculations and sources.
 - Confidentiality: keep the original records in the firm's approved systems.
-- Professional behaviour: follow the applicable rules and the agreed engagement scope; escalate questions beyond your competence.
+- Professional behaviour: comply with the applicable laws and rules, stay within the agreed engagement scope and avoid conduct that could discredit the profession.
 
 The qualified reviewer for the work exercises professional judgement before releasing a draft.
 
