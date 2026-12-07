@@ -1,0 +1,180 @@
+{
+  "title": "Vendors, buyers, and social quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You want to use a consumer AI chat tool to draft a follow-up email after a busy weekend. Your raw CRM notes include the vendor's full name, street address, private reason for selling, and a buyer's mobile number and bank pre-approval limit. What should you do?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Paste the full CRM note into the chat because the Privacy Act 2020 does not apply to AI drafting tools.",
+          "correct": false,
+          "feedback": "The Office of the Privacy Commissioner confirms the Privacy Act 2020 is technology-neutral and applies to everyone using AI tools in New Zealand, including what you enter in prompts."
+        },
+        {
+          "id": "q1_b",
+          "text": "Strip all personal identifiers, street addresses, vendor motivation, and buyer financial details before prompting, using placeholders like [Vendor name] and [Property address].",
+          "correct": true,
+          "feedback": "Correct. Both OPC and REA warn against inputting personal or confidential client information into external AI tools unless non-retention and non-disclosure are explicitly confirmed. Stripping identifying and confidential details protects privacy under the IPPs and Rules 9.16 and 9.17."
+        },
+        {
+          "id": "q1_c",
+          "text": "Remove the buyer's name but leave the vendor's address and private reason for selling so the AI writes a warmer email.",
+          "correct": false,
+          "feedback": "A street address and private selling circumstances still identify living individuals and expose confidential client information protected under the Privacy Act 2020 and Rule 9.17."
+        }
+      ],
+      "feedback": "Under the Privacy Act 2020 (IPPs 5, 10, 11, and 12), OPC Generative AI guidance, and Code of Conduct Rules 9.16 and 9.17, do not paste personal or confidential client details into consumer AI tools. De-identify your notes with placeholders before prompting and merge real details inside your agency CRM."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Under the Privacy Act 2020, why does pasting identifiable client information into an overseas consumer AI tool that uses prompts to train its model create an extra compliance issue?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "If the overseas provider uses personal information for its own purposes such as model training, it counts as a disclosure triggering IPP 11 and cross-border transfer rules under IPP 12.",
+          "correct": true,
+          "feedback": "Correct. Under section 11 of the Privacy Act 2020 and OPC guidance, when a provider uses personal information for its own purposes rather than holding it solely as your agent, it triggers IPP 11 (disclosure limits) and IPP 12 (overseas disclosure safeguards), as well as IPP 10 (limits on use)."
+        },
+        {
+          "id": "q2_b",
+          "text": "The Privacy Act 2020 automatically bans New Zealand agencies from using any software hosted outside New Zealand.",
+          "correct": false,
+          "feedback": "The Act does not ban overseas cloud services outright, but IPP 12 requires comparable privacy safeguards or express informed authorisation before disclosing personal information overseas."
+        },
+        {
+          "id": "q2_c",
+          "text": "It creates an issue if the prompt is longer than one paragraph.",
+          "correct": false,
+          "feedback": "Prompt length is irrelevant. Even a single sentence containing personal or confidential information triggers Privacy Act obligations."
+        }
+      ],
+      "feedback": "OPC guidance explains that under section 11 of the Privacy Act 2020, if an overseas AI provider uses inputted personal information for its own purposes (such as model training), that constitutes a disclosure governed by IPP 11 and IPP 12, in addition to IPP 5 security and IPP 10 purpose limits."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You ask an AI tool to turn your de-identified Week 3 campaign notes into a vendor update email. Three of five open home groups said the asking price looked high compared with nearby sales, but the AI draft skips that comment and writes that 'buyer momentum is building strongly'. What should you do?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Send the upbeat AI draft so the vendor stays positive during the campaign.",
+          "correct": false,
+          "feedback": "Omitting negative buyer feedback and exaggerating momentum misleads your client and conflicts with Rules 6.4 and 9.3."
+        },
+        {
+          "id": "q3_b",
+          "text": "Rewrite the draft so it states the verified activity numbers and includes the honest price feedback plainly, then arrange a call or meeting to discuss next steps.",
+          "correct": true,
+          "feedback": "Correct. Under Rules 5.1, 6.4, and 9.3, you must keep clients accurately and regularly informed without misleading them or withholding relevant market feedback."
+        },
+        {
+          "id": "q3_c",
+          "text": "Include the price objection but paste the full names and phone numbers of the three buyers who raised it.",
+          "correct": false,
+          "feedback": "Summarise buyer feedback as anonymised themes rather than exposing identifiable buyer personal details unnecessarily."
+        }
+      ],
+      "feedback": "Under Code of Conduct Rules 5.1, 6.4, and 9.3, vendor updates must be accurate, timely, and balanced. Never let AI-generated optimism hide genuine buyer objections or distort campaign numbers."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A buyer who attended your open home emails to ask about a damp patch they noticed near an external door. You prompt an AI tool for a reply, and it drafts: 'Nothing to worry about, it is just minor condensation common in older homes, so get your offer in before Friday!' What is wrong with sending this draft?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "It dismisses a potential defect without evidence, pressures the buyer, and fails to recommend independent building and legal advice before offering.",
+          "correct": true,
+          "feedback": "Correct. Under Rules 6.4, 9.2, 9.7, and 10.7, you must not mislead buyers, put them under unfair pressure, or downplay potential defects. Share verified vendor-approved facts, follow up disclosures in writing, and recommend independent technical and legal advice."
+        },
+        {
+          "id": "q4_b",
+          "text": "Nothing is wrong as long as you tell the buyer verbally at the second viewing to get a builder.",
+          "correct": false,
+          "feedback": "Sending a written reassurance that contradicts or softens a defect risk breaches Rule 6.4 and Rule 10.7, and REA disclosure guidance recommends following up disclosures clearly in writing before an offer is drawn up."
+        },
+        {
+          "id": "q4_c",
+          "text": "The draft is acceptable because the buyer is responsible for checking the house themselves.",
+          "correct": false,
+          "feedback": "The Code of Conduct explicitly notes under Rule 10.7 that a licensee must not simply rely on caveat emptor (buyer beware) when known or likely defects exist."
+        }
+      ],
+      "feedback": "Under Code of Conduct Rules 6.4, 9.2, 9.7, and 10.7 and REA disclosure guidance, never let an AI tool minimise a potential property defect or rush an offer. Give verified written facts and recommend independent building and legal advice."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "You collect visitor names, phone numbers, and emails on a tablet at an open home, and later want to draft follow-up emails with AI. Which practices comply with the Privacy Act 2020? Select all that apply.",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Tell visitors up front (IPP 3) why their details are collected, who will hold them, and their rights to access and correct them.",
+          "correct": true,
+          "feedback": "IPP 3 requires reasonable steps before or at collection so individuals know why their information is collected, who receives and holds it, whether it is voluntary or mandatory, and their access and correction rights."
+        },
+        {
+          "id": "q5_b",
+          "text": "Draft placeholder email templates in an AI tool without uploading the open home sign-in list, then merge real contact details inside your agency CRM.",
+          "correct": true,
+          "feedback": "Keeping visitor contact records out of external AI prompts protects personal information under IPP 5, IPP 10, IPP 11, and IPP 12."
+        },
+        {
+          "id": "q5_c",
+          "text": "Automatically add every open home visitor to an unrelated general agency marketing newsletter without telling them or getting authorisation.",
+          "correct": false,
+          "feedback": "Under IPP 10, personal information collected for one purpose cannot be used for an unrelated purpose unless disclosed, directly related, or authorised by the individual."
+        },
+        {
+          "id": "q5_d",
+          "text": "Check every AI-drafted follow-up message for accuracy against the property file before sending it to buyers (IPP 8 and Rule 5.1).",
+          "correct": true,
+          "feedback": "Human review checks accuracy before use or disclosure under IPP 8 and meets your professional care duty under Rule 5.1."
+        }
+      ],
+      "feedback": "Open home collection and follow-up must follow IPP 1 (minimisation), IPP 3 (upfront notice), IPP 5 (security), IPP 8 (accuracy), and IPP 10 (purpose limits). Keep visitor spreadsheets out of external AI prompts and merge templates inside your agency CRM."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Before publishing an AI-drafted Facebook listing post for a salesperson, which checks must be completed? Select all that apply.",
+      "answers": [
+        {
+          "id": "q6_a",
+          "text": "Verify every property claim against the listing file and confirm you hold reasonable grounds under the Fair Trading Act 1986.",
+          "correct": true,
+          "feedback": "Social media posts are advertising. Sections 12A and 14 of the Fair Trading Act 1986 and REA Generative AI guidance require verified, substantiated claims before publication."
+        },
+        {
+          "id": "q6_b",
+          "text": "Confirm that no photo has been AI-altered to misrepresent the property and that any virtual staging is clearly labelled alongside unedited originals.",
+          "correct": true,
+          "feedback": "REA marketing guidance prohibits photo edits that misrepresent physical features or conceal defects, and virtual staging must be clearly disclosed."
+        },
+        {
+          "id": "q6_c",
+          "text": "Display the agency's name and REAA 2008 licence status per section 121 of the Real Estate Agents Act 2008, and describe a salesperson as 'Licensed Salesperson' rather than 'Licensed Real Estate Agent'.",
+          "correct": true,
+          "feedback": "REA guidance on section 121 requires prominent licence information on business social media and notes that a salesperson must not describe themselves as a 'licensed real estate agent'."
+        },
+        {
+          "id": "q6_d",
+          "text": "Skip vendor pre-approval because social media posts are informal updates rather than formal advertising.",
+          "correct": false,
+          "feedback": "Under REA marketing guidance and Rules 9.6 and 10.9, social media marketing requires client authorisation and pre-approval, and must be removed if a listing ends unsold."
+        }
+      ],
+      "feedback": "Social posts are regulated advertising. Always verify every AI-generated claim against your file, avoid misleading AI photo edits, display required section 121 licence information accurately, and secure client pre-approval."
+    }
+  ]
+}
