@@ -1,0 +1,77 @@
+[
+  {
+    "id": "s01",
+    "tts": "An A I draft can sound like a tax expert, even when its facts are wrong. How can you use it for Inland Revenue work without passing on an error?",
+    "dur": 16
+  },
+  {
+    "id": "s02",
+    "tts": "Use Chat G P T, Claude or Microsoft Copilot to organise questions and summarise public material. Keep client records in the approved system and ask the tool to mark anything it cannot verify.",
+    "dur": 16
+  },
+  {
+    "id": "s03",
+    "tts": "Open the original Inland Revenue page yourself. A convincing reference or search snippet is not enough. Read the surrounding text, check when it applies and record the passage with the link.",
+    "dur": 16
+  },
+  {
+    "id": "s04",
+    "tts": "If a draft cites legislation, find the actual Act on the New Zealand Legislation site. Check the version for the relevant period, including conditions and exceptions. Refer uncertain interpretation to the qualified reviewer.",
+    "dur": 16
+  },
+  {
+    "id": "s13",
+    "tts": "For example, Inland Revenue explains that taxable supply information replaced the old tax invoice requirement from the first of April twenty twenty three. Tax invoices can still be used. Check what information is required for the particular supply.",
+    "dur": 16
+  },
+  {
+    "id": "s05",
+    "tts": "Suppose a draft says every G S T return and payment is due on the twenty eighth. Inland Revenue’s Paying G S T page lists two exceptions: periods ending thirty one March and thirty November.",
+    "dur": 16
+  },
+  {
+    "id": "s06",
+    "tts": "The page gives seven May for a period ending thirty one March and fifteen January for one ending thirty November. Confirm the actual date for the relevant year before sending a reminder.",
+    "dur": 16
+  },
+  {
+    "id": "s07",
+    "tts": "Leave an amount as a placeholder until you have checked it against the ledger, return working papers and calculation. A correctly added column still does not prove the tax treatment is right.",
+    "dur": 16
+  },
+  {
+    "id": "s14",
+    "tts": "Read the figures in context. Does the amount represent a liability, a credit or an estimate? Check the entity, taxable period and whether the number includes tax before writing the explanation.",
+    "dur": 16
+  },
+  {
+    "id": "s08",
+    "tts": "Prompt for a short table with each claim, its supporting passage and any gap. Tell the tool to use the public text you have supplied and leave uncertain conclusions for the qualified reviewer.",
+    "dur": 16
+  },
+  {
+    "id": "s09",
+    "tts": "For a response to an Inland Revenue enquiry, start with placeholders and a neutral outline. State the facts that need checking, list supporting records and flag anything that remains unresolved.",
+    "dur": 16
+  },
+  {
+    "id": "s10",
+    "tts": "Insert the verified details locally. The qualified reviewer checks the sources, dates, figures and context, then resolves open tax questions before approving the final wording.",
+    "dur": 16
+  },
+  {
+    "id": "s15",
+    "tts": "Before sending, resolve all internal notes and placeholders. Check the recipient, channel and attachments in the approved practice system. Hold the reply until the qualified reviewer has approved it.",
+    "dur": 16
+  },
+  {
+    "id": "s11",
+    "tts": "In your practice file, keep a record of what was checked, the version or date of each source, the supporting records and the approval. This helps the next person understand the reasoning.",
+    "dur": 16
+  },
+  {
+    "id": "s12",
+    "tts": "Use artificial intelligence to organise research and prepare wording. Trace every claim and figure back to evidence and keep uncertainties visible. If the evidence is missing, stop and ask the qualified reviewer.",
+    "dur": 16
+  }
+]
