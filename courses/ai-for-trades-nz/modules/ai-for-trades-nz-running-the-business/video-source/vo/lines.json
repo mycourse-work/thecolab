@@ -1,0 +1,98 @@
+[
+  {
+    "id": "s01",
+    "tts": "How could you use A I in the office without sending the wrong crew to a job or promising something you cannot deliver? Let's try a fictional Christchurch plumbing business.",
+    "dur": 10.666666666666666,
+    "start": 0.0
+  },
+  {
+    "id": "s02",
+    "tts": "Crew A has a confirmed tap repair from eight to ten. A laundry visit is requested for ten, with the same crew. The journey between jobs takes half an hour.",
+    "dur": 10.5,
+    "start": 10.666666666666666
+  },
+  {
+    "id": "s03",
+    "tts": "Give Chat G P T, Claude or Microsoft Copilot the checked constraints. Ask for a draft roster and a list of conflicts. The ten o'clock visit clashes with travel.",
+    "dur": 11.633333333333333,
+    "start": 21.166666666666668
+  },
+  {
+    "id": "s04",
+    "tts": "A ten thirty start might fit on paper, but check the actual journey, breaks, skills and availability. The scheduler agrees the time with the customer and updates the calendar.",
+    "dur": 11.4,
+    "start": 32.8
+  },
+  {
+    "id": "s05",
+    "tts": "Ask the assistant to turn the unresolved tasks into a checklist. Give each item an owner and a definition of done. A suggested pickup time is not a confirmed pickup.",
+    "dur": 12.1,
+    "start": 44.2
+  },
+  {
+    "id": "s06",
+    "tts": "The business wants another plumber. Give the assistant the role description, confirmed duties and job related requirements. In this exercise the owner has not yet confirmed the hours or pay.",
+    "dur": 12.433333333333334,
+    "start": 56.3
+  },
+  {
+    "id": "s07",
+    "tts": "If the ad promises top rates or an immediate start, delete those claims until the manager confirms them. Use job related criteria and have the manager check the ad before posting.",
+    "dur": 12.1,
+    "start": 68.73333333333333
+  },
+  {
+    "id": "s08",
+    "tts": "For a social post, use checked job records. Our fictional crew fitted a laundry tub and cabinet. Check photo permission and remove identifying details before sharing.",
+    "dur": 12.033333333333333,
+    "start": 80.83333333333333
+  },
+  {
+    "id": "s09",
+    "tts": "The assistant might claim the work took a day or add a glowing customer quote. Remove invented claims. Describe the completed work and invite enquiries through your approved contact channel.",
+    "dur": 12.6,
+    "start": 92.86666666666666
+  },
+  {
+    "id": "s10",
+    "tts": "A fictional Google review mentions a late visit and a missed update. The office hasn't checked the booking record yet. Ask for a polite acknowledgement and an invitation to contact you privately.",
+    "dur": 11.866666666666667,
+    "start": 105.46666666666667
+  },
+  {
+    "id": "s11",
+    "tts": "Never publish an address or blame a worker in the reply. Don't promise a refund before the owner has made a decision. Handle the complaint through your usual process with the actual records.",
+    "dur": 12.433333333333334,
+    "start": 117.33333333333333
+  },
+  {
+    "id": "s12",
+    "tts": "Before using these prompts at work, agree a one page policy. List the approved accounts, the permitted tasks and the information staff can share. Name who checks and approves each draft.",
+    "dur": 12.5,
+    "start": 129.76666666666668
+  },
+  {
+    "id": "s13",
+    "tts": "Keep customer details, access codes and staff records out of prompts. People decide safety, compliance, hiring and payments. Report mistakes and pause unsafe workflows.",
+    "dur": 13.4,
+    "start": 142.26666666666668
+  },
+  {
+    "id": "s14",
+    "tts": "Agree rules and practise with invented notes. During the thirty day trial, test routine drafts, then job note summaries or checklists. Log mistakes and corrections.",
+    "dur": 12.2,
+    "start": 155.66666666666666
+  },
+  {
+    "id": "s15",
+    "tts": "Suppose drafting and checking usually take ten minutes. Prompting and getting a draft take two, and checking takes five. That's seven minutes in this fictional example.",
+    "dur": 11.466666666666667,
+    "start": 167.86666666666667
+  },
+  {
+    "id": "s16",
+    "tts": "You've practised quotes, job reports, safety paperwork and office tasks. Choose one for the week ahead. Test with fictional notes, name your reviewer and schedule a trial review.",
+    "dur": 13.7,
+    "start": 179.33333333333334
+  }
+]
