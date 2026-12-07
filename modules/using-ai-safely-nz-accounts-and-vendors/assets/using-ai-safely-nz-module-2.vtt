@@ -1,174 +1,153 @@
 WEBVTT
 
-00:00:00.300 --> 00:00:03.178
+00:00:00.350 --> 00:00:03.080
 Who owns the AI logins in your business?
 
-00:00:03.178 --> 00:00:07.639
-Welcome to Module 2 of Using AI
-Safely at Work from The Colab.
+00:00:04.150 --> 00:00:08.720
+Welcome to Module 2 of
+Using AI Safely at Work from The Colab.
 
-00:00:07.639 --> 00:00:12.820
-Here is how to lock down accounts,
-handle shadow AI, and vet any vendor.
+00:00:09.790 --> 00:00:14.000
+Lock down accounts, manage shadow AI,
+and vet vendors.
 
-00:00:13.800 --> 00:00:18.265
+00:00:15.300 --> 00:00:19.490
 Personal AI accounts leave company
 prompts outside your control.
 
-00:00:18.265 --> 00:00:22.312
-Business workspaces such as
+00:00:20.560 --> 00:00:23.495
 ChatGPT Business, Claude Team,
+and work Copilot
 
-00:00:22.312 --> 00:00:25.452
-and Microsoft Copilot
-with a work Entra login
+00:00:23.495 --> 00:00:26.430
+keep training off by default.
 
-00:00:25.452 --> 00:00:29.150
-keep training off by default
-and give admins control.
+00:00:27.700 --> 00:00:29.960
+Never share one office login.
 
-00:00:30.300 --> 00:00:33.308
-Never share one office login across staff.
+00:00:31.030 --> 00:00:34.130
+Shared logins break MFA and offboarding.
 
-00:00:33.308 --> 00:00:36.960
-Shared logins break MFA
-and hide who ran each chat.
+00:00:35.200 --> 00:00:38.827
+Use individual seats with MFA,
 
-00:00:36.960 --> 00:00:42.689
-Give everyone an individual seat with
-authenticator-app MFA, a password manager,
+00:00:38.827 --> 00:00:43.260
+and disable SSO, seats,
+and API keys on exit.
 
-00:00:42.689 --> 00:00:46.270
-and remove seats plus API
-keys on their final day.
+00:00:44.500 --> 00:00:47.810
+Shadow AI is any unapproved work tool.
 
-00:00:47.300 --> 00:00:50.602
-Shadow AI is any unapproved
-tool used for work.
+00:00:48.880 --> 00:00:51.717
+Watch for free PDF uploaders,
+browser extensions,
 
-00:00:50.602 --> 00:00:53.763
-Watch beyond chatbots
-for free PDF uploaders,
+00:00:51.717 --> 00:00:54.790
+personal phone apps,
+and meeting bots.
 
-00:00:53.763 --> 00:00:56.783
-browser extensions that
-can view open tabs,
+00:00:56.100 --> 00:01:00.140
+Blanket bans push staff onto
+personal phones out of sight.
 
-00:00:56.783 --> 00:01:01.630
-personal voice apps, and AI meeting
-note-takers joining client calls.
+00:01:01.210 --> 00:01:03.820
+Supply one approved tool,
+run a 15-minute check-in,
 
-00:01:02.800 --> 00:01:07.999
-Banning AI pushes staff onto personal
-phones where you have zero visibility.
+00:01:03.820 --> 00:01:06.430
+and set a request path.
 
-00:01:07.999 --> 00:01:13.198
-Instead, supply one approved commercial
-tool, run a calm 15-minute check-in,
+00:01:07.700 --> 00:01:10.965
+Under Information Privacy
+Principles 3 and 4,
 
-00:01:13.198 --> 00:01:16.140
-and set a quick request
-path for new tools.
+00:01:10.965 --> 00:01:15.120
+announce meeting bots before
+recording and offer an opt-out.
 
-00:01:17.300 --> 00:01:20.016
-Under Privacy Act Principles 3 and 4,
+00:01:16.190 --> 00:01:18.980
+Keep them out of HR and legal calls.
 
-00:01:20.016 --> 00:01:23.541
-announce approved meeting
-bots before recording,
+00:01:20.050 --> 00:01:24.860
+Pin a three-tier list:
+approved, ask first, not allowed.
 
-00:01:23.541 --> 00:01:27.285
-offer an opt-out, and keep
-them out of staff calls.
+00:01:26.100 --> 00:01:30.320
+Before paying for any
+AI tool, run six quick checks.
 
-00:01:27.285 --> 00:01:31.690
-Pin a three-tier list: approved,
-ask first, and not allowed.
+00:01:31.390 --> 00:01:35.770
+First, confirm your exact plan
+keeps training off by default.
 
-00:01:32.800 --> 00:01:36.480
-Before paying for any AI
-tool, run six quick checks.
+00:01:36.840 --> 00:01:40.170
+Second, check chat and
+safety log retention.
 
-00:01:36.480 --> 00:01:42.070
-First, confirm your exact plan excludes
-prompts from model training by default.
+00:01:41.500 --> 00:01:45.760
+Third, check server location
+and AI sub-processors.
 
-00:01:42.070 --> 00:01:47.660
-Second, check how long chats and safety
-logs stay stored after you delete them.
+00:01:46.830 --> 00:01:50.275
+Under section 11, a vendor that only
+stores or processes data for you
 
-00:01:48.800 --> 00:01:54.505
-Third, check where servers sit and which
-AI API services receive your prompts.
+00:01:50.275 --> 00:01:53.210
+is not a disclosure.
 
-00:01:54.505 --> 00:01:56.626
-Under Privacy Act section 11,
+00:01:54.280 --> 00:01:58.920
+If it uses your data for its
+own purposes, IPP 12 applies.
 
-00:01:56.626 --> 00:02:02.111
-strict processing differs from overseas
-own-purpose use under Principle 12.
+00:01:59.990 --> 00:02:02.270
+Run a privacy impact assessment.
 
-00:02:02.111 --> 00:02:04.890
-Run a privacy check for personal data.
+00:02:03.500 --> 00:02:06.121
+Fourth, check encryption
+and independent assurance
 
-00:02:06.300 --> 00:02:09.730
-Fourth, look for
-encryption and independent
+00:02:06.121 --> 00:02:08.540
+on the vendor's trust page.
 
-00:02:09.730 --> 00:02:12.681
-assurance on the vendor's trust page.
+00:02:09.610 --> 00:02:17.090
+SOC 2 Type II and ISO 27001
+test security controls.
 
-00:02:12.681 --> 00:02:17.068
-SOC 2 Type II means auditors
-tested controls over time,
+00:02:18.160 --> 00:02:20.510
+Check which plans the audit covers.
 
-00:02:17.068 --> 00:02:20.339
-and ISO 27001 covers security management.
+00:02:21.800 --> 00:02:25.482
+Fifth, verify admin controls:
+individual seats,
 
-00:02:20.339 --> 00:02:23.370
-Always check which plans are in scope.
+00:02:25.482 --> 00:02:29.470
+MFA or SSO, and instant removal.
 
-00:02:24.800 --> 00:02:28.536
-Fifth, verify admin
-controls: individual seats,
+00:02:30.540 --> 00:02:36.430
+Sixth, check written terms for
+ownership, a DPA, and exit deletion.
 
-00:02:28.536 --> 00:02:31.477
-MFA or SSO, and instant seat removal.
+00:02:37.700 --> 00:02:42.920
+Check OpenAI, Anthropic, and
+Microsoft trust portals directly.
 
-00:02:31.477 --> 00:02:37.360
-Sixth, check written terms for data
-ownership, a Data Processing Addendum,
+00:02:43.990 --> 00:02:47.250
+If an app hides its company,
+sub-processors, or deletion timeline,
 
-00:02:37.360 --> 00:02:41.970
-notice of policy changes, and
-clean deletion if you leave.
+00:02:47.250 --> 00:02:50.260
+keep work data out.
 
-00:02:43.300 --> 00:02:47.382
-Check official trust pages
-directly for OpenAI, Anthropic,
+00:02:51.500 --> 00:02:54.805
+Use work accounts with MFA,
+offboard promptly,
 
-00:02:47.382 --> 00:02:50.761
-and Microsoft rather than
-relying on blog posts.
+00:02:54.805 --> 00:02:58.110
+manage shadow AI, and vet vendors.
 
-00:02:50.761 --> 00:02:53.717
-If a small wrapper hides its company name,
+00:02:59.180 --> 00:03:02.400
+General information only,
+not legal advice.
 
-00:02:53.717 --> 00:02:58.010
-sub-processors, or deletion
-timeline, keep business data out.
-
-00:02:59.300 --> 00:03:04.528
-Use individual work accounts with
-MFA, add AI seats to offboarding,
-
-00:03:04.528 --> 00:03:09.913
-manage shadow AI openly, and vet
-every vendor against all six checks.
-
-00:03:09.913 --> 00:03:15.921
-General information only, not legal
-advice; check privacy.org.nz or a lawyer.
-
-00:03:15.921 --> 00:03:17.560
+00:03:03.470 --> 00:03:05.080
 Continue to Lesson 1.

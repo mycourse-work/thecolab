@@ -4,7 +4,7 @@ Allow 8 minutes, including the reflection exercise below.
 
 Every week a new AI app promises to automate quotes, summarise calls, or draft reports. Before you put a business credit card down or let staff connect work data, spend ten minutes checking six areas. You do not need to be a security engineer to spot the difference between a mature commercial vendor and a risky weekend wrapper.
 
-![Over-the-shoulder view of an office manager in an olive button-up shirt resting their chin on their left hand while holding a black pen, looking at a silver laptop screen displaying an abstract two-column checklist with blue and green status dots beside a speckled mug, kraft string-tie folder, and blurred printed notes.](./assets/vendor-vetting-desk.png)
+![Over-the-shoulder view of an office manager in an olive button-up shirt with their chin resting on one hand while holding a black pen, looking at a silver laptop screen displaying an abstract two-column checklist with blue and green status dots beside a speckled mug, kraft string-tie folder, and blurred printed notes.](./assets/vendor-vetting-desk.png)
 
 ## The six-point AI vendor vetting checklist
 
