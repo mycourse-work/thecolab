@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check before you trust</title>
+<style>
+*{box-sizing:border-box}
+:root{--widget-primary:#036da0;--widget-font:system-ui,sans-serif;--widget-bg:#fff;--widget-bg-secondary:#f3f5f6;--widget-text:#18242d;--widget-border:#cad3db}
+[data-theme="dark"]{--widget-bg:#17232c;--widget-bg-secondary:#253440;--widget-text:#f1f5f9;--widget-border:#53616d}
+body{margin:0;padding:12px;font:16px/1.35 var(--widget-font);background:var(--widget-bg);color:var(--widget-text)}
+h2,p{margin:0 0 8px}h2{font-size:1.15rem}
+.case{padding:10px;border-radius:8px;background:var(--widget-bg-secondary);border:1px solid var(--widget-border)}
+fieldset{margin:10px 0;padding:0;border:0}
+legend{font-weight:650;margin-bottom:4px}
+label{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--widget-border);padding:5px 2px;cursor:pointer}
+input{width:20px;height:20px;flex:none;accent-color:var(--widget-primary)}
+.buttons{display:flex;gap:8px}
+button{font:inherit;font-weight:650;min-height:44px;border-radius:7px;padding:8px 12px;cursor:pointer;border:1px solid var(--widget-border);background:var(--widget-bg-secondary);color:var(--widget-text)}
+button[type=submit]{background:var(--widget-primary);color:white;border:1px solid transparent}
+:focus-visible{outline:3px solid var(--widget-primary);outline-offset:2px}
+#feedback{margin-top:8px;padding:8px;border-radius:6px;background:var(--widget-bg-secondary)}
+small{display:block;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h2>Check the draft</h2>
+<p class="case"><strong>Fictional job:</strong> The draft correctly records that work is completed. It contains no real personal data, but claims Building Code compliance without evidence. No reviewer has signed off.</p>
+<form id="checks">
+<fieldset>
+<legend>Tick checks supported by the notes.</legend>
+<label><input type="checkbox" name="facts"> Completion status matches the notes</label>
+<label><input type="checkbox" name="privacy"> Uses fictional data</label>
+<label><input type="checkbox" name="sources"> Compliance evidence checked</label>
+<label><input type="checkbox" name="review"> Responsible person reviewed it</label>
+</fieldset>
+<div class="buttons"><button type="submit">Check answers</button><button type="reset">Reset</button></div>
+</form>
+<div id="feedback" role="status" aria-live="polite" hidden></div>
+<small>For practice. This checklist does not approve work or certify compliance.</small>
+</main>
+<script>
+const params=new URLSearchParams(location.search);
+if(params.get('theme')==='dark')document.documentElement.dataset.theme='dark';
+const primary=params.get('primary');
+if(primary&&/^#?[0-9a-f]{6}$/i.test(primary))document.documentElement.style.setProperty('--widget-primary',primary.startsWith('#')?primary:'#'+primary);
+if(params.get('font'))document.documentElement.style.setProperty('--widget-font',params.get('font'));
+const form=document.getElementById('checks'), feedback=document.getElementById('feedback');
+function post(type,extra={}){parent.postMessage({type,...extra},'*')}
+function resize(){post('widget-resize',{height:document.body.scrollHeight})}
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(form);
+  const correct=f.has('facts')&&f.has('privacy')&&!f.has('sources')&&!f.has('review');
+  feedback.textContent=(correct?'Correct. ':'Try again. ')+'Completion and fictional data are supported. Compliance and review are not. Hold the draft for evidence and human review.';
+  feedback.hidden=false;resize();
+});
+form.addEventListener('change',()=>{feedback.hidden=true;resize()});
+form.addEventListener('reset',()=>{feedback.hidden=true;resize()});
+window.addEventListener('load',()=>{post('widget-ready');post('widget-mode',{mode:'inline'});resize()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')post('widget-focus-exit')});
+new ResizeObserver(resize).observe(document.body);
+</script>
+</body>
+</html>

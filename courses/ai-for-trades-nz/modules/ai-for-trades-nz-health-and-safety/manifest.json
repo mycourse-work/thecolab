@@ -1,0 +1,38 @@
+{
+  "id": "ai-for-trades-nz-health-and-safety",
+  "title": "Health and safety paperwork and compliance",
+  "description": "Draft safety documents, toolbox agendas and incident records from checked notes, protect private information and verify compliance claims with people and primary sources.",
+  "estimatedDuration": "34 minutes",
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Video: Keep safety decisions with people",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "safety-paperwork",
+      "title": "Draft safety paperwork from checked site notes",
+      "type": "content",
+      "markdownPath": "safety-paperwork.md"
+    },
+    {
+      "id": "toolbox-and-incidents",
+      "title": "Prepare toolbox talks and factual incident records",
+      "type": "content",
+      "markdownPath": "toolbox-and-incidents.md"
+    },
+    {
+      "id": "check-before-trusting",
+      "title": "Check compliance claims and protect client data",
+      "type": "content",
+      "markdownPath": "check-before-trusting.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Module 3: check your understanding",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}
