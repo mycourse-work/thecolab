@@ -1,0 +1,181 @@
+{
+  "title": "Rules and agency AI policy quiz",
+  "type": "quiz",
+  "passingScore": 80,
+  "questions": [
+    {
+      "id": "m4_q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "An experienced salesperson working as an independent contractor from a home office uses an AI tool to summarise a LIM report, misses a council notice about unconsented work, and emails the summary to a buyer without checking the original pages. Who carries regulatory responsibility?",
+      "answers": [
+        {
+          "id": "m4_q1_a",
+          "text": "The AI software provider, because the summary error came from the model.",
+          "correct": false
+        },
+        {
+          "id": "m4_q1_b",
+          "text": "The salesperson alone, because independent contractors supervise their own work.",
+          "correct": false
+        },
+        {
+          "id": "m4_q1_c",
+          "text": "The salesperson remains responsible for the breach, and the supervising agent or branch manager and agency may also be held to account under section 50 and Rule 8.3.",
+          "correct": true
+        },
+        {
+          "id": "m4_q1_d",
+          "text": "Neither the salesperson nor the agency, provided the email included a note saying AI helped draft it.",
+          "correct": false
+        }
+      ],
+      "feedback": "Under REA Generative AI guidance, an AI error is never a defence. Section 50 of the Real Estate Agents Act 2008 and Rule 8.3 require active supervision of all salespeople, including experienced independent contractors and remote staff, and REA notes agencies and supervisors may also be held to account."
+    },
+    {
+      "id": "m4_q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A salesperson uses an AI tool to draft a listing that claims a property has 'easy subdivision potential' and uses an AI photo editor to replace a worn concrete courtyard with lush green lawn. No planner advice is on file. Which statement accurately reflects New Zealand law and REA guidance?",
+      "answers": [
+        {
+          "id": "m4_q2_a",
+          "text": "Both are acceptable marketing puffery as long as buyers inspect the property before making an offer.",
+          "correct": false
+        },
+        {
+          "id": "m4_q2_b",
+          "text": "Both breach legal standards: making a claim without reasonable grounds at the time breaches Fair Trading Act section 12A (and section 14 / Rule 6.4), and altering photos to misrepresent a property is prohibited under REA guidance.",
+          "correct": true
+        },
+        {
+          "id": "m4_q2_c",
+          "text": "The subdivision claim is fine if a surveyor confirms it after the listing goes live, though the lawn photo should be labelled.",
+          "correct": false
+        },
+        {
+          "id": "m4_q2_d",
+          "text": "The lawn edit is acceptable because REA permits all visual enhancements that improve property appeal.",
+          "correct": false
+        }
+      ],
+      "feedback": "Fair Trading Act section 12A requires reasonable grounds at the time a claim is made, even if it later proves true, and section 14 plus Code Rule 6.4 prohibit misleading land representations (carrying fines up to $200,000 for licensees and $600,000 for agencies under section 40). REA guidance allows basic presentation fixes such as brightening or blue sky, not editing concrete into grass or hiding defects."
+    },
+    {
+      "id": "m4_q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Before signing an agency agreement, a salesperson pastes a vendor's full name, phone number, address, and private notes about a looming mortgagee sale into a personal free public AI chat hosted overseas to draft an email. Which combination of obligations is directly put at risk?",
+      "answers": [
+        {
+          "id": "m4_q3_a",
+          "text": "Code of Conduct Rule 9.17 (client confidentiality) and Privacy Act 2020 IPPs 5 (security), 10 (purpose limits), and 12 (overseas disclosure).",
+          "correct": true
+        },
+        {
+          "id": "m4_q3_b",
+          "text": "Valuers Act 1948 and Code of Conduct Rule 10.2 (written appraisal rules).",
+          "correct": false
+        },
+        {
+          "id": "m4_q3_c",
+          "text": "No obligation is affected because the vendor has not yet signed a listing agreement.",
+          "correct": false
+        },
+        {
+          "id": "m4_q3_d",
+          "text": "Privacy Act IPP 13 (unique identifiers) as the sole concern, because overseas AI servers are exempt from New Zealand privacy law.",
+          "correct": false
+        }
+      ],
+      "feedback": "Pasting identifiable client and financial distress details into an unapproved public AI tool risks breaching Rule 9.17 and Privacy Act IPP 5 (storage and security), IPP 10 (reusing data beyond its collected purpose if used for training), and IPP 12 (sending personal information overseas without verified safeguards or express informed authorisation)."
+    },
+    {
+      "id": "m4_q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "An administrator accidentally uploads an unredacted spreadsheet of buyer AML passport details into an unapproved public AI tool. What should the agency do?",
+      "answers": [
+        {
+          "id": "m4_q4_a",
+          "text": "Delete the chat quietly and wait 30 days to see whether any buyer reports identity theft before telling anyone.",
+          "correct": false
+        },
+        {
+          "id": "m4_q4_b",
+          "text": "Contain the upload, escalate straight away to the agency's Privacy Officer to assess serious harm under sections 112 to 117 of the Privacy Act 2020, and if serious harm is likely, notify OPC via NotifyUs (ideally within 72 hours) and inform affected individuals.",
+          "correct": true
+        },
+        {
+          "id": "m4_q4_c",
+          "text": "Email the full spreadsheet of exposed passport details to OPC immediately so OPC can check each person.",
+          "correct": false
+        },
+        {
+          "id": "m4_q4_d",
+          "text": "Ask the AI vendor for a refund and update the office policy at the next annual review without notifying affected people.",
+          "correct": false
+        }
+      ],
+      "feedback": "Under sections 112 to 117 of the Privacy Act 2020 and OPC breach guidance, contain the incident, involve the agency's Privacy Officer immediately, assess serious-harm risks (such as identity theft), and notify OPC via NotifyUs (ideally within 72 hours of becoming aware) and affected people as soon as practicable. Never attach the leaked personal records themselves to a NotifyUs report."
+    },
+    {
+      "id": "m4_q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A newly licensed salesperson who joined the agency three months ago asks whether the new agency AI policy lets them use Claude or Microsoft Copilot to draft a sale and purchase agreement and explain the legal clauses to a buyer. What is the accurate answer?",
+      "answers": [
+        {
+          "id": "m4_q5_a",
+          "text": "Yes, if they use an approved business AI workspace with training disabled.",
+          "correct": false
+        },
+        {
+          "id": "m4_q5_b",
+          "text": "Yes, provided the buyer signs a written waiver accepting an AI-drafted agreement.",
+          "correct": false
+        },
+        {
+          "id": "m4_q5_c",
+          "text": "No. Under the Lawyers and Conveyancers Act 2006 (as set out in REA supervision guidance), a salesperson with less than six months of real estate agency work experience cannot prepare sale and purchase agreements or give legal rights advice incidental to them, with or without AI.",
+          "correct": true
+        },
+        {
+          "id": "m4_q5_d",
+          "text": "No, unless an unlicensed senior administrator checks the AI draft before the buyer signs.",
+          "correct": false
+        }
+      ],
+      "feedback": "Under the Lawyers and Conveyancers Act 2006 (explained on REA's Supervision page), a newly licensed salesperson with under six months of experience as a salesperson or higher licence class cannot prepare sale and purchase agreements or advise on incidental legal rights and obligations. The supervising licensed agent or branch manager must handle the agreement, and AI does not remove that restriction."
+    },
+    {
+      "id": "m4_q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A principal wants to roll out ChatGPT, Claude, or Microsoft Copilot across a 12-person New Zealand real estate office over 30 days. Which step belongs in Week 1 before issuing accounts and piloting live workflows?",
+      "answers": [
+        {
+          "id": "m4_q6_a",
+          "text": "Encourage every salesperson to test personal free AI tools on live vendor files to compare which tool writes the punchiest copy.",
+          "correct": false
+        },
+        {
+          "id": "m4_q6_b",
+          "text": "Audit current shadow-AI use, confirm the agency's Privacy Officer, complete an OPC Privacy Impact Assessment, verify vendor data-retention and IPP 12 safeguards, and record senior leadership approval.",
+          "correct": true
+        },
+        {
+          "id": "m4_q6_c",
+          "text": "Publish a 30-page overseas AI compliance manual without checking New Zealand statutes or briefing independent contractors.",
+          "correct": false
+        },
+        {
+          "id": "m4_q6_d",
+          "text": "Skip the Privacy Impact Assessment because the agency has fewer than 20 staff members.",
+          "correct": false
+        }
+      ],
+      "feedback": "OPC Generative AI guidance applies to New Zealand agencies of every size and expects senior leadership approval, a Privacy Impact Assessment, and verified vendor non-retention/non-disclosure safeguards before staff use AI tools with agency workflows. Week 1 establishes those foundations before Week 2 policy sign-off, Week 3 pilot tasks, and Week 4 drills and file audits."
+    }
+  ]
+}
