@@ -1,0 +1,39 @@
+{
+  "id": "using-ai-safely-nz-injection-and-agents",
+  "title": "Prompt injection, AI agents, and human checks",
+  "description": "Recognise indirect prompt injection in everyday documents and emails, limit permissions for AI agents, connectors, and browser tools, and build human-in-the-loop checks to catch hallucinations before they affect customers or compliance.",
+  "estimatedDuration": "25 minutes",
+  "tags": ["prompt-injection", "ai-agents", "permissions", "hallucinations", "human-in-the-loop", "nz-sme"],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Prompt injection, agents, and human checks video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "prompt-injection-at-work",
+      "title": "Prompt injection and untrusted content",
+      "type": "content",
+      "markdownPath": "prompt-injection-at-work.md"
+    },
+    {
+      "id": "agents-connectors-and-permissions",
+      "title": "AI agents, connectors, and least-privilege permissions",
+      "type": "content",
+      "markdownPath": "agents-connectors-and-permissions.md"
+    },
+    {
+      "id": "hallucinations-and-human-checks",
+      "title": "Hallucinations and human-in-the-loop checks",
+      "type": "content",
+      "markdownPath": "hallucinations-and-human-checks.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Prompt injection, agents, and human checks quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}
