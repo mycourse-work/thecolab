@@ -1,0 +1,169 @@
+{
+  "title": "Client communication quiz",
+  "type": "quiz",
+  "passingScore": 80,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "You need a draft request for outstanding bank statements. What should go into the AI prompt?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "The client ledger export and full contact details.",
+          "correct": false,
+          "feedback": "A defined task and placeholders give the tool a usable brief without exposing records or inviting guesses."
+        },
+        {
+          "id": "q1_b",
+          "text": "The task, audience, permitted facts, placeholders and limits.",
+          "correct": true,
+          "feedback": "A defined task and placeholders give the tool a usable brief without exposing records or inviting guesses."
+        },
+        {
+          "id": "q1_c",
+          "text": "A request to infer the missing period and delivery method.",
+          "correct": false,
+          "feedback": "A defined task and placeholders give the tool a usable brief without exposing records or inviting guesses."
+        }
+      ],
+      "feedback": "A defined task and placeholders give the tool a usable brief without exposing records or inviting guesses.",
+      "questionNumber": 1
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A draft reminds a client about a filing deadline that your prompt did not supply. What should you do?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Remove the deadline and check the approved source before inserting a date.",
+          "correct": true,
+          "feedback": "Dates need a checked source. Do not rely on a generated date or choose another one without checking."
+        },
+        {
+          "id": "q2_b",
+          "text": "Keep it because the tool probably knows the tax calendar.",
+          "correct": false,
+          "feedback": "Dates need a checked source. Do not rely on a generated date or choose another one without checking."
+        },
+        {
+          "id": "q2_c",
+          "text": "Change it to the next business day.",
+          "correct": false,
+          "feedback": "Dates need a checked source. Do not rely on a generated date or choose another one without checking."
+        }
+      ],
+      "feedback": "Dates need a checked source. Do not rely on a generated date or choose another one without checking.",
+      "questionNumber": 2
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "An AI rewrite changes 'assist with' to 'ensure' in an engagement letter. What is the appropriate response?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Accept the stronger wording because it sounds professional.",
+          "correct": false,
+          "feedback": "A stronger verb can change the agreed responsibility. The engagement owner must resolve changes before release."
+        },
+        {
+          "id": "q3_b",
+          "text": "Send both terms for the client to choose.",
+          "correct": false,
+          "feedback": "A stronger verb can change the agreed responsibility. The engagement owner must resolve changes before release."
+        },
+        {
+          "id": "q3_c",
+          "text": "Compare it with the approved terms and ask the engagement owner to resolve the change.",
+          "correct": true,
+          "feedback": "A stronger verb can change the agreed responsibility. The engagement owner must resolve changes before release."
+        }
+      ],
+      "feedback": "A stronger verb can change the agreed responsibility. The engagement owner must resolve changes before release.",
+      "questionNumber": 3
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A report shows an expense above budget, but the cause has not been checked. What should the commentary say?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "The expense is above budget and the cause remains under review.",
+          "correct": true,
+          "feedback": "The report supports the movement, not a particular cause or forecast. Keep uncertainty visible."
+        },
+        {
+          "id": "q4_b",
+          "text": "The supplier raised prices.",
+          "correct": false,
+          "feedback": "The report supports the movement, not a particular cause or forecast. Keep uncertainty visible."
+        },
+        {
+          "id": "q4_c",
+          "text": "The expense will return to budget next month.",
+          "correct": false,
+          "feedback": "The report supports the movement, not a particular cause or forecast. Keep uncertainty visible."
+        }
+      ],
+      "feedback": "The report supports the movement, not a particular cause or forecast. Keep uncertainty visible.",
+      "questionNumber": 4
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which source should you use to confirm a variance amount?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "The AI's revised explanation.",
+          "correct": false,
+          "feedback": "Check the actual and comparison figures, calculation and sign convention against the approved report."
+        },
+        {
+          "id": "q5_b",
+          "text": "The approved report and your checked calculation.",
+          "correct": true,
+          "feedback": "Check the actual and comparison figures, calculation and sign convention against the approved report."
+        },
+        {
+          "id": "q5_c",
+          "text": "The previous email draft.",
+          "correct": false,
+          "feedback": "Check the actual and comparison figures, calculation and sign convention against the approved report."
+        }
+      ],
+      "feedback": "Check the actual and comparison figures, calculation and sign convention against the approved report.",
+      "questionNumber": 5
+    },
+    {
+      "id": "q6",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A draft email has accurate wording but still contains placeholders. What should happen before it is sent?",
+      "answers": [
+        {
+          "id": "q6_a",
+          "text": "Allow the AI tool to fill the gaps from context.",
+          "correct": false,
+          "feedback": "The qualified person responsible for the work checks the completed draft against the records and approves release."
+        },
+        {
+          "id": "q6_b",
+          "text": "Send it with placeholders so the client can correct it.",
+          "correct": false,
+          "feedback": "The qualified person responsible for the work checks the completed draft against the records and approves release."
+        },
+        {
+          "id": "q6_c",
+          "text": "Insert verified details in the approved practice system, check the recipient and attachments, and obtain the responsible person's approval.",
+          "correct": true,
+          "feedback": "The qualified person responsible for the work checks the completed draft against the records and approves release."
+        }
+      ],
+      "feedback": "The qualified person responsible for the work checks the completed draft against the records and approves release.",
+      "questionNumber": 6
+    }
+  ]
+}
