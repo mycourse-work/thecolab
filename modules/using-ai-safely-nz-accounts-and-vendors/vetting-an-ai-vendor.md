@@ -76,7 +76,7 @@ Checked by / Date:
 
 1. Training off by default on this plan? (Yes / No + source URL):
 2. Retention and deletion timeline stated? (Yes / No + details):
-3. Hosting location & sub-processors checked (IPP 5 / s 11 / IPP 12)? (Yes / No + notes):
+3. Hosting location & sub-processors checked (IPP 5 / s 11 / IPP 11 / IPP 12)? (Yes / No + notes):
 4. Encryption & independent assurance (SOC 2 Type II / ISO 27001)? (Yes / No + scope):
 5. Individual seats, MFA/SSO, and clean offboarding supported? (Yes / No + notes):
 6. Commercial terms / DPA, output ownership, and exit deletion clear? (Yes / No + notes):
