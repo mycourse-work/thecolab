@@ -1,0 +1,326 @@
+[
+  {
+    "chapter": "01 / SAFETY PAPERWORK",
+    "title": "Who checks the safety draft?",
+    "kind": "photo",
+    "photo": "site-review.png",
+    "rows": [
+      [
+        "Task",
+        "Shared passage"
+      ],
+      [
+        "Status",
+        "Access pending"
+      ],
+      [
+        "Decision",
+        "Site team review"
+      ]
+    ]
+  },
+  {
+    "chapter": "01 / SAFETY PAPERWORK",
+    "title": "Start with the actual site",
+    "kind": "photo",
+    "photo": "site-review.png",
+    "rows": [
+      [
+        "Source",
+        "Supervisor notes"
+      ],
+      [
+        "Confirmed",
+        "Coordinate access"
+      ],
+      [
+        "Unknown",
+        "Other trade schedule"
+      ]
+    ]
+  },
+  {
+    "chapter": "01 / SAFETY PAPERWORK",
+    "title": "Give AI a drafting task",
+    "kind": "steps",
+    "rows": [
+      [
+        "1",
+        "Use checked supervisor notes"
+      ],
+      [
+        "2",
+        "List gaps and open questions"
+      ],
+      [
+        "3",
+        "Do not invent controls or approval"
+      ]
+    ]
+  },
+  {
+    "chapter": "01 / SAFETY PAPERWORK",
+    "title": "Catch an invented clearance",
+    "kind": "pair",
+    "left": {
+      "label": "Unchecked draft",
+      "rows": [
+        "Access clear",
+        "Low risk",
+        "Proceed"
+      ],
+      "tone": "warn"
+    },
+    "right": {
+      "label": "Checked draft",
+      "rows": [
+        "Shared passage",
+        "Access pending",
+        "Supervisor to review"
+      ]
+    }
+  },
+  {
+    "chapter": "02 / TOOLBOX TALKS",
+    "title": "Use the current site plan",
+    "kind": "photo",
+    "photo": "toolbox-talk.png",
+    "rows": [
+      [
+        "Site",
+        "Current arrangements"
+      ],
+      [
+        "Gap",
+        "Meeting point pending"
+      ],
+      [
+        "Review",
+        "Site lead and crew"
+      ]
+    ]
+  },
+  {
+    "chapter": "02 / TOOLBOX TALKS",
+    "title": "Give the crew a voice",
+    "kind": "photo",
+    "photo": "toolbox-talk.png",
+    "rows": [
+      [
+        "Ask",
+        "What has changed?"
+      ],
+      [
+        "Listen",
+        "Workers' concerns"
+      ],
+      [
+        "Record",
+        "Actual decisions"
+      ]
+    ]
+  },
+  {
+    "chapter": "02 / TOOLBOX TALKS",
+    "title": "Keep the meeting record factual",
+    "kind": "pair",
+    "left": {
+      "label": "Unsupported record",
+      "rows": [
+        "Everyone agreed",
+        "Controls confirmed",
+        "All attended"
+      ],
+      "tone": "warn"
+    },
+    "right": {
+      "label": "Actual record",
+      "rows": [
+        "Concern raised",
+        "Access still pending",
+        "Attendance as recorded"
+      ]
+    }
+  },
+  {
+    "chapter": "02 / TOOLBOX TALKS",
+    "title": "Review changes with the crew",
+    "kind": "steps",
+    "rows": [
+      [
+        "1",
+        "Check the current site conditions"
+      ],
+      [
+        "2",
+        "Update the relevant safety record"
+      ],
+      [
+        "3",
+        "Brief the affected workers"
+      ]
+    ]
+  },
+  {
+    "chapter": "03 / INCIDENT RECORDS",
+    "title": "Respond before writing",
+    "kind": "photo",
+    "photo": "incident-record.png",
+    "rows": [
+      [
+        "Priority",
+        "Help and protect people"
+      ],
+      [
+        "Escalate",
+        "Follow site procedures"
+      ],
+      [
+        "Check",
+        "WorkSafe requirements"
+      ]
+    ]
+  },
+  {
+    "chapter": "03 / INCIDENT RECORDS",
+    "title": "Use WorkSafe guidance",
+    "kind": "steps",
+    "rows": [
+      [
+        "1",
+        "Check notification duties"
+      ],
+      [
+        "2",
+        "Check site preservation duties"
+      ],
+      [
+        "3",
+        "Do not delay required action"
+      ]
+    ]
+  },
+  {
+    "chapter": "03 / INCIDENT RECORDS",
+    "title": "Separate the facts",
+    "kind": "photo",
+    "photo": "incident-record.png",
+    "rows": [
+      [
+        "Reported",
+        "Box fell"
+      ],
+      [
+        "Action",
+        "Supervisor informed"
+      ],
+      [
+        "Unknown",
+        "Cause and exact time"
+      ]
+    ]
+  },
+  {
+    "chapter": "03 / INCIDENT RECORDS",
+    "title": "Do not invent a finding",
+    "kind": "pair",
+    "left": {
+      "label": "Unchecked report",
+      "rows": [
+        "Careless stacking",
+        "No injury",
+        "Area cleared"
+      ],
+      "tone": "warn"
+    },
+    "right": {
+      "label": "Factual draft",
+      "rows": [
+        "Cause unknown",
+        "Harm status unclear",
+        "Actions pending review"
+      ]
+    }
+  },
+  {
+    "chapter": "04 / CHECK BEFORE YOU TRUST",
+    "title": "Verify compliance claims",
+    "kind": "photo",
+    "photo": "check-sources.png",
+    "rows": [
+      [
+        "Check",
+        "Current official source"
+      ],
+      [
+        "Compare",
+        "Actual job evidence"
+      ],
+      [
+        "Refer",
+        "Competent reviewer"
+      ]
+    ]
+  },
+  {
+    "chapter": "04 / CHECK BEFORE YOU TRUST",
+    "title": "Keep private records private",
+    "kind": "pair",
+    "left": {
+      "label": "Leave in job system",
+      "rows": [
+        "Client address",
+        "Medical details",
+        "Identifiable photos"
+      ],
+      "tone": "warn"
+    },
+    "right": {
+      "label": "Practice prompt",
+      "rows": [
+        "Fictional job",
+        "Invented event",
+        "No real identifiers"
+      ]
+    }
+  },
+  {
+    "chapter": "04 / CHECK BEFORE YOU TRUST",
+    "title": "Check before you trust",
+    "kind": "steps",
+    "rows": [
+      [
+        "1",
+        "Match the draft to original notes"
+      ],
+      [
+        "2",
+        "Check sources and missing evidence"
+      ],
+      [
+        "3",
+        "Get the responsible person's review"
+      ]
+    ]
+  },
+  {
+    "chapter": "04 / CHECK BEFORE YOU TRUST",
+    "title": "Keep decisions with people",
+    "kind": "photo",
+    "photo": "site-review.png",
+    "rows": [
+      [
+        "AI",
+        "Format and organise"
+      ],
+      [
+        "People",
+        "Assess and decide"
+      ],
+      [
+        "Records",
+        "Keep the approved version"
+      ]
+    ]
+  }
+]

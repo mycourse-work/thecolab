@@ -1,0 +1,238 @@
+{
+  "title": "Module 4: check your understanding",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Crew A finishes at 10 am. Job B is requested for 10 am, and travel takes 30 minutes. What should the draft roster say?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Both bookings are confirmed.",
+          "correct": false
+        },
+        {
+          "id": "q1_b",
+          "text": "Job B conflicts with travel; the scheduler needs to agree a suitable time.",
+          "correct": true
+        },
+        {
+          "id": "q1_c",
+          "text": "Cancel Job A automatically.",
+          "correct": false
+        },
+        {
+          "id": "q1_d",
+          "text": "Assign Job B to whoever is free.",
+          "correct": false
+        }
+      ],
+      "feedback": "Keep the confirmed booking and flag the conflict. The scheduler checks availability, suitability and travel before agreeing and recording a change."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The materials pickup time is unknown. What belongs on the office checklist?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Mark the collection done.",
+          "correct": false
+        },
+        {
+          "id": "q2_b",
+          "text": "Set a pickup time of 3 pm.",
+          "correct": false
+        },
+        {
+          "id": "q2_c",
+          "text": "Office confirms the supplier's pickup time and checks crew availability.",
+          "correct": true
+        },
+        {
+          "id": "q2_d",
+          "text": "Remove the collection from the task list.",
+          "correct": false
+        }
+      ],
+      "feedback": "A checklist should name who resolves the missing fact and what counts as done."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The AI job ad promises top rates and an immediate start. Pay and start date have not been approved. What should the manager do?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Remove those promises and confirm the details before posting.",
+          "correct": true
+        },
+        {
+          "id": "q3_b",
+          "text": "Post it and negotiate later.",
+          "correct": false
+        },
+        {
+          "id": "q3_c",
+          "text": "Ask AI to estimate market pay and put it in the ad.",
+          "correct": false
+        },
+        {
+          "id": "q3_d",
+          "text": "Leave the promises but add a disclaimer.",
+          "correct": false
+        }
+      ],
+      "feedback": "Use the approved role details and job-related requirements. Resolve missing pay, start and application details with the manager."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The crew has permission to share a non-identifying photo of a completed laundry job. The assistant adds a glowing customer quote that isn't in the job record. What do you do?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Use the quote without the customer's name.",
+          "correct": false
+        },
+        {
+          "id": "q4_b",
+          "text": "Turn the quote into a star rating.",
+          "correct": false
+        },
+        {
+          "id": "q4_c",
+          "text": "Use it because the work is complete.",
+          "correct": false
+        },
+        {
+          "id": "q4_d",
+          "text": "Remove the invented quote and check the photo and factual caption.",
+          "correct": true
+        }
+      ],
+      "feedback": "Never fabricate a testimonial. Check permissions, identifying details and what the work record actually supports."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A critical review mentions a late visit, but the office hasn't checked the booking record. Which reply is suitable?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Post the customer's job address to explain the delay.",
+          "correct": false
+        },
+        {
+          "id": "q5_b",
+          "text": "Acknowledge the concern and invite private contact so the office can check what happened.",
+          "correct": true
+        },
+        {
+          "id": "q5_c",
+          "text": "Promise a refund before checking.",
+          "correct": false
+        },
+        {
+          "id": "q5_d",
+          "text": "Tell the reviewer the crew definitely arrived on time.",
+          "correct": false
+        }
+      ],
+      "feedback": "A public reply can acknowledge the concern without confirming disputed facts or revealing identifying details. The owner checks the records and approves the reply."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A staff member wants to put a client's access code and staff leave reasons into an unapproved AI account. What should happen?",
+      "answers": [
+        {
+          "id": "q6_a",
+          "text": "Send them with a request to delete them afterwards.",
+          "correct": false
+        },
+        {
+          "id": "q6_b",
+          "text": "Use the account if it is convenient.",
+          "correct": false
+        },
+        {
+          "id": "q6_c",
+          "text": "Keep those details in the authorised systems and use only approved inputs and tools.",
+          "correct": true
+        },
+        {
+          "id": "q6_d",
+          "text": "Send them as an image instead of text.",
+          "correct": false
+        }
+      ],
+      "feedback": "The trial keeps personal and confidential details out of prompts. The owner approves the task, account and data before live use."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A normal drafting task takes 10 minutes. Prompting and draft generation take 2 minutes and checking and editing take 5 minutes. What is the recorded assisted time, assuming no other time was needed?",
+      "answers": [
+        {
+          "id": "q7_a",
+          "text": "7 minutes.",
+          "correct": true
+        },
+        {
+          "id": "q7_b",
+          "text": "2 minutes.",
+          "correct": false
+        },
+        {
+          "id": "q7_c",
+          "text": "5 minutes.",
+          "correct": false
+        },
+        {
+          "id": "q7_d",
+          "text": "10 minutes.",
+          "correct": false
+        }
+      ],
+      "feedback": "Count the checking and correction time as well as generation. In this fictional example the total is 7 minutes, not a prediction of future savings."
+    },
+    {
+      "id": "q8",
+      "questionNumber": 8,
+      "type": "MULTIPLE_CHOICE",
+      "question": "On day 30, the trial has saved time but a reviewer finds repeated unsupported commitments. What should the owner do?",
+      "answers": [
+        {
+          "id": "q8_a",
+          "text": "Let it send messages automatically.",
+          "correct": false
+        },
+        {
+          "id": "q8_b",
+          "text": "Remove the review step to save more time.",
+          "correct": false
+        },
+        {
+          "id": "q8_c",
+          "text": "Keep the workflow because generation is fast.",
+          "correct": false
+        },
+        {
+          "id": "q8_d",
+          "text": "Pause the affected workflow, correct the problem and review whether to continue.",
+          "correct": true
+        }
+      ],
+      "feedback": "A trial needs acceptable quality as well as time savings. Keep human approval and use the error log to decide what to change or stop."
+    }
+  ]
+}

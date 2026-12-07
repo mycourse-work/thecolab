@@ -1,0 +1,322 @@
+[
+  {
+    "chapter": "01 / Job notes",
+    "title": "Turn a site note into a report",
+    "kind": "photo",
+    "photo": "cabinet-detail.png",
+    "rows": [
+      [
+        "The job",
+        "Laundry cupboard repair"
+      ],
+      [
+        "Outstanding",
+        "Matching handle"
+      ],
+      [
+        "Aim",
+        "A checked job report"
+      ]
+    ]
+  },
+  {
+    "chapter": "01 / Job notes",
+    "title": "Record only what you need",
+    "kind": "photo",
+    "photo": "site-notes.png",
+    "rows": [
+      [
+        "When",
+        "Stopped somewhere safe"
+      ],
+      [
+        "Method",
+        "Approved recording tool"
+      ],
+      [
+        "Keep private",
+        "Names and access details"
+      ]
+    ]
+  },
+  {
+    "chapter": "01 / Job notes",
+    "title": "Capture the outstanding work",
+    "kind": "photo",
+    "photo": "cabinet-detail.png",
+    "rows": [
+      [
+        "Work carried out",
+        "Replacement door fitted"
+      ],
+      [
+        "Pending",
+        "Handle hasn't arrived"
+      ],
+      [
+        "Next action",
+        "Check supplier delivery"
+      ]
+    ]
+  },
+  {
+    "chapter": "01 / Job notes",
+    "title": "Check the transcript",
+    "kind": "pair",
+    "left": {
+      "label": "Transcription error",
+      "rows": [
+        "Handle has arrived",
+        "Wrong job status"
+      ],
+      "tone": "warn"
+    },
+    "right": {
+      "label": "Corrected note",
+      "rows": [
+        "Handle hasn't arrived",
+        "Delivery unconfirmed"
+      ]
+    }
+  },
+  {
+    "chapter": "01 / Job notes",
+    "title": "Ask for a structured draft",
+    "kind": "pair",
+    "left": {
+      "label": "Your input",
+      "rows": [
+        "Checked transcript",
+        "No invented sign-off"
+      ]
+    },
+    "right": {
+      "label": "Report headings",
+      "rows": [
+        "Work carried out",
+        "Outstanding items",
+        "Discussion and actions"
+      ]
+    }
+  },
+  {
+    "chapter": "01 / Job notes",
+    "title": "Keep the job open",
+    "kind": "pair",
+    "left": {
+      "label": "Unchecked draft",
+      "rows": [
+        "Job complete",
+        "Return visit assumed"
+      ],
+      "tone": "warn"
+    },
+    "right": {
+      "label": "Checked status",
+      "rows": [
+        "Door fitted",
+        "Handle outstanding",
+        "Final handover pending"
+      ]
+    }
+  },
+  {
+    "chapter": "02 / Photos",
+    "title": "Protect the original photo records",
+    "kind": "photo",
+    "photo": "cabinet-detail.png",
+    "rows": [
+      [
+        "Job system",
+        "Original photos and dates"
+      ],
+      [
+        "Before sharing",
+        "Check sharing permission"
+      ],
+      [
+        "Alternative",
+        "Use a text description"
+      ]
+    ]
+  },
+  {
+    "chapter": "02 / Photos",
+    "title": "Separate what you can see",
+    "kind": "photo",
+    "photo": "cabinet-detail.png",
+    "rows": [
+      [
+        "Visible",
+        "Door without handle"
+      ],
+      [
+        "Not shown",
+        "Inspection or testing"
+      ],
+      [
+        "Unconfirmed",
+        "Customer acceptance"
+      ]
+    ]
+  },
+  {
+    "chapter": "02 / Photos",
+    "title": "Prepare a photo register",
+    "kind": "pair",
+    "left": {
+      "label": "Checked inputs",
+      "rows": [
+        "Photo references",
+        "Source descriptions"
+      ]
+    },
+    "right": {
+      "label": "Draft register",
+      "rows": [
+        "Reference and description",
+        "Outstanding action",
+        "Missing facts: pending"
+      ]
+    }
+  },
+  {
+    "chapter": "03 / Handover",
+    "title": "Prepare a draft handover pack",
+    "kind": "photo",
+    "photo": "handover-folder.png",
+    "rows": [
+      [
+        "Records",
+        "Reports and photo register"
+      ],
+      [
+        "Where applicable",
+        "Product and inspection files"
+      ],
+      [
+        "Status",
+        "Items pending confirmation"
+      ]
+    ]
+  },
+  {
+    "chapter": "03 / Handover",
+    "title": "Confirm with the right person",
+    "kind": "pair",
+    "left": {
+      "label": "Joiner",
+      "rows": [
+        "Work carried out",
+        "Final checks and handover"
+      ]
+    },
+    "right": {
+      "label": "Office",
+      "rows": [
+        "Check supplier delivery",
+        "Track outstanding handle",
+        "File the checked report"
+      ]
+    }
+  },
+  {
+    "chapter": "04 / Client updates",
+    "title": "Give the customer an update",
+    "kind": "photo",
+    "photo": "client-update.png",
+    "rows": [
+      [
+        "Confirmed",
+        "Handle ordered"
+      ],
+      [
+        "Unknown",
+        "Delivery and return date"
+      ],
+      [
+        "Agreed",
+        "Update Thursday afternoon"
+      ]
+    ]
+  },
+  {
+    "chapter": "04 / Client updates",
+    "title": "Promise only the agreed contact",
+    "kind": "pair",
+    "left": {
+      "label": "Unchecked email",
+      "rows": [
+        "We'll fit it Thursday",
+        "No confirmed delivery"
+      ],
+      "tone": "warn"
+    },
+    "right": {
+      "label": "Checked email",
+      "rows": [
+        "Update Thursday afternoon",
+        "No return date booked"
+      ]
+    }
+  },
+  {
+    "chapter": "04 / Client updates",
+    "title": "Reply to an unhappy customer",
+    "kind": "pair",
+    "left": {
+      "label": "Customer concern",
+      "rows": [
+        "Took time off for the visit",
+        "Job remains incomplete"
+      ]
+    },
+    "right": {
+      "label": "Draft response",
+      "rows": [
+        "Acknowledge the concern",
+        "Explain current status",
+        "Owner reviews complaint"
+      ]
+    }
+  },
+  {
+    "chapter": "04 / Client updates",
+    "title": "Review and keep the sent message",
+    "kind": "photo",
+    "photo": "client-update.png",
+    "rows": [
+      [
+        "Check",
+        "Latest facts and recipient"
+      ],
+      [
+        "Avoid",
+        "Unapproved promises"
+      ],
+      [
+        "Job system",
+        "Save message and decisions"
+      ]
+    ]
+  },
+  {
+    "chapter": "04 / Client updates",
+    "title": "Try it with fictional job notes",
+    "kind": "recap",
+    "rows": [
+      [
+        "01",
+        "Check the transcript and job status"
+      ],
+      [
+        "02",
+        "Separate photo observations from sign-off"
+      ],
+      [
+        "03",
+        "Keep only confirmed commitments"
+      ]
+    ]
+  }
+]

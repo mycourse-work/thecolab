@@ -1,0 +1,238 @@
+{
+  "title": "Module 3: check your understanding",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A JSA draft describes the shared passage as clear, but the supervisor's notes say access arrangements are pending. What should you do?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Keep the line if the AI sounds confident.",
+          "correct": false
+        },
+        {
+          "id": "q1_b",
+          "text": "Mark access pending and refer it to the supervisor and crew for assessment.",
+          "correct": true
+        },
+        {
+          "id": "q1_c",
+          "text": "Ask AI to choose a risk rating.",
+          "correct": false
+        },
+        {
+          "id": "q1_d",
+          "text": "Send it as the approved work method.",
+          "correct": false
+        }
+      ],
+      "feedback": "The notes do not establish clearance. The people responsible for the work must assess the actual conditions and confirm arrangements."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What is a useful AI task for a site safety plan?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Choose the emergency meeting point from a photo.",
+          "correct": false
+        },
+        {
+          "id": "q2_b",
+          "text": "Approve the current safety controls.",
+          "correct": false
+        },
+        {
+          "id": "q2_c",
+          "text": "Format confirmed arrangements and flag missing fields.",
+          "correct": true
+        },
+        {
+          "id": "q2_d",
+          "text": "Reuse all details from the previous site.",
+          "correct": false
+        }
+      ],
+      "feedback": "AI can arrange information supplied by the site team. It cannot verify that an arrangement is suitable for the actual site."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What belongs in a toolbox talk record after the meeting?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Actual comments, decisions, attendance and outstanding actions.",
+          "correct": true
+        },
+        {
+          "id": "q3_b",
+          "text": "A list of people invited, recorded as attendees.",
+          "correct": false
+        },
+        {
+          "id": "q3_c",
+          "text": "AI-generated decisions to close open issues.",
+          "correct": false
+        },
+        {
+          "id": "q3_d",
+          "text": "The agenda alone, marked as agreed.",
+          "correct": false
+        }
+      ],
+      "feedback": "The record should reflect what took place, including unresolved questions and who will follow up."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A serious event has occurred on site. The office is asked to draft a report. What takes priority?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Produce polished prose before escalating.",
+          "correct": false
+        },
+        {
+          "id": "q4_b",
+          "text": "Ask AI to decide if the event is notifiable.",
+          "correct": false
+        },
+        {
+          "id": "q4_c",
+          "text": "Upload all witness statements to a public assistant.",
+          "correct": false
+        },
+        {
+          "id": "q4_d",
+          "text": "Immediate response and safety, plus the applicable notification and preservation duties.",
+          "correct": true
+        }
+      ],
+      "feedback": "The site must respond and follow applicable duties under the Act. Use WorkSafe's current notification guidance, not AI, and never delay the response for a report."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A worker reports a box fell. The cause is not known. Which draft entry preserves the facts?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Careless stacking caused the fall.",
+          "correct": false
+        },
+        {
+          "id": "q5_b",
+          "text": "Worker reported a box fell; cause pending review.",
+          "correct": true
+        },
+        {
+          "id": "q5_c",
+          "text": "No injury and no further action needed.",
+          "correct": false
+        },
+        {
+          "id": "q5_d",
+          "text": "The supervisor has cleared the passage.",
+          "correct": false
+        }
+      ],
+      "feedback": "Keep reported observations separate from verified findings. Do not infer cause, harm status or clearance."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "An AI answer cites a Building Code clause and says no inspection is needed. What should the office do?",
+      "answers": [
+        {
+          "id": "q6_a",
+          "text": "Accept the claim because a clause number appears.",
+          "correct": false
+        },
+        {
+          "id": "q6_b",
+          "text": "Ask a different AI to confirm it.",
+          "correct": false
+        },
+        {
+          "id": "q6_c",
+          "text": "Check current official sources and project evidence with the responsible competent person.",
+          "correct": true
+        },
+        {
+          "id": "q6_d",
+          "text": "Include the claim and wait for the client to question it.",
+          "correct": false
+        }
+      ],
+      "feedback": "A plausible citation is not evidence. The applicable documents, version, context and actual work require human verification."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which data should you use when practising an incident report prompt?",
+      "answers": [
+        {
+          "id": "q7_a",
+          "text": "A fictional event summary without identifying details.",
+          "correct": true
+        },
+        {
+          "id": "q7_b",
+          "text": "The actual witness statement including medical details.",
+          "correct": false
+        },
+        {
+          "id": "q7_c",
+          "text": "A real photograph with a visible number plate.",
+          "correct": false
+        },
+        {
+          "id": "q7_d",
+          "text": "A real address and access code with the names removed.",
+          "correct": false
+        }
+      ],
+      "feedback": "Use invented data for practice. Keep sensitive real records in authorised systems and use approved tools with the necessary permission."
+    },
+    {
+      "id": "q8",
+      "questionNumber": 8,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The site conditions have changed since the plan was approved. What should happen before affected work resumes?",
+      "answers": [
+        {
+          "id": "q8_a",
+          "text": "Reprint the previous plan.",
+          "correct": false
+        },
+        {
+          "id": "q8_b",
+          "text": "Ask AI to sign off the change.",
+          "correct": false
+        },
+        {
+          "id": "q8_c",
+          "text": "Keep the original plan and assume conditions are equivalent.",
+          "correct": false
+        },
+        {
+          "id": "q8_d",
+          "text": "Have the responsible people review the change, update relevant records and brief the crew.",
+          "correct": true
+        }
+      ],
+      "feedback": "A document needs to match real conditions. Review and communicate the change before the affected work proceeds."
+    }
+  ]
+}
