@@ -12,9 +12,9 @@ Mistakes happen in busy offices. Someone copies a full spreadsheet tab instead o
 
 If staff worry they will be blamed for an accidental paste, they will delete the tab quietly and hope nobody notices. That prevents your business from rotating leaked credentials, checking vendor retention settings, or meeting statutory breach-notification duties on time. Make it clear across your team that reporting an accidental paste straight away is the right call.
 
-## Follow OPC's four-step breach response
+## Four core breach response steps
 
-The Office of the Privacy Commissioner sets out four practical steps in its [Breach Management guidance](https://www.privacy.org.nz/responsibilities/poupou-matatapu-doing-privacy-well/breach-management/): **Contain, Assess, Notify, Reflect**.
+The Office of the Privacy Commissioner's [Breach Management guidance](https://www.privacy.org.nz/responsibilities/poupou-matatapu-doing-privacy-well/breach-management/) sets out key breach response steps including **Contain, Assess, Notify, and Reflect** (alongside Prevention and Reporting):
 
 ### 1. Contain
 
@@ -22,7 +22,7 @@ Stop further exposure straight away:
 
 - Stop using the chat thread and do not click thumbs-up or thumbs-down feedback on it.
 - Record what was pasted, which AI tool and account were used (personal vs commercial), the date and time, and whether any file was attached. Do not copy the sensitive data into Slack or open email channels when escalating.
-- Delete the conversation from chat history and check whether Memory or saved items stored any facts from it. Remember that deleting a chat does not always erase provider safety logs immediately, so keep a record of the deletion.
+- Delete the conversation from chat history and check whether saved memory stored any facts from it. Remember that deleting a chat does not always erase provider safety logs immediately, so keep a record of the deletion.
 - If a password, API key, or login token was pasted, **revoke and rotate it immediately** and check account access logs.
 - Escalate internally to your privacy officer, manager, or IT support.
 
@@ -63,7 +63,7 @@ Once the incident is closed, record it in an internal incident log (OPC recommen
 Consider an illustrative example at a 12-person Wellington consultancy:
 
 1. **Incident:** A coordinator uploads a CSV of 40 workshop attendees (names, personal emails, dietary and health notes) into a personal free AI chat to group attendance by region, then realises training is switched on.
-2. **Contain:** They stop immediately, tell their manager within ten minutes, delete the chat and check Memory, turn off model improvement on that personal account, and stop using personal accounts for work files.
+2. **Contain:** They stop immediately, tell their manager within ten minutes, delete the chat and check saved memory, turn off model improvement on that personal account, and stop using personal accounts for work files.
 3. **Assess:** The manager logs what fields were uploaded, checks the provider's data-retention and training rules, and runs the OPC NotifyUs self-assessment against section 113 factors (noting the sensitivity of the health notes and the fact that consumer training was enabled).
 4. **Notify:** Because sensitive health notes were exposed to a consumer account with training enabled and cannot be confirmed erased from provider systems, the business consults its privacy adviser and uses NotifyUs to assess and, if assessed as likely to cause serious harm, notify OPC within the 72-hour guide and inform affected attendees.
 5. **Reflect:** The business rolls out an approved commercial workspace, shares the "Should I paste this?" check at Monday stand-up, and adds a rule to strip personal columns before exporting CSVs for analysis.
@@ -82,7 +82,7 @@ Consider an illustrative example at a 12-person Wellington consultancy:
 ## Key takeaways
 
 - Report accidental pastes quickly so your team can contain the damage and rotate any leaked credentials straight away.
-- Follow OPC's four steps: **Contain, Assess, Notify, Reflect**.
+- Follow OPC's breach response steps: **Contain, Assess, Notify, Reflect**.
 - Under the Privacy Act 2020, breaches likely to cause serious harm must be notified to OPC (s 114, with a 72-hour operational guide via NotifyUs) and affected individuals (s 115) as soon as practicable. Failing to notify OPC without reasonable excuse carries a fine of up to $10,000 (s 118).
 - Log near misses and fix the workflow gap so the same slip does not happen twice.
 

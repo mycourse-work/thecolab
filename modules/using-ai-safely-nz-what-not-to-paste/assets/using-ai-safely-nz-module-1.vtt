@@ -1,218 +1,277 @@
 WEBVTT
 
 1
-00:00:00.300 --> 00:00:05.678
-Pause before you paste work data into an
-AI chat. Welcome to Using AI Safely at
+00:00:00.150 --> 00:00:03.502
+Pause before you paste
+work data into an AI chat.
 
 2
-00:00:05.678 --> 00:00:10.715
-Work from The Colab. Here is what stays
-out, how New Zealand's Privacy Act
+00:00:03.502 --> 00:00:06.923
+Welcome to Using AI Safely
+at Work from The Colab.
 
 3
-00:00:10.715 --> 00:00:13.710
-applies, and what to do if someone slips
-up.
+00:00:06.923 --> 00:00:11.165
+Here is what stays out, how New
+Zealand's Privacy Act applies,
 
 4
-00:00:14.800 --> 00:00:19.764
-Every prompt in ChatGPT, Claude, or
-Microsoft Copilot leaves your office for
+00:00:11.165 --> 00:00:13.560
+and what to do if someone slips up.
 
 5
-00:00:19.764 --> 00:00:25.315
-external servers. Consumer plans can reuse
-chats for training unless you opt out, and
+00:00:14.050 --> 00:00:16.150
+Every prompt in ChatGPT, Claude,
 
 6
-00:00:25.315 --> 00:00:28.450
-commercial plans still log traffic for
-security.
+00:00:16.150 --> 00:00:20.153
+or Microsoft Copilot leaves your
+office for external servers.
 
 7
-00:00:29.800 --> 00:00:34.824
-Temporary and incognito chats stay out of
-your history and model training, yet
+00:00:20.153 --> 00:00:24.288
+Consumer plans can reuse chats
+for training unless you opt out,
 
 8
-00:00:34.824 --> 00:00:39.977
-providers can keep a copy for up to 30
-days for safety checks. Temporary chat is
+00:00:24.288 --> 00:00:27.700
+and commercial plans still
+log traffic for security.
 
 9
-00:00:39.977 --> 00:00:42.360
-never permission for private records.
+00:00:28.150 --> 00:00:32.916
+Temporary and incognito chats stay out
+of your history and model training,
 
 10
-00:00:43.800 --> 00:00:49.016
-Keep four categories out of everyday
-prompts. Passwords and API keys never
+00:00:32.916 --> 00:00:37.167
+yet providers can keep a copy for
+up to 30 days for safety checks.
 
 11
-00:00:49.016 --> 00:00:54.514
-belong in any chat. Keep out identifiable
-personal details like IRD numbers or
+00:00:37.167 --> 00:00:40.710
+Temporary chat is never
+permission for private records.
 
 12
-00:00:54.514 --> 00:00:59.730
-health notes, confidential client
-contracts, and payroll or banking files.
+00:00:41.150 --> 00:00:44.336
+Keep four categories
+out of everyday prompts.
 
 13
-00:01:00.800 --> 00:01:06.236
-New Zealand has no separate AI privacy
-law. The Privacy Act 2020 applies whenever
+00:00:44.336 --> 00:00:47.734
+Passwords and API keys
+never belong in any chat.
 
 14
-00:01:06.236 --> 00:01:11.538
-personal information is involved. Even
-without a name, a unique role or address
+00:00:47.734 --> 00:00:52.832
+Keep out identifiable personal details
+like IRD numbers or health notes,
 
 15
-00:01:11.538 --> 00:01:14.290
-in a small town still identifies someone.
+00:00:52.832 --> 00:00:57.080
+confidential client contracts,
+and payroll or banking files.
 
 16
-00:01:15.300 --> 00:01:20.254
-Information Privacy Principle 5 covers
-storage and security. You must protect
+00:00:57.550 --> 00:01:00.450
+New Zealand has no separate AI privacy law.
 
 17
-00:01:20.254 --> 00:01:25.208
-personal information with reasonable
-safeguards, and take reasonable steps to
+00:01:00.450 --> 00:01:05.239
+The Privacy Act 2020 applies whenever
+personal information is involved.
 
 18
-00:01:25.208 --> 00:01:29.390
-stop service providers using or disclosing
-it without permission.
+00:01:05.239 --> 00:01:06.588
+Even without a name,
 
 19
-00:01:30.800 --> 00:01:36.137
-Principle 11 limits disclosure. Generally,
-you may share personal information only
+00:01:06.588 --> 00:01:11.040
+a unique role or address in a small
+town still identifies someone.
 
 20
-00:01:36.137 --> 00:01:41.214
-for the purpose you collected it, or with
-permission. A customer sharing their
+00:01:11.550 --> 00:01:15.428
+Information Privacy Principle
+5 covers storage and security.
 
 21
-00:01:41.214 --> 00:01:45.250
-address for delivery does not expect it in
-a consumer AI tool.
+00:01:15.428 --> 00:01:19.629
+You must protect personal information
+with reasonable safeguards,
 
 22
-00:01:46.300 --> 00:01:51.726
-Principle 12 covers overseas disclosure.
-Under section 11, an overseas provider
+00:01:19.629 --> 00:01:22.279
+and take reasonable steps to stop service
 
 23
-00:01:51.726 --> 00:01:57.220
-acting strictly on your behalf does not
-trigger Principle 12, though Principle 5
+00:01:22.279 --> 00:01:25.640
+providers using or disclosing
+it without permission.
 
 24
-00:01:57.220 --> 00:02:02.577
-still applies. If it can train models on
-your prompts, Principle 12 applies in
+00:01:26.150 --> 00:01:28.195
+Principle 11 limits disclosure.
 
 25
-00:02:02.577 --> 00:02:02.920
-full.
+00:01:28.195 --> 00:01:31.165
+Generally, you may share
+personal information
 
 26
-00:02:04.300 --> 00:02:09.299
-The quickest safeguard is stripping
-identifiers first. Take an illustrative
+00:01:31.165 --> 00:01:33.672
+only for the purpose you collected it,
 
 27
-00:02:09.299 --> 00:02:14.897
-customer complaint email. Remove the name,
-email, phone, street address, and invoice
+00:01:33.672 --> 00:01:34.926
+or with permission.
 
 28
-00:02:14.897 --> 00:02:17.430
-number, and keep only the plain facts.
+00:01:34.926 --> 00:01:38.225
+A customer sharing their
+address for delivery does
 
 29
-00:02:18.800 --> 00:02:24.193
-When unsure, run the Should I Paste This
-checker in this module. Let the AI draft a
+00:01:38.225 --> 00:01:40.600
+not expect it in a consumer AI tool.
 
 30
-00:02:24.193 --> 00:02:29.391
-reply with placeholders, add real details
-back in your own email app, and verify
+00:01:41.050 --> 00:01:43.797
+Principle 12 covers overseas disclosure.
 
 31
-00:02:29.391 --> 00:02:31.080
-every line before sending.
+00:01:43.797 --> 00:01:48.055
+Under section 11, an overseas
+provider acting strictly on your
 
 32
-00:02:32.300 --> 00:02:37.896
-Slips happen in busy offices. Tell your
-team to speak up immediately instead of
+00:01:48.055 --> 00:01:52.931
+behalf does not trigger Principle
+12, though Principle 5 still applies.
 
 33
-00:02:37.896 --> 00:02:43.209
-closing the tab quietly, then follow the
-Privacy Commissioner's four steps:
+00:01:52.931 --> 00:01:57.670
+If it can train models on your
+prompts, Principle 12 applies in full.
 
 34
-00:02:43.209 --> 00:02:45.830
-Contain, Assess, Notify, and Reflect.
+00:01:58.150 --> 00:02:01.767
+The quickest safeguard is
+stripping identifiers first.
 
 35
-00:02:47.300 --> 00:02:53.479
-First, contain. Stop using the chat, skip
-thumbs up or down feedback, delete the
+00:02:01.767 --> 00:02:04.849
+Take an illustrative
+customer complaint email.
 
 36
-00:02:53.479 --> 00:02:59.735
-chat and any saved memory, and immediately
-rotate any pasted password or API key.
+00:02:04.849 --> 00:02:07.931
+Remove the name, email,
+phone, street address,
 
 37
-00:02:59.735 --> 00:03:03.520
-Next, assess serious harm risk under
-section 113.
+00:02:07.931 --> 00:02:11.280
+and invoice number, and
+keep only the plain facts.
 
 38
-00:03:04.800 --> 00:03:10.962
-If serious harm is likely, sections 114
-and 115 require notifying the Commissioner
+00:02:11.750 --> 00:02:15.908
+When unsure, run the "Should I paste this?"
+checker in this module.
 
 39
-00:03:10.962 --> 00:03:17.050
-via NotifyUs and telling affected people
-promptly. The Commissioner's guide is 72
+00:02:15.908 --> 00:02:18.702
+Let the AI draft a reply with placeholders,
 
 40
-00:03:17.050 --> 00:03:22.686
-hours, and failing to notify without
-reasonable excuse carries a fine up to
+00:02:18.702 --> 00:02:24.030
+add real details back in your own email
+app, and verify every line before sending.
 
 41
-00:03:22.686 --> 00:03:24.640
-$10,000 under section 118.
+00:02:24.450 --> 00:02:26.518
+Slips happen in busy offices.
 
 42
-00:03:25.800 --> 00:03:31.371
-Pause, strip identifiers, never paste
-credentials, and use Contain, Assess,
+00:02:26.518 --> 00:02:31.794
+Tell your team to speak up immediately
+instead of closing the tab quietly,
 
 43
-00:03:31.371 --> 00:03:36.645
-Notify, Reflect if something slips.
-General information only, not legal
+00:02:31.794 --> 00:02:35.502
+then follow the Privacy
+Commissioner's breach steps:
 
 44
-00:03:36.645 --> 00:03:42.736
-advice; check privacy.org.nz or a lawyer.
-Continue to lesson one and try the paste
+00:02:35.502 --> 00:02:38.140
+contain, assess, notify, and reflect.
 
 45
-00:03:42.736 --> 00:03:43.330
-checker.
+00:02:38.650 --> 00:02:39.820
+First, contain.
+
+46
+00:02:39.820 --> 00:02:43.953
+Stop using the chat, skip
+thumbs up or down feedback,
+
+47
+00:02:43.953 --> 00:02:46.838
+delete the chat and any saved memory,
+
+48
+00:02:46.838 --> 00:02:51.049
+and immediately rotate any
+pasted password or API key.
+
+49
+00:02:51.049 --> 00:02:54.870
+Next, assess serious harm
+risk under section 113.
+
+50
+00:02:55.350 --> 00:02:57.319
+If serious harm is likely,
+
+51
+00:02:57.319 --> 00:03:00.499
+sections 114 and 115 require notifying the
+
+52
+00:03:00.499 --> 00:03:05.270
+Commissioner via NotifyUs and
+telling affected people promptly.
+
+53
+00:03:05.270 --> 00:03:08.072
+The Commissioner's guide is 72 hours,
+
+54
+00:03:08.072 --> 00:03:12.237
+and failing to notify without
+reasonable excuse carries
+
+55
+00:03:12.237 --> 00:03:15.190
+a fine up to $10,000 under section 118.
+
+56
+00:03:15.650 --> 00:03:19.364
+Pause, strip identifiers,
+never paste credentials,
+
+57
+00:03:19.364 --> 00:03:23.821
+and use Contain, Assess, Notify,
+Reflect if something slips.
+
+58
+00:03:23.821 --> 00:03:29.540
+General information only, not legal
+advice; check privacy.org.nz or a lawyer.
+
+59
+00:03:29.540 --> 00:03:33.180
+Continue to lesson one
+and try the paste checker.

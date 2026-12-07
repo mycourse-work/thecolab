@@ -138,7 +138,7 @@
           "feedback": "Clicking thumbs-up or thumbs-down feedback can actually route the conversation to human review or training under some provider terms."
         }
       ],
-      "feedback": "Follow OPC's Contain, Assess, Notify, Reflect steps: stop using the chat (do not submit thumbs-up or thumbs-down feedback), delete the chat and check Memory, revoke and rotate the API key immediately, escalate internally, and assess whether serious harm is likely so you can notify OPC (within the 72-hour guide via NotifyUs) and affected people if required."
+      "feedback": "Follow OPC's Contain, Assess, Notify, Reflect steps: stop using the chat (do not submit thumbs-up or thumbs-down feedback), delete the chat and check saved memory, revoke and rotate the API key immediately, escalate internally, and assess whether serious harm is likely so you can notify OPC (within the 72-hour guide via NotifyUs) and affected people if required."
     }
   ]
 }

@@ -12,7 +12,7 @@ Allow 3 minutes for the video. Read the summary below before continuing.
 
 Every prompt you paste into ChatGPT, Claude, or Microsoft Copilot leaves your computer and is processed on external servers. Switching off model training or opening a temporary chat reduces reuse for training, yet the text is still processed and can be retained for safety or audit logs.
 
-Under New Zealand's Privacy Act 2020, there is no exemption for AI. Information Privacy Principle 5 requires reasonable security safeguards, Principle 11 limits disclosure, and Principle 12 sets extra rules when personal information is disclosed to an overseas organisation that uses it for its own purposes. Strip names, IRD numbers, and unique details before you paste, never paste passwords or API keys, and use the Office of the Privacy Commissioner's four steps (Contain, Assess, Notify, Reflect) if sensitive information is pasted by mistake.
+Under New Zealand's Privacy Act 2020, there is no exemption for AI. Information Privacy Principle 5 requires reasonable security safeguards, Principle 11 limits disclosure, and Principle 12 sets extra rules when personal information is disclosed to an overseas organisation that uses it for its own purposes. Strip names, IRD numbers, and unique details before you paste, never paste passwords or API keys, and follow the Office of the Privacy Commissioner's breach steps (Contain, Assess, Notify, Reflect) if sensitive information is pasted by mistake.
 
 > **Important:** General information only, not legal advice. Check with your privacy officer, a lawyer, or the Office of the Privacy Commissioner if you are unsure.
 
