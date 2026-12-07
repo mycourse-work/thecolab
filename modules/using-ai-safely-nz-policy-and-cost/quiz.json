@@ -1,0 +1,144 @@
+{
+  "title": "AI use policy, cost control, and rollout quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A 15-person New Zealand business wants staff to stop pasting client details into free personal AI accounts. Which policy approach is most likely to work in practice?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Send a brief email banning all AI tools across the business with disciplinary penalties for any breach.",
+          "correct": false,
+          "feedback": "Blanket bans without approved alternatives usually push AI use underground onto personal phones, increasing shadow AI and hiding accidental leaks."
+        },
+        {
+          "id": "q1_b",
+          "text": "Publish a one-page policy naming an owner, listing approved work workspaces, setting clear data and human-review rules, and offering a blame-free way to ask questions or report mistakes.",
+          "correct": true,
+          "feedback": "Correct. A short, plain-language policy paired with approved work tools and a safe reporting route gives staff clear boundaries they can follow day to day."
+        },
+        {
+          "id": "q1_c",
+          "text": "Copy a 25-page public-sector AI framework word for word into the shared drive and ask staff to sign it by Friday.",
+          "correct": false,
+          "feedback": "Government templates are helpful references, yet copying a long public-service document without tailoring it to a small business leaves staff unsure which rules apply to everyday work."
+        }
+      ],
+      "feedback": "A one-page tailored policy works because staff can read and apply it quickly: it names one policy owner, lists approved commercial workspaces, spells out data and review rules, and encourages prompt reporting of mistakes rather than hiding them."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your business connects an internal script to an AI provider's developer API and sets a soft monthly email alert at 80% of budget, with auto-reload left switched on. A bug triggers thousands of requests overnight. What happens?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "The soft alert automatically cuts off API traffic as soon as the 80% threshold is crossed.",
+          "correct": false,
+          "feedback": "Soft budget alerts only send notifications; they do not block requests or stop billing."
+        },
+        {
+          "id": "q2_b",
+          "text": "Your existing team chat subscription absorbs the extra API usage at no added cost.",
+          "correct": false,
+          "feedback": "Developer API billing is separate from per-seat chat plans such as ChatGPT Business or Claude Team."
+        },
+        {
+          "id": "q2_c",
+          "text": "Requests keep running and auto-reload can keep topping up credits until a hard monthly spend limit or manual revocation stops them.",
+          "correct": true,
+          "feedback": "Correct. Soft alerts only notify you by email, and auto-reload keeps replenishing credits unless a hard monthly spend limit caps total usage."
+        }
+      ],
+      "feedback": "Soft budget alerts notify you by email but do not stop API traffic. Always pair alerts with an enforced hard monthly spend limit (at the organisation and project or workspace level) and check auto-reload settings carefully."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which actions help a New Zealand SME reduce wasted AI spend and shadow subscriptions? Select all that apply.",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Review three months of company card statements and expense claims to find duplicate or personal AI subscriptions.",
+          "correct": true,
+          "feedback": "Correct. Checking card lines and expense claims quickly reveals scattered personal plans and overlapping apps."
+        },
+        {
+          "id": "q3_b",
+          "text": "Buy the highest-capacity premium AI seat for every employee on day one so nobody ever hits a usage limit.",
+          "correct": false,
+          "feedback": "Upgrading every user upfront wastes budget; match seat tiers to real usage and upgrade only heavy users who regularly hit standard limits."
+        },
+        {
+          "id": "q3_c",
+          "text": "Move approved users onto one central commercial workspace and remove seats on the day a staff member or contractor leaves.",
+          "correct": true,
+          "feedback": "Correct. Central billing cuts duplicate spend, applies business privacy controls, and stops paying for leavers."
+        },
+        {
+          "id": "q3_d",
+          "text": "Put each API integration in its own scoped project or workspace with a dedicated key and hard monthly spend cap.",
+          "correct": true,
+          "feedback": "Correct. Scoped keys and hard caps isolate costs and prevent one faulty script from draining your entire budget."
+        }
+      ],
+      "feedback": "Controlling AI costs relies on auditing card and expense lines for shadow tools, consolidating active staff onto central commercial workspaces with right-sized seats, removing leaver seats on day one, and isolating API keys behind hard monthly spend caps."
+    },
+    {
+      "id": "q4",
+      "type": "MATCHING",
+      "question": "Match each AI governance step to the problem it prevents.",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Three-question new-tool request path",
+          "matchText": "Stops shadow AI returning by giving staff a fast way to get new apps vetted."
+        },
+        {
+          "id": "q4_b",
+          "text": "Hard monthly API spend limit",
+          "matchText": "Prevents a runaway script or stuck loop from running up an uncapped bill."
+        },
+        {
+          "id": "q4_c",
+          "text": "Same-day offboarding seat removal",
+          "matchText": "Stops ongoing licence charges and cuts former staff access to shared workspaces."
+        },
+        {
+          "id": "q4_d",
+          "text": "Blame-free mistake reporting",
+          "matchText": "Encourages staff to flag an accidental data paste straight away so you can contain it."
+        }
+      ],
+      "feedback": "Practical governance pairs clear approvals, hard spend limits, same-day offboarding, and blame-free reporting so security and budget controls hold up in day-to-day operations."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Six months after launching your one-page AI use policy, nothing has gone wrong. Why should the policy owner still run the scheduled review?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Because AI vendors regularly add new connectors, memory features, and billing add-ons, and unused seats or unapproved tools quietly creep in over time.",
+          "correct": true,
+          "feedback": "Correct. A short review every three to six months catches idle seats, new vendor settings, shadow tools, and updates to NZ privacy guidance."
+        },
+        {
+          "id": "q5_b",
+          "text": "There is no need to review a policy until a customer makes a formal Privacy Act complaint.",
+          "correct": false,
+          "feedback": "Waiting for a privacy complaint means finding out about misconfigured settings or shadow AI only after harm has happened."
+        },
+        {
+          "id": "q5_c",
+          "text": "Because New Zealand law requires every small business to submit its AI policy to the Office of the Privacy Commissioner every six months.",
+          "correct": false,
+          "feedback": "There is no requirement to file a workplace AI policy with OPC; regular reviews are good governance so your rules stay accurate and effective."
+        }
+      ],
+      "feedback": "Scheduling a short review every three to six months catches idle licences, vendor setting changes (such as new connectors or pay-as-you-go add-ons), emerging shadow tools, and updates to Privacy Act guidance before a problem occurs."
+    }
+  ]
+}

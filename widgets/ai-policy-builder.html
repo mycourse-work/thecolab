@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Use Policy Builder</title>
+<style>
+  :root {
+    --bg: #F4F1EA;
+    --surface: #FFFFFF;
+    --surface-soft: #FAF8F3;
+    --ink: #263341;
+    --ink-2: #465565;
+    --line: #DCD6C8;
+    --accent: #036DA0;
+    --accent-dark: #02537A;
+    --accent-soft: #E4F4FD;
+    --ok-bg: #E7F3EB;
+    --ok-fg: #1F5130;
+    --ok-bd: #8BC49E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.4;
+    padding: 12px;
+  }
+  .wrap {
+    max-width: 540px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 2px 10px rgba(38, 51, 65, 0.06);
+  }
+  .top-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 1.1rem;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .lead {
+    font-size: 0.83rem;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+  .done-btn {
+    display: none;
+    flex-shrink: 0;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  body.focus-mode .done-btn {
+    display: inline-block;
+  }
+  .steps-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .step-pill {
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink-2);
+    border-radius: 8px;
+    padding: 6px 4px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .step-pill[aria-current="step"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .step-pill.done-step {
+    background: var(--accent-soft);
+    border-color: #9CCCE6;
+    color: var(--accent-dark);
+  }
+  .panel {
+    display: none;
+  }
+  .panel.active {
+    display: block;
+  }
+  .field {
+    margin-bottom: 10px;
+  }
+  .label {
+    display: block;
+    font-size: 0.77rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 5px;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--surface);
+  }
+  input[type="text"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(3, 109, 160, 0.15);
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .choice-btn {
+    flex: 1 1 95px;
+    padding: 8px 9px;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    line-height: 1.25;
+  }
+  .choice-btn[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+  .opt-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.84rem;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  .opt-btn[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 600;
+  }
+  .box {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #8A96A3;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: #FFFFFF;
+  }
+  .opt-btn[aria-pressed="true"] .box {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .preset-btn {
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .preset-btn:hover, .preset-btn:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    outline: none;
+  }
+  .policy-out {
+    width: 100%;
+    height: 290px;
+    padding: 10px 11px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    resize: none;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .export-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media (max-width: 340px) {
+    .export-row { grid-template-columns: 1fr; }
+  }
+  .btn-primary, .btn-secondary {
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-primary {
+    border: 1.5px solid var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+  .btn-primary:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+  .btn-secondary {
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .status-msg {
+    min-height: 1.25em;
+    margin-top: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ok-fg);
+  }
+  .nav-row {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .nav-btn {
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .nav-btn.primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+  .nav-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .foot-note {
+    margin-top: 8px;
+    font-size: 0.74rem;
+    color: var(--ink-2);
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top-bar">
+    <div>
+      <h1>AI Use Policy Builder</h1>
+      <p class="lead">Draft a one-page workplace AI policy in four short steps.</p>
+    </div>
+    <button type="button" class="done-btn" id="doneBtn">Done</button>
+  </div>
+
+  <nav class="steps-bar" aria-label="Policy steps">
+    <button type="button" class="step-pill" data-step="0" aria-current="step">1. Details</button>
+    <button type="button" class="step-pill" data-step="1">2. Tools</button>
+    <button type="button" class="step-pill" data-step="2">3. Rules</button>
+    <button type="button" class="step-pill" data-step="3">4. Policy</button>
+  </nav>
+
+  <section class="panel active" data-panel="0" aria-label="Step 1: Business details">
+    <div class="preset-bar">
+      <button type="button" class="preset-btn" id="presetBtn">Try illustrative example</button>
+      <button type="button" class="preset-btn" id="resetBtn">Clear all</button>
+    </div>
+
+    <div class="field">
+      <label class="label" for="bizName">Business name</label>
+      <input type="text" id="bizName" placeholder="e.g. Southern Trade Services Ltd" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label class="label" for="ownerRole">Policy owner / privacy contact</label>
+      <input type="text" id="ownerRole" placeholder="e.g. Office Manager (Privacy Officer)" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <span class="label">Review cycle</span>
+      <div class="pill-row" id="reviewGroup">
+        <button type="button" class="choice-btn" data-val="Every 3 months" aria-pressed="false">3 months</button>
+        <button type="button" class="choice-btn" data-val="Every 6 months" aria-pressed="true">6 months</button>
+        <button type="button" class="choice-btn" data-val="Every 12 months" aria-pressed="false">12 months</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="1" aria-label="Step 2: Approved tools">
+    <div class="field">
+      <span class="label">Approved work AI tools (select all that apply)</span>
+      <div class="opt-list" id="toolOptions">
+        <button type="button" class="opt-btn" data-tool="ChatGPT Business or Enterprise" aria-pressed="true">
+          <span class="box" aria-hidden="true"></span>
+          <span>ChatGPT Business or Enterprise</span>
+        </button>
+        <button type="button" class="opt-btn" data-tool="Claude Team or Enterprise" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span>Claude Team or Enterprise</span>
+        </button>
+        <button type="button" class="opt-btn" data-tool="Microsoft Copilot (work account)" aria-pressed="true">
+          <span class="box" aria-hidden="true"></span>
+          <span>Microsoft Copilot (work account)</span>
+        </button>
+        <button type="button" class="opt-btn" data-tool="Built-in AI inside vetted work software" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span>Built-in AI inside vetted work software</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="otherTool">Other approved tool (optional)</label>
+      <input type="text" id="otherTool" placeholder="e.g. Canva Pro AI, Xero built-in assistant" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <span class="label">Personal or free AI accounts for work</span>
+      <div class="pill-row" id="personalGroup">
+        <button type="button" class="choice-btn" data-val="blocked" aria-pressed="true">Not allowed for work</button>
+        <button type="button" class="choice-btn" data-val="public" aria-pressed="false">Public info only</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="2" aria-label="Step 3: Data, review, and spend rules">
+    <div class="field">
+      <span class="label">Personal and client data in prompts</span>
+      <div class="pill-row" id="dataGroup">
+        <button type="button" class="choice-btn" data-val="redact" aria-pressed="true">Remove identifiers first</button>
+        <button type="button" class="choice-btn" data-val="approved" aria-pressed="false">Approved tools after privacy check</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">Human checks and disclosure</span>
+      <div class="pill-row" id="reviewRuleGroup">
+        <button type="button" class="choice-btn" data-val="disclose" aria-pressed="true">Review all + disclose when relevant</button>
+        <button type="button" class="choice-btn" data-val="check" aria-pressed="false">Review all before sharing</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">Subscriptions and API spend</span>
+      <div class="pill-row" id="costGroup">
+        <button type="button" class="choice-btn" data-val="central" aria-pressed="true">Central billing + hard API caps</button>
+        <button type="button" class="choice-btn" data-val="preapprove" aria-pressed="false">Pre-approval before any paid tool</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="3" aria-label="Step 4: Finished policy text">
+    <label class="label" for="policyOut">Your draft AI use policy (ready to copy or save)</label>
+    <textarea class="policy-out" id="policyOut" readonly></textarea>
+    <div class="export-row">
+      <button type="button" class="btn-primary" id="copyBtn">Copy text</button>
+      <button type="button" class="btn-secondary" id="downloadBtn">Download .txt</button>
+    </div>
+    <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
+  </section>
+
+  <div class="nav-row">
+    <button type="button" class="nav-btn" id="prevBtn" disabled>Back</button>
+    <button type="button" class="nav-btn primary" id="nextBtn">Next: Tools</button>
+  </div>
+
+  <p class="foot-note">Starter draft only, not legal advice. Adapt and approve before rolling out.</p>
+</main>
+
+<script>
+(function () {
+  let step = 0;
+  const stepLabels = ['Details', 'Tools', 'Rules', 'Policy'];
+
+  const state = {
+    bizName: '',
+    ownerRole: '',
+    reviewCycle: 'Every 6 months',
+    tools: new Set(['ChatGPT Business or Enterprise', 'Microsoft Copilot (work account)']),
+    otherTool: '',
+    personalRule: 'blocked',
+    dataRule: 'redact',
+    reviewRule: 'disclose',
+    costRule: 'central'
+  };
+
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  const stepPills = Array.from(document.querySelectorAll('.step-pill'));
+  const bizInput = document.getElementById('bizName');
+  const ownerInput = document.getElementById('ownerRole');
+  const otherToolInput = document.getElementById('otherTool');
+  const toolBtns = Array.from(document.querySelectorAll('#toolOptions .opt-btn'));
+  const reviewBtns = Array.from(document.querySelectorAll('#reviewGroup .choice-btn'));
+  const personalBtns = Array.from(document.querySelectorAll('#personalGroup .choice-btn'));
+  const dataBtns = Array.from(document.querySelectorAll('#dataGroup .choice-btn'));
+  const reviewRuleBtns = Array.from(document.querySelectorAll('#reviewRuleGroup .choice-btn'));
+  const costBtns = Array.from(document.querySelectorAll('#costGroup .choice-btn'));
+  const policyOut = document.getElementById('policyOut');
+  const statusMsg = document.getElementById('statusMsg');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const presetBtn = document.getElementById('presetBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const doneBtn = document.getElementById('doneBtn');
+
+  function syncChoices(btns, currentVal) {
+    btns.forEach((b) => {
+      b.setAttribute('aria-pressed', b.dataset.val === currentVal ? 'true' : 'false');
+    });
+  }
+
+  function syncUI() {
+    bizInput.value = state.bizName;
+    ownerInput.value = state.ownerRole;
+    otherToolInput.value = state.otherTool;
+
+    toolBtns.forEach((b) => {
+      const on = state.tools.has(b.dataset.tool);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.querySelector('.box').textContent = on ? '✓' : '';
+    });
+
+    syncChoices(reviewBtns, state.reviewCycle);
+    syncChoices(personalBtns, state.personalRule);
+    syncChoices(dataBtns, state.dataRule);
+    syncChoices(reviewRuleBtns, state.reviewRule);
+    syncChoices(costBtns, state.costRule);
+
+    panels.forEach((p, idx) => {
+      p.classList.toggle('active', idx === step);
+    });
+    stepPills.forEach((pill, idx) => {
+      if (idx === step) {
+        pill.setAttribute('aria-current', 'step');
+        pill.classList.remove('done-step');
+      } else {
+        pill.removeAttribute('aria-current');
+        pill.classList.toggle('done-step', idx < step);
+      }
+    });
+
+    prevBtn.disabled = step === 0;
+    if (step < 3) {
+      nextBtn.style.display = 'inline-block';
+      nextBtn.textContent = 'Next: ' + stepLabels[step + 1];
+    } else {
+      nextBtn.style.display = 'none';
+      policyOut.value = buildPolicyText();
+    }
+    sendResize();
+  }
+
+  function buildPolicyText() {
+    const biz = state.bizName.trim() || '[Business Name]';
+    const owner = state.ownerRole.trim() || '[Policy Owner / Privacy Officer]';
+    const toolList = Array.from(state.tools);
+    if (state.otherTool.trim()) toolList.push(state.otherTool.trim());
+    const toolsText = toolList.length
+      ? toolList.map((t) => '- ' + t).join('\n')
+      : '- [Add approved work AI tools before publishing]';
+
+    const personalLine = state.personalRule === 'blocked'
+      ? 'Do not use personal or free AI accounts for work tasks or business information.'
+      : 'Personal or free AI accounts may only be used for general, public, non-confidential drafting, never with business or personal data.';
+
+    const dataLine = state.dataRule === 'redact'
+      ? 'Remove names, contact details, IRD numbers, health notes, and unique client identifiers before pasting into any AI tool.'
+      : 'Enter personal or client information only into approved commercial workspaces after a privacy check and in line with our Privacy Act 2020 obligations.';
+
+    const reviewLine = state.reviewRule === 'disclose'
+      ? 'A human must check every AI output for accuracy, tone, and bias before use, and be transparent with clients when AI materially shapes advice or deliverables.'
+      : 'A human must check every AI output for accuracy, tone, and bias before sending or publishing it. Staff remain responsible for work they send.';
+
+    const costLine = state.costRule === 'central'
+      ? 'All paid AI seats and API keys must sit on central business billing with documented spend caps. Do not expense personal AI subscriptions without prior approval.'
+      : 'Get written approval from ' + owner + ' before buying a new AI subscription, upgrading a seat, or connecting a paid API key.';
+
+    const today = new Date().toISOString().slice(0, 10);
+
+    return [
+      biz.toUpperCase() + ' - AI USE POLICY (DRAFT)',
+      'Policy owner: ' + owner,
+      'Review cycle: ' + state.reviewCycle + ' (drafted ' + today + ')',
+      '',
+      '1. PURPOSE',
+      'This policy sets clear rules so our team can use AI tools safely while protecting customer privacy, business data, and budgets.',
+      '',
+      '2. APPROVED AI TOOLS',
+      toolsText,
+      personalLine,
+      'Ask ' + owner + ' before trialling any new AI app, browser extension, or connector.',
+      '',
+      '3. DATA AND PRIVACY RULES (PRIVACY ACT 2020)',
+      '- Never paste passwords, API keys, bank logins, or recovery codes into any AI tool.',
+      '- ' + dataLine,
+      '- Keep confidential contracts, unpublished pricing, payroll, and sensitive HR or health records out of general AI chats unless explicitly approved.',
+      '',
+      '4. HUMAN REVIEW AND ACCOUNTABILITY',
+      '- ' + reviewLine,
+      '- Do not let AI make final employment, legal, health, or financial decisions on its own.',
+      '',
+      '5. COST CONTROL AND ACCOUNTS',
+      '- ' + costLine,
+      '- Use work email logins with multi-factor authentication (MFA) and never share logins.',
+      '- Remove AI seats and revoke API keys on the day a staff member or contractor leaves.',
+      '',
+      '6. INCIDENTS AND QUESTIONS',
+      'If sensitive data is pasted by mistake, stop using the chat, do not rate the reply, revoke any exposed key, and alert ' + owner + ' straight away so we can contain and assess the incident.',
+      '',
+      'Note: General workplace starter draft only, not legal advice.'
+    ].join('\n');
+  }
+
+  bizInput.addEventListener('input', () => { state.bizName = bizInput.value; });
+  ownerInput.addEventListener('input', () => { state.ownerRole = ownerInput.value; });
+  otherToolInput.addEventListener('input', () => { state.otherTool = otherToolInput.value; });
+
+  toolBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      const t = b.dataset.tool;
+      if (state.tools.has(t)) state.tools.delete(t);
+      else state.tools.add(t);
+      syncUI();
+    });
+  });
+
+  function bindChoiceGroup(btns, key) {
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        state[key] = b.dataset.val;
+        syncUI();
+      });
+    });
+  }
+  bindChoiceGroup(reviewBtns, 'reviewCycle');
+  bindChoiceGroup(personalBtns, 'personalRule');
+  bindChoiceGroup(dataBtns, 'dataRule');
+  bindChoiceGroup(reviewRuleBtns, 'reviewRule');
+  bindChoiceGroup(costBtns, 'costRule');
+
+  stepPills.forEach((p) => {
+    p.addEventListener('click', () => {
+      step = Number(p.dataset.step);
+      statusMsg.textContent = '';
+      syncUI();
+    });
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (step > 0) {
+      step -= 1;
+      statusMsg.textContent = '';
+      syncUI();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (step < 3) {
+      step += 1;
+      statusMsg.textContent = '';
+      syncUI();
+    }
+  });
+
+  presetBtn.addEventListener('click', () => {
+    state.bizName = 'Example Trades NZ Ltd (Illustrative)';
+    state.ownerRole = 'Office Manager (Privacy Officer)';
+    state.reviewCycle = 'Every 6 months';
+    state.tools = new Set([
+      'ChatGPT Business or Enterprise',
+      'Microsoft Copilot (work account)',
+      'Built-in AI inside vetted work software'
+    ]);
+    state.otherTool = 'Canva AI (marketing team)';
+    state.personalRule = 'blocked';
+    state.dataRule = 'redact';
+    state.reviewRule = 'disclose';
+    state.costRule = 'central';
+    syncUI();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    state.bizName = '';
+    state.ownerRole = '';
+    state.reviewCycle = 'Every 6 months';
+    state.tools = new Set();
+    state.otherTool = '';
+    state.personalRule = 'blocked';
+    state.dataRule = 'redact';
+    state.reviewRule = 'disclose';
+    state.costRule = 'central';
+    statusMsg.textContent = '';
+    syncUI();
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const text = buildPolicyText();
+    policyOut.value = text;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        statusMsg.textContent = 'Policy copied to clipboard.';
+        return;
+      }
+    } catch (_) {
+      // Fallback for sandboxed iframe clipboard restrictions
+    }
+    try {
+      policyOut.focus();
+      policyOut.select();
+      const ok = document.execCommand('copy');
+      statusMsg.textContent = ok ? 'Policy copied to clipboard.' : 'Select the text above and press Ctrl+C / Cmd+C.';
+    } catch (_) {
+      statusMsg.textContent = 'Select the text above and press Ctrl+C / Cmd+C.';
+    }
+  });
+
+  downloadBtn.addEventListener('click', () => {
+    const text = buildPolicyText();
+    policyOut.value = text;
+    const slug = (state.bizName.trim() || 'workplace')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'workplace';
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = slug + '-ai-use-policy.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    statusMsg.textContent = 'Downloaded ' + a.download + '.';
+  });
+
+  doneBtn.addEventListener('click', () => {
+    window.parent.postMessage({ type: 'widget-focus-exit' }, '*');
+  });
+
+  window.addEventListener('message', (event) => {
+    const msg = event && event.data;
+    if (!msg || msg.type !== 'widget-mode') return;
+    document.body.classList.toggle('focus-mode', msg.mode === 'focus');
+    sendResize();
+  });
+
+  function sendResize() {
+    const height = Math.ceil(document.body.getBoundingClientRect().height);
+    window.parent.postMessage({ type: 'widget-resize', height }, '*');
+  }
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(sendResize).observe(document.body);
+  }
+
+  syncUI();
+  window.parent.postMessage({ type: 'widget-ready' }, '*');
+  setTimeout(sendResize, 60);
+})();
+</script>
+</body>
+</html>
