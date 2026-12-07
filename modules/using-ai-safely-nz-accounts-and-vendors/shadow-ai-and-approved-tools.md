@@ -70,7 +70,7 @@ Keep the register living: review it every quarter alongside your Own Your Online
 
 - Shadow AI includes free web uploaders, browser extensions, personal phone apps, and unapproved AI meeting note-takers, not just well-known chatbots.
 - Blanket bans push AI use onto personal devices; an approved commercial tool, a no-blame check-in, and a fast approval path work far better.
-- Under Privacy Act 2020 Principles 3, 4, and 5, announce any approved AI meeting note-taker before recording, offer an opt-out, and keep bots out of sensitive HR or confidential meetings.
+- Under Privacy Act 2020 Principles 3, 4, and 5, tell participants before any approved AI meeting note-taker records and keep transcripts secure; as good practice, offer an opt-out and keep bots out of sensitive HR or confidential meetings.
 - Restrict OAuth permissions and review browser extensions so unvetted tools cannot read company email, calendars, or open tabs.
 
 ## Official sources

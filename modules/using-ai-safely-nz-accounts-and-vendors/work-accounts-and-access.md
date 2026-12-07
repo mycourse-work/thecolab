@@ -45,7 +45,7 @@ Sharing one login such as `office@example.co.nz` looks cheap on paper, yet it cr
 - **No accountability:** Every chat history, uploaded file, and project sits in one mixed sidebar. A junior staff member can accidentally read a payroll or HR draft left open by a manager.
 - **Messy offboarding:** Every time one person leaves, you have to change the shared password, re-share it with the whole team, and hope nobody saved an active browser session on a home laptop or phone.
 
-> **Warning:** Shared logins also breach the terms of service of most commercial SaaS platforms and undermine your obligation under Information Privacy Principle 5 of the Privacy Act 2020 to maintain reasonable security safeguards against unauthorised access.
+> **Warning:** Shared logins undermine your obligation under Information Privacy Principle 5 of the Privacy Act 2020 to maintain reasonable security safeguards against unauthorised access.
 
 ## Offboarding: close the AI door on day one
 

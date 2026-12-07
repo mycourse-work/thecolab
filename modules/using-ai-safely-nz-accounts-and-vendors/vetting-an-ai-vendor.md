@@ -25,8 +25,8 @@ Check each of these six areas on the vendor's official privacy policy, terms of 
 ### 3. Data location, sub-processors, and the Privacy Act 2020
 
 - **What to check:** Where are the servers located, and which underlying AI model providers (sub-processors) receive your prompts? Many niche AI apps are wrappers that send your text on to OpenAI, Anthropic, Google, or another cloud API behind the scenes.
-- **How New Zealand law applies:** Under section 11 of the Privacy Act 2020, sending personal information to an overseas provider that stores or processes it strictly on your behalf (and never uses it for its own purposes) is treated as still held by you rather than a cross-border disclosure under Information Privacy Principle 12, though your Principle 5 security duties still apply in full. If the overseas vendor or a sub-processor can use personal information for its own purposes (such as model training), IPP 11 and IPP 12 apply in full, so you must verify comparable safeguards, model contract clauses, Privacy Act coverage, or informed authorisation.
-- **Practical tip:** For tools that will handle meaningful personal information, the Office of the Privacy Commissioner expects organisations to complete a proportionate Privacy Impact Assessment (PIA) before rollout.
+- **How New Zealand law applies:** Under [section 11 of the Privacy Act 2020](https://www.legislation.govt.nz/act/public/2020/0031/latest/LMS23318.html), sending personal information to an overseas provider that stores or processes it strictly on your behalf (and never uses it for its own purposes) is treated as still held by you rather than a cross-border disclosure under [Information Privacy Principle 12 (section 22)](https://www.legislation.govt.nz/act/public/2020/0031/latest/LMS23342.html), though your Principle 5 security duties still apply in full. If the vendor or a sub-processor can use personal information for its own purposes (such as model training), that is a disclosure under IPP 11, and IPP 12 also applies if it is offshore, so you must verify comparable safeguards, model contract clauses, Privacy Act coverage, or informed authorisation.
+- **Practical tip:** For tools that will handle meaningful personal information, the Office of the Privacy Commissioner's [AI guidance](https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/) expects organisations to complete a proportionate Privacy Impact Assessment (PIA) before rollout.
 
 ### 4. Security posture and independent assurance
 
@@ -112,8 +112,11 @@ Next review date (6-12 months):
 - [Anthropic Trust Center](https://trust.anthropic.com/)
 - [Microsoft Learn: Microsoft Copilot Chat Privacy and Protections](https://learn.microsoft.com/en-us/copilot/plan/privacy-and-protections)
 - [Microsoft Trust Center](https://www.microsoft.com/en-us/trust-center)
+- [Office of the Privacy Commissioner: Artificial Intelligence and the IPPs](https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/)
 - [Office of the Privacy Commissioner: Disclosing personal information outside New Zealand](https://www.privacy.org.nz/responsibilities/disclosing-personal-information-outside-new-zealand/)
 - [Office of the Privacy Commissioner: Privacy Impact Assessments](https://www.privacy.org.nz/responsibilities/privacy-impact-assessments/)
+- [Privacy Act 2020, section 11 (Legislation New Zealand)](https://www.legislation.govt.nz/act/public/2020/0031/latest/LMS23318.html)
+- [Privacy Act 2020, section 22 - Information privacy principles / IPP 11 & IPP 12 (Legislation New Zealand)](https://www.legislation.govt.nz/act/public/2020/0031/latest/LMS23342.html)
 - [Privacy Act 2020 (Legislation New Zealand)](https://www.legislation.govt.nz/act/public/2020/0031/latest/LMS23223.html)
 
 > **Important:** General information only, not legal advice. Check with your privacy officer, IT adviser, or a lawyer if you are unsure.
