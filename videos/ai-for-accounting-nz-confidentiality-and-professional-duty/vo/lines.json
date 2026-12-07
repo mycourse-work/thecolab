@@ -1,0 +1,98 @@
+[
+  {
+    "id": "s01",
+    "tts": "You are drafting a client email and have a payroll export open. Before you paste anything into an A I chat, decide what the task actually needs.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s02",
+    "tts": "If you only need a template, keep the spreadsheet in your practice system. Ask for a generic draft with placeholders for the period and documents required.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s03",
+    "tts": "Removing a name does not necessarily remove identity. A job title, pay details or a combination of dates and locations could still identify somebody. Check the whole file.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s14",
+    "tts": "Before using a file, consider what else it contains. Hidden worksheets and comments can expose information. A shared chat link might also expose the prompt and the reply.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s04",
+    "tts": "For a firm policy, use green for generic material in an approved workflow, amber when checks are unresolved and red when restricted data would enter an unapproved workflow.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s05",
+    "tts": "The Privacy Act applies to personal information in A I workflows. Check why the data was collected, how the provider uses it, who can access it and what is retained.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s13",
+    "tts": "There is also a collection check. If you collect employee information from a client's payroll system, ask whether the indirect collection notification rules apply and whether an exception is available.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s06",
+    "tts": "Overseas processing on the firm's behalf differs from disclosure for a provider's own purposes. Check the actual arrangement and whether the overseas disclosure rules apply. Ask your privacy officer.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s15",
+    "tts": "When overseas disclosure rules apply, comparable safeguards in an agreement may be one way to meet them. Review the actual terms with your privacy officer. A marketing promise is not enough.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s07",
+    "tts": "Apply the same checks to Chat G P T, Claude and Microsoft Copilot. Approval for one account or feature does not mean every version is approved.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s08",
+    "tts": "If you're a C A A N Z member, confidentiality and professional competence and due care are fundamental principles. Protect the information and have the qualified reviewer verify the facts and calculations before using the draft.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s09",
+    "tts": "What if someone uploads a payroll export by mistake? Stop further sharing. Tell the privacy officer promptly, take authorised steps to contain the exposure and preserve evidence securely.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s10",
+    "tts": "Help the privacy officer assess who is affected, who may have gained access and how serious the harm could be. Do not assume that deleting a chat resolves everything.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s11",
+    "tts": "A breach is notifiable if it is reasonable to believe it has caused or is likely to cause serious harm. Notify the Privacy Commissioner as soon as practicable and affected people subject to the Act's notification provisions.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s16",
+    "tts": "Record what the firm has approved and where the checked work belongs. If a tool changes, review its approval before using the new feature. Make sure new staff know the rules.",
+    "dur": 15,
+    "lead": 0.22
+  },
+  {
+    "id": "s12",
+    "tts": "Agree a short firm policy covering approved tasks and tools, the qualified reviewer and the incident contact. Use the template in this module before widening your A I use.",
+    "dur": 15,
+    "lead": 0.22
+  }
+]
