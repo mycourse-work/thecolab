@@ -4,8 +4,7 @@
     "headline": "Draft, check and send",
     "label": "CLIENT COMMUNICATION",
     "lines": [
-      "How can AI help with client emails",
-      "without changing the facts?"
+      "How can AI help with client emails without changing the facts?"
     ],
     "visual": "source",
     "vo": "How can A I help you write to clients without changing the facts? In an accounting practice, the goal is a draft you can check. Keep the records separate and take responsibility for the message you send."
@@ -39,8 +38,7 @@
     "headline": "Make the request clear",
     "label": "EMAIL DRAFT",
     "lines": [
-      "Please provide statements for",
-      "[PERIOD] using [METHOD].",
+      "Please provide bank statements\nfor [PERIOD] using [METHOD].",
       "We need these for reconciliation."
     ],
     "visual": "email",
@@ -75,8 +73,8 @@
     "headline": "Small words can change terms",
     "label": "COMPARE WITH APPROVED TEXT",
     "lines": [
-      "Approved: assist with",
-      "Suggested: ensure",
+      "Approved:\nassist with",
+      "Suggested:\nensure",
       "Ask the engagement owner."
     ],
     "visual": "terms",
@@ -101,7 +99,7 @@
     "lines": [
       "Observed: expense above budget",
       "Cause: under review",
-      "Do not guess why it moved."
+      "Do not guess the cause."
     ],
     "visual": "report",
     "vo": "An expense being above budget is an observation. A claim that a supplier raised prices needs further evidence. If you have not checked the cause, say it is under review. The report movement alone cannot establish the reason."
@@ -111,8 +109,7 @@
     "headline": "Keep the uncertainty",
     "label": "COMMENTARY DRAFT",
     "lines": [
-      "[LINE] was above [COMPARISON]",
-      "by [VERIFIED DIFFERENCE].",
+      "[LINE] was above [COMPARISON]\nby [VERIFIED DIFFERENCE].",
       "We are checking the reason."
     ],
     "visual": "email",
@@ -123,23 +120,33 @@
     "headline": "Check against the source",
     "label": "FINAL REVIEW",
     "lines": [
-      "Recipient and attachments",
       "Every date, amount and term",
-      "Approved next step"
+      "Recipient and attachments",
+      "Professional review"
     ],
     "visual": "check",
-    "vo": "Before sending, insert verified details inside your approved practice system. Check each date, amount, term, recipient and attachment. Compare the final text with the source, not with another A I answer. Ask the qualified person responsible for the work to review it."
+    "vo": "Before sending, insert verified details inside your approved practice system. Check each date, amount, term, recipient and attachment. Compare the final text with the source, not with another A I answer. Ask the qualified person responsible for the work to review it.",
+    "tickAt": [
+      8.0,
+      10.05,
+      18.65
+    ]
   },
   {
     "chapter": "Review",
     "headline": "Release after approval",
     "label": "YOUR NEXT CLIENT DRAFT",
     "lines": [
-      "Draft with placeholders.",
-      "Check the original records.",
-      "Send after professional review."
+      "Start with a blank template.",
+      "Keep judgement with the reviewer.",
+      "Send after approval."
     ],
     "visual": "check",
-    "vo": "Try the workflow with a blank document request, or a report commentary template. Use A I for the wording and keep the accounting judgement with the responsible person. Once the final communication is approved, send it through your practice's usual process."
+    "vo": "Try the workflow with a blank document request, or a report commentary template. Use A I for the wording and keep the accounting judgement with the responsible person. Once the final communication is approved, send it through your practice's usual process.",
+    "tickAt": [
+      4.8,
+      10.2,
+      13.2
+    ]
   }
 ]

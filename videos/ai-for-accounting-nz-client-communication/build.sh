@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p build
-export TMPDIR="$PWD/build"
+export TMPDIR="${TMPDIR:-$PWD/build}"
 module=../../modules/ai-for-accounting-nz-client-communication/assets
 cp "$module"/{separate-source.png,check-report.png} assets/
 python3 tools/assemble.py --timing-only

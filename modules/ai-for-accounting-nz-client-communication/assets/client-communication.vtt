@@ -1,213 +1,283 @@
 WEBVTT
 
-00:00:00.200 --> 00:00:04.000
-How can AI help you write to clients
-without changing the facts?
+00:00:00.200 --> 00:00:01.777
+How can AI help you write to
 
-00:00:04.500 --> 00:00:07.800
-In an accounting practice, the goal is a
-draft you can check.
+00:00:01.777 --> 00:00:04.000
+clients without changing the facts?
 
-00:00:08.400 --> 00:00:12.300
+00:00:04.500 --> 00:00:06.018
+In an accounting practice,
+
+00:00:06.018 --> 00:00:07.800
+the goal is a draft you can check.
+
+00:00:08.400 --> 00:00:10.167
 Keep the records separate and take
+
+00:00:10.167 --> 00:00:12.300
 responsibility for the message you send.
 
-00:00:13.000 --> 00:00:16.659
-Before trying ChatGPT, Claude, or
-Microsoft Copilot,
+00:00:13.000 --> 00:00:15.253
+Before trying ChatGPT, Claude or
 
-00:00:16.659 --> 00:00:20.000
-check your firm's approved tools and
-procedures.
+00:00:15.253 --> 00:00:17.828
+Microsoft Copilot, check your firm's
 
-00:00:20.500 --> 00:00:22.700
-Keep client records in the practice
-system.
+00:00:17.828 --> 00:00:20.000
+approved tools and procedures.
 
-00:00:23.300 --> 00:00:26.181
-Use placeholders for names, bank details,
-dates,
+00:00:20.500 --> 00:00:21.630
+Keep client records in
 
-00:00:26.181 --> 00:00:29.200
-and other information that could identify
-someone.
+00:00:21.630 --> 00:00:22.700
+the practice system.
+
+00:00:23.300 --> 00:00:25.244
+Use placeholders for names, bank
+
+00:00:25.244 --> 00:00:27.465
+details, dates and other information
+
+00:00:27.465 --> 00:00:29.200
+that could identify someone.
 
 00:00:29.900 --> 00:00:31.400
-Give the tool a task.
+Give the tool a task,
 
-00:00:31.700 --> 00:00:34.700
-A reader, the facts it can use, and a
-boundary.
+00:00:31.700 --> 00:00:33.159
+a reader, the facts it
 
-00:00:35.400 --> 00:00:38.050
-For a statement request, specify the
-reporting
+00:00:33.159 --> 00:00:34.700
+can use and a boundary.
 
-00:00:38.050 --> 00:00:40.700
-period and delivery method with
-placeholders.
+00:00:35.400 --> 00:00:36.791
+For a statement request,
 
-00:00:41.300 --> 00:00:44.800
-Ask it to list missing details separately,
-without guessing.
+00:00:36.791 --> 00:00:38.646
+specify the reporting period and
+
+00:00:38.646 --> 00:00:40.700
+delivery method with placeholders.
+
+00:00:41.300 --> 00:00:42.983
+Ask it to list missing details
+
+00:00:42.983 --> 00:00:44.800
+separately, without guessing.
 
 00:00:45.500 --> 00:00:47.500
 Read the draft as the recipient would.
 
-00:00:48.100 --> 00:00:50.600
-Can they tell which record you need and
-why?
+00:00:48.100 --> 00:00:49.211
+Can they tell which
 
-00:00:51.200 --> 00:00:53.053
-A short request for bank statements can
+00:00:49.211 --> 00:00:50.600
+record you need and why?
 
-00:00:53.053 --> 00:00:55.300
-explain that you need them for
-reconciliation.
+00:00:51.200 --> 00:00:52.323
+A short request for bank
 
-00:00:55.900 --> 00:00:59.000
-Keep the delivery method as a placeholder
-until you check it.
+00:00:52.323 --> 00:00:53.840
+statements can explain that you
 
-00:00:59.800 --> 00:01:02.500
-If a draft promises to file tomorrow when
-no
+00:00:53.840 --> 00:00:55.300
+need them for reconciliation.
 
-00:01:02.500 --> 00:01:05.200
-date has been agreed, remove that promise.
+00:00:55.900 --> 00:00:57.359
+Keep the delivery method as a
 
-00:01:05.600 --> 00:01:08.900
-Say you can confirm next steps after
-reviewing the information.
+00:00:57.359 --> 00:00:59.000
+placeholder until you check it.
 
-00:01:09.600 --> 00:01:11.710
-A confident sentence is easy to miss,
+00:00:59.800 --> 00:01:01.450
+If a draft promises to file
 
-00:01:11.710 --> 00:01:14.500
-especially when the rest of the email
-reads well.
+00:01:01.450 --> 00:01:03.325
+tomorrow when no date has been
 
-00:01:15.200 --> 00:01:17.359
-For engagement letters, start with your
+00:01:03.325 --> 00:01:05.200
+agreed, remove that promise.
 
-00:01:17.359 --> 00:01:19.900
-firm's approved template and the agreed
-terms.
+00:01:05.600 --> 00:01:07.128
+Say you can confirm next steps
 
-00:01:20.400 --> 00:01:24.000
-Ask AI to draft a cover note or suggest
-clearer wording.
+00:01:07.128 --> 00:01:08.900
+after reviewing the information.
 
-00:01:24.600 --> 00:01:27.706
+00:01:09.600 --> 00:01:11.233
+A confident sentence is easy
+
+00:01:11.233 --> 00:01:12.867
+to miss, especially when the
+
+00:01:12.867 --> 00:01:14.500
+rest of the email reads well.
+
+00:01:15.200 --> 00:01:16.534
+For engagement letters,
+
+00:01:16.534 --> 00:01:18.249
+start with your firm's approved
+
+00:01:18.249 --> 00:01:19.900
+template and the agreed terms.
+
+00:01:20.400 --> 00:01:22.122
+Ask AI to draft a cover note
+
+00:01:22.122 --> 00:01:24.000
+or suggest clearer wording.
+
+00:01:24.600 --> 00:01:26.952
 Keep the agreed services, exclusions, fee
-arrangement,
 
-00:01:27.706 --> 00:01:31.200
-and client responsibilities for the
-engagement owner to check.
+00:01:26.952 --> 00:01:29.305
+arrangement and client responsibilities
+
+00:01:29.305 --> 00:01:31.200
+for the engagement owner to check.
 
 00:01:32.000 --> 00:01:33.000
 Watch the verbs.
 
-00:01:33.500 --> 00:01:36.816
+00:01:33.500 --> 00:01:36.079
 If an approved clause says "assist with",
-a suggested
 
-00:01:36.816 --> 00:01:40.500
-rewrite that says "ensure" may change the
-responsibility.
+00:01:36.079 --> 00:01:38.511
+a suggested rewrite that says "ensure"
+
+00:01:38.511 --> 00:01:40.500
+may change the responsibility.
 
 00:01:41.000 --> 00:01:42.300
 Compare it with the original.
 
-00:01:42.800 --> 00:01:44.648
-Have the engagement owner resolve the
+00:01:42.800 --> 00:01:44.070
+Have the engagement owner
 
-00:01:44.648 --> 00:01:46.900
-change before the communication is
-released.
+00:01:44.070 --> 00:01:45.514
+resolve the change before the
 
-00:01:47.700 --> 00:01:50.600
-When explaining a report, begin with the
-comparison.
+00:01:45.514 --> 00:01:46.900
+communication is released.
 
-00:01:51.200 --> 00:01:54.000
-Is the expense against budget or the
-previous period?
+00:01:47.700 --> 00:01:49.118
+When explaining a report,
 
-00:01:54.600 --> 00:01:57.700
-Check the direction and amount yourself
-against the source.
+00:01:49.118 --> 00:01:50.600
+begin with the comparison.
 
-00:01:58.200 --> 00:02:00.800
-Confirm the sign convention before asking
-the
+00:01:51.200 --> 00:01:52.756
+Is the expense against budget
 
-00:02:00.800 --> 00:02:03.200
-tool to put those facts into plain
-English.
+00:01:52.756 --> 00:01:54.000
+or the previous period?
 
-00:02:04.000 --> 00:02:06.800
-An expense being above budget is an
-observation.
+00:01:54.600 --> 00:01:56.180
+Check the direction and amount
 
-00:02:07.400 --> 00:02:11.100
-A claim that a supplier raised prices
-needs further evidence.
+00:01:56.180 --> 00:01:57.700
+yourself against the source.
 
-00:02:11.800 --> 00:02:14.600
-If you have not checked the cause, say it
-is under review.
+00:01:58.200 --> 00:01:59.800
+Confirm the sign convention
 
-00:02:15.200 --> 00:02:18.300
-The report movement alone cannot establish
-the reason.
+00:01:59.800 --> 00:02:01.400
+before asking the tool to put
 
-00:02:19.100 --> 00:02:23.400
+00:02:01.400 --> 00:02:03.200
+those facts into plain English.
+
+00:02:04.000 --> 00:02:05.298
+An expense being above
+
+00:02:05.298 --> 00:02:06.800
+budget is an observation.
+
+00:02:07.400 --> 00:02:09.179
+A claim that a supplier raised
+
+00:02:09.179 --> 00:02:11.100
+prices needs further evidence.
+
+00:02:11.800 --> 00:02:13.468
+If you have not checked the cause,
+
+00:02:13.468 --> 00:02:14.600
+say it is under review.
+
+00:02:15.200 --> 00:02:16.651
+The report movement alone
+
+00:02:16.651 --> 00:02:18.300
+cannot establish the reason.
+
+00:02:19.100 --> 00:02:21.107
 Use a template with the line item,
-comparison, and verified difference.
 
-00:02:24.000 --> 00:02:27.900
-If the reason remains unknown, keep that
-uncertainty in the draft.
+00:02:21.107 --> 00:02:23.400
+comparison and verified difference.
 
-00:02:28.300 --> 00:02:32.700
-Do not let the tool predict next month or
-infer cash position from profit.
+00:02:24.000 --> 00:02:25.811
+If the reason remains unknown,
+
+00:02:25.811 --> 00:02:27.900
+keep that uncertainty in the draft.
+
+00:02:28.300 --> 00:02:30.536
+Do not let the tool predict next month
+
+00:02:30.536 --> 00:02:32.700
+or infer cash position from profit.
 
 00:02:33.200 --> 00:02:34.300
 Check those separately.
 
-00:02:35.100 --> 00:02:40.000
+00:02:35.100 --> 00:02:37.622
 Before sending, insert verified details
+
+00:02:37.622 --> 00:02:40.000
 inside your approved practice system.
 
-00:02:40.500 --> 00:02:44.900
-Check each date, amount, term, recipient,
-and attachment.
+00:02:40.500 --> 00:02:42.835
+Check each date, amount, term,
 
-00:02:45.500 --> 00:02:49.600
-Compare the final text with the source,
-not with another AI answer.
+00:02:42.835 --> 00:02:44.900
+recipient and attachment.
 
-00:02:50.300 --> 00:02:53.500
-Ask the qualified person responsible for
-the work to review it.
+00:02:45.500 --> 00:02:47.404
+Compare the final text with the
 
-00:02:54.300 --> 00:02:58.900
+00:02:47.404 --> 00:02:49.600
+source, not with another AI answer.
+
+00:02:50.300 --> 00:02:52.232
+Ask the qualified person responsible
+
+00:02:52.232 --> 00:02:53.500
+for the work to review it.
+
+00:02:54.300 --> 00:02:56.497
 Try the workflow with a blank document
+
+00:02:56.497 --> 00:02:58.900
 request or a report commentary template.
 
-00:02:59.600 --> 00:03:02.028
-Use AI for the wording and keep the
-accounting
+00:02:59.600 --> 00:03:00.942
+Use AI for the wording and
 
-00:03:02.028 --> 00:03:04.200
-judgement with the responsible person.
+00:03:00.942 --> 00:03:02.603
+keep the accounting judgement
 
-00:03:04.800 --> 00:03:07.121
-Once the final communication is approved,
+00:03:02.603 --> 00:03:04.200
+with the responsible person.
 
-00:03:07.121 --> 00:03:09.700
-send it through your practice's usual
-process.
+00:03:04.800 --> 00:03:06.412
+Once the final communication
+
+00:03:06.412 --> 00:03:07.959
+is approved, send it through
+
+00:03:07.959 --> 00:03:09.700
+your practice's usual process.

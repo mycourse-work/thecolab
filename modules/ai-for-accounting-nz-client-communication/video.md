@@ -2,7 +2,7 @@
 
 Allow about three minutes for this video.
 
-<video controls poster="/api/content/ai-for-accounting-nz/@modules/ai-for-accounting-nz-client-communication/assets/client-communication-poster.jpg" playsinline preload="metadata" aria-label="Draft, check and send: client communication" style="width: 100%; max-width: 800px; border-radius: 12px; margin: 1.5rem auto; display: block;">
+<video controls poster="/api/content/ai-for-accounting-nz/@modules/ai-for-accounting-nz-client-communication/assets/client-communication-poster.jpg" playsinline preload="metadata" aria-label="Draft, check and send: client communication" style="width: 100%; max-width: 800px; aspect-ratio: 3 / 2; min-height: 225px; object-fit: contain; object-position: top; background: #FAF8F3; border-radius: 12px; margin: 1.5rem auto; display: block;">
   <source src="./assets/client-communication.mp4" type="video/mp4">
   <track kind="captions" src="./assets/client-communication.vtt" srclang="en-NZ" label="English (NZ)">
   Your browser does not support the video element. Read the summary below.

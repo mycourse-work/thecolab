@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Make frame-accurate timings, captions and final narration from the normal-speed takes."""
-import json, pathlib, subprocess, math, re, wave, array, sys, textwrap
+import json, pathlib, subprocess, math, re, wave, array, sys
+from functools import lru_cache
 root=pathlib.Path(__file__).resolve().parent.parent
 build=root/'build';build.mkdir(exist_ok=True)
 story=json.loads((root/'storyboard.json').read_text())
@@ -35,20 +36,28 @@ for line in (root/'vo/aligned-transcript.txt').read_text().splitlines():
     match=re.fullmatch(r"\[([0-9:.]+) -> ([0-9:.]+)\] (.+)",line)
     if not match:raise ValueError(line)
     a0,a1=map(secs,match.group(1,2));words=match.group(3).split()
-    # Break long segments into two-line captions, keeping the transcription's boundaries.
-    line_count=lambda seq:len(textwrap.wrap(' '.join(seq),width=42))
-    parts=[' '.join(words)]
-    if line_count(words)>2:
-        # Split near the middle at a word boundary; avoid an orphan word and preserve readable duration.
-        options=[k for k in range(1,len(words)) if line_count(words[:k])<=2 and line_count(words[k:])<=2]
-        if not options:raise ValueError('Transcript segment too long: '+line)
-        k=min(options,key=lambda k:abs(len(' '.join(words[:k]))-len(' '.join(words[k:]))) - (8 if words[k-1].endswith((',', '.', '?', ';')) else 0))
-        parts=[' '.join(words[:k]),' '.join(words[k:])]
+    # One-line cues maximise the safe area above native controls on narrow
+    # phones. Choose balanced splits at words, preferring punctuation.
+    limit=42
+    @lru_cache(None)
+    def split(i):
+        if i==len(words):return (0,[])
+        best=(float('inf'),[])
+        for j in range(i+1,len(words)+1):
+            cue=' '.join(words[i:j])
+            if len(cue)>limit:break
+            cost,rest=split(j)
+            penalty=1000+(limit-len(cue))**2
+            if j<len(words) and words[j-1].endswith((',', '.', '?', ';')):penalty-=60
+            if cost+penalty<best[0]:best=(cost+penalty,[cue]+rest)
+        return best
+    _,parts=split(0)
+    if not parts:raise ValueError('Caption word exceeds line limit: '+line)
     weights=[len(c.replace(' ','')) for c in parts];total=sum(weights);elapsed=0
     for cue,w in zip(parts,weights):
         b0=a0+(a1-a0)*elapsed/total;elapsed+=w
         b1=a0+(a1-a0)*elapsed/total
-        captions.extend([f'{ts(b0)} --> {ts(b1)}',textwrap.fill(cue,width=42),''])
+        captions.extend([f'{ts(b0)} --> {ts(b1)}',cue,''])
 (build/'client-communication.vtt').write_text('\n'.join(captions).rstrip()+'\n')
 print(f'Storyboard: {len(timings)} scenes, {absolute:.2f}s, {sum(x["narration"] for x in timings):.2f}s speech')
 if '--timing-only' in sys.argv:sys.exit()

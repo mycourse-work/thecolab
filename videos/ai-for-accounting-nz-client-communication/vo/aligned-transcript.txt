@@ -1,11 +1,11 @@
 [00:00:00.2 -> 00:00:04.0] How can AI help you write to clients without changing the facts?
 [00:00:04.5 -> 00:00:07.8] In an accounting practice, the goal is a draft you can check.
 [00:00:08.4 -> 00:00:12.3] Keep the records separate and take responsibility for the message you send.
-[00:00:13.0 -> 00:00:20.0] Before trying ChatGPT, Claude, or Microsoft Copilot, check your firm's approved tools and procedures.
+[00:00:13.0 -> 00:00:20.0] Before trying ChatGPT, Claude or Microsoft Copilot, check your firm's approved tools and procedures.
 [00:00:20.5 -> 00:00:22.7] Keep client records in the practice system.
-[00:00:23.3 -> 00:00:29.2] Use placeholders for names, bank details, dates, and other information that could identify someone.
-[00:00:29.9 -> 00:00:31.4] Give the tool a task.
-[00:00:31.7 -> 00:00:34.7] A reader, the facts it can use, and a boundary.
+[00:00:23.3 -> 00:00:29.2] Use placeholders for names, bank details, dates and other information that could identify someone.
+[00:00:29.9 -> 00:00:31.4] Give the tool a task,
+[00:00:31.7 -> 00:00:34.7] a reader, the facts it can use and a boundary.
 [00:00:35.4 -> 00:00:40.7] For a statement request, specify the reporting period and delivery method with placeholders.
 [00:00:41.3 -> 00:00:44.8] Ask it to list missing details separately, without guessing.
 [00:00:45.5 -> 00:00:47.5] Read the draft as the recipient would.
@@ -17,7 +17,7 @@
 [00:01:09.6 -> 00:01:14.5] A confident sentence is easy to miss, especially when the rest of the email reads well.
 [00:01:15.2 -> 00:01:19.9] For engagement letters, start with your firm's approved template and the agreed terms.
 [00:01:20.4 -> 00:01:24.0] Ask AI to draft a cover note or suggest clearer wording.
-[00:01:24.6 -> 00:01:31.2] Keep the agreed services, exclusions, fee arrangement, and client responsibilities for the engagement owner to check.
+[00:01:24.6 -> 00:01:31.2] Keep the agreed services, exclusions, fee arrangement and client responsibilities for the engagement owner to check.
 [00:01:32.0 -> 00:01:33.0] Watch the verbs.
 [00:01:33.5 -> 00:01:40.5] If an approved clause says "assist with", a suggested rewrite that says "ensure" may change the responsibility.
 [00:01:41.0 -> 00:01:42.3] Compare it with the original.
@@ -30,12 +30,12 @@
 [00:02:07.4 -> 00:02:11.1] A claim that a supplier raised prices needs further evidence.
 [00:02:11.8 -> 00:02:14.6] If you have not checked the cause, say it is under review.
 [00:02:15.2 -> 00:02:18.3] The report movement alone cannot establish the reason.
-[00:02:19.1 -> 00:02:23.4] Use a template with the line item, comparison, and verified difference.
+[00:02:19.1 -> 00:02:23.4] Use a template with the line item, comparison and verified difference.
 [00:02:24.0 -> 00:02:27.9] If the reason remains unknown, keep that uncertainty in the draft.
 [00:02:28.3 -> 00:02:32.7] Do not let the tool predict next month or infer cash position from profit.
 [00:02:33.2 -> 00:02:34.3] Check those separately.
 [00:02:35.1 -> 00:02:40.0] Before sending, insert verified details inside your approved practice system.
-[00:02:40.5 -> 00:02:44.9] Check each date, amount, term, recipient, and attachment.
+[00:02:40.5 -> 00:02:44.9] Check each date, amount, term, recipient and attachment.
 [00:02:45.5 -> 00:02:49.6] Compare the final text with the source, not with another AI answer.
 [00:02:50.3 -> 00:02:53.5] Ask the qualified person responsible for the work to review it.
 [00:02:54.3 -> 00:02:58.9] Try the workflow with a blank document request or a report commentary template.
