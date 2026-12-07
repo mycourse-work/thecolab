@@ -70,6 +70,7 @@ You can design prompts so errors stand out faster during review:
 - [Fair Trading Act 1986, section 9 (legislation.govt.nz)](https://www.legislation.govt.nz/act/public/1986/0121/latest/DLM96903.html)
 - [Fair Trading Act 1986, section 12A (legislation.govt.nz)](https://www.legislation.govt.nz/act/public/1986/0121/latest/DLM6160319.html)
 - [Fair Trading Act 1986, section 13 (legislation.govt.nz)](https://www.legislation.govt.nz/act/public/1986/0121/latest/DLM96908.html)
+- [Inland Revenue (IRD): GST (goods and services tax)](https://www.ird.govt.nz/gst)
 - [Digital.govt.nz: Artificial intelligence guidance](https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/artificial-intelligence/)
 
 > **Important:** General information only, not legal advice. Check with your privacy officer, a lawyer, or the relevant New Zealand regulator if you are unsure.

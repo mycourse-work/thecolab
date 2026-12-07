@@ -23,7 +23,7 @@ In the OWASP Top 10 for LLM Applications, granting too many tools, permissions, 
 
 Microsoft's privacy documentation for Microsoft Copilot highlights an everyday trap that applies across every cloud suite, not only Microsoft 365: an AI assistant inherits the permissions of the signed-in user. If your business has old "everyone in the company" folders, overshared Google Drive or SharePoint links, or staff using a shared admin login, a connected AI tool can find and surface sensitive documents in seconds.
 
-When you combine overshared folders with indirect prompt injection from Lesson 1, the risk multiplies. Security researchers often call this combination the lethal mix of **private data access + untrusted external input + ability to communicate externally**. Remove or gate at least one of those three, and the blast radius shrinks sharply.
+When you combine overshared folders with indirect prompt injection from the previous lesson, the risk multiplies. Security researchers often call this combination the lethal mix of **private data access + untrusted external input + ability to communicate externally**. Remove or gate at least one of those three, and the blast radius shrinks sharply.
 
 | Setup choice | Higher-risk setup | Safer least-privilege setup |
 |---|---|---|
@@ -47,7 +47,7 @@ The exact menu names evolve over time, yet the same four control checks apply wh
 
 A small Wellington signage business wants an AI assistant to help prepare standard quotes faster.
 
-- **Over-permissioned setup:** The director connects their own full email, accounting, and cloud drive accounts with send permission turned on so the agent can read inquiries and email quotes straight back to prospects. If an incoming inquiry contains a prompt injection or the AI misreads a dimension, the wrong quote goes straight out or unrelated financial folders are exposed.
+- **Over-permissioned setup:** The director connects their own full email, accounting, and cloud drive accounts with send permission turned on so the agent can read enquiries and email quotes straight back to prospects. If an incoming enquiry contains a prompt injection or the AI misreads a dimension, the wrong quote goes straight out or unrelated financial folders are exposed.
 - **Least-privilege setup:** The business places its standard price list and past approved templates into one dedicated read-only folder. The assistant reads that folder and drafts a reply text for the sales coordinator. The coordinator checks every measurement, total, and GST line, then pastes the final wording into the company's email app and sends it.
 
 The team still saves drafting time, while zero confidential HR or accounting files are connected and zero unreviewed emails reach customers.

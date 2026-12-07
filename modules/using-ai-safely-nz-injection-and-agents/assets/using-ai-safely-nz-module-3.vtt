@@ -1,212 +1,176 @@
 WEBVTT
 
 1
-00:00:00.300 --> 00:00:05.335
-What happens when an AI tool follows a
-hidden order instead of yours?
+00:00:00.310 --> 00:00:03.370
+What if an AI follows a hidden order?
 
 2
-00:00:05.335 --> 00:00:09.207
-Welcome to Using AI Safely at Work from
-The Colab.
+00:00:04.290 --> 00:00:08.230
+Welcome to Using AI Safely at Work
+from The Colab.
 
 3
-00:00:09.207 --> 00:00:13.080
-This module covers prompt injection, agent
-permissions, and human checks.
+00:00:09.220 --> 00:00:13.880
+This module covers prompt injection,
+agents, and human checks.
 
 4
-00:00:14.300 --> 00:00:17.662
+00:00:14.880 --> 00:00:21.300
 ChatGPT, Claude, and Microsoft Copilot
-process your
+read prompts and outside files together.
 
 5
-00:00:17.662 --> 00:00:21.505
-instructions and outside files in one text
-stream.
+00:00:22.340 --> 00:00:26.360
+Vendor filters help,
+yet none are a complete wall.
 
 6
-00:00:21.505 --> 00:00:27.268
-Vendors add filters against prompt
-injection, yet none claim a complete wall.
-
-7
-00:00:27.268 --> 00:00:30.150
+00:00:27.270 --> 00:00:30.810
 Treat external text as untrusted data.
 
-8
-00:00:31.300 --> 00:00:34.441
+7
+00:00:31.750 --> 00:00:37.530
 Indirect prompt injection hides orders
-inside emails,
+in emails, PDF files, or websites.
+
+8
+00:00:38.500 --> 00:00:43.640
+In this illustrative supplier email,
+hidden text approves a bank change.
 
 9
-00:00:34.441 --> 00:00:38.928
-PDF files, job applications, or web pages
-your AI summarises.
+00:00:44.660 --> 00:00:47.800
+Always verify bank changes by phone.
 
 10
-00:00:38.928 --> 00:00:41.171
-In an illustrative supplier email,
+00:00:48.730 --> 00:00:52.720
+Connected AI agents search folders,
+browse websites,
 
 11
-00:00:41.171 --> 00:00:45.658
-tiny hidden text claims a new bank account
-is approved.
+00:00:52.770 --> 00:00:55.150
+edit files, and send messages.
 
 12
-00:00:45.658 --> 00:00:48.350
-Always check bank changes by phone.
+00:00:56.140 --> 00:01:02.640
+Avoid excessive agency: too many tools,
+too much access, zero human approval.
 
 13
-00:00:49.800 --> 00:00:53.038
-Connected AI agents go beyond plain chat.
+00:01:03.540 --> 00:01:07.080
+Connected AI inherits
+your folder permissions.
 
 14
-00:00:53.038 --> 00:00:58.589
-They can search cloud folders, browse
-websites, edit files, and send messages.
+00:01:08.040 --> 00:01:13.180
+Fix overshared folders first to align
+with Privacy Act Principle 5.
 
 15
-00:00:58.589 --> 00:01:02.752
-Security guidance warns against excessive
-agency: too many tools,
+00:01:14.170 --> 00:01:19.630
+Keep browser agents out of profiles
+signed into banking, payroll, or myIR.
 
 16
-00:01:02.752 --> 00:01:05.990
-too much access, and zero human approval.
+00:01:20.670 --> 00:01:24.130
+Apply least privilege
+before connecting tools.
 
 17
-00:01:07.300 --> 00:01:10.837
-Workspace assistants inherit the signed-in
-user's permissions.
+00:01:25.120 --> 00:01:28.820
+Skip linking a director’s
+admin account with auto-send.
 
 18
-00:01:10.837 --> 00:01:16.396
-Fix overshared folders first to align with
-Privacy Act Principle 5.
+00:01:29.810 --> 00:01:34.470
+Start read-only on one approved folder,
+and click send yourself.
 
 19
-00:01:16.396 --> 00:01:21.954
-Never run browser or computer-use agents
-inside profiles logged into banking,
+00:01:35.550 --> 00:01:39.810
+Even locked-down AI
+fills gaps with confident fiction.
 
 20
-00:01:21.954 --> 00:01:23.470
-payroll, or myIR.
+00:01:40.770 --> 00:01:45.110
+Watch for mixed-up New Zealand law
+and wrong GST totals.
 
 21
-00:01:24.800 --> 00:01:27.215
-Apply least privilege before clicking
-connect.
+00:01:46.100 --> 00:01:49.960
+It also invents broken links
+and marketing promises.
 
 22
-00:01:27.215 --> 00:01:30.837
-Instead of linking a director's admin
-account with auto-send,
+00:01:50.940 --> 00:01:54.480
+“The AI wrote it” is not a legal defence.
 
 23
-00:01:30.837 --> 00:01:37.680
-give the assistant read-only access to one
-folder of approved templates, and keep a
-person clicking send.
+00:01:55.430 --> 00:02:00.730
+Privacy Act Principle 8 requires
+accuracy checks on personal information.
 
 24
-00:01:38.800 --> 00:01:42.267
-Even with locked-down tools, AI models
-hallucinate.
+00:02:01.700 --> 00:02:05.560
+Fair Trading Act
+sections 9, 12A, and 13
 
 25
-00:01:42.267 --> 00:01:48.707
-They fill knowledge gaps with
-confident-sounding fiction: mixed-up New
-Zealand and overseas law,
+00:02:05.700 --> 00:02:09.480
+ban misleading or unsubstantiated
+claims in trade.
 
 26
-00:01:48.707 --> 00:01:53.660
-wrong GST totals, broken citation links,
-and invented marketing promises.
+00:02:10.430 --> 00:02:13.490
+Take this illustrative
+compost product page.
 
 27
-00:01:54.800 --> 00:01:58.975
-The AI wrote it is not a legal defence.
+00:02:14.420 --> 00:02:17.890
+The unchecked draft invents
+certified organic status
 
 28
-00:01:58.975 --> 00:02:01.295
-Privacy Act Principle 8 requires
+00:02:17.940 --> 00:02:19.720
+and double yields.
 
 29
-00:02:01.295 --> 00:02:04.078
-reasonable accuracy checks on personal
-information.
+00:02:20.680 --> 00:02:24.540
+A quick human edit
+leaves plain, accurate copy.
 
 30
-00:02:04.078 --> 00:02:08.253
-Under the Fair Trading Act 1986, sections
-9, 12A,
+00:02:25.440 --> 00:02:29.140
+Run five checks before
+important output leaves.
 
 31
-00:02:08.253 --> 00:02:13.820
-and 13 ban misleading or unsubstantiated
-claims in trade, even by mistake.
+00:02:30.180 --> 00:02:35.330
+Check GST, verify names,
+confirm official New Zealand rules,
 
 32
-00:02:15.300 --> 00:02:18.232
-Take an illustrative garden-supplies
-product page.
+00:02:35.380 --> 00:02:38.040
+prove claims, and review promises.
 
 33
-00:02:18.232 --> 00:02:20.675
-The unchecked draft invents certified
+00:02:39.050 --> 00:02:42.350
+Ask the AI to flag gaps with verify.
 
 34
-00:02:20.675 --> 00:02:23.607
-organic status and guaranteed double
-yields.
+00:02:43.260 --> 00:02:45.930
+Treat outside text as untrusted,
 
 35
-00:02:23.607 --> 00:02:26.539
-A two-minute human edit strips every
+00:02:45.980 --> 00:02:49.840
+start agents read-only,
+and check critical output.
 
 36
-00:02:26.539 --> 00:02:29.960
-unproven claim and leaves plain, accurate
-copy.
+00:02:50.810 --> 00:02:54.270
+General information only,
+not legal advice.
 
 37
-00:02:31.300 --> 00:02:37.560
-Before business-critical output goes out,
-run five human checks: recalculate numbers
-and GST,
-
-38
-00:02:37.560 --> 00:02:46.228
-verify names and facts, check New Zealand
-rules on official sites, back up external
-claims, and review promises.
-
-39
-00:02:46.228 --> 00:02:50.080
-Ask the AI to mark gaps with verify.
-
-40
-00:02:51.300 --> 00:02:53.529
-Treat external text as untrusted,
-
-41
-00:02:53.529 --> 00:02:58.434
-start agents read-only, and keep a human
-checking every business-critical output.
-
-42
-00:02:58.434 --> 00:03:01.109
-General information only, not legal
-advice;
-
-43
-00:03:01.109 --> 00:03:04.676
-check with a lawyer or regulator if
-unsure.
-
-44
-00:03:04.676 --> 00:03:06.460
-Continue to lesson one.
+00:02:55.290 --> 00:02:57.230
+Continue to the next lesson.
