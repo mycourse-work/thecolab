@@ -39,7 +39,7 @@
         },
         {
           "id": "q2_b",
-          "text": "Check the actual supplier purposes and safeguards; the practice remains responsible for information an agent holds on its behalf.",
+          "text": "Check the actual provider purposes and safeguards; the practice remains responsible for information an agent holds on its behalf.",
           "correct": true
         },
         {
@@ -48,7 +48,7 @@
           "correct": false
         }
       ],
-      "feedback": "Processing on behalf of the practice is distinct from disclosure to a foreign recipient. Review section 11, IPPs 11 and 12, and the actual arrangements."
+      "feedback": "Processing on behalf of the practice is distinct from disclosure to a foreign recipient. Review section 11, IPPs 11 and 12 and the actual arrangements."
     },
     {
       "id": "q3",
@@ -63,7 +63,7 @@
         },
         {
           "id": "q3_b",
-          "text": "Supplier access, retention, purposes, and overseas arrangements.",
+          "text": "Provider access, retention, purposes and overseas arrangements.",
           "correct": true
         },
         {
@@ -111,7 +111,7 @@
       "answers": [
         {
           "id": "q5_a",
-          "text": "Stop sharing, take authorised containment steps, and promptly report to the privacy officer.",
+          "text": "Stop sharing, take authorised containment steps and promptly report to the privacy officer.",
           "correct": true
         },
         {
@@ -149,7 +149,7 @@
           "correct": false
         }
       ],
-      "feedback": "For a notifiable breach, inform the Commissioner as soon as practicable. Affected individuals must also be informed as soon as practicable, subject to the Act's public-notice, exception, and delay provisions."
+      "feedback": "For a notifiable breach, inform the Commissioner as soon as practicable. Affected individuals must also be informed as soon as practicable, subject to the Act's public-notice, exception and delay provisions."
     }
   ],
   "passingScore": 80

@@ -7,52 +7,51 @@ const n=Number(new URLSearchParams(location.search).get('scene')||0), s=all[n], 
 const ctx=await S.setup(), {C}=S;
 const photo=s.photo?await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src='../assets/'+s.photo}):null;
 const rect=(x,y,w,h,r,fill)=>{ctx.fillStyle=fill;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()};
-function tx(str,x,y,size=72,opts={}){return S.text(str,x,y,{size,color:C.ink,baseline:'top',maxW:1536,...opts})}
+function tx(str,x,y,size=88,opts={}){return S.text(str,x,y,{size,color:C.ink,baseline:'top',maxW:1728,...opts})}
 function wrapped(str,x,y,size,width,opts={}){
   const lines=S.wrap(str,opts.kind||'body',size,width);
-  lines.forEach((l,j)=>tx(l,x,y+j*size*1.18,size,{maxW:width,...opts}));
+  lines.forEach((l,j)=>tx(l,x,y+j*size*1.12,size,{maxW:width,...opts}));
   return lines.length;
 }
 function cover(im,x,y,w,h){const k=Math.max(w/im.width,h/im.height);ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,22);ctx.clip();ctx.drawImage(im,x+(w-im.width*k)/2,y+(h-im.height*k)/2,im.width*k,im.height*k);ctx.restore()}
 const colors=[['#17633f','#e1f3e7'],['#805507','#fff0d2'],['#982e36','#f9e3e2']];
-const start=[192,990]; const panelY=306,panelW=738,panelH=425;
+const start=[96,984], panelY=294,panelW=840,panelH=546;
+const visible=(t,i)=>t>=(s.marks[i]??0);
 window.SCENE={duration};
 window.renderAt=t=>{
  S.begin();
- // Clear bottom 320px for player controls and captions. Content uses the upper 70%.
- ctx.fillStyle=C.accent;ctx.fillRect(192,88,1536*S.ease.out(S.seg(t,0,.6)),9);
- tx(s.chapter,192,114,48,{color:C.accent});
- tx(String(n+1).padStart(2,'0')+' / '+all.length,1728,114,48,{align:'right',color:C.muted});
- tx(s.title,192,190,96,{kind:'display'});
+ // A 240px caption-safe band below the teaching area.
+ ctx.fillStyle=C.accent;ctx.fillRect(96,50,1728*S.ease.out(S.seg(t,0,.6)),10);
+ tx(s.chapter,96,78,64,{color:C.accent,maxW:1450});
+ tx(String(n+1).padStart(2,'0')+' / '+all.length,1824,78,64,{align:'right',color:C.muted,maxW:240});
+ tx(s.title,96,158,104,{kind:'display'});
  if(s.mode==='photo'){
-   rect(192,306,738,425,22,C.dark);cover(photo,960,306,768,425);
-   const size=68, ys=s.lines.length===3?[374,487,600]:[418,504];
-   s.lines.forEach((l,i)=>wrapped(l,240,ys[i],size,642,{color:C.surface,bg:C.dark}));
+   rect(96,panelY,960,panelH,22,C.dark);cover(photo,1104,panelY,720,panelH);
+   const ys=s.lines.length===3?[352,509,666]:[411,575];
+   s.lines.forEach((l,i)=>{
+     if(!visible(t,i))return;
+     wrapped(l,144,ys[i],88,864,{color:C.surface,bg:C.dark});
+   });
  } else if(s.mode==='compare'){
    for(let i=0;i<2;i++){
+     if(!visible(t,i))continue;
      const x=start[i], accent=i===1?C.accent:C.dark, fill=i===1?C.accentSoft:C.surface;
      rect(x,panelY,panelW,panelH,26,fill);
-     rect(x,panelY, panelW,13,6,accent);
-     const label=wrapped(s.labels[i],x+40,356,58,panelW-80,{color:accent,bg:fill});
-     ctx.fillStyle=accent;ctx.fillRect(x+40,356+label*69+35,64,7);
-     wrapped(s.lines[i],x+40,500,74,panelW-80,{bg:fill});
+     rect(x,panelY,panelW,13,6,accent);
+     wrapped(s.labels[i],x+40,342,64,panelW-80,{color:accent,bg:fill});
+     wrapped(s.lines[i],x+40,516,88,panelW-80,{bg:fill});
    }
-   // A neutral connecting line, not a green/red compliance judgement.
-   ctx.fillStyle=C.accent;ctx.fillRect(947,514,28,8);
  } else {
    const traffic=s.mode==='traffic';
    s.lines.forEach((line,i)=>{
-     const y=304+i*145, [ink,fill]=traffic?colors[i]:[C.accent,C.surface];
-     rect(192,y,1536,126,18,fill);
-     rect(192,y,12,126,6,ink);
-     // All items remain readable. The active marker follows the corresponding spoken phrase.
-     const mark=(s.marks||[])[i]??0, active=t>=mark;
-     const p=S.ease.out(S.seg(t,mark,mark+.35));
-     ctx.beginPath();ctx.arc(268,y+63,35,0,2*Math.PI);ctx.fillStyle=active?ink:fill;ctx.fill();
-     ctx.strokeStyle=ink;ctx.lineWidth=4;ctx.stroke();
-     if(active){ctx.save();ctx.globalAlpha=p;tx(String(i+1),268,y+27,56,{align:'center',color:'#fff',bg:ink});ctx.restore()}
-     else tx(String(i+1),268,y+27,56,{align:'center',color:ink,bg:fill});
-     tx(line,344,y+21,76,{color:traffic?ink:C.ink,bg:fill,maxW:1340});
+     const y=294+i*184, [ink,fill]=traffic?colors[i]:[C.accent,C.surface];
+     const active=visible(t,i);
+     rect(96,y,1728,164,20,active?fill:C.line);
+     if(!active)return; // The neutral placeholder reserves space without previewing the answer.
+     rect(96,y,14,164,6,ink);
+     ctx.beginPath();ctx.arc(180,y+82,43,0,2*Math.PI);ctx.fillStyle=ink;ctx.fill();
+     tx(String(i+1),180,y+44,64,{align:'center',color:'#fff',bg:ink,maxW:85});
+     tx(line,270,y+29,88,{color:traffic?ink:C.ink,bg:fill,maxW:1502});
    });
  }
 };

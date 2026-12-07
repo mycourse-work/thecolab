@@ -34,25 +34,15 @@ caps=['WEBVTT',''];last=0
 for line in (root/'vo/aligned-transcript.txt').read_text().splitlines():
     m=re.fullmatch(r'\[([0-9:.]+) -> ([0-9:.]+)\] (.+)',line)
     if not m: raise ValueError(line)
-    a,b=map(secs,m.group(1,2));words=m.group(3).split()
-    # split by natural phrases if possible, one short line for native phone captions.
-    parts=[]
-    while words:
-        valid=[k for k in range(1,len(words)+1) if len(' '.join(words[:k]))<=40]
-        k=max(valid)
-        if k<len(words):
-            natural=[j for j in valid if j>=k-3 and words[j-1].endswith((',', '.', '?', ';'))]
-            if natural:k=max(natural)
-        parts.append(' '.join(words[:k]));words=words[k:]
-    weights=[len(p.replace(' ','')) for p in parts]; total=sum(weights); elapsed=0
-    for part,w in zip(parts,weights):
-        t0=a+(b-a)*elapsed/total; elapsed+=w; t1=a+(b-a)*elapsed/total
-        t0=max(t0,last);t1=min(t1,absolute)
-        if t1<=t0:raise ValueError(f'Caption timing {part}')
-        caps.extend([f'{ts(t0)} --> {ts(t1)}',part,'']);last=t1
+    a,b=map(secs,m.group(1,2));part=m.group(3)
+    # Reviewed word-timed phrases are already one cue each. Never split a
+    # phrase by character count or generate a flash shorter than 1.2 seconds.
+    if a<last or b>absolute or b-a<1.2-0.001 or len(part)>48:
+        raise ValueError(f'Caption timing or length: {part} ({a}, {b})')
+    caps.extend([f'{ts(a)} --> {ts(b)}',part,'']);last=b
 (build/'before-you-paste.vtt').write_text('\n'.join(caps).rstrip()+'\n')
 (build/'video-list.txt').write_text('\n'.join(f"file 'scene-{i:02}/scene.mp4'" for i in range(1,len(story)+1))+'\n')
 subprocess.run([sys.executable,str(root/'tools/music.py'),str(math.ceil(absolute)),str(build/'music.wav')],check=True)
 ff('-f','concat','-safe','0','-i',build/'video-list.txt','-c','copy',build/'picture.mp4')
 ff('-i',build/'picture.mp4','-i',build/'voice.wav','-i',build/'music.wav','-filter_complex','[1:a]volume=1.0[v];[2:a]volume=0.070[m];[v][m]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,volume=-0.5dB[a]','-map','0:v','-map','[a]','-c:v','copy','-c:a','aac','-b:a','192k','-t',absolute,'-movflags','+faststart',build/'before-you-paste.mp4')
-ff('-ss','0.8','-i',build/'before-you-paste.mp4','-frames:v','1','-q:v','3',build/'before-you-paste-poster.jpg')
+ff('-ss','4.0','-i',build/'before-you-paste.mp4','-frames:v','1','-q:v','3',build/'before-you-paste-poster.jpg')

@@ -5,26 +5,34 @@
     "mode": "photo",
     "photo": "records-and-drafts.png",
     "lines": [
-      "Keep client records",
-      "in the practice system."
+      "Client email",
+      "Payroll export"
     ],
     "vo": "You are drafting a client email and have a payroll export open. Before you paste anything into an A I chat, decide what the task actually needs.",
-    "id": "s01"
+    "id": "s01",
+    "marks": [
+      1.0,
+      2.4
+    ]
   },
   {
     "chapter": "01  Decide before sharing",
     "title": "Start with the task",
     "mode": "compare",
     "labels": [
-      "Keep here",
-      "Use here"
+      "Keep in practice system",
+      "Give the AI"
     ],
     "lines": [
       "Payroll export",
       "Blank template"
     ],
     "vo": "If you only need a template, keep the spreadsheet in your practice system. Ask for a generic draft with placeholders for the period and documents required.",
-    "id": "s02"
+    "id": "s02",
+    "marks": [
+      0,
+      4.1
+    ]
   },
   {
     "chapter": "01  Decide before sharing",
@@ -35,12 +43,12 @@
       "Pay details",
       "Dates and locations"
     ],
-    "vo": "Removing a name does not necessarily remove identity. A job title, pay details, or a combination of dates and locations could still identify somebody. Check the whole file.",
+    "vo": "Removing a name does not necessarily remove identity. A job title, pay details or a combination of dates and locations could still identify somebody. Check the whole file.",
     "id": "s03",
     "marks": [
-      4.1,
+      4.2,
       5.1,
-      6.8
+      7.2
     ]
   },
   {
@@ -55,9 +63,9 @@
     ],
     "vo": "Before using a file, consider what else it contains. Hidden worksheets and comments can expose information. A shared chat link might also expose the prompt and the reply.",
     "marks": [
-      4.1,
-      5.2,
-      7.6
+      3.7,
+      5.1,
+      7.7
     ]
   },
   {
@@ -65,16 +73,16 @@
     "title": "Use the traffic light",
     "mode": "traffic",
     "lines": [
-      "Green: generic and approved.",
-      "Amber: pause and check.",
-      "Red: stop and escalate."
+      "Green: generic and approved",
+      "Amber: pause and check",
+      "Red: stop and escalate"
     ],
-    "vo": "For a firm policy, use green for generic material in an approved workflow, amber when checks are unresolved, and red when restricted data would enter an unapproved workflow.",
+    "vo": "For a firm policy, use green for generic material in an approved workflow, amber when checks are unresolved and red when restricted data would enter an unapproved workflow.",
     "id": "s04",
     "marks": [
-      1.8,
+      2.1,
       5.9,
-      7.8
+      8.2
     ]
   },
   {
@@ -82,16 +90,16 @@
     "title": "Check the purpose and tool",
     "mode": "stack",
     "lines": [
-      "Purpose and permissions",
-      "Supplier data use",
+      "Why data was collected",
+      "Provider data use",
       "Access and retention"
     ],
-    "vo": "The Privacy Act applies to personal information in A I workflows. Check why the data was collected, how the provider uses it, who can access it, and what is retained.",
+    "vo": "The Privacy Act applies to personal information in A I workflows. Check why the data was collected, how the provider uses it, who can access it and what is retained.",
     "id": "s05",
     "marks": [
-      4.6,
-      6.4,
-      8.2
+      4.8,
+      6.5,
+      8.3
     ]
   },
   {
@@ -104,40 +112,52 @@
       "From another source"
     ],
     "lines": [
-      "Check notice duties",
-      "Check IPP 3A"
+      "Check IPP 3.",
+      "Check IPP 3A."
     ],
-    "vo": "There is also a collection check. If you collect employee information from a client's payroll system, ask whether the indirect collection notification rules apply, and whether an exception is available."
+    "vo": "There is also a collection check. If you collect employee information from a client's payroll system, ask whether the indirect collection notification rules apply and whether an exception is available.",
+    "marks": [
+      0,
+      7.2
+    ]
   },
   {
     "chapter": "02  Check the workflow",
     "title": "Where does data go?",
     "mode": "compare",
     "labels": [
-      "Processing for you",
+      "Processing for the firm",
       "Separate disclosure"
     ],
     "lines": [
-      "Firm remains responsible",
-      "Check overseas rules"
+      "Firm remains responsible.",
+      "Check overseas rules."
     ],
     "vo": "Overseas processing on the firm's behalf differs from disclosure for a provider's own purposes. Check the actual arrangement and whether the overseas disclosure rules apply. Ask your privacy officer.",
-    "id": "s06"
+    "id": "s06",
+    "marks": [
+      0,
+      8.6
+    ]
   },
   {
     "id": "s15",
     "chapter": "02  Check the workflow",
-    "title": "Check the supplier agreement",
+    "title": "Check the provider agreement",
     "mode": "compare",
     "labels": [
-      "Ask about processing",
-      "Ask about disclosure"
+      "Overseas disclosure",
+      "Review the terms"
     ],
     "lines": [
-      "Who can use the data?",
-      "Comparable safeguards?"
+      "Comparable safeguards?",
+      "Ask your privacy officer."
     ],
-    "vo": "When overseas disclosure rules apply, comparable safeguards in an agreement may be one way to meet them. Review the actual terms with your privacy officer. A marketing promise is not enough."
+    "vo": "When overseas disclosure rules apply, comparable safeguards in an agreement may be one way to meet them. Review the actual terms with your privacy officer. A marketing promise is not enough.",
+    "marks": [
+      0,
+      6.4
+    ]
   },
   {
     "chapter": "02  Check the workflow",
@@ -148,12 +168,12 @@
       "Claude",
       "Microsoft Copilot"
     ],
-    "vo": "Apply the same checks to Chat G P T, Claude, and Microsoft Copilot. Approval for one account or feature does not mean every version is approved.",
+    "vo": "Apply the same checks to Chat G P T, Claude and Microsoft Copilot. Approval for one account or feature does not mean every version is approved.",
     "id": "s07",
     "marks": [
-      1.4,
+      1.6,
       2.7,
-      3.5
+      3.6
     ]
   },
   {
@@ -161,15 +181,19 @@
     "title": "Keep professional judgement",
     "mode": "compare",
     "labels": [
-      "AI",
+      "CA ANZ members",
       "Qualified reviewer"
     ],
     "lines": [
-      "Draft only",
-      "Check the evidence"
+      "Professional competence and due care",
+      "Check the evidence."
     ],
-    "vo": "Confidentiality and professional competence are fundamental principles for chartered accountants. Protect the information, and have the qualified person verify the facts and calculations before using the draft.",
-    "id": "s08"
+    "vo": "If you're a C A A N Z member, confidentiality and professional competence and due care are fundamental principles. Protect the information and have the qualified reviewer verify the facts and calculations before using the draft.",
+    "id": "s08",
+    "marks": [
+      0,
+      9.9
+    ]
   },
   {
     "chapter": "03  Respond and prepare",
@@ -180,12 +204,12 @@
       "Tell the privacy officer.",
       "Contain and preserve evidence."
     ],
-    "vo": "What if someone uploads a payroll export by mistake? Stop further sharing. Tell the privacy officer promptly, take authorised steps to contain the exposure, and preserve evidence securely.",
+    "vo": "What if someone uploads a payroll export by mistake? Stop further sharing. Tell the privacy officer promptly, take authorised steps to contain the exposure and preserve evidence securely.",
     "id": "s09",
     "marks": [
-      3.7,
-      4.9,
-      6.8
+      3.3,
+      5.3,
+      9.0
     ]
   },
   {
@@ -197,12 +221,12 @@
       "Who gained access?",
       "What harm could result?"
     ],
-    "vo": "Help the privacy officer assess who is affected, who may have gained access, and how serious the harm could be. Do not assume that deleting a chat resolves everything.",
+    "vo": "Help the privacy officer assess who is affected, who may have gained access and how serious the harm could be. Do not assume that deleting a chat resolves everything.",
     "id": "s10",
     "marks": [
-      2.1,
-      3.5,
-      5.1
+      1.9,
+      3.1,
+      5.2
     ]
   },
   {
@@ -210,15 +234,19 @@
     "title": "Know when to notify",
     "mode": "compare",
     "labels": [
-      "Serious harm",
+      "Caused or likely",
       "Notifiable breach"
     ],
     "lines": [
-      "Caused or likely",
+      "Reasonable belief of serious harm",
       "Notify under the Act."
     ],
-    "vo": "A privacy breach causing serious harm, or likely to cause it, is notifiable. Notify the Privacy Commissioner as soon as practicable, and affected people subject to the Act's notification provisions.",
-    "id": "s11"
+    "vo": "A breach is notifiable if it is reasonable to believe it has caused or is likely to cause serious harm. Notify the Privacy Commissioner as soon as practicable and affected people subject to the Act's notification provisions.",
+    "id": "s11",
+    "marks": [
+      0,
+      7.2
+    ]
   },
   {
     "id": "s16",
@@ -228,13 +256,13 @@
     "lines": [
       "Approved use",
       "Where checked work belongs",
-      "Review changed features"
+      "Review of changed features"
     ],
-    "vo": "Record what the firm has approved, and where the checked work belongs. If a tool changes, review its approval before using the new feature. Make sure new staff know the rules.",
+    "vo": "Record what the firm has approved and where the checked work belongs. If a tool changes, review its approval before using the new feature. Make sure new staff know the rules.",
     "marks": [
-      0.5,
-      2.2,
-      4.6
+      1.4,
+      2.4,
+      5.9
     ]
   },
   {
@@ -244,10 +272,15 @@
     "photo": "policy-review.png",
     "lines": [
       "Tasks and tools",
-      "Review owner",
+      "Qualified reviewer",
       "Incident contact"
     ],
-    "vo": "Agree a short firm policy covering approved tasks and tools, the person responsible for review, and the incident contact. Use the template in this module before widening your A I use.",
-    "id": "s12"
+    "vo": "Agree a short firm policy covering approved tasks and tools, the qualified reviewer and the incident contact. Use the template in this module before widening your A I use.",
+    "id": "s12",
+    "marks": [
+      2.4,
+      4.5,
+      5.9
+    ]
   }
 ]

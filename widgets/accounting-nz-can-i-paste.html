@@ -7,7 +7,7 @@
 <style>
 :root{color-scheme:light;--bg:#f4f1ea;--ink:#263341;--surface:#fff;--line:#b7c0c7;--primary:#036da0}
 :root[data-theme=dark]{color-scheme:dark;--bg:#1f2b38;--ink:#f4f1ea;--surface:#293949;--line:#8497a9;--primary:#80c9f1}
-*{box-sizing:border-box}body{margin:0;padding:10px;background:var(--bg);color:var(--ink);font:1rem/1.25 system-ui,sans-serif}
+*{box-sizing:border-box}html{background:var(--bg)}body{min-height:100vh;margin:0;padding:10px;background:var(--bg);color:var(--ink);font:1rem/1.25 system-ui,sans-serif}
 main{max-width:32rem;margin:auto}h1{font-size:1.35rem;margin:0 0 .25rem}p{margin:.2rem 0 .4rem}
 label{display:block;font-weight:650;margin:.4rem 0 .2rem}select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);width:100%;min-height:44px;padding:.5rem .65rem}
 select:focus-visible,button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
@@ -52,16 +52,15 @@ const data=document.querySelector('#data'),approval=document.querySelector('#app
 function set(state,title,copy){result.dataset.state=state;decision.textContent=title;reason.textContent=copy;resize()}
 function update(){
  const d=data.value,a=approval.value;
- if(d==='secret') return set('red','Red: do not paste','Keep credentials and restricted secrets in the approved system.');
+ if(d==='secret') return set('red','Red: stop and escalate','Keep credentials out of AI chats. Use the approved practice system.');
  if(!d||!a)return set('neutral','Choose both options','The result will show your next step.');
- if(a==='no')return set('red','Red: do not paste','Use the practice system or seek approval for the tool and task.');
- if(d==='restricted'&&a!=='yes')return set('red','Red: do not paste','Keep records in the practice system. Seek specific approval.');
- if(d!=='generic'||a==='unknown')return set('amber','Amber: pause and check','Check identity risk, confidentiality, purpose, and approval. Use less data if you can.');
- return set('green','Green: draft and review','Use only approved, non-confidential material. Check the result before release.');
+ if(d==='restricted'&&a==='no')return set('red','Red: stop and escalate','Keep records in the practice system. Seek specific approval.');
+ if(d!=='generic'||a!=='yes')return set('amber','Amber: pause and check','Do not paste yet. Check identity risk, confidentiality, purpose and approval.');
+ return set('green','Green: generic and approved','Use only approved, non-confidential material. Check the result before release.');
 }
 document.querySelector('#check').addEventListener('change',update);
 document.querySelector('#check').addEventListener('reset',()=>requestAnimationFrame(update));
-function resize(){parent.postMessage({type:'widget-resize',height:Math.ceil(document.body.getBoundingClientRect().height)},'*')}
+function resize(){parent.postMessage({type:'widget-resize',height:Math.ceil(document.querySelector('main').getBoundingClientRect().height+20)},'*')}
 const done=document.querySelector('#done');
 window.addEventListener('message',e=>{
  if(e.source!==window.parent||e.data?.type!=='widget-mode')return;
@@ -69,7 +68,7 @@ window.addEventListener('message',e=>{
 });
 done.addEventListener('click',()=>parent.postMessage({type:'widget-focus-exit'},'*'));
 window.addEventListener('load',()=>{parent.postMessage({type:'widget-ready',title:'Can I paste this?'},'*');resize()});
-new ResizeObserver(resize).observe(document.body);
+new ResizeObserver(resize).observe(document.querySelector('main'));
 </script>
 </body>
 </html>

@@ -22,7 +22,7 @@ try {
   const last=plan[i].frames;
   const indices=new Set([0,last-1]);
   for(let f=0;f<=18;f++)indices.add(f);
-  if(['stack','traffic'].includes(story[i].mode)){
+  if(story[i].marks?.length){
     for(const mark of story[i].marks||[]){const f=Math.ceil(mark*30);for(let j=0;j<=11;j++)if(f+j<last)indices.add(f+j)}
   }
   const frames=stills?[0,Math.floor(last/2),last-1]:[...indices].sort((a,b)=>a-b), list=[];
@@ -30,7 +30,7 @@ try {
    const f=frames[j],png=await page.frame(f/30);
    const boxes=await page.eval('window.__boxes');
    for(const b of boxes){
-    if(b.x<191||b.x+b.w>1729||b.y<87||b.y+b.h>746||(b.maxW&&b.w>b.maxW))throw Error('Text outside safe region: '+JSON.stringify(b));
+    if(b.x<95||b.x+b.w>1825||b.y<49||b.y+b.h>840||(b.maxW&&b.w>b.maxW))throw Error('Text outside safe region: '+JSON.stringify(b));
     if(contrast(b.color,b.bg)<4.5)throw Error('Low contrast: '+JSON.stringify(b));
    }
    for(let a=0;a<boxes.length;a++)for(let b=a+1;b<boxes.length;b++){
