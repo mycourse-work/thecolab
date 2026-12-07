@@ -1,0 +1,140 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:05.843
+Good AI rules fit on one page, not a
+twenty-page manual. Welcome to Module 4
+
+00:00:05.843 --> 00:00:11.167
+of Using AI Safely at Work from The
+Colab. Here is how to build a policy,
+
+00:00:11.167 --> 00:00:14.230
+control AI costs, and roll it out cleanly.
+
+00:00:15.100 --> 00:00:20.480
+Cover six plain sections: one policy
+owner, approved tools like ChatGPT
+
+00:00:20.480 --> 00:00:26.011
+Business, Claude Team, or Microsoft
+Copilot, Privacy Act 2020 data rules,
+
+00:00:26.011 --> 00:00:30.860
+human checks, central billing,
+and a simple mistake report path.
+
+00:00:31.800 --> 00:00:36.461
+Under the Privacy Act 2020, every
+New Zealand business needs a privacy
+
+00:00:36.461 --> 00:00:41.254
+officer. Name them as your policy
+contact, then use the four-step Policy
+
+00:00:41.254 --> 00:00:44.650
+Builder in Lesson 1 to copy
+or download your draft.
+
+00:00:45.600 --> 00:00:50.838
+AI bills come from three buckets: flat
+per-seat plans, pay-as-you-go credits
+
+00:00:50.838 --> 00:00:56.077
+or Copilot agents billed via Azure, and
+separate developer API billing. Know
+
+00:00:56.077 --> 00:00:59.730
+which bucket each tool sits
+in before you approve it.
+
+00:01:00.600 --> 00:01:05.027
+Check three months of company card
+statements and expense claims. Moving
+
+00:01:05.027 --> 00:01:09.454
+scattered personal AI subscriptions
+onto one central work workspace cuts
+
+00:01:09.454 --> 00:01:13.020
+duplicate bills and gives you
+commercial privacy controls.
+
+00:01:13.900 --> 00:01:18.780
+Match plans to real work habits. Start
+everyday users on standard seats,
+
+00:01:18.780 --> 00:01:23.932
+upgrade only heavy users who hit limits,
+and remove seats on the day a staff
+
+00:01:23.932 --> 00:01:25.830
+member or contractor leaves.
+
+00:01:26.700 --> 00:01:31.941
+Developer API billing sits apart from
+chat seats. A soft alert only emails
+
+00:01:31.941 --> 00:01:37.465
+you; it never stops a stuck script. Set
+an enforced hard monthly spend cap and
+
+00:01:37.465 --> 00:01:41.360
+check auto-reload so credits
+cannot recharge endlessly.
+
+00:01:42.300 --> 00:01:46.988
+Give each integration its own API
+key inside a scoped project or custom
+
+00:01:46.988 --> 00:01:51.808
+workspace with its own spend cap. If
+usage spikes overnight, you spot the
+
+00:01:51.808 --> 00:01:55.440
+cause and revoke one key
+without disrupting other work.
+
+00:01:56.300 --> 00:02:01.478
+Roll your policy out over four simple
+weeks: set up central accounts and MFA
+
+00:02:01.478 --> 00:02:06.588
+in week one, run a 30-minute walkthrough
+in week two, open tool requests in
+
+00:02:06.588 --> 00:02:09.450
+week three, and check habits in week four.
+
+00:02:10.400 --> 00:02:15.580
+Blanket bans push AI onto personal phones.
+Give staff a three-question path to
+
+00:02:15.580 --> 00:02:20.694
+request new tools, and keep mistake
+reporting blame-free so accidental pastes
+
+00:02:20.694 --> 00:02:23.350
+are flagged and contained straight away.
+
+00:02:24.200 --> 00:02:29.554
+AI tools and settings change fast. Every
+three to six months, run a 30-minute
+
+00:02:29.554 --> 00:02:34.839
+review: check for unapproved apps,
+reclaim idle seats, verify vendor privacy
+
+00:02:34.839 --> 00:02:37.760
+settings, and update your one-page policy.
+
+00:02:38.700 --> 00:02:44.312
+One clear page, controlled spending,
+and a steady review cycle keep your team
+
+00:02:44.312 --> 00:02:49.341
+safe as AI evolves. Next, open Lesson
+1 to build your policy. General
+
+00:02:49.341 --> 00:02:52.840
+information only, not
+legal or financial advice.
