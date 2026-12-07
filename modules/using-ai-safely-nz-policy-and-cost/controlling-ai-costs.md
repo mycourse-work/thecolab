@@ -22,7 +22,7 @@ One common mix-up in small businesses is assuming that a team chat subscription 
 
 Keep these controls on every API or pay-as-you-go account:
 
-1. **Enforce hard monthly spend caps:** In the OpenAI API platform, configure organisation and project spend limits and turn on hard limits so requests stop with a quota error instead of billing indefinitely. In the Anthropic Console, create a dedicated custom workspace for each integration or team project and assign a workspace monthly spend cap rather than leaving keys inside the default workspace.
+1. **Enforce hard monthly spend caps:** In the OpenAI API platform, configure organisation and project spend limits and turn on [hard limits](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform) so requests stop with a quota error instead of billing indefinitely. In the Anthropic Console, create a dedicated custom workspace for each integration or team project and assign a workspace monthly spend cap rather than leaving keys inside the default workspace.
 2. **Watch auto-reload settings:** Prepaid API billing stops when credits run out only if automatic recharge is off or capped. If you enable auto-reload for a live customer workflow, pair it with a strict monthly hard ceiling so a stuck loop cannot trigger repeated top-ups.
 3. **Set early budget alerts:** Soft email alerts (such as 50% and 80% of monthly budget in Azure Cost Management or your API console) warn you days before a hard cap interrupts live work. Remember that usage dashboards and hard-cap enforcement can lag slightly behind real-time traffic, so set your cap slightly below your true maximum budget.
 4. **Keep one key per integration:** Give each automation or script its own API key inside a scoped project or workspace. If costs spike, you can see which tool caused it and revoke that single key without breaking everything else.
@@ -77,6 +77,7 @@ Keep a simple one-sheet AI register (a basic spreadsheet is plenty) listing each
 - [OpenAI: Managing billing and seats in ChatGPT Business](https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business)
 - [OpenAI: Managing credits and spend controls in ChatGPT Business](https://help.openai.com/en/articles/20001155-managing-credits-and-spend-controls-in-chatgpt-business)
 - [OpenAI: Setting up and managing prepaid API billing](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing)
+- [OpenAI: Managing projects in the API platform](https://help.openai.com/en/articles/9186755-managing-projects-in-the-api-platform)
 - [Anthropic: What is the Team plan?](https://support.claude.com/en/articles/9266767-what-is-the-team-plan)
 - [Anthropic: Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)
 - [Anthropic: How do I pay for my Claude API usage?](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage)

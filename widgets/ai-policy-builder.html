@@ -196,6 +196,38 @@
     border-color: var(--accent);
     background: var(--accent);
   }
+  .rule-fixed {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 7px 10px;
+    border: 1.5px solid var(--ok-bd);
+    border-radius: 9px;
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+    font-size: 0.81rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .rule-fixed .box {
+    border-color: var(--ok-fg);
+    background: var(--ok-fg);
+    color: #FFFFFF;
+  }
+  .rule-tag {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--ok-fg);
+    border: 1px solid var(--ok-bd);
+  }
   .preset-bar {
     display: flex;
     flex-wrap: wrap;
@@ -397,12 +429,13 @@
 
   <section class="panel" data-panel="2" aria-label="Step 3: Data, review, and spend rules">
     <div class="field">
-      <span class="label">Data and privacy rules (select all that apply)</span>
+      <span class="label">Data and privacy rules (core rule always included)</span>
       <div class="opt-list" id="dataRuleOptions">
-        <button type="button" class="opt-btn" data-rule="redact" aria-pressed="true">
-          <span class="box" aria-hidden="true"></span>
+        <div class="rule-fixed">
+          <span class="box" aria-hidden="true">✓</span>
           <span>Remove personal and client identifiers first</span>
-        </button>
+          <span class="rule-tag">Core</span>
+        </div>
         <button type="button" class="opt-btn" data-rule="privacyCheck" aria-pressed="true">
           <span class="box" aria-hidden="true"></span>
           <span>Approved workspaces only after a privacy check</span>
@@ -413,10 +446,11 @@
     <div class="field">
       <span class="label">Human checks and disclosure</span>
       <div class="opt-list" id="reviewRuleOptions">
-        <button type="button" class="opt-btn" data-rule="humanCheck" aria-pressed="true">
-          <span class="box" aria-hidden="true"></span>
+        <div class="rule-fixed">
+          <span class="box" aria-hidden="true">✓</span>
           <span>Human checks every output before sharing</span>
-        </button>
+          <span class="rule-tag">Core</span>
+        </div>
         <button type="button" class="opt-btn" data-rule="disclose" aria-pressed="true">
           <span class="box" aria-hidden="true"></span>
           <span>Disclose AI use when it shapes client work</span>
@@ -427,10 +461,11 @@
     <div class="field">
       <span class="label">Subscriptions and API spend</span>
       <div class="opt-list" id="costRuleOptions">
-        <button type="button" class="opt-btn" data-rule="centralCaps" aria-pressed="true">
-          <span class="box" aria-hidden="true"></span>
+        <div class="rule-fixed">
+          <span class="box" aria-hidden="true">✓</span>
           <span>Central business billing + hard API spend caps</span>
-        </button>
+          <span class="rule-tag">Core</span>
+        </div>
         <button type="button" class="opt-btn" data-rule="preapprove" aria-pressed="true">
           <span class="box" aria-hidden="true"></span>
           <span>Written pre-approval before any new paid tool</span>
@@ -469,7 +504,7 @@
     'July', 'August', 'September', 'October', 'November', 'December'
   ];
 
-  const DEFAULT_RULES = ['redact', 'privacyCheck', 'humanCheck', 'disclose', 'centralCaps', 'preapprove'];
+  const DEFAULT_RULES = ['privacyCheck', 'disclose', 'preapprove'];
 
   const state = {
     bizName: '',
@@ -581,7 +616,9 @@
   function buildPolicyText() {
     const biz = state.bizName.trim() || '[Business Name]';
     const rawOwner = state.ownerRole.trim();
-    const ownerHeader = rawOwner || '[Policy Owner / Privacy Officer]';
+    const ownerHeader = rawOwner
+      ? (/privacy/i.test(rawOwner) ? rawOwner : rawOwner + ' (privacy officer)')
+      : '[Policy Owner / Privacy Officer]';
     const ownerRef = rawOwner ? 'the policy owner (' + rawOwner + ')' : 'the policy owner';
 
     const toolList = Array.from(state.tools);
@@ -595,29 +632,25 @@
       : 'Personal or free AI accounts may only be used for general, public, non-confidential drafting, never with business or personal data.';
 
     const dataBullets = [
-      '- Never paste passwords, API keys, bank logins, or recovery codes into any AI tool.'
+      '- Never paste passwords, API keys, bank logins, or recovery codes into any AI tool.',
+      '- Remove names, contact details, IRD numbers, health notes, and unique client identifiers before pasting into any AI tool.'
     ];
-    if (state.rules.has('redact') || !state.rules.has('privacyCheck')) {
-      dataBullets.push('- Remove names, contact details, IRD numbers, health notes, and unique client identifiers before pasting into any AI tool.');
-    }
     if (state.rules.has('privacyCheck')) {
       dataBullets.push('- Enter personal or client information only into approved commercial workspaces after a privacy check and in line with our Privacy Act 2020 obligations.');
     }
     dataBullets.push('- Keep confidential contracts, unpublished pricing, payroll, and sensitive HR or health records out of general AI chats unless explicitly approved.');
 
-    const reviewBullets = [];
-    if (state.rules.has('humanCheck') || !state.rules.has('disclose')) {
-      reviewBullets.push('- A human must check every AI output for accuracy, tone, and bias before sending or publishing it. Staff remain responsible for work they send.');
-    }
+    const reviewBullets = [
+      '- A human must check every AI output for accuracy, tone, and bias before sending or publishing it. Staff remain responsible for work they send.'
+    ];
     if (state.rules.has('disclose')) {
       reviewBullets.push('- Be transparent with clients when AI materially shapes advice or deliverables.');
     }
     reviewBullets.push('- Do not let AI make final employment, legal, health, or financial decisions on its own.');
 
-    const costBullets = [];
-    if (state.rules.has('centralCaps') || !state.rules.has('preapprove')) {
-      costBullets.push('- All paid AI seats and API keys must sit on central business billing with hard monthly spend caps. Do not expense personal AI subscriptions without prior approval.');
-    }
+    const costBullets = [
+      '- All paid AI seats and API keys must sit on central business billing with hard monthly spend caps. Do not expense personal AI subscriptions without prior approval.'
+    ];
     if (state.rules.has('preapprove')) {
       costBullets.push('- Get written approval from ' + ownerRef + ' before buying a new AI subscription, upgrading a seat, or connecting a paid API key.');
     }

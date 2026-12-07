@@ -75,7 +75,7 @@
           "id": "q3_c",
           "text": "Move approved users onto one central commercial workspace and remove seats on the day a staff member or contractor leaves.",
           "correct": true,
-          "feedback": "Correct. Central billing cuts duplicate spend, applies business privacy controls, and stops paying for leavers."
+          "feedback": "Correct. Central billing cuts duplicate spend, applies business privacy controls, and frees the seat to reassign or cut at renewal."
         },
         {
           "id": "q3_d",
@@ -104,7 +104,7 @@
         {
           "id": "q4_c",
           "text": "Same-day offboarding seat removal",
-          "matchText": "Stops ongoing licence charges and cuts former staff access to shared workspaces."
+          "matchText": "Frees the licence and cuts former staff access to shared workspaces."
         },
         {
           "id": "q4_d",

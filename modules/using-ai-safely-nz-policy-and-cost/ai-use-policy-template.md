@@ -78,7 +78,7 @@ do not click thumbs-up or thumbs-down, revoke any exposed key, and notify
 [Policy Owner] straight away so we can contain and assess the issue.
 ```
 
-> **Tip:** Under section 201 of the Privacy Act 2020, every New Zealand business must have a privacy officer (in a small business, this is often the owner or office manager). Naming your privacy officer as the AI policy contact keeps privacy questions and incident checks in one place.
+> **Tip:** Under [section 201 of the Privacy Act 2020](https://www.legislation.govt.nz/act/public/2020/31/en/latest/sections/LMS23683/), every New Zealand business must have a privacy officer (in a small business, this is often the owner or office manager). Naming your privacy officer as the AI policy contact keeps privacy questions and incident checks in one place.
 
 ## Illustrative example: tightening a vague rule
 
@@ -98,6 +98,7 @@ Compare a vague rule with a usable rule for a small New Zealand service firm:
 - [Office of the Privacy Commissioner: Artificial Intelligence and the Information Privacy Principles](https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/)
 - [Office of the Privacy Commissioner: Information for Privacy Officers](https://www.privacy.org.nz/responsibilities/privacy-officers/)
 - [Privacy Act 2020 (New Zealand Legislation)](https://www.legislation.govt.nz/act/public/2020/0031/latest/LMS23223.html)
+- [Privacy Act 2020, section 201: Privacy officers (New Zealand Legislation)](https://www.legislation.govt.nz/act/public/2020/31/en/latest/sections/LMS23683/)
 - [Digital.govt.nz: Use of AI Policy Template](https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/artificial-intelligence/public-service-ai-toolkit/use-of-artificial-intelligence-policy-template/)
 - [Digital.govt.nz: Responsible AI Guidance for the Public Service (GenAI)](https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/artificial-intelligence/responsible-ai-guidance-for-the-public-service-genai/)
 

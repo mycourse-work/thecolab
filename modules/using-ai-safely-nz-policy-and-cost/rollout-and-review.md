@@ -32,14 +32,14 @@ Small businesses move faster than corporates when they keep rollout lightweight.
 - Ask staff in a five-minute check-in where the policy felt unclear or slowed them down.
 - Check workspace usage reports to see who is actually using their seat and who might need a quick tip to get value from it.
 
-> **Tip:** Make reporting an accidental paste blame-free. Under the Privacy Act 2020, quick containment and assessment matter far more than punishing an honest mistake. Staff who fear getting into trouble will hide leaks instead of flagging them straight away.
+> **Tip:** Make reporting an accidental paste blame-free. The Privacy Act 2020 expects serious breaches to be notified as soon as practicable, so fast, blame-free reporting matters. Staff who fear getting into trouble will hide leaks instead of flagging them straight away.
 
 ## Keep access tight when people join or leave
 
 Add two lines to your existing onboarding and offboarding checklists so AI accounts never slip through the cracks:
 
 - **Onboarding (day one):** Share the one-page AI policy, assign a work seat only if the role needs one, confirm MFA is active, and walk through the redaction rule.
-- **Offboarding (final day):** Remove the person's AI workspace seat (so you stop paying for it and cut access to shared chats or connectors), rotate any shared API keys they had access to, and verify no work automations still depend on their personal login.
+- **Offboarding (final day):** Remove the person's seat to cut access to shared chats or connectors, then reduce or reassign the licence (annual plans may bill to renewal), rotate any shared API keys they had access to, and verify no work automations still depend on their personal login.
 
 ## Run a scheduled quarterly or six-month review
 
