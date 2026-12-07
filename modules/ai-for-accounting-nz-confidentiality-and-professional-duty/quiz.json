@@ -1,0 +1,156 @@
+{
+  "title": "Confidentiality and professional duty quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A payroll file has employee names removed, but job titles and pay details identify people. What should you do?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Treat the file as potentially identifiable and keep it out of the unapproved AI workflow.",
+          "correct": true
+        },
+        {
+          "id": "q1_b",
+          "text": "Upload it because names are gone.",
+          "correct": false
+        },
+        {
+          "id": "q1_c",
+          "text": "Upload it if the chat is private.",
+          "correct": false
+        }
+      ],
+      "feedback": "Removing direct identifiers is not enough if other details can identify a person. Use a blank template or seek specific approval."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A provider processes records overseas solely on your behalf. What is the appropriate check?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Assume IPP 12 bans all overseas storage.",
+          "correct": false
+        },
+        {
+          "id": "q2_b",
+          "text": "Check the actual supplier purposes and safeguards; the practice remains responsible for information an agent holds on its behalf.",
+          "correct": true
+        },
+        {
+          "id": "q2_c",
+          "text": "Treat any overseas service as automatically approved.",
+          "correct": false
+        }
+      ],
+      "feedback": "Processing on behalf of the practice is distinct from disclosure to a foreign recipient. Review section 11, IPPs 11 and 12, and the actual arrangements."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "The firm wants to approve a new AI feature. Which checks belong in the assessment? Select all that apply.",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "The intended purpose and data categories.",
+          "correct": true
+        },
+        {
+          "id": "q3_b",
+          "text": "Supplier access, retention, purposes, and overseas arrangements.",
+          "correct": true
+        },
+        {
+          "id": "q3_c",
+          "text": "Whether the tool produces fluent paragraphs.",
+          "correct": false
+        },
+        {
+          "id": "q3_d",
+          "text": "Who checks outputs and handles incidents.",
+          "correct": true
+        }
+      ],
+      "feedback": "Assess the workflow and safeguards even if the tool writes well. Assign someone to review drafts and agree on a response process."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A tool gives a confident explanation for a client's financial movement. The source records do not establish the cause. What should the qualified reviewer do?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Accept the explanation because it sounds plausible.",
+          "correct": false
+        },
+        {
+          "id": "q4_b",
+          "text": "Ask another AI for a matching answer.",
+          "correct": false
+        },
+        {
+          "id": "q4_c",
+          "text": "Remove or qualify the explanation and check the evidence before release.",
+          "correct": true
+        }
+      ],
+      "feedback": "Professional judgement requires evidence. No generated explanation replaces a competent review."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A staff member discovers a payroll export in an unapproved AI chat. What is the next step?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Stop sharing, take authorised containment steps, and promptly report to the privacy officer.",
+          "correct": true
+        },
+        {
+          "id": "q5_b",
+          "text": "Wait for proof of harm before reporting internally.",
+          "correct": false
+        },
+        {
+          "id": "q5_c",
+          "text": "Delete the chat and assume there is no remaining risk.",
+          "correct": false
+        }
+      ],
+      "feedback": "Report suspected exposures promptly and preserve evidence securely. The firm must assess serious harm and determine whether notifications are required."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The firm has reasonable grounds to believe a privacy breach is likely to cause serious harm. What does it need to do?",
+      "answers": [
+        {
+          "id": "q6_a",
+          "text": "Only telling the AI provider.",
+          "correct": false
+        },
+        {
+          "id": "q6_b",
+          "text": "Notify the Privacy Commissioner as soon as practicable and notify affected individuals subject to the Act's notification provisions.",
+          "correct": true
+        },
+        {
+          "id": "q6_c",
+          "text": "Only reviewing the policy at the next meeting.",
+          "correct": false
+        }
+      ],
+      "feedback": "For a notifiable breach, inform the Commissioner as soon as practicable. Affected individuals must also be informed as soon as practicable, subject to the Act's public-notice, exception, and delay provisions."
+    }
+  ],
+  "passingScore": 80
+}

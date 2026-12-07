@@ -1,0 +1,38 @@
+{
+  "id": "ai-for-accounting-nz-confidentiality-and-professional-duty",
+  "title": "Confidentiality and professional duty",
+  "description": "Apply New Zealand privacy principles to AI use, protect confidential records, retain professional judgement, and prepare a firm policy and incident response.",
+  "estimatedDuration": "25 minutes",
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Before you paste",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "privacy-act-and-ai",
+      "title": "Privacy Act 2020 and AI in practice",
+      "type": "content",
+      "markdownPath": "privacy-act-and-ai.md"
+    },
+    {
+      "id": "confidentiality-and-review",
+      "title": "Client confidentiality and professional judgement",
+      "type": "content",
+      "markdownPath": "confidentiality-and-review.md"
+    },
+    {
+      "id": "firm-policy-and-incidents",
+      "title": "Write a firm AI policy and respond to incidents",
+      "type": "content",
+      "markdownPath": "firm-policy-and-incidents.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Confidentiality and professional duty quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

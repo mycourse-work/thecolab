@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can I paste this?</title>
+<style>
+:root{color-scheme:light;--bg:#f4f1ea;--ink:#263341;--surface:#fff;--line:#b7c0c7;--primary:#036da0}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1f2b38;--ink:#f4f1ea;--surface:#293949;--line:#8497a9;--primary:#80c9f1}
+*{box-sizing:border-box}body{margin:0;padding:10px;background:var(--bg);color:var(--ink);font:1rem/1.25 system-ui,sans-serif}
+main{max-width:32rem;margin:auto}h1{font-size:1.35rem;margin:0 0 .25rem}p{margin:.2rem 0 .4rem}
+label{display:block;font-weight:650;margin:.4rem 0 .2rem}select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);width:100%;min-height:44px;padding:.5rem .65rem}
+select:focus-visible,button:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.result{margin-top:9px;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:9px;display:flex;gap:10px;align-items:flex-start}
+.result[data-state=green]{border-color:#268456}.result[data-state=amber]{border-color:#b87816}.result[data-state=red]{border-color:#b33c39}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--line);flex:none;margin-top:3px}
+[data-state=green] .dot{background:#268456}[data-state=amber] .dot{background:#b87816}[data-state=red] .dot{background:#b33c39}
+strong{display:block;font-size:1.1rem}.result p{margin:.25rem 0 0}button{margin-top:6px}small{display:block;margin-top:5px;font-size:.875rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Can I paste this?</h1>
+<p>Choose a category. Never enter client details.</p>
+<form id="check">
+<label for="data">Information category</label>
+<select id="data" required>
+<option value="">Choose category</option>
+<option value="generic">Public / template</option>
+<option value="uncertain">Identity uncertain</option>
+<option value="restricted">Client / personal</option>
+<option value="secret">Passwords / secrets</option>
+</select>
+<label for="approval">Tool, task and data approval</label>
+<select id="approval" required>
+<option value="">Choose approval</option>
+<option value="yes">All approved</option>
+<option value="unknown">Not sure</option>
+<option value="no">Not approved</option>
+</select>
+<div class="result" id="result" role="status" aria-live="polite" data-state="neutral"><span class="dot" aria-hidden="true"></span><div><strong id="decision">Choose both options</strong><p id="reason">The result will show your next step.</p></div></div>
+<button type="reset">Reset</button>
+</form>
+<small>Practice policy exercise, not legal clearance.</small>
+<button id="done" type="button" hidden>Done</button>
+</main>
+<script>
+const params=new URLSearchParams(location.search);
+if(params.get('theme')==='dark')document.documentElement.dataset.theme='dark';
+if(/^#[0-9a-f]{6}$/i.test(params.get('primary')||''))document.documentElement.style.setProperty('--primary',params.get('primary'));
+const data=document.querySelector('#data'),approval=document.querySelector('#approval'),result=document.querySelector('#result'),decision=document.querySelector('#decision'),reason=document.querySelector('#reason');
+function set(state,title,copy){result.dataset.state=state;decision.textContent=title;reason.textContent=copy;resize()}
+function update(){
+ const d=data.value,a=approval.value;
+ if(d==='secret') return set('red','Red: do not paste','Keep credentials and restricted secrets in the approved system.');
+ if(!d||!a)return set('neutral','Choose both options','The result will show your next step.');
+ if(a==='no')return set('red','Red: do not paste','Use the practice system or seek approval for the tool and task.');
+ if(d==='restricted'&&a!=='yes')return set('red','Red: do not paste','Keep records in the practice system. Seek specific approval.');
+ if(d!=='generic'||a==='unknown')return set('amber','Amber: pause and check','Check identity risk, confidentiality, purpose, and approval. Use less data if you can.');
+ return set('green','Green: draft and review','Use only approved, non-confidential material. Check the result before release.');
+}
+document.querySelector('#check').addEventListener('change',update);
+document.querySelector('#check').addEventListener('reset',()=>requestAnimationFrame(update));
+function resize(){parent.postMessage({type:'widget-resize',height:Math.ceil(document.body.getBoundingClientRect().height)},'*')}
+const done=document.querySelector('#done');
+window.addEventListener('message',e=>{
+ if(e.source!==window.parent||e.data?.type!=='widget-mode')return;
+ done.hidden=e.data.mode!=='focus';resize();
+});
+done.addEventListener('click',()=>parent.postMessage({type:'widget-focus-exit'},'*'));
+window.addEventListener('load',()=>{parent.postMessage({type:'widget-ready',title:'Can I paste this?'},'*');resize()});
+new ResizeObserver(resize).observe(document.body);
+</script>
+</body>
+</html>
