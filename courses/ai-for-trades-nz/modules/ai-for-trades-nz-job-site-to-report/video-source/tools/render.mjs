@@ -40,37 +40,18 @@ try {
 	} else {
 		await mkdir(`${ROOT}/out/scenes`, { recursive: true });
 		const out = `${ROOT}/out/scenes/${name}.mp4`;
-        // Only rasterise and decode changed drawings. Use exact 30fps run lengths
-        // for settled holds, avoiding thousands of repeated PNG decodes.
-        const framesDir = `${ROOT}/out/render-frames`;
-        await mkdir(framesDir, { recursive: true });
-        const n = Math.round(dur * FPS);
-        const runs = [];
-        let lastT = null;
-        for (let i = 0; i < n; i++) {
-            const t = await page.eval(`window.freezeAt ? window.freezeAt(${i/FPS}) : ${i/FPS}`);
-            if (t === lastT) {
-                runs.at(-1).count++;
-            } else {
-                const file = `frame-${String(runs.length).padStart(5, '0')}.png`;
-                await writeFile(`${framesDir}/${file}`, await page.frame(t));
-                runs.push({file, count: 1});
-                lastT = t;
-            }
-        }
-        const list = ['ffconcat version 1.0'];
-        for (const r of runs) {
-            list.push(`file '${r.file}'`, `option framerate ${FPS}`, `duration ${(r.count/FPS).toFixed(9)}`);
-        }
-        // Sentinel supplies the last hold's end timestamp; frame limit removes it.
-        list.push(`file '${runs.at(-1).file}'`, `option framerate ${FPS}`);
-        const manifest = `${framesDir}/frames.ffconcat`;
-        await writeFile(manifest, list.join('\n')+'\n');
-        const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', manifest,
-            '-vf', `fps=${FPS}`, '-frames:v', String(n), '-c:v', 'libx264', '-preset', 'medium',
-            '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS), out],
-            { stdio: ['ignore', 'inherit', 'inherit'] });
-        code = await new Promise((r) => ff.on('close', r));
+		const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
+			'-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS), out], { stdio: ['pipe', 'inherit', 'inherit'] });
+		const n = Math.round(dur * FPS);
+        let lastT = null, lastPNG = null;
+		for (let i = 0; i < n; i++) {
+			const t = await page.eval(`window.freezeAt ? window.freezeAt(${i/FPS}) : ${i/FPS}`);
+            const png = t === lastT ? lastPNG : await page.frame(t);
+            lastT = t; lastPNG = png;
+			if (!ff.stdin.write(png)) await new Promise((r) => ff.stdin.once('drain', r));
+		}
+		ff.stdin.end();
+		code = await new Promise((r) => ff.on('close', r));
 		console.log(`${name}: ${n} frames -> ${out} (ffmpeg exit ${code})`);
 	}
 } finally {
