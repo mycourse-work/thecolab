@@ -1,0 +1,199 @@
+[
+  {
+    "chapter": "Prepare",
+    "headline": "Review the month-end numbers",
+    "label": "MONTH-END AND RECONCILIATION",
+    "lines": [
+      "No record changes.",
+      "Check the facts."
+    ],
+    "visual": "source",
+    "vo": "How can A I help you with month end without changing the records? Start with a question you can check, such as why two entries appear to match, or how a variance was calculated. Keep the decision with the accountant or bookkeeper.",
+    "reveals": [
+      0,
+      4.4
+    ]
+  },
+  {
+    "chapter": "Prepare",
+    "headline": "Keep the original report",
+    "label": "SAFE EXPORT",
+    "lines": [
+      "Keep records local.",
+      "Use approved AI."
+    ],
+    "visual": "source",
+    "vo": "Whether you work with Xero or M Y O B, start with the approved report. Keep that original in your practice system. Chat G P T, Claude and Microsoft Copilot can help draft a checklist, subject to your firm's approval.",
+    "reveals": [
+      0,
+      8
+    ]
+  },
+  {
+    "chapter": "Prepare",
+    "headline": "Share less information",
+    "label": "WORKING COPY",
+    "lines": [
+      "Remove identifiers.",
+      "Check hidden fields.",
+      "Check re-identification risk."
+    ],
+    "visual": "checklist",
+    "vo": "Make a limited working copy. Remove names, bank details, invoice references and identifying descriptions. Check hidden sheets and unusual combinations of fields. If people could still be recognised, stop. A checklist may need no transaction rows at all.",
+    "reveals": [
+      0,
+      7,
+      12
+    ]
+  },
+  {
+    "chapter": "Prepare",
+    "headline": "Confirm the report settings",
+    "label": "LOCAL CHECK",
+    "lines": [
+      "Period and account",
+      "Currency and GST",
+      "Signs and totals"
+    ],
+    "visual": "report",
+    "vo": "Before comparing reports, check the period, account, currency and G S T basis. Confirm the sign convention. Check the row count and relevant totals against the original. If the export is incomplete, return to the source rather than asking A I to fill gaps.",
+    "reveals": [
+      0,
+      4,
+      9
+    ]
+  },
+  {
+    "chapter": "Investigate",
+    "headline": "An equal amount is a clue",
+    "label": "POSSIBLE MATCH",
+    "lines": [
+      "Bank: [RECEIPT]",
+      "Ledger: [ENTRY]",
+      "Evidence still needed."
+    ],
+    "visual": "pair",
+    "vo": "Consider a bank receipt and a ledger entry that appear to have equal amounts but different dates. That is a possible match. There might be a timing difference, a duplicate or a different payment. The amount alone cannot establish the match.",
+    "reveals": [
+      0,
+      2,
+      7
+    ]
+  },
+  {
+    "chapter": "Investigate",
+    "headline": "Ask for an investigation plan",
+    "label": "PROMPT TEMPLATE",
+    "lines": [
+      "Suggest hypotheses.",
+      "List evidence to inspect.",
+      "Do not declare a match."
+    ],
+    "visual": "prompt",
+    "vo": "Brief the tool using placeholders. Ask for possible explanations, the records you should inspect and the questions that remain open. Tell it not to declare a match or suggest a journal. You want a list of checks to do locally.",
+    "reveals": [
+      0,
+      6,
+      9
+    ]
+  },
+  {
+    "chapter": "Investigate",
+    "headline": "Follow the evidence",
+    "label": "RECONCILIATION REVIEW",
+    "lines": [
+      "Bank reference",
+      "Ledger and remittance",
+      "Unresolved items: keep open"
+    ],
+    "visual": "checklist",
+    "vo": "Compare the original bank reference with the ledger entry and supporting remittance or invoice. Check other possible matches. If the evidence does not settle the question, leave the item open. Do not post an adjustment just to make a difference disappear.",
+    "reveals": [
+      0,
+      3,
+      10
+    ]
+  },
+  {
+    "chapter": "Compare",
+    "headline": "Recalculate the variance",
+    "label": "SIGNED DIFFERENCE",
+    "lines": [
+      "Actual",
+      "Comparison",
+      "Signed variance"
+    ],
+    "visual": "formula",
+    "vo": "For variance commentary, compare like with like. In this exercise the signed difference is actual minus comparison. Recalculate it yourself from the reports. If the actual is smaller than the comparison, the result is negative. Other reports may reverse the convention.",
+    "reveals": [
+      0,
+      5,
+      6
+    ]
+  },
+  {
+    "chapter": "Compare",
+    "headline": "Check the AI's numbers",
+    "label": "INDEPENDENT CALCULATION",
+    "lines": [
+      "Amount and sign",
+      "Percentage undefined if comparison is zero"
+    ],
+    "visual": "report",
+    "vo": "Compare the claimed variance with your own result, including its sign. If a percentage uses the comparison as its denominator, a zero comparison makes it undefined. Follow your firm's reporting method.",
+    "reveals": [
+      0,
+      4.8
+    ],
+    "trimEnd": 13.35
+  },
+  {
+    "chapter": "Compare",
+    "headline": "Separate movement and cause",
+    "label": "COMMENTARY REVIEW",
+    "lines": [
+      "Observed: expense above budget.",
+      "The cause is under review."
+    ],
+    "visual": "pair",
+    "vo": "An expense above budget is an observation. A statement that supplier prices increased needs evidence. Check the relevant invoices, quantities or cut off. Until you have established the cause, say it is under review. Do not add a forecast.",
+    "reveals": [
+      0,
+      8
+    ]
+  },
+  {
+    "chapter": "Review",
+    "headline": "Use the checked facts",
+    "label": "DRAFT COMMENTARY",
+    "lines": [
+      "[LINE] was above budget by",
+      "[VERIFIED DIFFERENCE].",
+      "The cause is under review."
+    ],
+    "visual": "email",
+    "vo": "Ask the tool to draft a short note using the line item, period, comparison and verified difference. Use placeholders where needed. Insert the checked figures in the approved workspace. Read the final wording against the report and keep unknown causes visible.",
+    "reveals": [
+      0,
+      5,
+      13
+    ]
+  },
+  {
+    "chapter": "Review",
+    "headline": "Review before sign-off",
+    "label": "MONTH-END CHECKLIST",
+    "lines": [
+      "Check every number.",
+      "Keep the evidence.",
+      "Obtain professional review."
+    ],
+    "visual": "check",
+    "vo": "At sign off, check every number, period and conclusion against the original records. Keep your calculation and exception notes together. Have the qualified person responsible for the work review them. Use A I to help organise the work and keep accounting judgement with people.",
+    "reveals": [
+      0,
+      6,
+      10
+    ]
+  }
+]
