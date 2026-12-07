@@ -4,6 +4,7 @@ import {resolve} from 'node:path';
 import {serve,launch} from './cdp.mjs';
 const root=resolve(new URL('..',import.meta.url).pathname);
 const plan=JSON.parse(await readFile(root+'/build/timing.json'));
+const story=JSON.parse(await readFile(root+'/storyboard.json'));
 const beats=JSON.parse(await readFile(root+'/vo/beats.json'));
 const heroes=JSON.parse(await readFile(root+'/vo/hero-beats.json'));
 const server=await serve(root),chrome=await launch();
@@ -21,11 +22,12 @@ try{
   await page.goto(server.url+'/scenes/scene.html?scene='+i);
   await page.eval('(async()=>{for(let i=0;i<2000&&!window.__ready;i++)await new Promise(r=>setTimeout(r,20));if(!window.__ready)throw Error("not ready");return true})()');
   const points=new Set([0,plan[i].frames-1]);
-  for(const b of [heroes[i],...beats[i]])for(let f=Math.round(b*30);f<=Math.round(b*30)+12;f++)if(f<plan[i].frames)points.add(f);
+  for(const b of [heroes[i],...beats[i],...(story[i].detail?[story[i].detailBeat]:[])])for(let f=Math.round(b*30);f<=Math.round(b*30)+12;f++)if(f<plan[i].frames)points.add(f);
   const frames=[...points].sort((a,b)=>a-b);let list=[];
   for(let j=0;j<frames.length;j++){
    const f=frames[j],png=await page.frame(f/30);
    const boxes=await page.eval('window.__boxes');
+   if(!boxes.some(b=>b.str===story[i].hero))throw Error('Missing banner at S'+(i+1)+' frame '+f);
    for(const b of boxes){if(contrast(b.color,b.bg)<4.5)throw Error('Low contrast '+JSON.stringify(b));if(b.x<95||b.x+b.w>1825||b.y<100||b.y+b.h>750||(b.maxW&&b.w>b.maxW)||b.h<48)throw Error('Text outside safe region '+JSON.stringify(b));}
    for(let a=0;a<boxes.length;a++)for(let b=a+1;b<boxes.length;b++){const x=boxes[a],y=boxes[b];if(Math.min(x.x+x.w,y.x+y.w)-Math.max(x.x,y.x)>2&&Math.min(x.y+x.h,y.y+y.h)-Math.max(x.y,y.y)>4)throw Error('Text overlap '+x.str+' / '+y.str);}
    const name='frame-'+String(f).padStart(4,'0')+'.png';

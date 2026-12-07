@@ -11,19 +11,19 @@
       "answers": [
         {
           "id": "q1_a",
-          "text": "Ask the AI to repeat the link in a different format.",
+          "text": "Ask AI to restate its reference and explain the section in more detail.",
           "correct": false,
           "feedback": "A citation is a research lead. Check the original provision and its applicable version; refer uncertain interpretation to the qualified reviewer."
         },
         {
           "id": "q1_b",
-          "text": "Open the official provision, check its version and surrounding conditions and record what supports the claim.",
+          "text": "Check the official provision, its version and supporting passage.",
           "correct": true,
           "feedback": "A citation is a research lead. Check the original provision and its applicable version; refer uncertain interpretation to the qualified reviewer."
         },
         {
           "id": "q1_c",
-          "text": "Use the link because the section number looks familiar.",
+          "text": "Accept the link if both the section number and the Act look familiar.",
           "correct": false,
           "feedback": "A citation is a research lead. Check the original provision and its applicable version; refer uncertain interpretation to the qualified reviewer."
         }
@@ -38,19 +38,19 @@
       "answers": [
         {
           "id": "q2_a",
-          "text": "Check current Inland Revenue taxable supply information guidance and the relevant records before changing the wording.",
+          "text": "Check the current guidance and required supply information.",
           "correct": true,
           "feedback": "Inland Revenue explains that taxable supply information replaced the earlier tax invoice requirement from 1 April 2023, while tax invoices may still be used. The required information depends on the supply."
         },
         {
           "id": "q2_b",
-          "text": "Keep the instruction because a tax invoice can still be used.",
+          "text": "Keep the instruction because tax invoices can still be used.",
           "correct": false,
           "feedback": "Inland Revenue explains that taxable supply information replaced the earlier tax invoice requirement from 1 April 2023, while tax invoices may still be used. The required information depends on the supply."
         },
         {
           "id": "q2_c",
-          "text": "Remove all requests for supporting records.",
+          "text": "Remove the request for records because the invoice rules changed.",
           "correct": false,
           "feedback": "Inland Revenue explains that taxable supply information replaced the earlier tax invoice requirement from 1 April 2023, while tax invoices may still be used. The required information depends on the supply."
         }
@@ -65,19 +65,19 @@
       "answers": [
         {
           "id": "q3_a",
-          "text": "Confirm the date the practice wants the records and use it for filing too.",
+          "text": "Use the date the practice has set for receiving client records.",
           "correct": false,
           "feedback": "IRD's general guidance has exceptions for periods ending in March and November. Check the actual applicable deadline separately from the practice's requested records date."
         },
         {
           "id": "q3_b",
-          "text": "Use the 28th unless the AI suggests an alternative.",
+          "text": "Use the 28th unless the AI identifies a different date.",
           "correct": false,
           "feedback": "IRD's general guidance has exceptions for periods ending in March and November. Check the actual applicable deadline separately from the practice's requested records date."
         },
         {
           "id": "q3_c",
-          "text": "Check the specific taxable period, actual year's deadline and Inland Revenue guidance before inserting a date.",
+          "text": "Check the period and year against Inland Revenue guidance.",
           "correct": true,
           "feedback": "IRD's general guidance has exceptions for periods ending in March and November. Check the actual applicable deadline separately from the practice's requested records date."
         }
@@ -92,19 +92,19 @@
       "answers": [
         {
           "id": "q4_a",
-          "text": "Whether the draft has a professional tone",
+          "text": "Whether the amount is presented consistently throughout the response",
           "correct": false,
           "feedback": "Correct arithmetic does not prove that a tax treatment or amount is appropriate. Trace the figure to approved records and have the qualified reviewer assess the treatment."
         },
         {
           "id": "q4_b",
-          "text": "Whether the source records, period, meaning of the amount and tax treatment support the statement",
+          "text": "Whether the records, period, context and tax treatment support it",
           "correct": true,
           "feedback": "Correct arithmetic does not prove that a tax treatment or amount is appropriate. Trace the figure to approved records and have the qualified reviewer assess the treatment."
         },
         {
           "id": "q4_c",
-          "text": "Whether a second AI tool returns the same amount",
+          "text": "Whether a separate AI tool agrees with the amount in the working paper",
           "correct": false,
           "feedback": "Correct arithmetic does not prove that a tax treatment or amount is appropriate. Trace the figure to approved records and have the qualified reviewer assess the treatment."
         }
@@ -146,19 +146,19 @@
       "answers": [
         {
           "id": "q6_a",
-          "text": "Change the claim to say you believe the information is complete and release it.",
+          "text": "Soften the claim to say the information appears complete and send it.",
           "correct": false,
           "feedback": "Changing the tone does not establish the facts. Resolve gaps in the working draft and keep evidence of the final review."
         },
         {
           "id": "q6_b",
-          "text": "Send it and ask Inland Revenue to identify any missing material.",
+          "text": "Send the response and ask Inland Revenue to identify any missing material.",
           "correct": false,
           "feedback": "Changing the tone does not establish the facts. Resolve gaps in the working draft and keep evidence of the final review."
         },
         {
           "id": "q6_c",
-          "text": "Mark the claim as unresolved, check the records and have the qualified reviewer approve the final wording before release.",
+          "text": "Check the claim against records and get qualified reviewer approval.",
           "correct": true,
           "feedback": "Changing the tone does not establish the facts. Resolve gaps in the working draft and keep evidence of the final review."
         }
@@ -169,28 +169,28 @@
       "id": "q7",
       "questionNumber": 7,
       "type": "MULTIPLE_CHOICE",
-      "question": "The qualified reviewer cannot find the legal section that an AI draft names. What should the working paper record?",
+      "question": "You cannot find the legal section that an AI draft names. What should the working paper record?",
       "answers": [
         {
           "id": "q7_a",
-          "text": "The AI answer as sufficient evidence",
+          "text": "Record the AI answer as evidence of the legal provision.",
           "correct": false,
-          "feedback": "Do not replace an unverified citation with a guess. Record what was checked and refer the question for qualified judgement."
+          "feedback": "Do not replace an unverified citation with a guess. Record what was checked and refer the question for qualified judgement. Leave unsupported claims out of released correspondence."
         },
         {
           "id": "q7_b",
-          "text": "Record the unresolved reference and the question for the qualified reviewer. Leave the unsupported claim out of released correspondence.",
+          "text": "Record the unresolved reference for the qualified reviewer.",
           "correct": true,
-          "feedback": "Do not replace an unverified citation with a guess. Record what was checked and refer the question for qualified judgement."
+          "feedback": "Do not replace an unverified citation with a guess. Record what was checked and refer the question for qualified judgement. Leave unsupported claims out of released correspondence."
         },
         {
           "id": "q7_c",
-          "text": "A nearby section number that seems related",
+          "text": "Record a nearby section as the supporting legal reference.",
           "correct": false,
-          "feedback": "Do not replace an unverified citation with a guess. Record what was checked and refer the question for qualified judgement."
+          "feedback": "Do not replace an unverified citation with a guess. Record what was checked and refer the question for qualified judgement. Leave unsupported claims out of released correspondence."
         }
       ],
-      "feedback": "Do not replace an unverified citation with a guess. Record what was checked and refer the question for qualified judgement."
+      "feedback": "Do not replace an unverified citation with a guess. Record what was checked and refer the question for qualified judgement. Leave unsupported claims out of released correspondence."
     }
   ]
 }

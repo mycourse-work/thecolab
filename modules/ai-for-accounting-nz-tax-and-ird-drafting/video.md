@@ -22,6 +22,6 @@ If the video does not load, use the summary and continue with the text lessons.
 
 ### References
 
-- Inland Revenue, [Paying GST](https://www.ird.govt.nz/gst/filing-and-paying-gst-and-refunds/paying-gst), checked on 7 December 2026.
-- Inland Revenue, [Taxable supply information for GST](https://www.ird.govt.nz/gst/tax-invoices-for-gst), checked on 7 December 2026.
-- Inland Revenue, [How taxable supply information for GST works](https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work), checked on 7 December 2026.
+- Inland Revenue, [Paying GST](https://www.ird.govt.nz/gst/filing-and-paying-gst-and-refunds/paying-gst), checked on 8 December 2026.
+- Inland Revenue, [Taxable supply information for GST](https://www.ird.govt.nz/gst/tax-invoices-for-gst), checked on 8 December 2026.
+- Inland Revenue, [How taxable supply information for GST works](https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work), checked on 8 December 2026.

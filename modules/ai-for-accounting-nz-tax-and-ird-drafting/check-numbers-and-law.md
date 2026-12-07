@@ -82,4 +82,4 @@ Take the GST reminder at the top of this lesson. Write a note to the colleague w
 
 ### References
 
-- Inland Revenue, [Paying GST](https://www.ird.govt.nz/gst/filing-and-paying-gst-and-refunds/paying-gst), checked on 7 December 2026.
+- Inland Revenue, [Paying GST](https://www.ird.govt.nz/gst/filing-and-paying-gst-and-refunds/paying-gst), checked on 8 December 2026.

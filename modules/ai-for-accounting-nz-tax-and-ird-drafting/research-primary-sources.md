@@ -79,4 +79,4 @@ Open the two IRD records pages above. Identify the passage that would make you r
 - Inland Revenue, [Taxable supply information for GST](https://www.ird.govt.nz/gst/tax-invoices-for-gst).
 - Inland Revenue, [How taxable supply information for GST works](https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-tax-invoices-for-gst-work).
 
-Both pages were checked on 7 December 2026. Recheck the guidance before relying on it for current work.
+Both pages were checked on 8 December 2026. Recheck the guidance before relying on it for current work.
