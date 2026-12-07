@@ -26,7 +26,7 @@
   },
   {
     "id": "s06",
-    "tts": "Brief the tool using placeholders. Ask for possible explanations, the records you should inspect, and the questions that remain open. Tell it not to declare a match or suggest a journal. You want a list of checks to do locally.",
+    "tts": "Brief the tool using placeholders. Ask for possible explanations, the records you should inspect and the questions that remain open. Tell it not to declare a match or suggest a journal. You want a list of checks to do locally.",
     "dur": 16
   },
   {
@@ -41,7 +41,7 @@
   },
   {
     "id": "s09",
-    "tts": "Compare the claimed variance with your own result, including its sign. If a percentage uses the comparison as its denominator, a zero comparison makes it undefined. Follow your firm's reporting method. The practice widget lets you rehearse the absolute difference.",
+    "tts": "Compare the claimed variance with your own result, including its sign. If a percentage uses the comparison as its denominator, a zero comparison makes it undefined. Follow your firm's reporting method.",
     "dur": 16
   },
   {
@@ -56,7 +56,7 @@
   },
   {
     "id": "s12",
-    "tts": "At sign off, check every number, period and conclusion against the original records. Keep your calculation and exception notes together. Have the qualified person responsible for the work review them. Use A I to help organise the work, and keep accounting judgement with people.",
+    "tts": "At sign off, check every number, period and conclusion against the original records. Keep your calculation and exception notes together. Have the qualified person responsible for the work review them. Use A I to help organise the work and keep accounting judgement with people.",
     "dur": 16
   }
 ]

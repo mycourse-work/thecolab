@@ -7,4 +7,6 @@ On the lane host, the tested invocation is `CHROME=/usr/bin/google-chrome NODE_B
 
 To recreate the narration, with authorised ElevenLabs access, run `python3 tools/vo_tts.py 1 s01 s02 s03 s04 s05 s06 s07 s08 s09 s10 s11 s12` before building.
 
-`vo/aligned-transcript.txt` is the speech recognition timing check of the fixed voice takes, reviewed against the script and corrected for punctuation and NZ spelling. The caption builder uses these measured segment timings (splitting long segments into single-line cues for phone playback). If narration is replaced, regenerate and review that alignment before rebuilding.
+`vo/aligned-transcript.txt` is the speech recognition timing check of the fixed voice takes, reviewed against the script and corrected for punctuation and NZ spelling. The caption builder uses the reviewed phrase-level cue timings directly, with one line per cue (at most 42 characters, at least 1.19 seconds). If narration is replaced, regenerate and review that alignment before rebuilding.
+
+For the QA fix, scene 9 retains the original take but trims at 13.35 seconds in the silence before its incorrect final sentence. No speed adjustment or regenerated voice is used; the remaining 11 takes are unchanged. If regenerating scene 9 from the corrected script, remove its trimEnd and realign the cues. The teaching region ends at y=742; retain the module-local 3:2 native video box and top-aligned 16:9 picture in video.md.

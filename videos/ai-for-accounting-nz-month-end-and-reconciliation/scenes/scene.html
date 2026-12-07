@@ -9,51 +9,58 @@ const photo=['source','report'].includes(row.visual);
 const pic=new Image();
 if(photo){pic.src='../assets/'+(row.visual==='source'?'minimal-export.png':'compare-reports.png');await pic.decode();}
 const {C}=S;
+const X=96,RIGHT=1824,W=RIGHT-X,TOP=266,BOTTOM=742;
 function text(s,x,y,size,extra={}){return S.text(s,x,y,{size,...extra});}
 function drawPhoto(x,y,w,h){
-  ctx.save();S.rrect(x,y,w,h,22);ctx.clip();
+  ctx.save();S.rrect(x,y,w,h,24);ctx.clip();
   const ratio=Math.max(w/pic.width,h/pic.height),dw=pic.width*ratio,dh=pic.height*ratio;
   ctx.drawImage(pic,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();
 }
 function progress(i,t){return row.reveals[i]===0?1:S.appear(t,row.reveals[i],.55);}
-function block(str,x,y,w,h,t,i,fill=C.surface,color=C.ink,size=76){
+function block(str,x,y,w,h,t,i,{fill=C.surface,color=C.ink,size=80,box=false}={}){
   const p=progress(i,t);
-  S.card(x,y,w,h,{fill,stroke:C.line,r:19,alpha:p});
-  const lines=S.wrap(str,'body',size,w-72);
-  lines.forEach((line,j)=>text(line,x+36,y+h/2+(j-(lines.length-1)/2)*size*1.15,size,{baseline:'middle',color,bg:fill,alpha:p,maxW:w-72}));
+  S.card(x,y,w,h,{fill,stroke:C.line,r:20,alpha:p});
+  const inset=box?130:36,available=w-inset-36;
+  const lines=S.wrap(str,'body',size,available);
+  const step=size*1.12;
+  if(lines.length*step>h-12)throw Error('Card text too tall: '+str);
+  lines.forEach((line,j)=>text(line,x+inset,y+h/2+(j-(lines.length-1)/2)*step,size,{baseline:'middle',color,bg:fill,alpha:p,maxW:available}));
+  if(box){
+    ctx.save();ctx.globalAlpha=p;ctx.strokeStyle=C.accent;ctx.lineWidth=5;
+    S.rrect(x+38,y+h/2-30,60,60,8);ctx.stroke();ctx.restore();
+  }
 }
 window.renderAt=t=>{
   S.begin();
   const tabs=['Prepare','Investigate','Compare','Review'];
-  text(row.chapter,144,89,54,{color:C.accent});
-  tabs.forEach((name,i)=>{ctx.fillStyle=name===row.chapter?C.accent:C.lineStrong;ctx.fillRect(1240+i*140,60,112,12);});
-  text(row.headline,144,207,96,{kind:'display',maxW:1632});
+  ctx.fillStyle=C.accent;ctx.fillRect(X,43,12,52);
+  text(row.chapter.toUpperCase(),X+30,85,50,{color:C.accent});
+  tabs.forEach((name,i)=>{ctx.fillStyle=name===row.chapter?C.accent:C.lineStrong;ctx.fillRect(530+i*75,63,60,10);});
+  // Fit the single headline to the safe width, never shrink body text.
+  ctx.font=S.font('display',120);
+  const titleSize=Math.min(120,Math.floor(120*W/ctx.measureText(row.headline).width));
+  text(row.headline,X,226,titleSize,{kind:'display',maxW:W});
   if(photo){
-    drawPhoto(1000,261,776,325);
-    const n=row.lines.length,h=n===2?154:96,gap=n===2?17:15;
-    row.lines.forEach((line,i)=>block(line,144,261+i*(h+gap),820,h,t,i,C.surface,C.ink,73));
+    const n=row.lines.length,gap=16,h=(BOTTOM-TOP-(n-1)*gap)/n;
+    drawPhoto(1110,TOP,714,BOTTOM-TOP);
+    row.lines.forEach((line,i)=>block(line,X,TOP+i*(h+gap),982,h,t,i,{size:76}));
   }else if(row.visual==='formula'){
-    const items=[{x:144,w:400},{x:670,w:502},{x:1290,w:486}];
-    items.forEach((b,i)=>block(row.lines[i],b.x,261,b.w,325,t,i,i===2?C.accentSoft:C.surface,i===2?C.accent:C.ink,70));
-    text('−',605,425,90,{align:'center',baseline:'middle',alpha:progress(1,t)});
-    text('=',1230,425,90,{align:'center',baseline:'middle',alpha:progress(2,t)});
+    const items=[{x:X,w:448},{x:666,w:514},{x:1302,w:522}];
+    items.forEach((b,i)=>block(row.lines[i],b.x,TOP,b.w,BOTTOM-TOP,t,i,{fill:i===2?C.accentSoft:C.surface,color:i===2?C.accent:C.ink,size:74}));
+    text('−',605,504,90,{align:'center',baseline:'middle',alpha:progress(1,t)});
+    text('=',1241,504,90,{align:'center',baseline:'middle',alpha:progress(2,t)});
   }else if(row.visual==='email'){
-    S.card(144,261,1632,325,{fill:C.surface});
-    ctx.fillStyle=C.accent;ctx.fillRect(144,275,12,297);
-    row.lines.forEach((line,i)=>text(line,206,349+i*101,75,{kind:'bodyReg',bg:C.surface,alpha:progress(i,t),maxW:1508}));
+    S.card(X,TOP,W,BOTTOM-TOP,{fill:C.surface});
+    ctx.fillStyle=C.accent;ctx.fillRect(X+34,TOP+42,12,BOTTOM-TOP-84);
+    row.lines.forEach((line,i)=>text(line,X+96,TOP+112+i*132,84,{kind:'bodyReg',bg:C.surface,alpha:progress(i,t),maxW:W-154}));
   }else{
-    const n=row.lines.length;
-    const h=n===2?154:96,gap=n===2?17:15;
+    const n=row.lines.length,gap=16,h=(BOTTOM-TOP-(n-1)*gap)/n;
     row.lines.forEach((line,i)=>{
-      const caution=(row.visual==='pair'&&i===n-1);
-      const final=row.visual==='check';
-      block(line,144,261+i*(h+gap),1632,h,t,i,caution?'#FDEDE8':final?C.accentSoft:C.surface,caution?'#7A3223':final?C.accent:C.ink,78);
-      if(final&&progress(i,t)>.9){
-        const y=261+i*(h+gap)+h/2;
-        ctx.strokeStyle=C.accent;ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(1640,y);ctx.lineTo(1666,y+26);ctx.lineTo(1720,y-28);ctx.stroke();
-      }
+      const caution=row.visual==='pair'&&i===n-1;
+      block(line,X,TOP+i*(h+gap),W,h,t,i,{fill:caution?'#FDEDE8':C.surface,color:caution?'#7A3223':C.ink,size:80,box:row.visual==='check'});
     });
   }
+  ctx.fillStyle=C.surface2;ctx.fillRect(0,760,S.W,S.H-760);
 };
 window.__ready=true;
 </script></body></html>

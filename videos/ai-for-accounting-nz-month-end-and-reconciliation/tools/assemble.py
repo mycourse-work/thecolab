@@ -7,7 +7,7 @@ story=json.loads((root/'storyboard.json').read_text())
 def run(*args):
     subprocess.run(args,check=True)
 def ff(*args):
-    run("ffmpeg","-hide_banner","-loglevel","error","-y",*map(str,args))
+    run(str(pathlib.Path.home()/".local/bin/ffmpeg"),"-hide_banner","-loglevel","error","-y",*map(str,args))
 def ts(t):
     ms=round(t*1000);return f"{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d}.{ms%1000:03d}"
 timings=[];absolute=0;captions=['WEBVTT',''];voice=[]
@@ -18,6 +18,7 @@ for i,s in enumerate(story,1):
         rate=f.getframerate();a=array.array('h',f.readframes(f.getnframes()))
     chunk=rate//100;active=[j for j in range(0,len(a),chunk) if max(abs(v) for v in a[j:j+chunk])>327]
     start=max(0,active[0]/rate-.04);end=min(len(a)/rate,(active[-1]+chunk)/rate+.10)
+    end=min(end,s.get("trimEnd",end))
     length=end-start;lead=.22
     frames=math.ceil((length+lead+.45)*30);duration=frames/30
     timings.append({'duration':duration,'frames':frames,'start':absolute,'narration':length})
@@ -36,14 +37,10 @@ def secs(s):
 for line in (root/'vo/aligned-transcript.txt').read_text().splitlines():
     match=re.fullmatch(r"\[([0-9:.]+) -> ([0-9:.]+)\] (.+)",line)
     if not match:raise ValueError(line)
-    a0,a1=map(secs,match.group(1,2));words=match.group(3).split()
-    # A single caption line keeps native controls and subtitles away from teaching text on phones.
-    parts=textwrap.wrap(' '.join(words),width=42,break_long_words=False,break_on_hyphens=False)
-    weights=[len(c.replace(' ','')) for c in parts];total=sum(weights);elapsed=0
-    for cue,w in zip(parts,weights):
-        b0=a0+(a1-a0)*elapsed/total;elapsed+=w
-        b1=a0+(a1-a0)*elapsed/total
-        captions.extend([f'{ts(b0)} --> {ts(b1)}',textwrap.fill(cue,width=42),''])
+    a0,a1=map(secs,match.group(1,2));cue=match.group(3)
+    if a1-a0<1.19 or len(cue)>42:
+        raise ValueError(f"Caption timing or width: {line}")
+    captions.extend([f'{ts(a0)} --> {ts(a1)}',cue,''])
 (build/'month-end.vtt').write_text('\n'.join(captions).rstrip()+'\n')
 (build/'video-list.txt').write_text('\n'.join(f"file 'scene-{i:02d}/scene.mp4'" for i in range(1,len(story)+1))+'\n')
 run(sys.executable,str(root/'tools/music.py'),str(math.ceil(absolute)),str(build/'music.wav'))

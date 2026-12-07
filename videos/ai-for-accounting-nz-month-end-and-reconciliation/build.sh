@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p build
-export TMPDIR="$(mktemp -d /tmp/colab-render.XXXXXX)"
+export TMPDIR="$(mktemp -d "$(cd ../.. && pwd)/.r.XXXXXX")"
 trap 'rm -rf "$TMPDIR"' EXIT
 module=../../modules/ai-for-accounting-nz-month-end-and-reconciliation/assets
 cp "$module"/{minimal-export.png,compare-reports.png} assets/

@@ -1,6 +1,6 @@
 # Review the month-end numbers
 
-## Scene 1: Review month-end numbers
+## Scene 1: Review the month-end numbers
 
 How can A I help you with month end without changing the records? Start with a question you can check, such as why two entries appear to match, or how a variance was calculated. Keep the decision with the accountant or bookkeeper.
 
@@ -22,7 +22,7 @@ Consider a bank receipt and a ledger entry that appear to have equal amounts but
 
 ## Scene 6: Ask for an investigation plan
 
-Brief the tool using placeholders. Ask for possible explanations, the records you should inspect, and the questions that remain open. Tell it not to declare a match or suggest a journal. You want a list of checks to do locally.
+Brief the tool using placeholders. Ask for possible explanations, the records you should inspect and the questions that remain open. Tell it not to declare a match or suggest a journal. You want a list of checks to do locally.
 
 ## Scene 7: Follow the evidence
 
@@ -34,7 +34,7 @@ For variance commentary, compare like with like. In this exercise the signed dif
 
 ## Scene 9: Check the AI's numbers
 
-Compare the claimed variance with your own result, including its sign. If a percentage uses the comparison as its denominator, a zero comparison makes it undefined. Follow your firm's reporting method. The practice widget lets you rehearse the absolute difference.
+Compare the claimed variance with your own result, including its sign. If a percentage uses the comparison as its denominator, a zero comparison makes it undefined. Follow your firm's reporting method.
 
 ## Scene 10: Separate movement and cause
 
@@ -46,4 +46,4 @@ Ask the tool to draft a short note using the line item, period, comparison and v
 
 ## Scene 12: Review before sign-off
 
-At sign off, check every number, period and conclusion against the original records. Keep your calculation and exception notes together. Have the qualified person responsible for the work review them. Use A I to help organise the work, and keep accounting judgement with people.
+At sign off, check every number, period and conclusion against the original records. Keep your calculation and exception notes together. Have the qualified person responsible for the work review them. Use A I to help organise the work and keep accounting judgement with people.

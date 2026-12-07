@@ -6,7 +6,7 @@ const root=resolve(new URL('..',import.meta.url).pathname);
 const plan=JSON.parse(await readFile(root+'/build/timing.json'));
 const story=JSON.parse(await readFile(root+'/storyboard.json'));
 const server=await serve(root),chrome=await launch();
-const command=(args)=>{const p=spawnSync('ffmpeg',['-hide_banner','-loglevel','error','-y',...args],{stdio:'inherit'});if(p.status!==0)throw Error('ffmpeg failed');};
+const command=(args)=>{const p=spawnSync(process.env.FFMPEG || process.env.HOME+'/.local/bin/ffmpeg',['-hide_banner','-loglevel','error','-y',...args],{stdio:'inherit'});if(p.status!==0)throw Error('ffmpeg failed');};
 try{
  const page=await chrome.newPage(1920,1080);
  const requested=process.argv.slice(2).map(Number);
@@ -20,7 +20,7 @@ try{
   if(reveals.some(t=>plan[i].duration-t-.55<2))throw Error('Reveal hold too short scene '+(i+1));
   let last;
   const check=(boxes)=>{
-    for(const b of boxes)if(b.x<143||b.x+b.w>1777||b.y<40||b.y+b.h>586||(b.maxW&&b.w>b.maxW))throw Error('Text outside safe region: '+JSON.stringify(b));
+    for(const b of boxes)if(b.x<95||b.x+b.w>1825||b.y<40||b.y+b.h>750||(b.maxW&&b.w>b.maxW))throw Error('Text outside safe region: '+JSON.stringify(b));
     for(let j=0;j<boxes.length;j++)for(let k=j+1;k<boxes.length;k++){
       const a=boxes[j],b=boxes[k];if(Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)>2&&Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)>4)throw Error('Text overlap: '+a.str+' / '+b.str);
     }
