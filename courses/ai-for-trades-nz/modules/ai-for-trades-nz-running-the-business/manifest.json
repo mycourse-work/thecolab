@@ -1,0 +1,38 @@
+{
+  "id": "ai-for-trades-nz-running-the-business",
+  "title": "Running the business",
+  "description": "Prepare draft rosters and admin checklists, write checked business communications and agree a team AI-use policy.",
+  "estimatedDuration": "34 minutes",
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Video: Run the business with checked drafts",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "weekly-roster-and-admin",
+      "title": "Plan the week and keep the office on track",
+      "type": "content",
+      "markdownPath": "weekly-roster-and-admin.md"
+    },
+    {
+      "id": "recruit-and-market",
+      "title": "Draft job ads, social posts and review replies",
+      "type": "content",
+      "markdownPath": "recruit-and-market.md"
+    },
+    {
+      "id": "team-policy-and-rollout",
+      "title": "Agree an AI-use policy and plan your first 30 days",
+      "type": "content",
+      "markdownPath": "team-policy-and-rollout.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Module 4: check your understanding",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}
