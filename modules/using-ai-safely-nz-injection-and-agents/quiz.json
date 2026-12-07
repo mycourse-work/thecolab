@@ -23,7 +23,7 @@
           "id": "q1_c",
           "text": "A harmless formatting glitch that vendor safety filters always block completely",
           "correct": false,
-          "feedback": "Vendor filters reduce prompt injection risk, yet OpenAI, Anthropic, and Microsoft all note that model filters alone are not a complete barrier."
+          "feedback": "Vendor filters reduce prompt injection risk, yet all three vendors recommend extra layers (input screening, least privilege, user confirmation) on top of model training, and acknowledge some risk remains."
         }
       ],
       "feedback": "Hidden instructions planted inside an external email, PDF, or web page are an indirect prompt injection. Because language models process your instructions and external content in the same text stream, always verify payment or approval details directly from the original source and a known phone number."

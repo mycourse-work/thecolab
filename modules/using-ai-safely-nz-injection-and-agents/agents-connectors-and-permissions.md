@@ -23,7 +23,7 @@ In the OWASP Top 10 for LLM Applications, granting too many tools, permissions, 
 
 Microsoft's privacy documentation for Microsoft Copilot highlights an everyday trap that applies across every cloud suite, not only Microsoft 365: an AI assistant inherits the permissions of the signed-in user. If your business has old "everyone in the company" folders, overshared Google Drive or SharePoint links, or staff using a shared admin login, a connected AI tool can find and surface sensitive documents in seconds.
 
-When you combine overshared folders with indirect prompt injection from the previous lesson, the risk multiplies. Security researchers often call this combination the lethal mix of **private data access + untrusted external input + ability to communicate externally**. Remove or gate at least one of those three, and the blast radius shrinks sharply.
+When you combine overshared folders with indirect prompt injection from the previous lesson, the risk multiplies. Security researcher Simon Willison calls this combination the ["lethal trifecta"](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/): **private data access + untrusted external input + ability to communicate externally**. Remove or gate at least one of those three, and the blast radius shrinks sharply.
 
 | Setup choice | Higher-risk setup | Safer least-privilege setup |
 |---|---|---|
@@ -40,7 +40,7 @@ The exact menu names evolve over time, yet the same four control checks apply wh
 
 - **Review permissions before clicking Connect:** OpenAI's Connected Apps guide instructs users to review the requested services and permissions during setup and connect only the account that needs access. Do the same in Claude integrations and Microsoft Copilot connectors.
 - **Audit existing folder permissions first:** Before switching on workspace search or file connectors, check who can view HR, payroll, legal, and client folders. Under New Zealand's Privacy Act 2020, **Information Privacy Principle 5 (IPP 5)** requires reasonable security safeguards against unauthorised access or disclosure. Tightening shared folder permissions protects your business whether AI is turned on or not.
-- **Keep human confirmation on for write actions:** OpenAI, Anthropic, and Microsoft all recommend explicit user confirmation before agents execute consequential actions across external services or websites. Do not switch off confirmation prompts just to save two clicks.
+- **Keep human confirmation on for write actions:** OpenAI and Anthropic both recommend explicit user confirmation before agents execute consequential actions across external services or websites. Do not switch off confirmation prompts just to save two clicks.
 - **Use stricter isolation for sensitive tasks:** Turn off unused connectors, disable live web access when working with confidential files, and review connected apps quarterly (and immediately whenever a staff member leaves or changes role).
 
 ### Illustrative example: scoping a quote-prep assistant
@@ -75,5 +75,6 @@ The team still saves drafting time, while zero confidential HR or accounting fil
 - [Anthropic: Computer use tool (safety precautions)](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
 - [Microsoft Learn: Data, Privacy, and Security for Microsoft Copilot](https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy)
 - [Office of the Privacy Commissioner: Principle 5 (Storage and security)](https://www.privacy.org.nz/privacy-principles/5/)
+- [Simon Willison: The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)
 
 > **Important:** General information only, not legal advice. Check with your privacy officer, a lawyer, or the relevant New Zealand regulator if you are unsure.

@@ -10,7 +10,7 @@ When your team pastes a supplier PDF, forwards a customer enquiry, or asks an AI
 
 Traditional office software keeps code separate from data. A spreadsheet cell holding a customer's email address does not normally rewrite the rules of your accounting app. Large language models work differently: your instructions, the provider's system rules, and the document you ask the model to read all arrive in one shared stream of text.
 
-Because everything sits in the same channel, the model relies on patterns to guess which words are orders and which words are just material to summarise. OpenAI, Anthropic, and Microsoft all train models to resist hijack attempts and add extra filters such as classifiers and Prompt Shields, yet all three vendors note in their security documentation that model defences alone are not a complete barrier. Treat external text as untrusted data, never as trusted commands.
+Because everything sits in the same channel, the model relies on patterns to guess which words are orders and which words are just material to summarise. OpenAI, Anthropic, and Microsoft all train models to resist hijack attempts and add extra filters such as classifiers and Prompt Shields. All three vendors recommend extra layers (input screening, least privilege, user confirmation) on top of model training, and acknowledge some risk remains. Treat external text as untrusted data, never as trusted commands.
 
 ## Direct versus indirect prompt injection
 
@@ -61,7 +61,7 @@ You do not need a specialist security team to reduce prompt injection exposure i
 
 1. **Separate untrusted reading from sensitive work:** Do not ask an AI assistant to browse random public websites or summarise unknown attachments inside the same session that has access to private HR folders, accounting data, or live email sending.
 2. **Inspect the source, not only the summary:** When an AI summarises a contract, quote, or complaint, open the original email or document and verify names, dollar figures, dates, and payment instructions yourself.
-3. **Never let AI follow payment or bank-change requests automatically:** Invoice fraud and payment-redirection scams are already common in New Zealand. Always verify bank account changes by calling a known phone number on file, never from an AI summary of an email.
+3. **Never let AI follow payment or bank-change requests automatically:** [Own Your Online (NCSC NZ)](https://www.ownyouronline.govt.nz/business/know-the-risks/common-risks-and-threats-for-business/business-email-compromise/) warns that invoice scams and intercepted payment details are common in New Zealand business email compromise attacks. Always verify bank account changes by calling a known phone number on file, never from an AI summary of an email.
 4. **Keep connected tools tightly scoped:** Even if an injection slips past the model's built-in filters, an AI tool that cannot send emails, edit records, or access unrelated folders cannot do much harm. The next lesson walks through how to set those boundaries.
 
 ## Key takeaways
@@ -76,6 +76,7 @@ You do not need a specialist security team to reduce prompt injection exposure i
 - [OpenAI: The Instruction Hierarchy (training LLMs to prioritise privileged instructions)](https://openai.com/index/the-instruction-hierarchy/)
 - [Anthropic: Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
 - [Microsoft Learn: Prompt Shields in Azure AI Content Safety](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection)
+- [Own Your Online (NCSC NZ): Business email compromise](https://www.ownyouronline.govt.nz/business/know-the-risks/common-risks-and-threats-for-business/business-email-compromise/)
 - [Own Your Online (NCSC NZ): Business cyber security guidance](https://www.ownyouronline.govt.nz/business/)
 
 > **Important:** General information only, not legal advice. Check with your privacy officer, a lawyer, or the relevant New Zealand regulator if you are unsure.
