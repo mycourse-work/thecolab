@@ -1,6 +1,6 @@
 # Turn site notes into a quote draft
 
-Allow 8 minutes, including practice. All jobs and notes in this module are fictional.
+Allow 8 minutes, including practice. All jobs and notes in this module are fictional. The generated images are illustrations, not site records.
 
 You've been out to look at a deck in Lower Hutt. Back at the office, you need to get a quote out before the next job. Your notebook contains a mix of observations and things the customer has asked about. An AI assistant can help organise those notes into something the customer can read. Keep the actual estimating and approval in your usual quoting system.
 
