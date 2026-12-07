@@ -4,7 +4,7 @@ Allow 8 minutes, including practice. All jobs and records in this module are fic
 
 It's late afternoon in Lower Hutt and you've finished fitting a replacement laundry cabinet door. There is still a handle to fit. The office needs to know what happened, what remains and whether anyone has promised the customer a return date. A short voice note can save you a second round of typing.
 
-![Open blank notebook, pencil and phone on a plywood workbench in a laundry under renovation](./assets/site-notes.png)
+![Open blank notebook, pencil and phone on a plywood workbench, with a white cupboard door missing its handle in the background](./assets/site-notes.png)
 
 ## What you'll practise
 

@@ -5,6 +5,12 @@
   "estimatedDuration": "32 minutes",
   "lessons": [
     {
+      "id": "video",
+      "title": "Video: From the job site to the report",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
       "id": "site-notes-and-voice",
       "title": "Turn voice notes into a job report",
       "type": "content",

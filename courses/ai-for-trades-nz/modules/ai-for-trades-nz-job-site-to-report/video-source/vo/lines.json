@@ -1,0 +1,98 @@
+[
+  {
+    "id": "s01",
+    "tts": "How do you turn a quick site note into a report the office can actually use? Here's a fictional laundry cupboard repair in Lower Hutt, with a handle still to fit.",
+    "dur": 10.266666666666667,
+    "start": 0.0
+  },
+  {
+    "id": "s02",
+    "tts": "Once you're stopped somewhere safe, record your own voice note using the approved method. Leave out customer names, access details and other people's conversations.",
+    "dur": 10.2,
+    "start": 10.266666666666667
+  },
+  {
+    "id": "s03",
+    "tts": "The joiner says the replacement door is fitted, but the matching handle hasn't arrived. The office needs to check delivery. No return date has been agreed.",
+    "dur": 9.466666666666667,
+    "start": 20.466666666666665
+  },
+  {
+    "id": "s04",
+    "tts": "Check the transcript against the recording. If it says the handle has arrived, a missing word changes the whole job status. Correct it before asking for a report.",
+    "dur": 10.833333333333334,
+    "start": 29.933333333333334
+  },
+  {
+    "id": "s05",
+    "tts": "Use your approved assistant, such as Chat G P T, Claude or Microsoft Copilot. Ask for work carried out, outstanding items, customer discussion, next action and job status.",
+    "dur": 13.066666666666666,
+    "start": 40.766666666666666
+  },
+  {
+    "id": "s06",
+    "tts": "An unchecked draft might mark the job complete. Compare each statement with your notes. The door is fitted, the handle is outstanding, and final handover is pending.",
+    "dur": 12.266666666666667,
+    "start": 53.833333333333336
+  },
+  {
+    "id": "s07",
+    "tts": "Keep the original photos with the job reference and visit record. Before sharing a copy with an approved tool, check permission and look for identifying details.",
+    "dur": 10.5,
+    "start": 66.1
+  },
+  {
+    "id": "s08",
+    "tts": "A picture can show a missing handle. It cannot prove that an inspection took place or that the customer accepted the work. Keep those facts separate.",
+    "dur": 9.866666666666667,
+    "start": 76.6
+  },
+  {
+    "id": "s09",
+    "tts": "Give the assistant checked photo references and descriptions. Ask for a register with an action against each item. Never let it invent an image or a missing inspection.",
+    "dur": 11.3,
+    "start": 86.46666666666667
+  },
+  {
+    "id": "s10",
+    "tts": "Assemble a draft handover checklist in the job system. Include the actual reports, photo records and applicable product or inspection documents. Keep unconfirmed items pending.",
+    "dur": 12.333333333333334,
+    "start": 97.76666666666667
+  },
+  {
+    "id": "s11",
+    "tts": "The joiner confirms the work and the office checks delivery. File the checked report and keep the outstanding handle on the list until it's fitted and verified.",
+    "dur": 9.933333333333334,
+    "start": 110.1
+  },
+  {
+    "id": "s12",
+    "tts": "Now the customer asks when you'll be back. The handle has been ordered, but delivery is unconfirmed. The office agrees to send an update by Thursday afternoon.",
+    "dur": 10.2,
+    "start": 120.03333333333333
+  },
+  {
+    "id": "s13",
+    "tts": "Give the assistant those facts and ask for a friendly email. Say you'll contact the customer by Thursday. Don't promise that the handle will arrive by then.",
+    "dur": 9.866666666666667,
+    "start": 130.23333333333332
+  },
+  {
+    "id": "s14",
+    "tts": "Suppose the customer is upset about taking time off. Acknowledge the inconvenience, explain the current position and refer the complaint to the business owner for review.",
+    "dur": 10.5,
+    "start": 140.1
+  },
+  {
+    "id": "s15",
+    "tts": "Don't invent a refund or blame the supplier. Check the latest job notes and the recipient before sending. Save the message and any actual decisions with the job.",
+    "dur": 11.0,
+    "start": 150.6
+  },
+  {
+    "id": "s16",
+    "tts": "Try the same process using fictional notes from your own trade. Check the transcript, separate photo observations from sign-off, and draft a message with commitments you can actually keep.",
+    "dur": 13.2,
+    "start": 161.6
+  }
+]
