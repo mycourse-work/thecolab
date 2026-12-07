@@ -19,8 +19,8 @@ function drawPhoto(x,y,w,h) {
   ctx.drawImage(pic,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();
 }
 function rowText(line,x,y,w,p,fill=C.surface,color=C.ink) {
-  S.card(x,y,w,84,{fill,alpha:p,stroke:C.line,r:15});
-  text(line,x+28,y+54,43,{alpha:p,bg:fill,color,kind:'bodyReg',maxW:w-56});
+  S.card(x,y,w,71,{fill,alpha:p,stroke:C.line,r:15});
+  text(line,x+28,y+46,w<1000?39:43,{alpha:p,bg:fill,color,kind:'bodyReg',maxW:w-56});
 }
 window.SCENE={duration:15};
 window.renderAt=(t)=>{
@@ -29,24 +29,24 @@ window.renderAt=(t)=>{
   const tabs=['Prepare','Draft','Explain','Review'];
   tabs.forEach((tab,i)=>{
     const x=192+i*385;
-    ctx.fillStyle=tab===row.chapter?accent:C.lineStrong;ctx.fillRect(x,104,350,7);
-    text(tab,x,157,35,{color:tab===row.chapter?accent:C.muted});
+    ctx.fillStyle=tab===row.chapter?accent:C.lineStrong;ctx.fillRect(x,91,350,7);
+    text(tab,x,134,35,{color:tab===row.chapter?accent:C.muted});
   });
-  text(row.headline,192,279,88,{kind:'display',color:titleColor,maxW:1536});
-  text(row.label,192,351,31,{color:accent});
+  text(row.headline,192,236,88,{kind:'display',color:titleColor,maxW:1536});
+  text(row.label,192,287,31,{color:accent});
   const isPhoto=row.visual==='source'||row.visual==='report';
   if(isPhoto){
-    drawPhoto(1040,390,688,460);
+    drawPhoto(1040,308,688,204);
     row.lines.forEach((line,i)=>{
       const p=i===0?1:S.appear(t,.12+i*.18,.5);
-      text(line,192,470+i*112,40,{kind:'bodyReg',alpha:p,maxW:810});
+      text(line,192,355+i*55,40,{kind:'bodyReg',alpha:p,maxW:810});
     });
   } else {
-    const x=192,w=1536,y=396;
+    const x=192,w=1536,y=308;
     if (row.visual==='email') {
-      S.card(x,y,w,420,{fill:C.surface});
-      ctx.fillStyle=accent;ctx.fillRect(x+32,y+30,9,350);
-      row.lines.forEach((line,i)=>text(line,x+88,y+110+100*i,56,{kind:'bodyReg',bg:C.surface,alpha:i===0?1:S.appear(t,.12+i*.18,.5),maxW:w-156}));
+      S.card(x,y,w,190,{fill:C.surface});
+      ctx.fillStyle=accent;ctx.fillRect(x+32,y+16,9,158);
+      row.lines.forEach((line,i)=>text(line,x+88,y+48+56*i,50,{kind:'bodyReg',bg:C.surface,alpha:i===0?1:S.appear(t,.12+i*.18,.5),maxW:w-156}));
     } else {
       row.lines.forEach((line,i)=>{
         let fill=C.surface,color=C.ink;
@@ -55,9 +55,11 @@ window.renderAt=(t)=>{
         if(row.visual==='terms' && i===0){fill=C.accentSoft;color=accent}
         if(row.visual==='terms' && i===1){fill='#FDEDE8';color='#7A3223'}
         let p=i===0?1:S.appear(t,.12+i*.18,.5);
-        rowText(line,x,y+i*105,w,p,fill,color);
+        const grid=row.lines.length>=3, wideLast=row.lines.length===3&&i===2;
+        const xx=grid&&!wideLast?x+(i%2)*786:x, yy=grid?y+Math.floor(i/2)*88:y+i*80, ww=grid&&!wideLast?750:w;
+        rowText(line,xx,yy,ww,p,fill,color);
         if(row.visual==='check' && p>.5) {
-          ctx.strokeStyle=accent;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(x+w-82,y+i*105+43);ctx.lineTo(x+w-62,y+i*105+61);ctx.lineTo(x+w-30,y+i*105+24);ctx.stroke();
+          ctx.strokeStyle=accent;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(xx+ww-82,yy+35);ctx.lineTo(xx+ww-62,yy+53);ctx.lineTo(xx+ww-30,yy+18);ctx.stroke();
         }
       });
     }

@@ -19,7 +19,7 @@ try {
       const png=await page.frame(f/30);
       if(f===0||f===18||f===36){
         const boxes=await page.eval('window.__boxes');
-        for(const b of boxes)if(b.x<192-1||b.x+b.w>1728+1||b.y<100||b.y+b.h>880||(b.maxW&&b.w>b.maxW))throw Error('Text outside safe region: '+JSON.stringify(b));
+        for(const b of boxes)if(b.x<192-1||b.x+b.w>1728+1||b.y<100||b.y+b.h>490||(b.maxW&&b.w>b.maxW))throw Error('Text outside safe region: '+JSON.stringify(b));
         for(let j=0;j<boxes.length;j++)for(let k=j+1;k<boxes.length;k++){
           const a=boxes[j],b=boxes[k];if(Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)>2&&Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)>4)throw Error('Text overlap: '+a.str+' / '+b.str);
         }
