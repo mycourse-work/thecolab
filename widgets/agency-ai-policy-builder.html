@@ -268,7 +268,7 @@
         <p class="hint">Confirm the core New Zealand data, fact-checking, and photo rules to include.</p>
         <div class="opt-list" id="ruleList">
           <label class="opt"><input type="checkbox" id="rRed" checked><span><strong>Red data ban:</strong> Never paste AML IDs, bank/trust records, health notes, or unredacted contracts into external AI.</span></label>
-          <label class="opt"><input type="checkbox" id="rAmber" checked><span><strong>Amber de-identification:</strong> Strip names, phone numbers, emails, and exact addresses using [placeholders] before prompting.</span></label>
+          <label class="opt"><input type="checkbox" id="rAmber" checked><span><strong>Amber de-identification:</strong> Replace names, contacts, and exact addresses with [placeholders]; check overseas rules (IPP 12).</span></label>
           <label class="opt"><input type="checkbox" id="rFact" checked><span><strong>Mandatory fact-check:</strong> Verify every AI listing and appraisal against title, council records, and inspection notes (FTA ss 9, 12A, 14).</span></label>
           <label class="opt"><input type="checkbox" id="rPhoto" checked><span><strong>Photo honesty:</strong> No AI edits that misrepresent a property; label virtual staging clearly and show unedited originals.</span></label>
         </div>
@@ -300,7 +300,7 @@
             <option value="Every 6 months">Every 6 months</option>
           </select>
         </div>
-        <label class="opt"><input type="checkbox" id="rContractors" checked><span>Cover employees, independent contractors, and remote staff (REAA s 50 &amp; Rule 8.3; 6-month S&amp;P limit).</span></label>
+        <label class="opt"><input type="checkbox" id="rContractors" checked><span>Cover employees, contractors, and remote staff (Real Estate Agents Act s 50 &amp; Rule 8.3; 6-month S&amp;P rule).</span></label>
       </section>
 
       <!-- Step 4: One-page policy preview -->
@@ -388,13 +388,13 @@
 
     var toolLine = tools.length > 0
       ? "Approved business workspaces (model training disabled): " + tools.join(", ") + ". Personal or public free AI accounts must not be used for client or agency files."
-      : "External AI tools are currently paused until leadership approves a business workspace and completes an OPC Privacy Impact Assessment.";
+      : "External AI tools are currently paused until leadership approves a business workspace and completes a Privacy Impact Assessment (OPC toolkit).";
 
     var dataLines = [];
     if (rRed) dataLines.push("- RED (Never paste): AML IDs, bank/trust records, health or family-violence details, unredacted contracts.");
-    if (rAmber) dataLines.push("- AMBER (De-identify): Strip names, phone numbers, emails, and exact addresses with [placeholders] before prompting.");
+    if (rAmber) dataLines.push("- AMBER (De-identify): Replace names, phone numbers, emails, and exact addresses with [placeholders] before prompting, and check overseas transfer rules (IPP 12).");
     if (!rRed && !rAmber) dataLines.push("- [Warning: add Red/Amber data rules before adopting under Privacy Act 2020 IPPs 5, 10, 12 and Rule 9.17.]");
-    dataLines.push("- GREEN (Safe in approved tools): Blank templates, public suburb notes, de-identified feature lists.");
+    dataLines.push("- GREEN (OK in approved tools): Blank templates, public suburb notes, de-identified feature lists.");
 
     var accLines = [];
     if (rFact) accLines.push("- Fact-check every AI listing, appraisal, and summary against the Record of Title, council records, and inspection notes before sign-off (Fair Trading Act 1986 ss 9, 12A, 14; Code Rules 5.1, 6.4, 10.7, 10.9).");
@@ -402,7 +402,7 @@
     if (!rFact && !rPhoto) accLines.push("- [Warning: add mandatory human fact-checking and photo honesty rules before publishing.]");
 
     var supLine = rContractors
-      ? "Pre-publication sign-off sits with the " + sup + ". Applies to all employees, independent contractors, and remote staff under Real Estate Agents Act 2008 s 50 and Rule 8.3. Salespeople under 6 months cannot prepare sale and purchase agreements (with or without AI)."
+      ? "Pre-publication sign-off sits with the " + sup + ". Applies to all employees, independent contractors, and remote staff under Real Estate Agents Act 2008 s 50 and Rule 8.3. Salespeople with under 6 months' experience cannot prepare sale and purchase agreements or advise on them (with or without AI)."
       : "Pre-publication sign-off sits with the " + sup + ". [Warning: confirm section 50 supervision coverage for independent contractors and remote staff.]";
 
     var lines = [
@@ -422,7 +422,7 @@
       supLine,
       "",
       "5. PRIVACY OFFICER & BREACH ESCALATION",
-      "Privacy Officer: " + po + ". Report any accidental paste of personal data into an unapproved AI tool immediately for containment and serious-harm assessment (Privacy Act ss 112-117; OPC NotifyUs target within 72 hours for notifiable breaches).",
+      "Privacy Officer: " + po + " (breach lead). Report any accidental paste of personal data into an unapproved AI tool immediately for containment and serious-harm assessment using Privacy Act s 113 factors (ss 112-117; OPC NotifyUs target within 72 hours for notifiable breaches).",
       "",
       "6. REVIEW & ACKNOWLEDGEMENT",
       "Policy and Privacy Impact Assessment reviewed: " + cycle + ". All staff and contractors sign acknowledgement on file. Legal note: review with agency principal and legal adviser before adoption."

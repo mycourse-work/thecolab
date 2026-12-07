@@ -8,7 +8,7 @@ As the Office of the Privacy Commissioner (OPC) explains in its [Artificial Inte
 
 ## Learning outcomes
 
-- Apply the key Information Privacy Principles (including IPP 3A, IPP 5, IPP 8, IPP 10, and IPP 12) to agency AI use.
+- Apply the key Information Privacy Principles (IPPs 5, 8, 10, and 12, plus IPP 3A for indirect third-party collection) to agency AI use.
 - Classify real estate documents into Red, Amber, and Green handling tiers before anyone prompts an AI tool.
 - Follow the Privacy Officer's obligations and the NotifyUs process when an accidental AI data leak happens.
 
@@ -18,7 +18,7 @@ The Privacy Act 2020 sets out 13 Information Privacy Principles (IPPs), plus **I
 
 Six principles come up constantly in real estate AI workflows:
 
-- **IPPs 1 to 4 and IPP 3A (Collection and transparency):** Collect personal information for a lawful, necessary purpose, and tell people why you are collecting it and who will receive it. If your agency uses an AI tool in a way that affects clients or handles their personal information, OPC expects plain-language disclosure about how, when, and why the tool is used before collecting that information.
+- **IPPs 1 to 4 and IPP 3A (Collection and notice):** Collect personal information for a lawful, necessary purpose, and tell people why you are collecting it and who will receive it. From 1 May 2026, IPP 3A adds a notification duty when you collect personal information indirectly from third parties (unless an exception applies). If your agency uses an AI tool in a way that affects clients or handles their personal information, OPC expects plain-language disclosure about how, when, and why the tool is used before collecting that information.
 - **IPP 5 (Storage and security):** Protect personal information against loss, unauthorised access, use, or disclosure. OPC notes that this includes prompts and files typed or uploaded into AI tools.
 - **IPPs 6 and 7 (Access and correction):** Individuals have the right to ask for access to personal information you hold and to request corrections. Uploading client records into unapproved personal AI accounts makes it hard or impossible to find, correct, or delete those records later.
 - **IPP 8 (Accuracy before use):** Check that personal information is accurate, up to date, complete, relevant, and not misleading before using it. Generative AI tools regularly invent confident errors, so human verification is mandatory.
@@ -47,14 +47,14 @@ A simple three-colour rule prevents guesswork at the desk:
 | Tier | Examples in a real estate office | Allowed AI handling |
 |---|---|---|
 | **Red (Never paste into external AI)** | AML identity documents (passports, driver licences), bank account details, trust account records, private vendor financial distress notes, tenant medical or family-violence details, signed sale and purchase agreements with personal details. | Keep inside approved NZ CRM, AML, or trust accounting systems. Do not paste or upload into public or unapproved AI chats. |
-| **Amber (De-identify before prompting)** | Vendor motivation emails, buyer offer feedback, property inspection complaints, tenancy arrears histories, LIM or builder's report excerpts linked to an identifiable owner. | Strip names, phone numbers, email addresses, exact street addresses, and unique identifiers. Use placeholders (`[Vendor]`, `[Address]`, `[Tenant]`), or check that your agency's paid business account has training turned off and a completed PIA. |
-| **Green (Safe for approved AI tools)** | Generic templates, public suburb guides, blank open home checklists, de-identified property feature lists, plain-English rewrites of public REA or Tenancy Services rules. | Safe to draft in agency-approved ChatGPT, Claude, or Microsoft Copilot accounts, followed by human fact-checking before publishing. |
+| **Amber (De-identify before prompting)** | Vendor motivation emails, buyer offer feedback, property inspection complaints, tenancy arrears histories, LIM or builder's report excerpts linked to an identifiable owner. | Replace names, phone numbers, email addresses, exact street addresses, and unique identifiers with placeholders (`[Vendor]`, `[Address]`, `[Tenant]`), and check overseas transfer rules (IPP 12) plus a completed PIA before using a paid business account with training turned off. |
+| **Green (OK in approved AI tools)** | Generic templates, public suburb guides, blank open home checklists, de-identified property feature lists, plain-English rewrites of public REA or Tenancy Services rules. | Safe to draft in agency-approved ChatGPT, Claude, or Microsoft Copilot accounts, followed by human fact-checking before publishing. |
 
 ![Hands in a charcoal wool sleeve neatly arrange matte red, amber, and sage green cardboard folders on a sunlit light oak desk beside a closed silver laptop and white coffee mug, with Auckland harbour and the Sky Tower visible through the window](./assets/privacy-data-sorting-desk.png)
 
 ## Privacy Officer duties and notifiable privacy breaches
 
-Under the Privacy Act 2020 (explained on the [OPC Privacy Officers page](https://www.privacy.org.nz/responsibilities/privacy-officers/)), every New Zealand organisation that handles personal information must appoint at least one **Privacy Officer**. You do not need to register that person with OPC, though listing their contact details in your privacy policy helps clients and OPC reach them. In a smaller agency, the principal or branch manager often holds this role; larger agencies may assign a compliance manager.
+Under section 201 of the Privacy Act 2020 (explained on the [OPC Privacy Officers page](https://www.privacy.org.nz/responsibilities/privacy-officers/)), every New Zealand organisation that handles personal information must appoint at least one **Privacy Officer**. You do not need to register that person with OPC, though listing their contact details in your privacy policy helps clients and OPC reach them. In a smaller agency, the principal or branch manager often holds this role and serves as the agency's breach lead; larger agencies may assign a compliance manager.
 
 The Privacy Officer oversees compliance with the IPPs, handles client complaints and access or correction requests, and acts as the agency's liaison with OPC.
 
@@ -62,7 +62,7 @@ What if a salesperson accidentally uploads an unredacted vendor appraisal, open 
 
 1. **Contain:** Stop further sharing, delete the chat or uploaded file where the tool allows, and check account sharing and training settings.
 2. **Escalate internally:** Notify your agency's Privacy Officer and supervising branch manager or principal straight away.
-3. **Assess serious harm:** Under sections 112 to 117 of the Privacy Act 2020, assess whether the breach has caused, or is likely to cause, **serious harm** (such as identity theft, financial fraud, blackmail, psychological harm, or physical safety risks, considering any vulnerable individuals such as victims of family violence).
+3. **Assess serious harm:** Use the statutory factors in section 113 of the Privacy Act 2020 (within the notifiable breach rules in sections 112 to 117) to assess whether the breach has caused, or is likely to cause, **serious harm** (such as identity theft, financial fraud, blackmail, psychological harm, or physical safety risks, considering any vulnerable individuals such as victims of family violence).
 4. **Notify OPC and affected people:** If serious harm has occurred or is likely, you have a legal duty to notify OPC through the [NotifyUs tool](https://www.privacy.org.nz/responsibilities/privacy-breaches/notify-us/) and tell affected individuals as soon as practicable. OPC expects notification **ideally within 72 hours** of becoming aware of a notifiable breach, even if your internal investigation is still underway. Do not include the leaked personal information itself inside your NotifyUs submission.
 
 ## Worked example: before and after
@@ -119,13 +119,13 @@ Take an invented scenario where a property manager wants to ask ChatGPT, Claude,
 <div class="reflection-prompt">Which details did you strip out before prompting, and which Information Privacy Principles and breach steps would apply if someone accidentally pasted the tenant's medical note into a free public AI chat?</div>
 <div class="reflection-answer">
 
-**Model response:** Strip out the tenant's full name, address, contact details, rent ledger account numbers, and any medical or health information. Pasting a tenant's identifiable health note into an unapproved public AI tool risks breaching IPP 5 (security), IPP 10 (purpose limits), and IPP 12 (overseas disclosure). If it happened, staff should immediately escalate to the agency's Privacy Officer to contain the chat, assess whether serious harm is likely under sections 112 to 117, and notify OPC via NotifyUs (ideally within 72 hours) and the affected tenant if it meets the notifiable breach threshold.
+**Model response:** Replace or remove the tenant's full name, address, contact details, rent ledger account numbers, and any medical or health information. Pasting a tenant's identifiable health note into an unapproved public AI tool risks breaching IPP 5 (security), IPP 10 (purpose limits), and IPP 12 (overseas disclosure). If it happened, staff should immediately escalate to the agency's Privacy Officer to contain the chat, assess whether serious harm is likely using the section 113 factors (within sections 112 to 117), and notify OPC via NotifyUs (ideally within 72 hours) and the affected tenant if it meets the notifiable breach threshold.
 
 </div>
 </div>
 
 ## Key takeaways
 
-- The Privacy Act 2020 is technology-neutral: IPPs 1 to 13 and IPP 3A (indirect collection, effective 1 May 2026) apply to AI prompts, uploads, and outputs.
+- The Privacy Act 2020 is technology-neutral: IPPs 1 to 13 apply to AI prompts, uploads, and outputs, and IPP 3A (effective 1 May 2026) adds notification duties when collecting client details indirectly from third parties.
 - Check IPP 12 and complete a Privacy Impact Assessment before letting personal information reach overseas AI providers; when in doubt, strip identifiers or keep the data out of AI tools.
 - Every New Zealand agency must appoint a Privacy Officer and prepare a breach plan using OPC's NotifyUs workflow (targeting notification within 72 hours for serious-harm breaches).
