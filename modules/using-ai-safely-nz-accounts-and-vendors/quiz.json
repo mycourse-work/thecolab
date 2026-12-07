@@ -1,0 +1,144 @@
+{
+  "title": "Account hygiene and vendor vetting quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A small New Zealand accounting practice wants to save money by putting five staff members onto one shared office@ AI login with MFA turned off. What is the main risk with this setup?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "The AI replies become slower when five staff members sign in from the same office network.",
+          "correct": false,
+          "feedback": "Network speed is not the primary risk. The real problem is losing MFA, audit trails, chat separation, and clean offboarding."
+        },
+        {
+          "id": "q1_b",
+          "text": "It removes MFA protection, mixes every user's chats together, hides who accessed what, and makes offboarding messy when someone leaves.",
+          "correct": true,
+          "feedback": "Correct. Shared logins undermine MFA, mix confidential drafts across staff, remove individual audit trails, and force password resets for everyone on offboarding."
+        },
+        {
+          "id": "q1_c",
+          "text": "Shared logins are completely safe as long as the office changes the password once every twelve months.",
+          "correct": false,
+          "feedback": "Changing a shared password once a year still leaves MFA broken, exposes mixed chat histories, and leaves departing staff with access for months."
+        }
+      ],
+      "feedback": "Shared logins break MFA, mix sensitive drafts in one sidebar, remove individual accountability, and make offboarding unreliable. Give each staff member an individual work seat with MFA enforced."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_RESPONSE",
+      "question": "A project coordinator is leaving your New Zealand business on Friday. Which actions belong on your AI offboarding checklist? Select all that apply.",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Disable their company Microsoft 365 or Google Workspace identity account.",
+          "correct": true,
+          "feedback": "Correct. Disabling the work identity cuts off SSO sign-ins and prevents password reset emails reaching their inbox."
+        },
+        {
+          "id": "q2_b",
+          "text": "Remove their user seat from every company AI workspace and transfer any needed team projects.",
+          "correct": true,
+          "feedback": "Correct. Deactivating their seat ends workspace access immediately while preserving business-owned templates or projects."
+        },
+        {
+          "id": "q2_c",
+          "text": "Revoke and rotate any API keys or automation tokens they created.",
+          "correct": true,
+          "feedback": "Correct. API keys often keep working after a user's web login is disabled unless explicitly revoked and rotated."
+        },
+        {
+          "id": "q2_d",
+          "text": "Ask them to keep their personal Gmail AI account open for a month in case the team needs old client drafts.",
+          "correct": false,
+          "feedback": "Company client drafts should not live in a departing employee's personal AI account, and access should end cleanly on their final day."
+        }
+      ],
+      "feedback": "A clean offboarding routine disables the company identity account, removes AI workspace seats after transferring needed business projects, and revokes any API keys or tokens created by the departing person."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "You discover several staff have been using a free online PDF summariser and an unapproved AI meeting note-taker on client calls. What is the practical way to handle this shadow AI?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Ban all AI use across the business immediately and discipline anyone who admits using a tool.",
+          "correct": false,
+          "feedback": "Blanket bans and blame usually drive AI usage onto personal phones and private accounts where the business has zero visibility."
+        },
+        {
+          "id": "q3_b",
+          "text": "Ignore the free tools because they cost nothing and save staff time during busy weeks.",
+          "correct": false,
+          "feedback": "Unvetted free tools and unannounced meeting bots can expose client files, request excessive OAuth permissions, and breach Privacy Act 2020 collection and security principles."
+        },
+        {
+          "id": "q3_c",
+          "text": "Run a no-blame tool check-in, give staff an approved commercial AI workspace, set clear rules on meeting bots and extensions, and publish a short request process.",
+          "correct": true,
+          "feedback": "Correct. Combining an approved commercial tool with an honest check-in, clear meeting-bot and extension rules, and a fast vetting path brings shadow AI into view safely."
+        }
+      ],
+      "feedback": "Blanket bans tend to push AI use onto personal devices. Providing an approved commercial tool, running a no-blame check-in, setting rules for meeting note-takers and browser extensions, and offering a fast request path keeps useful work safe."
+    },
+    {
+      "id": "q4",
+      "type": "MATCHING",
+      "question": "Match each item on the six-point AI vendor vetting checklist to the key question it answers.",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Data use and model training",
+          "matchText": "Does the exact plan tier we are buying exclude our prompts and uploads from model training by default?"
+        },
+        {
+          "id": "q4_b",
+          "text": "Retention and deletion",
+          "matchText": "How long are prompts and safety logs kept after deletion, and can we purge data if we cancel?"
+        },
+        {
+          "id": "q4_c",
+          "text": "Location and sub-processors",
+          "matchText": "Which overseas servers and underlying model APIs receive our data, and do Privacy Act section 11 or IPP 12 rules apply?"
+        },
+        {
+          "id": "q4_d",
+          "text": "Independent security assurance",
+          "matchText": "Are controls verified over time through reports such as SOC 2 Type II or ISO/IEC 27001 for the products in scope?"
+        }
+      ],
+      "feedback": "Checking training defaults, retention and deletion timelines, overseas sub-processors under the Privacy Act 2020, and independent assurance (SOC 2 Type II or ISO/IEC 27001) helps separate commercial-grade tools from unvetted wrappers."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A niche AI quoting app has a glossy homepage saying 'We take privacy seriously', but lists no sub-processors, no deletion timeline, no Data Processing Addendum, and no named company behind the site. How should you classify it?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Approve it for all client quotes as long as staff use a strong password.",
+          "correct": false,
+          "feedback": "A strong password cannot compensate for a vendor with missing privacy terms, unknown sub-processors, and no deletion commitments."
+        },
+        {
+          "id": "q5_b",
+          "text": "Keep it out of work data (Tier 3) until the vendor provides verifiable commercial privacy terms, sub-processor details, and deletion commitments.",
+          "correct": true,
+          "feedback": "Correct. Marketing reassurance is not enough; without verifiable terms, sub-processors, and retention rules, business and client data should stay out."
+        },
+        {
+          "id": "q5_c",
+          "text": "Approve it for customer personal information because overseas wrappers are exempt from New Zealand's Privacy Act 2020.",
+          "correct": false,
+          "feedback": "New Zealand businesses remain responsible under IPP 5 and, where overseas own-purpose use applies, IPP 12 of the Privacy Act 2020."
+        }
+      ],
+      "feedback": "Vague marketing reassurances are not a substitute for written commercial terms, a sub-processor list, retention timelines, and identifiable company accountability. Classify unverified wrappers as not allowed for work data until they pass the checklist."
+    }
+  ]
+}
