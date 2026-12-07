@@ -1,0 +1,238 @@
+{
+  "title": "Module 2: check your understanding",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A transcript says the handle has arrived, but the joiner actually said it hasn't arrived. What do you do?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Correct the transcript against the original note before drafting.",
+          "correct": true
+        },
+        {
+          "id": "q1_b",
+          "text": "Ask the assistant to decide which wording sounds more likely.",
+          "correct": false
+        },
+        {
+          "id": "q1_c",
+          "text": "File the transcript unchanged until the next visit.",
+          "correct": false
+        },
+        {
+          "id": "q1_d",
+          "text": "Remove the handle from the record.",
+          "correct": false
+        }
+      ],
+      "feedback": "Check the transcript against the original recording or the person who made it. A missing negative changes the job status."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "An AI-generated report marks L-17 complete, although the matching handle is outstanding. What should the office record?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Complete, because most work is done.",
+          "correct": false
+        },
+        {
+          "id": "q2_b",
+          "text": "Door fitted; handle outstanding; final handover pending.",
+          "correct": true
+        },
+        {
+          "id": "q2_c",
+          "text": "Awaiting customer payment.",
+          "correct": false
+        },
+        {
+          "id": "q2_d",
+          "text": "A return visit booked for Thursday.",
+          "correct": false
+        }
+      ],
+      "feedback": "Keep the outstanding item and handover status visible so the office does not close the job prematurely."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A job photo includes a customer's mail on the benchtop. How should you prepare an AI input?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Upload the original to a personal account and ask it to ignore the mail.",
+          "correct": false
+        },
+        {
+          "id": "q3_b",
+          "text": "Use the full photo because the cabinet is the main subject.",
+          "correct": false
+        },
+        {
+          "id": "q3_c",
+          "text": "Keep the original in the job system; use only an authorised, necessary copy or a text description.",
+          "correct": true
+        },
+        {
+          "id": "q3_d",
+          "text": "Ask the assistant to remove the mail after uploading.",
+          "correct": false
+        }
+      ],
+      "feedback": "Review permission and sensitive details before sharing anything. A text description can avoid sharing the photo at all."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The assistant describes a fitted cupboard door as securely fixed and signed off. The site note only confirms the door is fitted. What belongs in the draft?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Securely fixed and signed off.",
+          "correct": false
+        },
+        {
+          "id": "q4_b",
+          "text": "Approved for final handover.",
+          "correct": false
+        },
+        {
+          "id": "q4_c",
+          "text": "No more inspection needed.",
+          "correct": false
+        },
+        {
+          "id": "q4_d",
+          "text": "Door fitted; any inspection or sign-off not recorded.",
+          "correct": true
+        }
+      ],
+      "feedback": "Neither a photograph nor generated wording establishes that an inspection or sign-off has taken place."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What should accompany the checked handover pack?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "An AI-generated certificate.",
+          "correct": false
+        },
+        {
+          "id": "q5_b",
+          "text": "The approved records, actual photo references and any outstanding items.",
+          "correct": true
+        },
+        {
+          "id": "q5_c",
+          "text": "A replacement illustration in place of the original photos.",
+          "correct": false
+        },
+        {
+          "id": "q5_d",
+          "text": "A guessed list of product instructions.",
+          "correct": false
+        }
+      ],
+      "feedback": "Keep actual records and verify the required documents with the responsible person. A draft index does not replace supporting evidence."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The office has agreed to contact the customer by Thursday, but the supplier has not confirmed delivery. Which message is accurate?",
+      "answers": [
+        {
+          "id": "q6_a",
+          "text": "We'll fit the handle on Thursday.",
+          "correct": false
+        },
+        {
+          "id": "q6_b",
+          "text": "The handle will arrive by Thursday.",
+          "correct": false
+        },
+        {
+          "id": "q6_c",
+          "text": "We'll update you by Thursday afternoon; delivery is unconfirmed.",
+          "correct": true
+        },
+        {
+          "id": "q6_d",
+          "text": "The job will be complete this week.",
+          "correct": false
+        }
+      ],
+      "feedback": "A promise to contact the customer is different from a promise about delivery or completion."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "An unhappy customer asks for compensation. Who should decide the response?",
+      "answers": [
+        {
+          "id": "q7_a",
+          "text": "The assistant can decide from the email thread.",
+          "correct": false
+        },
+        {
+          "id": "q7_b",
+          "text": "The person authorised to handle complaints and commercial decisions.",
+          "correct": true
+        },
+        {
+          "id": "q7_c",
+          "text": "The joiner must offer a refund in the draft.",
+          "correct": false
+        },
+        {
+          "id": "q7_d",
+          "text": "The office should ignore the complaint until the handle arrives.",
+          "correct": false
+        }
+      ],
+      "feedback": "The draft can acknowledge the concern and explain confirmed facts. Refer commercial decisions to an authorised person."
+    },
+    {
+      "id": "q8",
+      "questionNumber": 8,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What should you preserve after sending a checked customer update?",
+      "answers": [
+        {
+          "id": "q8_a",
+          "text": "The actual sent message and relevant original job records.",
+          "correct": true
+        },
+        {
+          "id": "q8_b",
+          "text": "Only the assistant's draft.",
+          "correct": false
+        },
+        {
+          "id": "q8_c",
+          "text": "A summary of what the customer probably agreed to.",
+          "correct": false
+        },
+        {
+          "id": "q8_d",
+          "text": "Only the generated handover checklist.",
+          "correct": false
+        }
+      ],
+      "feedback": "Keep exactly what was sent and the supporting job records so the next person can check commitments and outstanding actions."
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "title": "Module 1: check your understanding",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The AI draft says the builder will replace any rotten framing. The site notes say framing condition is unknown. What should you do?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Keep the statement because it sounds reassuring.",
+          "correct": false
+        },
+        {
+          "id": "q1_b",
+          "text": "Remove the promise and refer the framing question to the responsible tradesperson.",
+          "correct": true
+        },
+        {
+          "id": "q1_c",
+          "text": "Ask the AI to price the framing provisionally.",
+          "correct": false
+        },
+        {
+          "id": "q1_d",
+          "text": "Send the quote and correct it if damage appears.",
+          "correct": false
+        }
+      ],
+      "feedback": "The scope covers the identified boards. Framing condition is unknown, so any additional work needs assessment and an approved scope."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A source line says three pieces at 2.4 m; the draft says 6.2 m. What is the checked length before allowances?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "6.2 m",
+          "correct": false
+        },
+        {
+          "id": "q2_b",
+          "text": "7.2 m",
+          "correct": true
+        },
+        {
+          "id": "q2_c",
+          "text": "8.2 m",
+          "correct": false
+        },
+        {
+          "id": "q2_d",
+          "text": "7.2 mm",
+          "correct": false
+        }
+      ],
+      "feedback": "Three times 2.4 m is 7.2 m. Correct the estimate after checking it. This is not an order quantity."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Fixings are listed as one box in an AI draft, but the estimator has not confirmed type or quantity. What goes in the reconciliation?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "One box, as a standard allowance.",
+          "correct": false
+        },
+        {
+          "id": "q3_b",
+          "text": "Two boxes, just in case.",
+          "correct": false
+        },
+        {
+          "id": "q3_c",
+          "text": "Pending confirmation of specification and quantity.",
+          "correct": true
+        },
+        {
+          "id": "q3_d",
+          "text": "Remove the entire fixings line.",
+          "correct": false
+        }
+      ],
+      "feedback": "Keep the missing information visible and send the question to the estimator."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which information should you put in an AI prompt for a fictional quote exercise?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "The real customer's name, entry code and address.",
+          "correct": false
+        },
+        {
+          "id": "q4_b",
+          "text": "The full supplier account statement.",
+          "correct": false
+        },
+        {
+          "id": "q4_c",
+          "text": "Non-identifying job observations and confirmed scope, using placeholders for personal details.",
+          "correct": true
+        },
+        {
+          "id": "q4_d",
+          "text": "A colleague's private price list.",
+          "correct": false
+        }
+      ],
+      "feedback": "Use the minimum authorised information. Practise with fictional details, and use an approved tool and permission for live data."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A client has received a quote but hasn't accepted. What should a follow-up email say?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "The team will start Monday.",
+          "correct": false
+        },
+        {
+          "id": "q5_b",
+          "text": "Ask whether the client has questions and invite them to reply if they want to proceed.",
+          "correct": true
+        },
+        {
+          "id": "q5_c",
+          "text": "Confirm acceptance if the email has been read.",
+          "correct": false
+        },
+        {
+          "id": "q5_d",
+          "text": "Promise a discount to get a reply.",
+          "correct": false
+        }
+      ],
+      "feedback": "A follow-up can invite a response without changing the quote, schedule or commercial terms."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The crew uncovers damaged framing outside the approved deck scope. Which entry belongs in the draft variation record?",
+      "answers": [
+        {
+          "id": "q6_a",
+          "text": "Customer approval: assumed.",
+          "correct": false
+        },
+        {
+          "id": "q6_b",
+          "text": "Price: AI to determine.",
+          "correct": false
+        },
+        {
+          "id": "q6_c",
+          "text": "Repair method: AI recommendation.",
+          "correct": false
+        },
+        {
+          "id": "q6_d",
+          "text": "Finding recorded; assessment, price and approval pending.",
+          "correct": true
+        }
+      ],
+      "feedback": "The finding belongs in the record. The responsible people assess the change and obtain the required approval through the agreed process."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "An AI check of a spreadsheet finds no issues. What happens before issuing the quote?",
+      "answers": [
+        {
+          "id": "q7_a",
+          "text": "The estimator independently checks the original quantities, units, rates and totals.",
+          "correct": true
+        },
+        {
+          "id": "q7_b",
+          "text": "The office sends it unchanged.",
+          "correct": false
+        },
+        {
+          "id": "q7_c",
+          "text": "The assistant approves the estimate.",
+          "correct": false
+        },
+        {
+          "id": "q7_d",
+          "text": "The office replaces the original sheet with the AI output.",
+          "correct": false
+        }
+      ],
+      "feedback": "An AI reconciliation may miss errors. Keep the approved estimating record and have the authorised person check it."
+    },
+    {
+      "id": "q8",
+      "questionNumber": 8,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which records should stay in the job folder when scope changes?",
+      "answers": [
+        {
+          "id": "q8_a",
+          "text": "The latest AI summary instead of the approval.",
+          "correct": false
+        },
+        {
+          "id": "q8_b",
+          "text": "An email draft without supporting records.",
+          "correct": false
+        },
+        {
+          "id": "q8_c",
+          "text": "Original quote, confirmed change details and the actual approval record.",
+          "correct": true
+        },
+        {
+          "id": "q8_d",
+          "text": "The proposed price without supporting records.",
+          "correct": false
+        }
+      ],
+      "feedback": "Preserving the original scope and actual decisions makes it possible to check what changed and what was authorised."
+    }
+  ]
+}

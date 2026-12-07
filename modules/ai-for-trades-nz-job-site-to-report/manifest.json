@@ -1,0 +1,38 @@
+{
+  "id": "ai-for-trades-nz-job-site-to-report",
+  "title": "From the job site to the report",
+  "description": "Turn checked voice notes and photo references into job reports, handover checklists and client updates without inventing job status.",
+  "estimatedDuration": "32 minutes",
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Video: From the job site to the report",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "site-notes-and-voice",
+      "title": "Turn voice notes into a job report",
+      "type": "content",
+      "markdownPath": "site-notes-and-voice.md"
+    },
+    {
+      "id": "photos-and-handover",
+      "title": "Use photos to prepare a handover pack",
+      "type": "content",
+      "markdownPath": "photos-and-handover.md"
+    },
+    {
+      "id": "client-updates",
+      "title": "Write client updates and tricky emails",
+      "type": "content",
+      "markdownPath": "client-updates.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Module 2: check your understanding",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}
