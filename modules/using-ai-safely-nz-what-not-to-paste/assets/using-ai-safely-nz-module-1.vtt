@@ -12,8 +12,8 @@ at Work from The Colab.
 
 3
 00:00:06.923 --> 00:00:11.165
-Here is what stays out, how New
-Zealand's Privacy Act applies,
+Here is what stays out,
+how New Zealand's Privacy Act applies,
 
 4
 00:00:11.165 --> 00:00:13.560
@@ -75,7 +75,8 @@ and payroll or banking files.
 
 16
 00:00:57.550 --> 00:01:00.450
-New Zealand has no separate AI privacy law.
+New Zealand has no separate
+AI privacy law.
 
 17
 00:01:00.450 --> 00:01:05.239
@@ -92,66 +93,67 @@ a unique role or address in a small
 town still identifies someone.
 
 20
-00:01:11.550 --> 00:01:15.428
-Information Privacy Principle
-5 covers storage and security.
+00:01:11.550 --> 00:01:15.950
+Information Privacy Principle 5
+covers storage and security.
 
 21
-00:01:15.428 --> 00:01:19.629
+00:01:15.950 --> 00:01:20.160
 You must protect personal information
 with reasonable safeguards,
 
 22
-00:01:19.629 --> 00:01:22.279
-and take reasonable steps to stop service
+00:01:20.160 --> 00:01:22.090
+and take reasonable steps to stop
 
 23
-00:01:22.279 --> 00:01:25.640
-providers using or disclosing
+00:01:22.090 --> 00:01:25.650
+service providers using or disclosing
 it without permission.
 
 24
-00:01:26.150 --> 00:01:28.195
+00:01:26.150 --> 00:01:28.970
 Principle 11 limits disclosure.
 
 25
-00:01:28.195 --> 00:01:31.165
+00:01:28.970 --> 00:01:31.500
 Generally, you may share
 personal information
 
 26
-00:01:31.165 --> 00:01:33.672
+00:01:31.500 --> 00:01:33.990
 only for the purpose you collected it,
 
 27
-00:01:33.672 --> 00:01:34.926
+00:01:33.990 --> 00:01:35.400
 or with permission.
 
 28
-00:01:34.926 --> 00:01:38.225
+00:01:35.400 --> 00:01:38.090
 A customer sharing their
-address for delivery does
+address for delivery
 
 29
-00:01:38.225 --> 00:01:40.600
-not expect it in a consumer AI tool.
+00:01:38.090 --> 00:01:40.610
+does not expect it in a
+consumer AI tool.
 
 30
-00:01:41.050 --> 00:01:43.797
+00:01:41.050 --> 00:01:44.090
 Principle 12 covers overseas disclosure.
 
 31
-00:01:43.797 --> 00:01:48.055
-Under section 11, an overseas
-provider acting strictly on your
+00:01:44.090 --> 00:01:48.770
+Under section 11, an overseas provider
+acting strictly on your behalf
 
 32
-00:01:48.055 --> 00:01:52.931
-behalf does not trigger Principle
-12, though Principle 5 still applies.
+00:01:48.770 --> 00:01:53.280
+does not trigger Principle 12,
+though Principle 5 still applies.
 
 33
-00:01:52.931 --> 00:01:57.670
+00:01:53.280 --> 00:01:57.690
 If it can train models on your
 prompts, Principle 12 applies in full.
 
@@ -176,102 +178,107 @@ and invoice number, and
 keep only the plain facts.
 
 38
-00:02:11.750 --> 00:02:15.908
-When unsure, run the "Should I paste this?"
-checker in this module.
+00:02:11.750 --> 00:02:14.450
+When unsure, run the
+“Should I paste this?” checker
 
 39
-00:02:15.908 --> 00:02:18.702
-Let the AI draft a reply with placeholders,
+00:02:14.450 --> 00:02:15.850
+in the next lesson.
 
 40
-00:02:18.702 --> 00:02:24.030
+00:02:15.850 --> 00:02:18.870
+Let the AI draft a reply
+with placeholders,
+
+41
+00:02:18.870 --> 00:02:24.030
 add real details back in your own email
 app, and verify every line before sending.
 
-41
+42
 00:02:24.450 --> 00:02:26.518
 Slips happen in busy offices.
 
-42
+43
 00:02:26.518 --> 00:02:31.794
 Tell your team to speak up immediately
 instead of closing the tab quietly,
 
-43
+44
 00:02:31.794 --> 00:02:35.502
 then follow the Privacy
 Commissioner's breach steps:
 
-44
+45
 00:02:35.502 --> 00:02:38.140
 contain, assess, notify, and reflect.
 
-45
+46
 00:02:38.650 --> 00:02:39.820
 First, contain.
 
-46
+47
 00:02:39.820 --> 00:02:43.953
 Stop using the chat, skip
 thumbs up or down feedback,
 
-47
+48
 00:02:43.953 --> 00:02:46.838
 delete the chat and any saved memory,
 
-48
+49
 00:02:46.838 --> 00:02:51.049
 and immediately rotate any
 pasted password or API key.
 
-49
+50
 00:02:51.049 --> 00:02:54.870
 Next, assess serious harm
 risk under section 113.
 
-50
-00:02:55.350 --> 00:02:57.319
+51
+00:02:57.850 --> 00:02:59.670
 If serious harm is likely,
 
-51
-00:02:57.319 --> 00:03:00.499
-sections 114 and 115 require notifying the
-
 52
-00:03:00.499 --> 00:03:05.270
-Commissioner via NotifyUs and
-telling affected people promptly.
+00:02:59.670 --> 00:03:05.410
+sections 114 and 115 require
+notifying the Commissioner via NotifyUs
 
 53
-00:03:05.270 --> 00:03:08.072
-The Commissioner's guide is 72 hours,
+00:03:05.410 --> 00:03:07.870
+and telling affected people promptly.
 
 54
-00:03:08.072 --> 00:03:12.237
+00:03:07.870 --> 00:03:10.940
+The Commissioner's guide is 72 hours,
+
+55
+00:03:10.940 --> 00:03:14.700
 and failing to notify without
 reasonable excuse carries
 
-55
-00:03:12.237 --> 00:03:15.190
+56
+00:03:14.700 --> 00:03:17.710
 a fine up to $10,000 under section 118.
 
-56
-00:03:15.650 --> 00:03:19.364
+57
+00:03:18.150 --> 00:03:22.170
 Pause, strip identifiers,
 never paste credentials,
 
-57
-00:03:19.364 --> 00:03:23.821
+58
+00:03:22.170 --> 00:03:26.810
 and use Contain, Assess, Notify,
 Reflect if something slips.
 
-58
-00:03:23.821 --> 00:03:29.540
+59
+00:03:26.810 --> 00:03:33.170
 General information only, not legal
 advice; check privacy.org.nz or a lawyer.
 
-59
-00:03:29.540 --> 00:03:33.180
-Continue to lesson one
-and try the paste checker.
+60
+00:03:33.170 --> 00:03:37.010
+Continue to the next lesson and try
+the “Should I paste this?” checker.

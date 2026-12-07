@@ -53,12 +53,12 @@ flowchart TD
 - **When the overseas AI vendor acts strictly as your agent (section 11):** If an overseas cloud or AI provider stores or processes personal information solely on your behalf and does not use or disclose it for its own purposes (such as training its own models), OPC guidance explains that this is treated as your business still holding the information. IPP 12 does not apply to that transfer, although you remain fully responsible for security under IPP 5 and for handling any privacy breach.
 - **When the overseas AI vendor can use your prompts for its own purposes:** If the tool's terms allow the provider to use your prompts to train its models or for its own independent purposes (common on consumer or free accounts without opt-out, or when thumbs-up/down feedback is submitted under some terms), sending personal information is a cross-border disclosure. IPP 11 and IPP 12 apply in full.
 
-Under IPP 12, you may only disclose personal information to an overseas organisation if you check that at least one condition is met:
+Under IPP 12, you may disclose personal information to an overseas organisation (under a permitted IPP 11 ground) only if at least one of these stand-alone conditions is met:
 
-1. The receiving organisation is subject to the New Zealand Privacy Act because it carries on business in New Zealand.
-2. The receiving organisation is subject to privacy laws or binding schemes that provide overall safeguards comparable to New Zealand's Privacy Act.
-3. You put comparable contractual safeguards in place, such as the OPC's [model contract clauses](https://www.privacy.org.nz/responsibilities/disclosing-personal-information-outside-new-zealand/).
-4. If none of the above apply, the individual concerned expressly authorises the disclosure **after** being expressly informed that the overseas organisation may not be required to protect their information with safeguards comparable to New Zealand's Privacy Act.
+1. The individual concerned authorises the disclosure **after** you expressly inform them that the overseas organisation may not be required to protect their information in a way that, overall, provides comparable safeguards to New Zealand's Privacy Act.
+2. The receiving organisation carries on business in New Zealand and you believe on reasonable grounds that it is subject to the New Zealand Privacy Act for that information.
+3. You believe on reasonable grounds that the receiving organisation is subject to privacy laws (including of a prescribed country) or a prescribed binding scheme that, overall, provide comparable safeguards to New Zealand's Privacy Act.
+4. You otherwise believe on reasonable grounds that the receiving organisation is required to protect the information with overall comparable safeguards, for example under an agreement using the OPC's [model contract clauses](https://www.privacy.org.nz/responsibilities/disclosing-personal-information-outside-new-zealand/).
 
 > **Tip:** The Office of the Privacy Commissioner provides a free online Principle 12 Decision Tree and Model Contract Clauses Agreement Builder on its [Sending information overseas](https://www.privacy.org.nz/responsibilities/disclosing-personal-information-outside-new-zealand/) page.
 
