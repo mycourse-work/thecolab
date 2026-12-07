@@ -1,7 +1,6 @@
 {
   "title": "Rules and agency AI policy quiz",
   "type": "quiz",
-  "passingScore": 80,
   "questions": [
     {
       "id": "m4_q1",

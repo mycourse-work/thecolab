@@ -493,6 +493,7 @@
 
   function reportHeight() {
     var app = document.getElementById("app");
+    if (!app) return;
     var h = Math.ceil(app.getBoundingClientRect().height);
     if (h !== lastH) {
       lastH = h;
