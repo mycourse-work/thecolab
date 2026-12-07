@@ -1,0 +1,144 @@
+{
+  "title": "What not to paste and Privacy Act 2020 quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "An office administrator wants to paste a staff member's ACC medical certificate into a temporary or incognito AI chat on a personal account so it will not be stored. What is the accurate response?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Temporary chats delete the prompt immediately, so pasting the certificate is safe.",
+          "correct": false,
+          "feedback": "Temporary and incognito chats are still processed on external servers and can be retained for up to 30 days for safety checks. They are not permission to paste sensitive health records."
+        },
+        {
+          "id": "q1_b",
+          "text": "Do not paste it. Temporary chats are still processed and can be retained for safety checks, and sensitive health records do not belong in a personal AI account.",
+          "correct": true,
+          "feedback": "Correct. Temporary or incognito chats keep conversations out of chat history and model training, yet providers still process and can retain them for up to 30 days for safety review."
+        },
+        {
+          "id": "q1_c",
+          "text": "Remove the staff member's last name and paste the rest into the personal chat.",
+          "correct": false,
+          "feedback": "Removing only a surname does not anonymise health records in a small business, because the person is still identifiable under the Privacy Act 2020."
+        }
+      ],
+      "feedback": "Temporary or incognito chats keep conversations out of sidebar history and model training, yet prompts are still processed on external servers and can be retained for up to 30 days for safety review. Sensitive health information should not be pasted into a personal AI account."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A New Zealand small business pastes identifiable customer details into an overseas consumer AI tool whose terms allow prompts to be used for model training. Why does Information Privacy Principle 12 apply?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "IPP 12 applies to every cloud tool hosted overseas, even when the vendor only stores data strictly on your behalf.",
+          "correct": false,
+          "feedback": "Under section 11 of the Privacy Act 2020, an overseas provider that only stores or processes personal information strictly on your behalf without own-purpose use does not trigger IPP 12, though IPP 5 security safeguards still apply."
+        },
+        {
+          "id": "q2_b",
+          "text": "Because the overseas AI provider can use the prompts for its own purpose (model training), sending personal information is a cross-border disclosure covered by IPP 12.",
+          "correct": true,
+          "feedback": "Correct. When an overseas provider uses personal information for its own purposes such as training models, the section 11 agent rule does not apply, so IPP 11 and IPP 12 apply in full."
+        },
+        {
+          "id": "q2_c",
+          "text": "IPP 12 only applies to New Zealand government departments, not private small businesses.",
+          "correct": false,
+          "feedback": "The Privacy Act 2020 and its Information Privacy Principles apply to New Zealand businesses and sole traders as well as government agencies."
+        }
+      ],
+      "feedback": "Under section 11 of the Privacy Act 2020, sending data to an overseas vendor that acts strictly as your processor without using the data for its own purposes does not trigger IPP 12 (although IPP 5 still applies). When the overseas vendor can use prompts for its own purposes such as model training, IPP 11 and IPP 12 apply in full."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which items should stay out of everyday AI prompts, even on an approved commercial work plan unless redacted or explicitly covered by policy? Select all that apply.",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "An accounting software API key needed to debug a script",
+          "correct": true,
+          "feedback": "Correct. Never paste passwords, API keys, or login tokens into any AI chat; use placeholders like [API_KEY] instead."
+        },
+        {
+          "id": "q3_b",
+          "text": "A public FAQ page from your company's own website",
+          "correct": false,
+          "feedback": "Public text from your own website carries low leakage risk and is safe to paste, though you should still verify the AI output."
+        },
+        {
+          "id": "q3_c",
+          "text": "A customer's IRD number, full name, and home address",
+          "correct": true,
+          "feedback": "Correct. Identifiable personal information is covered by the Privacy Act 2020 and should be stripped before pasting unless your policy and Privacy Act checks cover the tool."
+        },
+        {
+          "id": "q3_d",
+          "text": "A client contract marked confidential under a non-disclosure agreement",
+          "correct": true,
+          "feedback": "Correct. Uploading confidential client material without permission can breach your contract even if no personal details are included."
+        }
+      ],
+      "feedback": "Passwords and API keys must never be pasted into any AI tool. Identifiable personal details and confidential client contracts should also be kept out or redacted unless workplace policy, client terms, and Privacy Act checks explicitly allow them. Public website text is safe to paste."
+    },
+    {
+      "id": "q4",
+      "type": "MATCHING",
+      "question": "Match each Privacy Act 2020 rule to what it requires when using AI tools at work.",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "IPP 5 (Storage and security)",
+          "matchText": "Protect personal information with reasonable security safeguards and take reasonable steps to prevent unauthorised use by service providers."
+        },
+        {
+          "id": "q4_b",
+          "text": "IPP 11 (Disclosure)",
+          "matchText": "Do not disclose personal information unless the purpose matches collection, the person authorises it, or another exception applies."
+        },
+        {
+          "id": "q4_c",
+          "text": "IPP 12 (Overseas disclosure)",
+          "matchText": "Check comparable safeguards, model clauses, NZ Privacy Act coverage, or informed authorisation before disclosing to an overseas entity for its own use."
+        },
+        {
+          "id": "q4_d",
+          "text": "Sections 114 and 115 (Notifiable breaches)",
+          "matchText": "Notify the Privacy Commissioner and affected individuals as soon as practicable if a privacy breach is likely to cause serious harm."
+        }
+      ],
+      "feedback": "IPP 5 covers security safeguards and service-provider controls, IPP 11 restricts disclosure, IPP 12 governs cross-border disclosure to foreign entities, and sections 114 and 115 require prompt notification of breaches likely to cause serious harm."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A colleague accidentally pastes a live software API key and a list of customer names and health notes into a personal free AI account. What should happen first?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Close the browser tab quietly and wait a week to see if anyone complains.",
+          "correct": false,
+          "feedback": "Hiding an accidental paste leaves the API key exposed and risks breaching the Privacy Act 2020 requirement to assess and notify serious breaches promptly."
+        },
+        {
+          "id": "q5_b",
+          "text": "Contain the incident straight away: stop using the chat, delete the chat and any saved memory, revoke and rotate the API key, alert your privacy officer or manager, and assess serious-harm risk using OPC's NotifyUs guide.",
+          "correct": true,
+          "feedback": "Correct. Containing exposure first, rotating any pasted credential immediately, escalating internally, and assessing serious harm against section 113 follows OPC's Contain, Assess, Notify, Reflect framework."
+        },
+        {
+          "id": "q5_c",
+          "text": "Click thumbs-down on the AI reply so the provider deletes the conversation.",
+          "correct": false,
+          "feedback": "Clicking thumbs-up or thumbs-down feedback can actually route the conversation to human review or training under some provider terms."
+        }
+      ],
+      "feedback": "Follow OPC's Contain, Assess, Notify, Reflect steps: stop using the chat (do not submit thumbs-up or thumbs-down feedback), delete the chat and check Memory, revoke and rotate the API key immediately, escalate internally, and assess whether serious harm is likely so you can notify OPC (within the 72-hour guide via NotifyUs) and affected people if required."
+    }
+  ]
+}
