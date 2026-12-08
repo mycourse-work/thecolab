@@ -1,0 +1,174 @@
+{
+  "title": "Listings and appraisals quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You paste bullet points into an AI tool to draft a residential listing. The output adds 'zoned for popular schools and ready to subdivide', neither of which was in your notes. What should you do?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Publish it as written because the AI tool generated it from public web information.",
+          "correct": false,
+          "feedback": "Under REA Generative AI guidance, an AI error is never a defence. Any claim you publish must be backed by reasonable grounds and evidence on file at the time of publication."
+        },
+        {
+          "id": "q1_b",
+          "text": "Remove both claims unless you verify them against council records and official school zone sources first.",
+          "correct": true,
+          "feedback": "Correct. Under section 12A of the Fair Trading Act 1986 and REA guidance, you must have reasonable grounds before publishing a property claim, and you remain accountable for AI-generated copy."
+        },
+        {
+          "id": "q1_c",
+          "text": "Keep the wording and add a line at the bottom telling buyers to check everything themselves.",
+          "correct": false,
+          "feedback": "A general disclaimer at the bottom does not cure an unsubstantiated or misleading representation in your listing copy."
+        }
+      ],
+      "feedback": "Under REA Generative AI guidance and section 12A of the Fair Trading Act 1986, you remain responsible for every published claim and must hold reasonable grounds before publishing. Remove unverified AI additions or verify them against primary records first."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A licensee publishes a listing claim without checking the file. Two weeks later, council records confirm the claim happens to be true. Under section 12A of the Fair Trading Act 1986, was the original listing compliant?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Yes, because the claim turned out to be true.",
+          "correct": false,
+          "feedback": "Section 12A requires reasonable grounds at the time the representation is made. Proving it later does not fix an unsubstantiated claim."
+        },
+        {
+          "id": "q2_b",
+          "text": "No, because you must have reasonable grounds for a claim at the time you make it.",
+          "correct": true,
+          "feedback": "Correct. Both REA and the Commerce Commission stress that a representation can be unsubstantiated under section 12A regardless of whether it ends up being true."
+        },
+        {
+          "id": "q2_c",
+          "text": "Yes, as long as no buyer submitted an offer during those two weeks.",
+          "correct": false,
+          "feedback": "The obligation applies when the representation is made in trade, whether or not an offer has been submitted."
+        }
+      ],
+      "feedback": "Under section 12A of the Fair Trading Act 1986, you must have reasonable grounds (supporting evidence) at the time a statement is made. Substantiating a claim afterwards does not cure the breach."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A vendor wants you to use an AI photo tool on a vacant listing. Which edit is acceptable under REA marketing guidance?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Replacing a bare concrete courtyard with green lawn so the backyard looks warmer.",
+          "correct": false,
+          "feedback": "REA explicitly uses Photoshopping grass into a concrete backyard as an example of an unacceptable edit that misrepresents the property."
+        },
+        {
+          "id": "q3_b",
+          "text": "Removing a visible water stain from the living room ceiling before uploading the photos.",
+          "correct": false,
+          "feedback": "Editing photos to hide physical defects misrepresents the property's condition and breaches REA rules and the Fair Trading Act."
+        },
+        {
+          "id": "q3_c",
+          "text": "Brightening a dimly lit photo and replacing an overcast grey sky with blue sky, while leaving the property unchanged.",
+          "correct": true,
+          "feedback": "Correct. REA marketing guidance states that basic enhancements like brightening images or adding a blue sky on a cloudy day are acceptable when they do not misrepresent the property."
+        }
+      ],
+      "feedback": "REA guidance permits basic presentation edits such as brightening images or adding a blue sky on a cloudy day, but prohibits any edit that misrepresents physical features or conceals defects (such as adding grass over concrete)."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "You plan to include AI virtually staged photos of an empty lounge in a listing campaign. Which actions should you take? Select all that apply.",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Label each virtually staged photo clearly so buyers know the furniture is digital.",
+          "correct": true,
+          "feedback": "Clear, prominent labelling stops buyers from being misled about what is physically present."
+        },
+        {
+          "id": "q4_b",
+          "text": "Keep the original unedited photographs in the agency listing file and show the real empty room alongside the staged version.",
+          "correct": true,
+          "feedback": "Retaining originals and showing the unedited room ensures the overall impression accurately reflects the space."
+        },
+        {
+          "id": "q4_c",
+          "text": "Ensure the digital furniture matches the true scale of the room and leaves walls, floors, and any defects unchanged.",
+          "correct": true,
+          "feedback": "Virtual staging must never distort room proportions or hide wear and damage."
+        },
+        {
+          "id": "q4_d",
+          "text": "Use the AI tool to swap worn carpet for new timber flooring while adding furniture.",
+          "correct": false,
+          "feedback": "Changing fixed surfaces such as flooring misrepresents the actual property being sold."
+        }
+      ],
+      "feedback": "When using virtual staging, label every staged photo clearly, show and retain the unedited original photos, and keep room scale, surfaces, and physical condition completely unchanged."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A busy salesperson asks an AI tool to generate a 'property valuation' from an online estimate without visiting the house, then emails it to a prospective vendor before signing an agency agreement. What is the main compliance issue?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "The salesperson should have shared the online estimate verbally instead of in writing.",
+          "correct": false,
+          "feedback": "Rule 10.2 requires an appraisal to be provided in writing, not verbally."
+        },
+        {
+          "id": "q5_b",
+          "text": "Electronic estimates alone do not meet appraisal obligations without a physical inspection and supported comparables, and calling it a 'valuation' risks breaching the Valuers Act 1948.",
+          "correct": true,
+          "feedback": "Correct. Under REA guidance and Rules 5.1 and 10.2, licensees must inspect the property, back the written appraisal with comparable sales, and avoid calling an appraisal a valuation."
+        },
+        {
+          "id": "q5_c",
+          "text": "AI tools cannot be used to help format any part of a Comparative Market Analysis.",
+          "correct": false,
+          "feedback": "AI tools can help draft and structure your CMA narrative once you have done the inspection, verified comparable sales, and stripped out personal client details."
+        }
+      ],
+      "feedback": "Under REA appraisal guidance and Code of Conduct Rules 5.1 and 10.2, you cannot rely solely on electronic estimates: you must inspect the property, support the written appraisal with comparable sales, explain your comparison, and never call an appraisal a valuation under the Valuers Act 1948."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A vendor tells you in writing they will not accept less than $740,000, and asks you to advertise 'Buyer Enquiry Over $690,000' to draw more open-home visitors. What should you do?",
+      "answers": [
+        {
+          "id": "q6_a",
+          "text": "Run the $690,000 headline because it is within 10% of the vendor's minimum.",
+          "correct": false,
+          "feedback": "REA guidance explicitly notes a CAC decision where a licensee mistakenly believed advertising within 10% was allowed. The lower end of a range or BEO must be a figure the vendor would seriously consider."
+        },
+        {
+          "id": "q6_b",
+          "text": "Explain that an advertised price or BEO must reflect a figure the vendor would seriously consider accepting, and align the marketing with $740,000 or an unpriced method.",
+          "correct": true,
+          "feedback": "Correct. Under Rules 9.4 and 10.4 and the Fair Trading Act, the lower end of an advertised price range or BEO must be an amount the vendor would seriously consider accepting."
+        },
+        {
+          "id": "q6_c",
+          "text": "Advertise the lower figure and tell buyers at the open home that the vendor wants more.",
+          "correct": false,
+          "feedback": "Advertising a BEO below what the vendor will consider is misleading advertising under the Fair Trading Act and the Code of Conduct."
+        }
+      ],
+      "feedback": "Under REA marketing guidance and Code of Conduct Rules 9.4 and 10.4, the lower end of any negotiating price range or Buyer Enquiry Over (BEO) figure must be an amount the vendor would seriously consider accepting."
+    }
+  ]
+}
