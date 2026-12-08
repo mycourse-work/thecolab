@@ -35,7 +35,7 @@ As at December 2026, these are useful starting points for comparing the tools. T
 
 If your business already has an approved tool, start there. Otherwise, test the same invented task in a tool you are considering. Judge what you can use after checking, how much editing it needs, whether the workflow fits your usual software, and whether the account is suitable for your work data. Avoid choosing based on a single impressive answer. We will cover accounts and team access later in the course.
 
-For a step-by-step tour of an individual tool, look for ChatGPT Introduction, Claude Introduction or Microsoft Copilot Introduction in The Colab's course catalogue.
+For a step-by-step tour of an individual tool, choose The Colab's [ChatGPT at work](https://thecolab.mycourse.work/courses/chatgpt-intro-nz), [Claude for NZ work](https://thecolab.mycourse.work/courses/claude-intro-nz) or [Microsoft 365 Copilot](https://thecolab.mycourse.work/courses/copilot-intro-nz) introduction.
 
 ## Where chat gets things wrong
 

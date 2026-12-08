@@ -55,7 +55,7 @@ It preserves the uncertainty and avoids inventing a time. Before sending a real 
 
 For your early trials, work from invented examples. In day-to-day work, use an approved tool and confirm what information may be entered before pasting anything. Replacing a name may not be enough if other details still identify a person. Don't put login details or confidential information into a chat you haven't approved for that data.
 
-If you're unsure how to handle personal information or client documents, stop and check your policy and the tool's terms. General information only, not legal advice. For a deeper treatment of privacy and safe work practices, see The Colab's course **Using AI safely at work** in the catalogue.
+If you're unsure how to handle personal information or client documents, stop and check your policy and the tool's terms. General information only, not legal advice. For a deeper treatment of privacy and safe work practices, see The Colab's course [Using AI safely at work](https://thecolab.mycourse.work/courses/using-ai-safely-nz).
 
 ## Your check before you send
 

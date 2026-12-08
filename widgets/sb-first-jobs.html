@@ -9,10 +9,10 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.35 system-ui,sans-serif;color:var(--ink)}
 main{max-width:600px;margin:auto;padding:10px}h1{font-size:23px;line-height:1.14;margin:0 0 5px}p{margin:0 0 9px}small{font-size:13px}
 fieldset{border:1px solid var(--line);border-radius:10px;padding:7px;margin:0 0 5px;background:white;min-width:0}legend{font-weight:700;color:var(--blue);font-size:13px;padding:0 4px}
-label{font-size:13px;font-weight:600;display:block;min-width:0}input,select,button,textarea{font:inherit;color:inherit}input,select{width:100%;border:1px solid #8995a0;border-radius:6px;padding:7px;background:white;min-width:0;min-height:32px}input:focus,select:focus,button:focus,textarea:focus{outline:3px solid #036da0;outline-offset:2px}
+label{font-size:13px;font-weight:600;display:block;min-width:0}input,select,button,textarea{font:inherit;color:inherit}input,select{width:100%;border:1px solid #8995a0;border-radius:6px;padding:7px;background:white;min-width:0;min-height:32px}select{font-size:14px}input:focus,select:focus,button:focus,textarea:focus{outline:3px solid #036da0;outline-offset:2px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1.55fr;gap:6px;margin-top:5px}
 .rank{border-top:1px solid var(--line);padding-top:7px}h2{font-size:17px;margin:0 0 4px}ol{padding-left:22px;margin:0 0 9px}li{font-size:14px;overflow-wrap:anywhere;margin:3px 0}.tag{font-weight:700}.ready{color:#26573e}.defer{color:#765016}
-button{background:var(--blue);color:white;border:0;border-radius:8px;padding:10px;width:100%;font-weight:700;min-height:44px;cursor:pointer}button:disabled{background:#687884;cursor:default}#status{font-size:13px;margin-top:5px;min-height:18px}textarea{width:100%;margin-top:5px;border:1px solid #8995a0;padding:6px;border-radius:6px}
+button{background:var(--blue);color:white;border:0;border-radius:8px;padding:10px;width:100%;font-weight:700;min-height:44px;cursor:pointer}button:disabled{background:#687884;cursor:default}.actions{display:flex;gap:8px}.actions #copy{flex:1}#done{display:none;width:auto;background:white;color:var(--blue);border:1px solid var(--blue);padding-inline:18px}.focus-mode #done{display:block}#status{font-size:13px;margin-top:5px;min-height:18px}textarea{width:100%;margin-top:5px;border:1px solid #8995a0;padding:6px;border-radius:6px}
 @media(max-width:340px){main{padding:9px}.grid{gap:4px}input,select{padding:5px;font-size:14px}}
 </style>
 </head>
@@ -25,9 +25,9 @@ button{background:var(--blue);color:white;border:0;border-radius:8px;padding:10p
 <h2 id="results-heading">Your trial order</h2>
 <p><small>Minutes × runs per week = current workload. Low-risk jobs rank first; defer others.</small></p>
 <ol id="results" aria-live="polite"></ol>
-<button type="button" id="copy" disabled>Copy trial list</button>
+<div class="actions"><button type="button" id="copy" disabled>Copy trial list</button><button type="button" id="done">Done</button></div>
 <div id="status" role="status"></div>
-<textarea id="manual" hidden readonly aria-label="Trial list to select and copy" rows="4"></textarea>
+<textarea id="manual" hidden readonly aria-label="Trial list to select and copy" rows="3"></textarea>
 </section>
 </main>
 <script>
@@ -41,7 +41,7 @@ for (let i=0;i<3;i++){
   '<label>Job <input name="job" maxlength="48" required></label>'+
   '<div class="grid"><label>Min/run <input name="minutes" type="number" inputmode="decimal" min="0.1" max="10080" step="any" required></label>'+
   '<label>Runs/week <input name="runs" type="number" inputmode="decimal" min="0.01" max="10080" step="any" required></label>'+
-  '<label>Risk <select name="risk"><option value="0">Low</option><option value="1">Needs safeguards</option><option value="2">High</option></select></label></div>';
+  '<label>Risk <select name="risk"><option value="0">Low</option><option value="1">Safeguards</option><option value="2">High</option></select></label></div>';
   form.append(field);
   const [job,mins,runs,risk]=examples[i];
   field.querySelector('[name=job]').value=job;
@@ -52,7 +52,7 @@ for (let i=0;i<3;i++){
 let report='';
 const fmt=n=>n.toLocaleString('en-NZ',{maximumFractionDigits:4});
 function update(){
-  status.textContent=''; manual.hidden=true; manual.value='';
+  status.textContent=''; manual.hidden=true; manual.value=''; results.hidden=false;
   const valid=[]; let blanks=0;
   Array.from(form.elements).filter(el=>el.tagName==='FIELDSET').forEach((field,index)=>{
     const job=field.querySelector('[name=job]'), mins=field.querySelector('[name=minutes]'), runs=field.querySelector('[name=runs]'), risk=Number(field.querySelector('[name=risk]').value);
@@ -76,10 +76,17 @@ function update(){
 form.addEventListener('input',update);form.addEventListener('submit',e=>e.preventDefault());
 copy.addEventListener('click',async()=>{
   try{if(!navigator.clipboard)throw Error('No clipboard');await navigator.clipboard.writeText(report);status.textContent='Trial list copied.';}
-  catch{manual.hidden=false;manual.value=report;manual.focus();manual.select();status.textContent='Copy the selected text manually.';}
+  catch{results.hidden=true;manual.hidden=false;manual.value=report;manual.focus();manual.select();status.textContent='Copy the selected text manually.';}
 });
-window.addEventListener('message',event=>{if(event.source===window.parent&&event.data&&event.data.type==='widget-init')window.parent.postMessage({type:'widget-ready'},'*');});
-update();window.parent.postMessage({type:'widget-ready'},'*');
+function sendResize(){window.parent.postMessage({type:'widget-resize',height:Math.ceil(document.querySelector('main').getBoundingClientRect().height)},'*');}
+document.getElementById('done').addEventListener('click',()=>window.parent.postMessage({type:'widget-focus-exit'},'*'));
+window.addEventListener('message',event=>{
+  if(event.source!==window.parent||!event.data)return;
+  if(event.data.type==='widget-init')window.parent.postMessage({type:'widget-ready'},'*');
+  if(event.data.type==='widget-mode'){document.body.classList.toggle('focus-mode',event.data.mode==='focus');sendResize();}
+});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(sendResize).observe(document.querySelector('main'));
+update();window.parent.postMessage({type:'widget-ready'},'*');sendResize();
 </script>
 </body>
 </html>

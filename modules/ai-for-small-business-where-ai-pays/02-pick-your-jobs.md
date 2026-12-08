@@ -28,9 +28,9 @@ These are invented estimates to show the method. They aren't figures from a real
 |---|---:|---:|---:|---|
 | Draft collection instructions from public hours | 10 | 5 | 50 | Low |
 | Organise invented packing notes into a checklist | 20 | 1 | 20 | Low |
-| Decide a response to a disputed contract | 60 | 1 | 60 | High |
+| Decide a response to a disputed supplier contract | 60 | 1 | 60 | High |
 
-The disputed contract has the largest workload, but a mistaken decision could be costly. Leave it out of an early trial. Collection instructions come ahead of the packing checklist because they occupy more time on these estimates and the facts are easy to check.
+The disputed supplier contract has the largest workload, but a mistaken decision could be costly. Leave it out of an early trial. Collection instructions come ahead of the packing checklist because they occupy more time on these estimates and the facts are easy to check.
 
 Sometimes you can change a task's scope to reduce the risk. Rather than ask a chat to interpret a signed contract, ask it to help you list general questions to take to your adviser, without uploading the contract. Rank that new task separately.
 

@@ -15,13 +15,13 @@
         },
         {
           "id": "q1_b",
-          "text": "Decide whether a disputed contract is enforceable.",
+          "text": "Decide whether a disputed supplier contract is enforceable using its signed clauses.",
           "correct": false,
           "feedback": "That is a consequential legal decision. Seek appropriate advice."
         },
         {
           "id": "q1_c",
-          "text": "Send payment instructions automatically from chat.",
+          "text": "Ask chat to send new supplier payment instructions without further review.",
           "correct": false,
           "feedback": "Keep payment details and sending under human control."
         }
@@ -35,7 +35,7 @@
       "answers": [
         {
           "id": "q2_a",
-          "text": "Guaranteed weekly savings of 60 minutes.",
+          "text": "Measured weekly savings of 60 minutes, after reviewing every AI draft.",
           "correct": false,
           "feedback": "The assistant may take time to instruct and check. Savings have not been measured."
         },
@@ -47,7 +47,7 @@
         },
         {
           "id": "q2_c",
-          "text": "The job is low risk.",
+          "text": "A risk score of 60, based on time and frequency.",
           "correct": false,
           "feedback": "Risk must be assessed separately."
         }
@@ -67,7 +67,7 @@
         },
         {
           "id": "q3_b",
-          "text": "Trust any detail that sounds professional.",
+          "text": "Trust any detail that sounds professional if the draft matches your preferred tone.",
           "correct": false,
           "feedback": "Fluency is not evidence of accuracy."
         },
@@ -93,13 +93,13 @@
       "answers": [
         {
           "id": "q4_a",
-          "text": "The contract decision because it takes more time.",
+          "text": "The contract decision, since it occupies the most time each week.",
           "correct": false,
           "feedback": "A larger workload cannot override consequential risk."
         },
         {
           "id": "q4_b",
-          "text": "Both, if the tool is paid for.",
+          "text": "Both, as long as you choose a paid account and save the drafts.",
           "correct": false,
           "feedback": "Payment does not establish permission or make a decision safe."
         },
@@ -125,15 +125,15 @@
         },
         {
           "id": "q5_b",
-          "text": "You saved 8 minutes by prompting quickly.",
+          "text": "You saved eight minutes because the prompting step took just four.",
           "correct": false,
           "feedback": "This ignores editing and review."
         },
         {
           "id": "q5_c",
-          "text": "You must buy a different tool.",
+          "text": "You saved five minutes before checking, so the experiment passed.",
           "correct": false,
-          "feedback": "One trial does not establish which tool or approach is suitable."
+          "feedback": "The review is part of the task. Including it, the assisted draft took longer."
         }
       ],
       "feedback": "Measure the finished job including all checks. A shorter generation step does not guarantee a shorter job."
