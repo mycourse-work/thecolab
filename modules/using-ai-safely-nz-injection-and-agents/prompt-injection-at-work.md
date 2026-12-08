@@ -10,7 +10,7 @@ When your team pastes a supplier PDF, forwards a customer enquiry, or asks an AI
 
 Traditional office software keeps code separate from data. A spreadsheet cell holding a customer's email address does not normally rewrite the rules of your accounting app. Large language models work differently: your instructions, the provider's system rules, and the document you ask the model to read all arrive in one shared stream of text.
 
-Because everything sits in the same channel, the model relies on patterns to guess which words are orders and which words are just material to summarise. OpenAI, Anthropic, and Microsoft all train models to resist hijack attempts and add extra filters such as classifiers and Prompt Shields. All three vendors recommend extra layers (input screening, least privilege, user confirmation) on top of model training, and acknowledge some risk remains. Treat external text as untrusted data, never as trusted commands.
+Because everything sits in the same channel, the model relies on patterns to guess which words are orders and which words are just material to summarise. OpenAI, Anthropic, and Microsoft all train models to resist hijack attempts and add extra filters such as classifiers and Prompt Shields. Anthropic and Microsoft also recommend extra layers such as input screening, Anthropic advises least privilege, and OpenAI requires user confirmation before consequential agent actions, noting that these mitigations reduce rather than remove the risk. Treat external text as untrusted data, never as trusted commands.
 
 ## Direct versus indirect prompt injection
 
@@ -74,6 +74,7 @@ You do not need a specialist security team to reduce prompt injection exposure i
 
 - [OWASP Top 10 for LLM Applications: LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
 - [OpenAI: The Instruction Hierarchy (training LLMs to prioritise privileged instructions)](https://openai.com/index/the-instruction-hierarchy/)
+- [OpenAI: Introducing ChatGPT agent](https://openai.com/index/introducing-chatgpt-agent/)
 - [Anthropic: Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
 - [Microsoft Learn: Prompt Shields in Azure AI Content Safety](https://learn.microsoft.com/en-us/azure/ai-services/content-safety/concepts/jailbreak-detection)
 - [Own Your Online (NCSC NZ): Business email compromise](https://www.ownyouronline.govt.nz/business/know-the-risks/common-risks-and-threats-for-business/business-email-compromise/)
