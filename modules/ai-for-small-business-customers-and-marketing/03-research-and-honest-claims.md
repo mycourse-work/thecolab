@@ -8,6 +8,8 @@ Perhaps you are thinking of offering Saturday appointments. Before paying for an
 - Check a claim against its original source.
 - Apply New Zealand fair trading guidance to your marketing and reviews.
 
+![Illustrated desk with an open notebook, a magnifying glass over a document and a laptop showing a calendar grid](./assets/market-research.png)
+
 ## Ask a narrow question
 
 Start with a decision you need to make. "Would Saturday appointments be useful for our customers?" is more useful than "What is the future of bike shops in New Zealand?"

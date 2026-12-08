@@ -1,0 +1,306 @@
+[
+  {
+    "chapter": "CUSTOMER REPLIES",
+    "title": "How should you answer?",
+    "image": "customer-replies.png",
+    "beats": [
+      [
+        "A customer wants their bike serviced tomorrow. You're fully booked.",
+        "Tomorrow: booked out",
+        [
+          "A customer wants their bike serviced tomorrow.",
+          "You're fully booked."
+        ]
+      ],
+      [
+        "Use A I to draft a reply with your facts.",
+        "Draft from your facts",
+        [
+          "Use A I to draft a reply",
+          "with your facts."
+        ]
+      ]
+    ]
+  },
+  {
+    "chapter": "CUSTOMER REPLIES",
+    "title": "Give it the booking facts",
+    "beats": [
+      [
+        "Friday appointments are available, but nothing is reserved.",
+        "Friday: available slots",
+        [
+          "Friday appointments are available, but nothing is reserved."
+        ]
+      ],
+      [
+        "Ask it to offer Friday without promising a time or price.",
+        "Offer to check a time",
+        [
+          "Ask it to offer Friday",
+          "without promising a time or price."
+        ]
+      ]
+    ]
+  },
+  {
+    "chapter": "CUSTOMER REPLIES",
+    "title": "Check before you send",
+    "beats": [
+      [
+        "A draft might promise repairs by lunchtime.",
+        "Reject: ready by lunch",
+        [
+          "A draft might promise repairs by lunchtime."
+        ]
+      ],
+      [
+        "Check the diary again. Keep the customer's details out of the chat.",
+        "Check the diary again",
+        [
+          "Check the diary again.",
+          "Keep the customer's details out of the chat."
+        ]
+      ]
+    ]
+  },
+  {
+    "chapter": "CUSTOMER REPLIES",
+    "title": "Answer repeat questions",
+    "beats": [
+      [
+        "Draft answers to common questions using approved policies.",
+        "Use approved policies",
+        [
+          "Draft answers to common questions using approved policies."
+        ]
+      ],
+      [
+        "Save the checked answers in a shared document. Update them when policies change.",
+        "Save checked answers",
+        [
+          "Save the checked answers in a shared document.",
+          "Update them when policies change."
+        ]
+      ]
+    ]
+  },
+  {
+    "chapter": "CUSTOMER REVIEWS",
+    "title": "A complaint is public",
+    "beats": [
+      [
+        "Imagine a Google review complains about a delay you haven't investigated.",
+        "Sample: delayed repair",
+        [
+          "Imagine a Google review complains about a delay",
+          "you haven't investigated."
+        ]
+      ],
+      [
+        "Ask for a calm reply inviting the customer to contact you privately.",
+        "Invite private follow-up",
+        [
+          "Ask for a calm reply",
+          "inviting the customer to contact you privately."
+        ]
+      ]
+    ]
+  },
+  {
+    "chapter": "CUSTOMER REVIEWS",
+    "title": "No guessing or gossip",
+    "beats": [
+      [
+        "Acknowledge their frustration without guessing or revealing personal details.",
+        "Acknowledge the concern",
+        [
+          "Acknowledge their frustration",
+          "without guessing or revealing personal details."
+        ]
+      ],
+      [
+        "Check the complaint yourself before deciding on an outcome.",
+        "Investigate before deciding",
+        [
+          "Check the complaint yourself before deciding on an outcome."
+        ]
+      ]
+    ]
+  },
+  {
+    "chapter": "MARKETING COPY",
+    "title": "Sound like your business",
+    "image": "marketing-copy.png",
+    "beats": [
+      [
+        "Give the tool examples of your own public writing.",
+        "Your writing samples",
+        [
+          "Give the tool examples of your own public writing."
+        ]
+      ],
+      [
+        "Ask it to describe your tone, sentence length and preferred words.",
+        "Create a style guide",
+        [
+          "Ask it to describe your tone,",
+          "sentence length and preferred words."
+        ]
+      ]
+    ]
+  },
+  {
+    "chapter": "MARKETING COPY",
+    "title": "Keep a reusable guide",
+    "beats": [
+      [
+        "Edit the guide until it sounds like you. Save it.",
+        "Edit and save the guide",
+        [
+          "Edit the guide until it sounds like you.",
+          "Save it."
+        ]
+      ],
+      [
+        "When drafting a post, add confirmed facts separately from the style instructions.",
+        "Separate style and facts",
+        [
+          "When drafting a post,",
+          "add confirmed facts separately from the style instructions."
+        ]
+      ]
+    ]
+  },
+  {
+    "chapter": "MARKETING COPY",
+    "title": "One offer, two formats",
+    "beats": [
+      [
+        "For the website, explain what you offer and how to book.",
+        "Website: explain the offer",
+        [
+          "For the website,",
+          "explain what you offer and how to book."
+        ]
+      ],
+      [
+        "For social media, keep your posts brief. Check every claim and link.",
+        "Social: keep posts brief",
+        [
+          "For social media, keep your posts brief.",
+          "Check every claim and link."
+        ]
+      ]
+    ]
+  },
+  {
+    "chapter": "MARKET RESEARCH",
+    "title": "Ask a specific question",
+    "beats": [
+      [
+        "Thinking about Saturday repairs? Ask for a research plan.",
+        "Would Saturday suit?",
+        [
+          "Thinking about Saturday repairs?",
+          "Ask for a research plan."
+        ]
+      ],
+      [
+        "Check public booking pages and your own anonymous enquiry counts.",
+        "Gather your own evidence",
+        [
+          "Check public booking pages and your own anonymous enquiry counts."
+        ]
+      ]
+    ],
+    "image": "market-research.png"
+  },
+  {
+    "chapter": "MARKET RESEARCH",
+    "title": "Check the source",
+    "beats": [
+      [
+        "Record each source's findings and the date you checked.",
+        "Record source and date",
+        [
+          "Record each source's findings and the date you checked."
+        ]
+      ],
+      [
+        "Another shop's Saturday hours don't prove high weekend demand.",
+        "Hours don't prove demand",
+        [
+          "Another shop's Saturday hours don't prove high weekend demand."
+        ]
+      ]
+    ]
+  },
+  {
+    "chapter": "HONEST CLAIMS",
+    "title": "Publish supported claims",
+    "source": "Sources: Commerce Commission",
+    "beats": [
+      [
+        "New Zealand's Fair Trading Act prohibits misleading conduct in trade, including when you use A I.",
+        "Fair Trading Act applies",
+        [
+          "New Zealand's Fair Trading Act prohibits misleading conduct in trade,",
+          "including when you use A I."
+        ]
+      ],
+      [
+        "Have reasonable grounds for claims requiring substantiation when you make them.",
+        "Evidence before publishing",
+        [
+          "Have reasonable grounds for claims requiring substantiation",
+          "when you make them."
+        ]
+      ]
+    ]
+  },
+  {
+    "chapter": "HONEST CLAIMS",
+    "title": "Real customers, real reviews",
+    "source": "Sources: Commerce Commission · Google",
+    "beats": [
+      [
+        "Fake reviews can mislead customers. Google prohibits fake and incentivised reviews.",
+        "Never invent reviews",
+        [
+          "Fake reviews can mislead customers.",
+          "Google prohibits fake and incentivised reviews."
+        ]
+      ],
+      [
+        "Ask genuine customers for honest feedback. Let them write their own reviews.",
+        "Invite honest feedback",
+        [
+          "Ask genuine customers for honest feedback.",
+          "Let them write their own reviews."
+        ]
+      ]
+    ]
+  },
+  {
+    "chapter": "PUT IT INTO PRACTICE",
+    "title": "Try a customer reply",
+    "beats": [
+      [
+        "In the next lesson, draft a reply with confirmed facts.",
+        "Draft with your own facts",
+        [
+          "In the next lesson, draft a reply with confirmed facts."
+        ]
+      ],
+      [
+        "Review it before sending. General information only, not legal advice.",
+        "Check before sending",
+        [
+          "Review it before sending.",
+          "General information only, not legal advice."
+        ]
+      ]
+    ]
+  }
+]

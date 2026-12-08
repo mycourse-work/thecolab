@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas><script type="module">
+import * as S from './lib/style.js';
+const ctx=await S.setup(), C=S.C;
+const timeline=await (await fetch('./out/timeline.json')).json();
+const moduleAssets='/modules/ai-for-small-business-customers-and-marketing/assets/';
+const images={};
+for(const x of timeline.scenes.filter(s=>s.image)){
+  const i=new Image(); i.src=moduleAssets+x.image; await i.decode(); images[x.image]=i;
+}
+const logo=new Image(); logo.src='./assets/logo.png';await logo.decode();
+window.SCENE={duration:timeline.duration};
+function t(str,x,y,o={}){return S.text(str,x,y,{size:56,...o})}
+function panel(x,y,w,h,fill=C.surface){S.rrect(x,y,w,h,28);ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=fill===C.surface?C.line:fill;ctx.stroke()}
+function crop(im,x,y,w,h){
+ ctx.save();S.rrect(x,y,w,h,28);ctx.clip();const r=Math.max(w/im.width,h/im.height);const a=im.width*r,b=im.height*r;ctx.drawImage(im,x+(w-a)/2,y+(h-b)/2,a,b);ctx.restore()
+}
+function marker(x,y,n,fill){
+ ctx.fillStyle=fill;ctx.beginPath();ctx.arc(x,y,43,0,Math.PI*2);ctx.fill();
+ t(String(n),x,y+16,{size:46,align:'center',color:'#FFFFFF',bg:fill});
+}
+function label(str,x,y,w,size,opts={}){
+ ctx.font=S.font('body',size);
+ while(size>44 && ctx.measureText(str).width>w){size--;ctx.font=S.font('body',size);}
+ return t(str,x,y,{size,maxW:w,...opts})
+}
+function beat(s,j,clock,x,y,w,h,dark=false){
+ const p=S.appear(clock,s.times[j],.48);if(p<=0)return;
+ ctx.save();ctx.globalAlpha=p;ctx.translate(0,(1-p)*22);
+ const fill=dark?C.accent:(j===0?C.surface:C.accentSoft);
+ panel(x,y,w,h,fill);
+ const col=dark?'#FFFFFF':C.ink;
+ marker(x+65,y+h/2,j+1,dark?C.dark:C.accent);
+ label(s.beats[j][1],x+137,y+h/2+22,w-170,64,{color:col,bg:fill});
+ ctx.restore()
+}
+// Conceptual, deliberately unbranded visual objects. No invented business data.
+function line(x,y,w,colour=C.lineStrong,h=15){S.rrect(x,y,w,h,h/2);ctx.fillStyle=colour;ctx.fill()}
+function shape(i,x,y,w,h){
+ panel(x,y,w,h,C.dark);
+ const cx=x+w/2,cy=y+h/2;
+ const white='#F4F1EA',blue='#B5DFF6';
+ const mode={1:'calendar',2:'message',3:'faq',4:'message',5:'lock',7:'document',8:'channels',10:'research',11:'evidence',12:'review',13:'message'}[i]||'document';
+ if(mode==='calendar'){
+   panel(cx-205,cy-160,410,320,white);
+   ctx.fillStyle=C.accent;ctx.fillRect(cx-205,cy-110,410,55);
+   for(let r=0;r<3;r++)for(let c=0;c<5;c++){ctx.fillStyle=r===1&&c===3?C.accent:C.lineStrong;ctx.fillRect(cx-174+c*72,cy-30+r*55,49,35);}
+ }else if(mode==='message'||mode==='review'){
+   panel(cx-220,cy-150,405,172,white);
+   line(cx-183,cy-105,260,C.accent,16);line(cx-183,cy-60,180,C.lineStrong);
+   ctx.fillStyle=white;ctx.beginPath();ctx.moveTo(cx-145,cy+18);ctx.lineTo(cx-185,cy+70);ctx.lineTo(cx-78,cy+18);ctx.fill();
+   panel(cx-140,cy+70,360,88,blue);
+   line(cx-108,cy+103,230,C.accent,17);
+ }else if(mode==='faq'){
+   for(let j=0;j<3;j++){panel(cx-205,cy-160+j*112,410,88,white);S.icon('question',cx-155,cy-117+j*112,44,C.accent);line(cx-111,cy-125+j*112,242,C.lineStrong,15)}
+ }else if(mode==='lock'){
+   S.icon('lock',cx,cy,245,blue);
+ }else if(mode==='channels'){
+   panel(cx-230,cy-125,320,223,white);line(cx-200,cy-88,190,C.accent);line(cx-200,cy-48,245,C.lineStrong);line(cx-200,cy-12,190,C.lineStrong);
+   panel(cx+52,cy-94,167,270,blue);line(cx+80,cy-43,110,C.accent);line(cx+80,cy-4,85,C.lineStrong);
+ }else{
+   panel(cx-185,cy-165,370,330,white);
+   for(let k=0;k<4;k++){line(cx-137,cy-100+k*62,k===3?165:260,k===0?C.accent:C.lineStrong,17)}
+   if(mode==='research'||mode==='evidence'){
+     ctx.strokeStyle=blue;ctx.lineWidth=26;ctx.beginPath();ctx.arc(cx+155,cy+73,86,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(cx+215,cy+135);ctx.lineTo(cx+266,cy+184);ctx.stroke();
+   }
+ }
+}
+window.renderAt=(clock)=>{
+ S.begin();
+ const i=Math.max(0,timeline.scenes.findLastIndex(s=>s.start<=clock)),s=timeline.scenes[i];
+ // Safe content: titles and main teaching panels all end above y=800.
+ t(s.chapter,150,142,{size:35,color:C.accent});
+ if(s.source)t(s.source,1770,142,{size:30,color:C.muted,align:'right'});
+ const titleSize=96;
+ t(s.title,150,262,{kind:'display',size:titleSize,maxW:1620});
+ ctx.fillStyle=C.lineStrong;ctx.fillRect(150,293,1620,3);
+ const x=150,y=330,w=650,h=460;
+ if(s.image)crop(images[s.image],x,y,w,h);else shape(i,x,y,w,h);
+ const right=835;
+ beat(s,0,clock,right,330,935,210);
+ beat(s,1,clock,right,570,935,210,i>=11&&i<=12);
+ // Progress in safe, non-caption area; decorative only.
+ for(let j=0;j<timeline.scenes.length;j++){
+   ctx.fillStyle=j<=i?C.accent:C.lineStrong;
+   ctx.fillRect(150+j*57,804,45,8)
+ }
+ if(i===timeline.scenes.length-1){ctx.drawImage(logo,1540,815,230,78)}
+}
+window.__ready=true;
+</script></body></html>

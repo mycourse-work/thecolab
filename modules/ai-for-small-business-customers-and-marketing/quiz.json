@@ -26,7 +26,7 @@
           "feedback": "A booking has not been reserved. Check before confirming."
         }
       ],
-      "feedback": "Tomorrow is full. This promises a slot that doesn't exist. Correct. It offers a next step without committing to a booking. A booking has not been reserved. Check before confirming."
+      "feedback": "Offer to check a time on Friday. The diary says tomorrow is full, and a Friday booking has not been confirmed."
     },
     {
       "id": "q2",
@@ -52,7 +52,7 @@
           "feedback": "Correct. Keep the public reply brief and investigate privately."
         }
       ],
-      "feedback": "Public replies are not a place for private order details. Check the actual circumstances instead of guessing. Correct. Keep the public reply brief and investigate privately."
+      "feedback": "Acknowledge the concern and move detailed follow-up to a private channel. Check the circumstances before deciding what to do."
     },
     {
       "id": "q3",
@@ -78,7 +78,7 @@
           "feedback": "Only use promises the business can actually honour."
         }
       ],
-      "feedback": "Correct. Give the tool your voice and the facts separately. Use your own writing samples and facts. Only use promises the business can actually honour."
+      "feedback": "Give the tool your approved style guide, confirmed facts and the purpose for the copy. Check any suggested claims."
     },
     {
       "id": "q4",
@@ -104,7 +104,7 @@
           "feedback": "The stated hours alone don't tell you how many customers book."
         }
       ],
-      "feedback": "Confidence is not evidence. Check the source. Correct. The page may confirm availability, but it cannot establish demand. The stated hours alone don't tell you how many customers book."
+      "feedback": "Open and check the original booking page. Published hours may show availability, but don't prove demand."
     },
     {
       "id": "q5",
@@ -130,7 +130,7 @@
           "feedback": "Fictional names do not make fake reviews genuine."
         }
       ],
-      "feedback": "Claims requiring substantiation need reasonable grounds when made. Correct. Keep advertising supported and reviews genuine. See the Commerce Commission AI and Fair Trading Act fact sheet in the preceding lesson. Fictional names do not make fake reviews genuine."
+      "feedback": "Remove claims you cannot support and let real customers write their own honest reviews. The Commerce Commission's guidance in the preceding lesson explains why."
     }
   ]
 }
