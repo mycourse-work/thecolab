@@ -105,10 +105,10 @@
           "id": "q4_c",
           "text": "The draft is acceptable because the buyer is responsible for checking the house themselves.",
           "correct": false,
-          "feedback": "The Code of Conduct explicitly notes under Rule 10.7 that a licensee must not simply rely on caveat emptor (buyer beware) when known or likely defects exist."
+          "feedback": "Rule 10.7 requires you to disclose known defects and, where hidden defects are likely, to tell the buyer about the risk so they can seek expert advice."
         }
       ],
-      "feedback": "Under Code of Conduct Rules 6.4, 9.2, 9.7, and 10.7 and REA disclosure guidance, never let an AI tool minimise a potential property defect or rush an offer. Give verified written facts and recommend independent building and legal advice."
+      "feedback": "Under Code of Conduct Rules 6.4, 9.2, 9.7, and 10.7 and REA disclosure guidance, never let an AI tool minimise a potential property defect or rush an offer. Disclose known defects in writing and recommend independent building and legal advice."
     },
     {
       "id": "q5",
@@ -174,7 +174,7 @@
           "feedback": "Under REA marketing guidance and Rules 9.6 and 10.9, social media marketing requires client authorisation and approval, and listing posts must be removed if the agency agreement ends without a sale."
         }
       ],
-      "feedback": "Social posts are regulated advertising. Always verify every AI-generated claim against your file, avoid misleading AI photo edits, display required section 121 licence information accurately, and secure client pre-approval."
+      "feedback": "Social posts are regulated advertising. Always verify every AI-generated claim against your file, avoid misleading AI photo edits, display required section 121 licence information accurately, and get vendor approval of each post before publishing (Rules 9.6 and 10.9)."
     }
   ]
 }
