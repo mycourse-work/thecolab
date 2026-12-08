@@ -1,0 +1,39 @@
+{
+  "id": "using-ai-safely-nz-policy-and-cost",
+  "title": "AI use policy, cost control, and rollout",
+  "description": "Build a practical one-page AI use policy for a New Zealand business, keep seat and API costs under control, and roll out rules your team will actually follow.",
+  "estimatedDuration": "25 minutes",
+  "tags": ["ai-policy", "cost-control", "governance", "nz-sme"],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "AI policy, cost control, and rollout video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "ai-use-policy-template",
+      "title": "Write a one-page AI use policy",
+      "type": "content",
+      "markdownPath": "ai-use-policy-template.md"
+    },
+    {
+      "id": "controlling-ai-costs",
+      "title": "Control AI seats, usage caps, and API spend",
+      "type": "content",
+      "markdownPath": "controlling-ai-costs.md"
+    },
+    {
+      "id": "rollout-and-review",
+      "title": "Roll out your policy and review it regularly",
+      "type": "content",
+      "markdownPath": "rollout-and-review.md"
+    },
+    {
+      "id": "quiz",
+      "title": "AI policy and cost control quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

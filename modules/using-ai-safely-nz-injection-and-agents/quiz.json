@@ -1,0 +1,144 @@
+{
+  "title": "Prompt injection, AI agents, and human checks quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "An administrator asks an AI assistant connected to their work inbox to summarise an incoming supplier PDF. Hidden tiny text inside the PDF tells the AI to ignore previous instructions and mark the supplier's new bank account as approved. What kind of risk is this?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Indirect prompt injection",
+          "correct": true,
+          "feedback": "Correct. Indirect prompt injection happens when hostile instructions are hidden inside external content such as a PDF, email, or web page that an AI tool reads on your behalf."
+        },
+        {
+          "id": "q1_b",
+          "text": "A normal model hallucination caused by outdated training data",
+          "correct": false,
+          "feedback": "Hallucinations happen when a model fills knowledge gaps with invented details. Here, an outsider planted hidden instructions inside a file to hijack the AI's behaviour."
+        },
+        {
+          "id": "q1_c",
+          "text": "A harmless formatting glitch that vendor safety filters always block completely",
+          "correct": false,
+          "feedback": "Vendor filters reduce prompt injection risk. Anthropic and Microsoft also recommend extra layers such as input screening, Anthropic advises least privilege, and OpenAI requires user confirmation before consequential agent actions, noting that these mitigations reduce rather than remove the risk."
+        }
+      ],
+      "feedback": "Hidden instructions planted inside an external email, PDF, or web page are an indirect prompt injection. Because language models process your instructions and external content in the same text stream, always verify payment or approval details directly from the original source and a known phone number."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A small business wants to connect an AI assistant to help staff draft standard customer quotes. Which setup follows least-privilege principles?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Connect the owner's full admin email and cloud drive with send and delete permissions enabled so the agent can reply automatically.",
+          "correct": false,
+          "feedback": "Connecting a full admin account with automatic sending creates excessive permissions and excessive autonomy, exposing unrelated finance and HR files if something goes wrong."
+        },
+        {
+          "id": "q2_b",
+          "text": "Give the assistant read-only access to one dedicated folder of approved price lists and templates, and have a staff member review and send every quote.",
+          "correct": true,
+          "feedback": "Correct. Limiting access to a single read-only folder and keeping a person in charge of sending reduces both data exposure and the blast radius of any error or prompt injection."
+        },
+        {
+          "id": "q2_c",
+          "text": "Run an AI browser agent inside the director's main browser profile that stays signed into accounting and online banking so it does not ask for passwords.",
+          "correct": false,
+          "feedback": "Never run a browser or computer-use agent inside a profile logged into banking, payroll, IRD myIR, or admin consoles."
+        }
+      ],
+      "feedback": "Least privilege means connecting only the specific read-only folder needed for the workflow, avoiding owner or admin accounts, and keeping a person in control of external actions such as sending quotes."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which safeguards reduce the risk of an AI agent or browser tool causing real harm if it encounters a prompt injection? Select all that apply.",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Start connectors with read-only permissions instead of write, send, or delete access",
+          "correct": true,
+          "feedback": "Correct. Read-only access limits what an agent can change or send even if hidden instructions try to hijack it."
+        },
+        {
+          "id": "q3_b",
+          "text": "Require human confirmation before the agent sends emails, edits records, or submits web forms",
+          "correct": true,
+          "feedback": "Correct. Explicit human confirmation stops an agent from executing high-impact external actions without review."
+        },
+        {
+          "id": "q3_c",
+          "text": "Fix overshared SharePoint or cloud drive folders before turning on workspace search",
+          "correct": true,
+          "feedback": "Correct. Workspace assistants inherit the signed-in user's permissions, so tightening shared folders prevents sensitive HR or finance files from surfacing unexpectedly."
+        },
+        {
+          "id": "q3_d",
+          "text": "Turn off confirmation prompts to speed up multi-step tasks across customer accounts",
+          "correct": false,
+          "feedback": "Removing confirmation prompts increases excessive autonomy and lets an error or injection affect live customer records unchecked."
+        }
+      ],
+      "feedback": "Read-only defaults, explicit human confirmation before external actions, and fixing overshared folders before enabling workspace connectors all shrink the blast radius of prompt injection and agent errors. Turning off confirmation prompts increases risk."
+    },
+    {
+      "id": "q4",
+      "type": "MATCHING",
+      "question": "Match each risk or New Zealand legal rule to what it means for everyday AI use at work.",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "OWASP LLM06: Excessive Agency",
+          "matchText": "Granting an AI tool more functions, permissions, or unattended autonomy than the task requires."
+        },
+        {
+          "id": "q4_b",
+          "text": "Privacy Act 2020, IPP 8 (Accuracy)",
+          "matchText": "Take reasonable steps to check that personal information is accurate, up to date, complete, relevant, and not misleading before using or disclosing it."
+        },
+        {
+          "id": "q4_c",
+          "text": "Fair Trading Act 1986, section 9",
+          "matchText": "Do not engage in misleading or deceptive conduct in trade, even if an AI-drafted error was accidental."
+        },
+        {
+          "id": "q4_d",
+          "text": "Fair Trading Act 1986, section 12A",
+          "matchText": "Do not make claims about goods or services unless you have reasonable grounds to substantiate them at the time."
+        }
+      ],
+      "feedback": "Excessive Agency covers over-permissioned or overly autonomous AI tools, Privacy Act IPP 8 requires reasonable accuracy checks on personal information, Fair Trading Act section 9 bans misleading conduct in trade regardless of intent, and section 12A bans unsubstantiated claims."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A staff member asks an AI tool to rewrite a New Zealand product page, and the AI adds 'certified organic' and 'guaranteed to double results in two weeks' without being asked. What should happen before publishing?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Publish the page because the AI generated the wording rather than the business owner.",
+          "correct": false,
+          "feedback": "A business in trade remains legally responsible for claims published on its website under the Fair Trading Act 1986, even when drafted by an AI tool."
+        },
+        {
+          "id": "q5_b",
+          "text": "Remove every claim that cannot be backed by evidence on file, check all product details against verified facts, and have a person approve the final text.",
+          "correct": true,
+          "feedback": "Correct. Removing unverified claims before publishing protects customers and aligns with sections 9, 12A, and 13 of the Fair Trading Act 1986."
+        },
+        {
+          "id": "q5_c",
+          "text": "Keep the claims and add a tiny footnote saying 'drafted with AI' at the bottom of the page.",
+          "correct": false,
+          "feedback": "A tiny disclaimer does not excuse misleading or unsubstantiated product claims under the Fair Trading Act 1986."
+        }
+      ],
+      "feedback": "Always run a human-in-the-loop check on AI-drafted marketing copy and customer communications. Remove any claim you cannot substantiate with evidence on file, verify numbers and terms, and approve the final text before publishing."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "using-ai-safely-nz-accounts-and-vendors",
+  "title": "Account hygiene and vetting AI vendors",
+  "description": "Set up safe business AI accounts with MFA and clean offboarding, manage shadow AI without blocking good work, and vet any AI vendor with a six-point checklist.",
+  "estimatedDuration": "25 minutes",
+  "tags": ["accounts", "mfa", "shadow-ai", "vendor-vetting", "nz-sme"],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Account hygiene and vetting AI vendors video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "work-accounts-and-access",
+      "title": "Work accounts, MFA, and stopping shared logins",
+      "type": "content",
+      "markdownPath": "work-accounts-and-access.md"
+    },
+    {
+      "id": "shadow-ai-and-approved-tools",
+      "title": "Managing shadow AI without banning useful work",
+      "type": "content",
+      "markdownPath": "shadow-ai-and-approved-tools.md"
+    },
+    {
+      "id": "vetting-an-ai-vendor",
+      "title": "Vetting an AI vendor or tool before you sign up",
+      "type": "content",
+      "markdownPath": "vetting-an-ai-vendor.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Account hygiene and vendor vetting quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}
