@@ -21,7 +21,7 @@
         },
         {
           "id": "q1_c",
-          "text": "Your Friday morning booking is confirmed.",
+          "text": "Friday has openings, so I've booked you for Friday morning.",
           "correct": false,
           "feedback": "A booking has not been reserved. Check before confirming."
         }
@@ -35,7 +35,7 @@
       "answers": [
         {
           "id": "q2_a",
-          "text": "Mention their order details so others understand the delay.",
+          "text": "Reply publicly with their booking details so other customers can see what caused the delay.",
           "correct": false,
           "feedback": "Public replies are not a place for private order details."
         },
@@ -67,9 +67,9 @@
         },
         {
           "id": "q3_b",
-          "text": "A competitor's text and an instruction to copy it.",
+          "text": "Your competitor's style guide, your own facts and a goal for the copy.",
           "correct": false,
-          "feedback": "Use your own writing samples and facts."
+          "feedback": "Use your own writing samples and confirmed facts instead of matching another business's copy."
         },
         {
           "id": "q3_c",
@@ -87,13 +87,13 @@
       "answers": [
         {
           "id": "q4_a",
-          "text": "Publish it as a fact because the answer sounds certain.",
+          "text": "Record the AI answer and the date you asked, along with its source link.",
           "correct": false,
           "feedback": "Confidence is not evidence. Check the source."
         },
         {
           "id": "q4_b",
-          "text": "Open the original booking page, check its date and record what it says.",
+          "text": "Open the original booking page, record what it says and the date you checked.",
           "correct": true,
           "feedback": "Correct. The page may confirm availability, but it cannot establish demand."
         },
@@ -113,7 +113,7 @@
       "answers": [
         {
           "id": "q5_a",
-          "text": "Publish the claim and gather support later.",
+          "text": "Publish the claim while you gather evidence and ask customers for honest reviews.",
           "correct": false,
           "feedback": "Claims requiring substantiation need reasonable grounds when made."
         },

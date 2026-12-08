@@ -74,7 +74,7 @@ Use this practice table to decide what you would publish:
 | "Recommended by a famous athlete" | Verify the endorsement is genuine and authorised. Don't create a synthetic endorsement. |
 | "Every repair includes a full safety inspection" | Confirm what every service includes, then describe the actual checks. |
 
-Review the overall impression created by the advert. A generated photo of a large retail showroom could suggest a physical shop that doesn't exist. The Commerce Commission's [AI guidance for consumers](https://www.comcom.govt.nz/consumers/your-rights-as-a-consumer/ai-and-your-consumer-rights/ai-and-your-rights-under-the-fair-trading-act/) explains this risk and other misleading uses of AI.
+Review the overall impression created by the advert. A generated photo of a large retail showroom could suggest a physical shop that doesn't exist. The Commerce Commission's [AI and Fair Trading Act fact sheet](https://www.comcom.govt.nz/assets/Uploads/Fact-sheet-AI-and-Fair-Trading-November-2026.pdf) calls online businesses that use AI-generated content to look like a physical store "ghost shops" and lists other misleading uses of AI.
 
 ## Ask for real reviews
 

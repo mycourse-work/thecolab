@@ -16,13 +16,13 @@ Look through your own public website, posts and general business emails. Pick a 
 
 You might notice you use short sentences, put the practical information near the top and finish with a simple invitation to call. Note those habits. You don't need to describe your brand as "professional and approachable" if you can show what that means in a sentence.
 
-Here is an illustrative example of style notes for a small parcel shop:
+Here is an illustrative example of style notes for a small cycle shop:
 
 - Tone: helpful and direct, like someone talking across the counter.
 - Language: everyday New Zealand English.
 - Structure: tell people what they can do, then how to do it.
 - Avoid: big promises, forced slang, long introductions and exclamation marks.
-- Never invent a price, delivery promise, stock level or review.
+- Never invent a price, repair promise, stock level or review.
 
 Ask your chat tool to help turn your examples into a guide:
 
