@@ -65,7 +65,7 @@ Under IPP 12, you may disclose personal information to an overseas organisation 
 ## Two other Privacy Act points worth noting
 
 - **Do a short Privacy Impact Assessment (PIA) before rolling out a tool:** OPC's [Artificial Intelligence guidance](https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/) recommends completing a PIA before deploying an AI tool that handles personal information, and reviewing outputs with human oversight so inaccurate AI claims do not harm people (IPP 8 accuracy). For a small New Zealand firm, a PIA can be a clear one-page record of what data enters the tool, what the vendor's terms say, and who signed it off.
-- **Indirect collection (IPP 3A):** [Information Privacy Principle 3A](https://www.privacy.org.nz/privacy-principles/3a/) requires agencies that collect personal information indirectly (from a source other than the individual themselves) to notify that person, unless a listed exception applies. Avoid pasting scraped profiles or third-party data about individuals into AI tools without checking whether you have a lawful basis and a notification plan.
+- **Indirect collection (IPP 3A):** [Information Privacy Principle 3A](https://www.privacy.org.nz/privacy-principles/3a/) requires agencies that collect personal information indirectly (from a source other than the individual themselves) to notify that person, unless a listed exception applies. Avoid pasting scraped profiles or third-party data about individuals into AI tools without checking whether you have a lawful purpose (IPP 1) and a plan to meet IPP 3A and a notification plan.
 
 ## Pause and practise
 

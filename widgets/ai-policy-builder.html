@@ -481,7 +481,6 @@
       <button type="button" class="btn-primary" id="copyBtn">Copy text</button>
       <div class="export-secondary">
         <button type="button" class="btn-secondary" id="selectBtn">Select all</button>
-        <button type="button" class="btn-secondary" id="downloadBtn">Download .txt</button>
       </div>
     </div>
     <div class="status-msg" id="statusMsg" role="status" aria-live="polite"></div>
@@ -531,7 +530,6 @@
   const nextBtn = document.getElementById('nextBtn');
   const copyBtn = document.getElementById('copyBtn');
   const selectBtn = document.getElementById('selectBtn');
-  const downloadBtn = document.getElementById('downloadBtn');
   const presetBtn = document.getElementById('presetBtn');
   const resetBtn = document.getElementById('resetBtn');
   const doneBtn = document.getElementById('doneBtn');
@@ -549,18 +547,6 @@
     const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
     d.setDate(Math.min(origDay, lastDay));
     return d;
-  }
-
-  function isDownloadBlockedBySandbox() {
-    try {
-      if (window.frameElement && window.frameElement.hasAttribute('sandbox')) {
-        const tokens = (window.frameElement.getAttribute('sandbox') || '').split(/\s+/);
-        return !tokens.includes('allow-downloads');
-      }
-    } catch (_) {
-      // Cross-origin frame: sandbox attribute cannot be inspected directly
-    }
-    return false;
   }
 
   function syncChoices(btns, currentVal) {
@@ -813,35 +799,6 @@
     statusMsg.textContent = 'All text selected. Press Ctrl+C / Cmd+C to copy.';
   });
 
-  downloadBtn.addEventListener('click', () => {
-    const text = buildPolicyText();
-    policyOut.value = text;
-    if (isDownloadBlockedBySandbox()) {
-      policyOut.focus();
-      policyOut.select();
-      policyOut.setSelectionRange(0, text.length);
-      statusMsg.textContent = 'File downloads are blocked in this player. Use Copy text above.';
-      return;
-    }
-    try {
-      const slug = (state.bizName.trim() || 'workplace')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '') || 'workplace';
-      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = slug + '-ai-use-policy.txt';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      statusMsg.textContent = 'If no file appeared, use Copy text above.';
-    } catch (_) {
-      statusMsg.textContent = 'Could not start download. Use Copy text above.';
-    }
-  });
 
   doneBtn.addEventListener('click', () => {
     window.parent.postMessage({ type: 'widget-focus-exit' }, '*');

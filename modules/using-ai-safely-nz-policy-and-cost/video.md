@@ -17,7 +17,7 @@ Good governance also keeps AI spending predictable. Moving scattered personal su
 > **Important:** General information only, not legal or financial advice. Check with your privacy officer, accountant, or a lawyer if you are unsure.
 
 ## By the end of this module
-- Draft and export a tailored one-page AI use policy for your New Zealand workplace using the interactive builder.
+- Draft and copy a tailored one-page AI use policy for your New Zealand workplace using the interactive builder.
 - Control AI costs across per-seat plans, pay-as-you-go add-ons, API spend caps, and shadow subscriptions.
 - Roll out your policy cleanly and run a practical review and offboarding cycle that keeps rules current.
 

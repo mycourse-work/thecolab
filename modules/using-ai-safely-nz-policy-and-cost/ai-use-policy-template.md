@@ -23,7 +23,7 @@ Keep your one-page policy to six plain sections:
 
 ## Build your draft policy now
 
-Use the four-step builder below to draft a tailored one-page AI use policy for your business. Enter your own business name, policy owner, approved tools, and rules, or tap **Try illustrative example** to see how a completed draft reads. On step 4 you can copy the finished text into your own document (or download a `.txt` copy where your browser allows file downloads).
+Use the four-step builder below to draft a tailored one-page AI use policy for your business. Enter your own business name, policy owner, approved tools, and rules, or tap **Try illustrative example** to see how a completed draft reads. On step 4 you can copy the finished text into your own document.
 
 :::widget ai-policy-builder
 title: AI Use Policy Builder
