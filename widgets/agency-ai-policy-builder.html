@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agency AI Policy Builder</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+    color: #1f2b38;
+    background: #faf8f3;
+    line-height: 1.38;
+    -webkit-text-size-adjust: 100%;
+  }
+  html.focus, html.focus body {
+    height: 100%;
+    background: #faf8f3;
+  }
+  #app {
+    display: flow-root;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 8px 10px 10px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #ddd6c8;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(31, 43, 56, 0.05);
+  }
+  .hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1f2b38;
+  }
+  .step-pill {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #035a85;
+    background: #e4f4fd;
+    border: 1px solid #b5dff6;
+    border-radius: 99px;
+    padding: 2px 8px;
+  }
+  /* Stacked grid keeps every screen the same height so action buttons never shift */
+  .deck {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .screen {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    visibility: hidden;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .screen.active {
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+  }
+  .hint {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #465565;
+  }
+  .field-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #1f2b38;
+    margin-bottom: 3px;
+  }
+  input[type="text"], select {
+    width: 100%;
+    padding: 7px 9px;
+    border: 1px solid #c9c1b2;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.84rem;
+    color: #1f2b38;
+    background: #fff;
+  }
+  input[type="text"]:focus, select:focus, textarea:focus {
+    outline: 2px solid #036da0;
+    outline-offset: 1px;
+    border-color: #036da0;
+  }
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 9px;
+    border: 1px solid #ddd6c8;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.8rem;
+    color: #1f2b38;
+  }
+  .opt:has(input:checked) {
+    background: #eef8fe;
+    border-color: #036da0;
+  }
+  .opt input {
+    margin: 2px 0 0;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: #036da0;
+  }
+  .opt span {
+    display: block;
+    word-break: break-word;
+  }
+  .status-banner {
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border: 1px solid #b5dfc2;
+    background: #edf9f1;
+    color: #145a32;
+    word-break: break-word;
+  }
+  .status-banner.warn {
+    border-color: #f0c987;
+    background: #fff8ea;
+    color: #7a4a00;
+  }
+  .policy-out {
+    width: 100%;
+    min-height: 190px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 8px 9px;
+    border: 1px solid #c9c1b2;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.74rem;
+    line-height: 1.42;
+    color: #1f2b38;
+    background: #faf8f3;
+    resize: none;
+  }
+  .copy-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .copy-btn {
+    background: #f4f1ea;
+    color: #035a85;
+    border: 1px solid #c9c1b2;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: #e9e4d9; }
+  .copy-note {
+    font-size: 0.75rem;
+    color: #465565;
+  }
+  .actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid #ece6da;
+  }
+  .actions-right {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .btn {
+    border: 1px solid #c9c1b2;
+    border-radius: 8px;
+    padding: 7px 13px;
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    color: #1f2b38;
+  }
+  .btn:hover:not(:disabled) { background: #f4f1ea; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary {
+    background: #036da0;
+    border-color: #036da0;
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) { background: #025882; }
+  .done-btn {
+    background: #145a32;
+    border-color: #145a32;
+    color: #fff;
+  }
+  .done-btn:hover { background: #0f4626; }
+  .done-btn[hidden], .btn[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="card">
+    <div class="hdr">
+      <h1 class="title">Agency AI Policy Builder</h1>
+      <span class="step-pill" id="stepPill">Step 1 of 4</span>
+    </div>
+
+    <div class="deck">
+      <!-- Step 1: Agency profile & approved tools -->
+      <section class="screen active" id="screen1" aria-label="Step 1: Agency and tools">
+        <p class="hint">Set your agency details and approved business AI tools (training off).</p>
+        <div>
+          <label class="field-label" for="agencyName">Agency name (optional)</label>
+          <input type="text" id="agencyName" placeholder="e.g. Harbour Realty NZ" maxlength="60">
+        </div>
+        <div>
+          <label class="field-label" for="agencyScope">Agency scope</label>
+          <select id="agencyScope">
+            <option value="Residential sales team">Residential sales team</option>
+            <option value="Sales and property management">Sales and property management</option>
+            <option value="Multi-branch agency (sales, PM, admin)">Multi-branch agency (sales, PM, admin)</option>
+          </select>
+        </div>
+        <div>
+          <span class="field-label">Approved business AI workspaces</span>
+          <div class="opt-list" id="toolList">
+            <label class="opt"><input type="checkbox" value="ChatGPT Business / Enterprise"><span>ChatGPT Business or Enterprise</span></label>
+            <label class="opt"><input type="checkbox" value="Claude Team / Enterprise"><span>Claude Team or Enterprise</span></label>
+            <label class="opt"><input type="checkbox" value="Microsoft 365 Copilot"><span>Microsoft 365 Copilot</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2: Data, accuracy & photo guardrails -->
+      <section class="screen" id="screen2" aria-label="Step 2: Data and photo rules">
+        <p class="hint">Confirm the core New Zealand data, fact-checking, and photo rules to include.</p>
+        <div class="opt-list" id="ruleList">
+          <label class="opt"><input type="checkbox" id="rRed" checked><span><strong>Red data ban:</strong> Never paste AML IDs, bank/trust records, health notes, or unredacted contracts into external AI.</span></label>
+          <label class="opt"><input type="checkbox" id="rAmber" checked><span><strong>Amber de-identification:</strong> Replace names, contacts, and exact addresses with [placeholders]; check overseas rules (IPP 12).</span></label>
+          <label class="opt"><input type="checkbox" id="rFact" checked><span><strong>Mandatory fact-check:</strong> Verify every AI listing and appraisal against title, council records, and inspection notes (FTA ss 9, 12A, 14).</span></label>
+          <label class="opt"><input type="checkbox" id="rPhoto" checked><span><strong>Photo honesty:</strong> No AI edits that misrepresent a property; label virtual staging clearly and show unedited originals.</span></label>
+        </div>
+      </section>
+
+      <!-- Step 3: Supervision, Privacy Officer & review -->
+      <section class="screen" id="screen3" aria-label="Step 3: Supervision and privacy">
+        <p class="hint">Assign REA section 50 supervision, your Privacy Officer, and review cycle.</p>
+        <div>
+          <label class="field-label" for="supervisorRole">Pre-publication sign-off role</label>
+          <select id="supervisorRole">
+            <option value="Supervising Branch Manager">Supervising Branch Manager</option>
+            <option value="Agency Principal">Agency Principal</option>
+            <option value="Designated Licensed Supervisor">Designated Licensed Supervisor</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="privacyOfficer">Agency Privacy Officer</label>
+          <select id="privacyOfficer">
+            <option value="Agency Principal">Agency Principal</option>
+            <option value="Branch Manager">Branch Manager</option>
+            <option value="Compliance / Operations Manager">Compliance / Operations Manager</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="reviewCycle">Policy and PIA review cycle</label>
+          <select id="reviewCycle">
+            <option value="Quarterly">Quarterly (recommended)</option>
+            <option value="Every 6 months">Every 6 months</option>
+          </select>
+        </div>
+        <label class="opt"><input type="checkbox" id="rContractors" checked><span>Cover employees, contractors, and remote staff (Real Estate Agents Act s 50 &amp; Rule 8.3; 6-month S&amp;P rule).</span></label>
+      </section>
+
+      <!-- Step 4: One-page policy preview -->
+      <section class="screen" id="screen4" aria-label="Step 4: One-page policy preview">
+        <div class="status-banner" id="readinessBanner">6 of 6 core NZ compliance blocks included.</div>
+        <textarea class="policy-out" id="policyOut" readonly aria-label="Generated one-page agency AI policy"></textarea>
+        <div class="copy-row">
+          <button type="button" class="copy-btn" id="copyBtn">Copy policy text</button>
+          <span class="copy-note" id="copyNote">Review with your principal and legal adviser.</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn" id="backBtn" disabled>Back</button>
+      <div class="actions-right">
+        <button type="button" class="btn" id="resetBtn" hidden>Start again</button>
+        <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+        <button type="button" class="btn done-btn" id="doneBtn" hidden>Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var step = 1;
+  var totalSteps = 4;
+  var focusMode = false;
+  var lastH = 0;
+
+  var screens = [
+    document.getElementById("screen1"),
+    document.getElementById("screen2"),
+    document.getElementById("screen3"),
+    document.getElementById("screen4")
+  ];
+  var stepPill = document.getElementById("stepPill");
+  var backBtn = document.getElementById("backBtn");
+  var nextBtn = document.getElementById("nextBtn");
+  var resetBtn = document.getElementById("resetBtn");
+  var doneBtn = document.getElementById("doneBtn");
+  var copyBtn = document.getElementById("copyBtn");
+  var copyNote = document.getElementById("copyNote");
+  var readinessBanner = document.getElementById("readinessBanner");
+  var policyOut = document.getElementById("policyOut");
+
+  function getSelectedTools() {
+    var boxes = document.querySelectorAll("#toolList input[type='checkbox']:checked");
+    var list = [];
+    for (var i = 0; i < boxes.length; i++) list.push(boxes[i].value);
+    return list;
+  }
+
+  function buildPolicy() {
+    var rawName = document.getElementById("agencyName").value.trim();
+    var agency = rawName || "[Agency name]";
+    var scope = document.getElementById("agencyScope").value;
+    var tools = getSelectedTools();
+    var rRed = document.getElementById("rRed").checked;
+    var rAmber = document.getElementById("rAmber").checked;
+    var rFact = document.getElementById("rFact").checked;
+    var rPhoto = document.getElementById("rPhoto").checked;
+    var sup = document.getElementById("supervisorRole").value;
+    var po = document.getElementById("privacyOfficer").value;
+    var cycle = document.getElementById("reviewCycle").value;
+    var rContractors = document.getElementById("rContractors").checked;
+
+    var gaps = [];
+    if (tools.length === 0) gaps.push("no approved AI tool selected");
+    if (!rRed) gaps.push("Red data ban unchecked");
+    if (!rAmber) gaps.push("Amber de-identification unchecked");
+    if (!rFact) gaps.push("listing fact-check unchecked");
+    if (!rPhoto) gaps.push("photo honesty rule unchecked");
+    if (!rContractors) gaps.push("contractor/remote s 50 coverage unchecked");
+
+    var covered = 6 - gaps.length;
+    if (gaps.length === 0) {
+      readinessBanner.className = "status-banner";
+      readinessBanner.textContent = "6 of 6 core NZ compliance blocks included.";
+    } else {
+      readinessBanner.className = "status-banner warn";
+      readinessBanner.textContent = covered + " of 6 blocks covered. Gap: " + gaps.join("; ") + ".";
+    }
+
+    var toolLine = tools.length > 0
+      ? "Approved business workspaces (model training disabled): " + tools.join(", ") + ". Personal or public free AI accounts must not be used for client or agency files."
+      : "External AI tools are currently paused until leadership approves a business workspace and completes a Privacy Impact Assessment (OPC toolkit).";
+
+    var dataLines = [];
+    if (rRed) dataLines.push("- RED (Never paste): AML IDs, bank/trust records, health or family-violence details, unredacted contracts.");
+    if (rAmber) dataLines.push("- AMBER (De-identify): Replace names, phone numbers, emails, and exact addresses with [placeholders] before prompting, and check overseas transfer rules (IPP 12).");
+    if (!rRed && !rAmber) dataLines.push("- [Warning: add Red/Amber data rules before adopting under Privacy Act 2020 IPPs 5, 10, 12 and Rule 9.17.]");
+    dataLines.push("- GREEN (OK in approved tools): Blank templates, public suburb notes, de-identified feature lists.");
+
+    var accLines = [];
+    if (rFact) accLines.push("- Fact-check every AI listing, appraisal, and summary against the Record of Title, council records, and inspection notes before sign-off (Fair Trading Act 1986 ss 9, 12A, 14; Code Rules 5.1, 6.4, 10.7, 10.9).");
+    if (rPhoto) accLines.push("- No AI-altered photos that misrepresent a property. Label virtual staging clearly and display unedited originals.");
+    if (!rFact && !rPhoto) accLines.push("- [Warning: add mandatory human fact-checking and photo honesty rules before publishing.]");
+
+    var supLine = rContractors
+      ? "Pre-publication sign-off sits with the " + sup + ". Applies to all employees, independent contractors, and remote staff under Real Estate Agents Act 2008 s 50 and Rule 8.3. Salespeople with under 6 months' experience cannot prepare sale and purchase agreements or advise on them (with or without AI)."
+      : "Pre-publication sign-off sits with the " + sup + ". [Warning: confirm section 50 supervision coverage for independent contractors and remote staff.]";
+
+    var lines = [
+      "ONE-PAGE AGENCY AI POLICY: " + agency.toUpperCase(),
+      "Scope: " + scope + " (New Zealand)",
+      "",
+      "1. APPROVED TOOLS",
+      toolLine,
+      "",
+      "2. DATA HANDLING (PRIVACY ACT 2020 & RULE 9.17)",
+      dataLines.join("\n"),
+      "",
+      "3. ACCURACY & PHOTO HONESTY (REA & FAIR TRADING ACT)",
+      accLines.join("\n"),
+      "",
+      "4. SUPERVISION & SIGN-OFF",
+      supLine,
+      "",
+      "5. PRIVACY OFFICER & BREACH ESCALATION",
+      "Privacy Officer: " + po + " (breach lead). Report any accidental paste of personal data into an unapproved AI tool immediately for containment and serious-harm assessment using Privacy Act s 113 factors (ss 112-117; OPC NotifyUs target within 72 hours for notifiable breaches).",
+      "",
+      "6. REVIEW & ACKNOWLEDGEMENT",
+      "Policy and Privacy Impact Assessment reviewed: " + cycle + ". All staff and contractors sign acknowledgement on file. Legal note: review with agency principal and legal adviser before adoption."
+    ];
+    policyOut.value = lines.join("\n");
+  }
+
+  function render() {
+    for (var i = 0; i < screens.length; i++) {
+      screens[i].classList.toggle("active", i === step - 1);
+    }
+    stepPill.textContent = "Step " + step + " of " + totalSteps;
+    backBtn.disabled = step === 1;
+    var isLast = step === totalSteps;
+    nextBtn.hidden = isLast;
+    resetBtn.hidden = !isLast;
+    doneBtn.hidden = !(isLast && focusMode);
+    if (isLast) {
+      buildPolicy();
+      copyNote.textContent = "Review with your principal and legal adviser.";
+    }
+    reportHeight();
+  }
+
+  backBtn.addEventListener("click", function () {
+    if (step > 1) { step--; render(); }
+  });
+
+  nextBtn.addEventListener("click", function () {
+    if (step < totalSteps) { step++; render(); }
+  });
+
+  resetBtn.addEventListener("click", function () {
+    step = 1;
+    document.getElementById("agencyName").value = "";
+    document.getElementById("agencyScope").selectedIndex = 0;
+    var tBoxes = document.querySelectorAll("#toolList input[type='checkbox']");
+    for (var i = 0; i < tBoxes.length; i++) tBoxes[i].checked = false;
+    document.getElementById("rRed").checked = true;
+    document.getElementById("rAmber").checked = true;
+    document.getElementById("rFact").checked = true;
+    document.getElementById("rPhoto").checked = true;
+    document.getElementById("supervisorRole").selectedIndex = 0;
+    document.getElementById("privacyOfficer").selectedIndex = 0;
+    document.getElementById("reviewCycle").selectedIndex = 0;
+    document.getElementById("rContractors").checked = true;
+    render();
+  });
+
+  doneBtn.addEventListener("click", function () {
+    window.parent.postMessage({ type: "widget-focus-exit" }, "*");
+  });
+
+  copyBtn.addEventListener("click", function () {
+    var txt = policyOut.value;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () {
+        copyNote.textContent = "Policy text copied to clipboard.";
+      }, function () {
+        policyOut.select();
+        copyNote.textContent = "Selected text: press Ctrl+C / Cmd+C to copy.";
+      });
+    } else {
+      policyOut.select();
+      copyNote.textContent = "Selected text: press Ctrl+C / Cmd+C to copy.";
+    }
+  });
+
+  function reportHeight() {
+    var app = document.getElementById("app");
+    if (!app) return;
+    var h = Math.ceil(app.getBoundingClientRect().height);
+    if (h !== lastH) {
+      lastH = h;
+      window.parent.postMessage({ type: "widget-resize", height: h }, "*");
+    }
+  }
+
+  function setMode(mode) {
+    focusMode = mode === "focus";
+    document.documentElement.classList.toggle("focus", focusMode);
+    doneBtn.hidden = !(step === totalSteps && focusMode);
+    lastH = 0;
+    reportHeight();
+  }
+
+  window.addEventListener("message", function (ev) {
+    if (ev.source !== window.parent) return;
+    var d = ev.data || {};
+    if (d.type === "widget-mode") setMode(d.mode);
+  });
+
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(reportHeight).observe(document.getElementById("app"));
+  }
+
+  render();
+  window.parent.postMessage({ type: "widget-ready", title: "Agency AI Policy Builder" }, "*");
+})();
+</script>
+</body>
+</html>
