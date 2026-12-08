@@ -1,6 +1,6 @@
 # Vendors, buyers, and social
 
-Allow 3 minutes for the video. Read the summary below before continuing.
+Allow 4 minutes for the video. Read the summary below before continuing.
 
 <video controls poster="/api/content/ai-for-real-estate-nz/@modules/ai-for-real-estate-nz-vendors-buyers-and-social/assets/ai-for-real-estate-nz-module-2-poster.jpg" playsinline preload="metadata" aria-label="Module 2: Vendors, buyers, and social" style="width: 100%; max-width: 800px; border-radius: 12px; margin: 1.5rem auto; display: block;">
   <source src="./assets/ai-for-real-estate-nz-module-2.mp4" type="video/mp4">

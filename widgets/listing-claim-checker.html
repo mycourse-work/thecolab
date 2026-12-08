@@ -463,21 +463,41 @@
       };
     }
 
+    var rules = [
+      {
+        re: /\b(subdivi|develop|zoning|zoned|consent|sleepout|self-contained|home and income|minor dwelling|bedroom)\w*/,
+        ev: "council",
+        label: "Council / LIM / consent record"
+      },
+      {
+        re: /(\b(freehold|cross-lease|cross lease|unit title|covenant|easement|title|m2|m²|sqm|hectare|boundar|subdivi|home and income)\w*|\d\s*(?:m2|m²|sqm))/,
+        ev: "title",
+        label: "Record of Title"
+      },
+      {
+        re: /(\$|\b(beo|buyer enquiry|price|rv|rateable|chattel|offer|auction|deadline)\w*)/,
+        ev: "vendor",
+        label: "Written vendor confirmation"
+      },
+      {
+        re: /\b(renovated|modernised|new|tidy|original|heat pump|double-glaz|double glaz|roof|deck|garage|condition|staged)\w*/,
+        ev: "inspection",
+        label: "Physical inspection"
+      }
+    ];
+
+    var matched = false;
     var missing = [];
-    if (/\b(subdivid|develop|zoning|zoned|consent|sleepout|self-contained|home and income|minor dwelling|bedroom)\b/.test(t) && !evSet.has("council")) {
-      missing.push("Council / LIM / consent record");
-    }
-    if (/\b(freehold|cross-lease|cross lease|unit title|covenant|easement|title|m2|sqm|hectare|boundary|subdivid|home and income)\b/.test(t) && !evSet.has("title")) {
-      missing.push("Record of Title");
-    }
-    if (/\b(beo|buyer enquiry|price|\$|rv|rateable|chattel|offer|auction|deadline)\b/.test(t) && !evSet.has("vendor")) {
-      missing.push("Written vendor confirmation");
-    }
-    if (/\b(renovated|modernised|new|tidy|original|heat pump|double-glaz|double glaz|roof|deck|garage|condition|staged)\b/.test(t) && !evSet.has("inspection")) {
-      missing.push("Physical inspection");
+    for (var i = 0; i < rules.length; i++) {
+      if (rules[i].re.test(t)) {
+        matched = true;
+        if (!evSet.has(rules[i].ev)) {
+          missing.push(rules[i].label);
+        }
+      }
     }
 
-    if (/\bvaluation\b/.test(t)) {
+    if (/\bvaluation\w*/.test(t)) {
       return {
         status: "warn",
         label: "Needs wording fix",
@@ -490,6 +510,14 @@
         status: "warn",
         label: "Needs extra check",
         reason: "This claim usually requires: " + missing.join(" + ") + ". Verify before publishing or remove the wording."
+      };
+    }
+
+    if (!matched) {
+      return {
+        status: "warn",
+        label: "Confirm the evidence",
+        reason: "Check the ticked record covers this exact claim; distances, school zones and returns need their own source."
       };
     }
 

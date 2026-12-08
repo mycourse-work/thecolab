@@ -27,11 +27,11 @@ Tenancy Services requires landlords and property managers to maintain accurate, 
 
 ## Mandatory signed statements (never leave these to AI)
 
-Under Tenancy Services guidance, all new, renewed, or varied tenancy agreements must attach signed mandatory statements:
+Under Tenancy Services guidance, tenancy agreements must include signed mandatory statements (the insurance statement is required in new tenancy agreements only, while the healthy homes compliance statement is required in all new, renewed, or varied agreements):
 
-- **Insurance statement:** whether the property is insured, the excess amount the tenant would pay for damage or destruction (including relevant body corporate insurance details if applicable), and a statement that tenants can request a copy of the insurance policies.
+- **Insurance statement (new tenancy agreements only):** whether the property is insured, the excess amount the tenant would pay for damage or destruction (including relevant body corporate insurance details if applicable), and a statement that tenants can request a copy of the insurance policies. (If insurance details change during a tenancy, notify the tenant in writing within a reasonable time.)
 - **Insulation statement (section 13A of the Residential Tenancies Act 1986):** location, type, and condition of insulation in walls, ceiling, and underfloor (or what could not be found, why, and confirmation of reasonable efforts made).
-- **Healthy homes standards compliance statement (section 45(1)(bb) or section 66I(1)(bb)):** current level of compliance across heating, insulation, ventilation, moisture ingress and drainage, and draught stopping, plus any applicable exemptions and the intent-to-comply statement.
+- **Healthy homes standards compliance statement (section 45(1)(bb) or section 66I(1)(bb), new, renewed, or varied tenancy agreements):** current level of compliance across heating, insulation, ventilation, moisture ingress and drainage, and draught stopping, plus any applicable exemptions and the intent-to-comply statement.
 
 The landlord or property manager acting as agent must make and sign these statements (the combined Tenancy Services compliance statement template covers insulation and healthy homes together with one signature). Missing or false and misleading insulation or compliance statements carry penalties of up to **$500 per tenancy**, and failing to meet healthy homes standards carries financial penalties of up to **$7,200**. You can use AI to draft a polite cover note explaining attached compliance records to an owner, but every technical figure (heating kilowatt capacity, R-values, extractor fan sizes, insurance excess) must come straight from verified inspection and policy documents.
 
@@ -113,7 +113,7 @@ Open ChatGPT, Claude, or Microsoft Copilot. Paste three invented, redacted bulle
 <div class="reflection-prompt">You ask an AI tool to draft a renewal addendum for a fixed-term tenancy and it includes: "Tenant agrees to have all carpets professionally steam-cleaned at exit and to provide 30 days' notice if the tenancy becomes periodic." What should you do before sending it?</div>
 <div class="reflection-answer">
 
-**Model response:** Delete both clauses immediately. Under Tenancy Services guidance on unenforceable clauses, tenants cannot be required to have carpets professionally cleaned at the end of a tenancy (they only need to leave the property reasonably clean and tidy), and tenants only need to give at least 21 days' written notice to end a periodic tenancy. Also confirm that the required signed insurance, insulation, and healthy homes compliance statements are current and attached to the renewal.
+**Model response:** Delete both clauses immediately. Under Tenancy Services guidance on unenforceable clauses, tenants cannot be required to have carpets professionally cleaned at the end of a tenancy (they only need to leave the property reasonably clean and tidy), and tenants only need to give at least 21 days' written notice to end a periodic tenancy. Also confirm that the required signed healthy homes compliance statement (covering insulation) is current and attached to the renewal, and check whether any insurance details have changed since the original agreement.
 
 </div>
 </div>

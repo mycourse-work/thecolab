@@ -1,6 +1,6 @@
 # Draft property management comms safely
 
-Allow 3 minutes for the video. Read the summary below before continuing.
+Allow 4 minutes for the video. Read the summary below before continuing.
 
 <video controls poster="/api/content/ai-for-real-estate-nz/@modules/ai-for-real-estate-nz-property-management/assets/ai-for-real-estate-nz-module-3-poster.jpg" playsinline preload="metadata" aria-label="Module 3: Property management" style="width: 100%; max-width: 800px; border-radius: 12px; margin: 1.5rem auto; display: block;">
   <source src="./assets/ai-for-real-estate-nz-module-3.mp4" type="video/mp4">
