@@ -1,0 +1,38 @@
+{
+  "id": "ai-for-small-business-where-ai-pays",
+  "title": "Where AI pays",
+  "description": "Choose practical, low-risk jobs, rank current workload and check AI drafts.",
+  "estimatedDuration": "25 minutes",
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Where AI pays in a small business",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "what-ai-does",
+      "title": "Give AI a job you can check",
+      "type": "content",
+      "markdownPath": "01-what-ai-does.md"
+    },
+    {
+      "id": "pick-your-jobs",
+      "title": "Pick your first AI jobs",
+      "type": "content",
+      "markdownPath": "02-pick-your-jobs.md"
+    },
+    {
+      "id": "check-the-output",
+      "title": "Check the draft before using it",
+      "type": "content",
+      "markdownPath": "03-check-the-output.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Where AI pays quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}
