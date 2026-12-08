@@ -384,7 +384,7 @@
   <section class="panel active" data-panel="0" aria-label="Step 1: Setup">
     <div class="field">
       <label class="label" for="bizInput">Business name (optional)</label>
-      <input type="text" id="bizInput" placeholder="e.g. Harbour Plumbing Ltd" maxlength="80">
+      <input type="text" id="bizInput" placeholder="Your business name" maxlength="80">
     </div>
     <div class="field">
       <label class="label" for="ownerInput">Privacy officer / plan owner</label>
@@ -414,7 +414,7 @@
   <section class="panel" data-panel="1" aria-label="Step 2: Starter tasks">
     <div class="field">
       <span class="label">Pick 2 or 3 tasks to test first</span>
-      <p class="hint">Keep Month 1 focused on repeatable jobs you can time across 5 to 10 runs.</p>
+      <p class="hint" id="taskHint">Keep Month 1 focused on 2 or 3 repeatable jobs you can time across 5 to 10 runs.</p>
       <div class="opt-list" id="taskList">
         <button type="button" class="opt-btn" data-task="Drafting routine customer enquiry replies" aria-pressed="true">
           <span class="box" aria-hidden="true">&#10003;</span>
@@ -482,7 +482,7 @@
       </div>
     </div>
     <div class="field">
-      <span class="label">Day 30 check-in cycle</span>
+      <span class="label">Ongoing review cycle</span>
       <div class="pill-row" role="group" aria-label="Follow-up review cycle">
         <button type="button" class="choice-btn" data-review="3" aria-pressed="true">Every 3 months</button>
         <button type="button" class="choice-btn" data-review="6" aria-pressed="false">Every 6 months</button>
@@ -545,6 +545,7 @@
   const customTaskInput = document.getElementById('customTaskInput');
   const sizeBtns = Array.from(document.querySelectorAll('[data-size]'));
   const taskBtns = Array.from(document.querySelectorAll('[data-task]'));
+  const taskHint = document.getElementById('taskHint');
   const habitBtns = Array.from(document.querySelectorAll('[data-habit]'));
   const reviewBtns = Array.from(document.querySelectorAll('[data-review]'));
   const presetBtn = document.getElementById('presetBtn');
@@ -602,7 +603,7 @@
       '',
       'WEEK 1: SET UP SAFELY',
       '- Confirm pricing and no-training business terms on the vendor page before activating seats for active trial users only.',
-      '- Set up ' + state.tool + ' with individual work logins and MFA enabled (no shared accounts).',
+      (state.tool.indexOf('Compare') === 0 ? '- Compare two business plans on the same two tasks, then set up the chosen one' : '- Set up ' + state.tool) + ' with individual work logins and MFA enabled (no shared accounts).',
       '- Save our five safety rules on one page with ' + owner + ' listed as privacy contact (Privacy Act 2020 s 201).',
       '',
       'WEEK 2: TEST AND TIME THE TASKS YOURSELF',
@@ -625,6 +626,17 @@
       '',
       'Note: General planning template only, not legal or financial advice.'
     ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === '')).join('\n');
+  }
+
+  function updateTaskHint() {
+    const taskCount = state.tasks.size + (state.customTask.trim() ? 1 : 0);
+    if (taskCount === 0) {
+      taskHint.textContent = 'Select 2 or 3 repeatable jobs to time across 5 to 10 runs.';
+    } else if (taskCount > 3) {
+      taskHint.textContent = taskCount + ' selected. Consider trimming to 2 or 3 tasks for Month 1.';
+    } else {
+      taskHint.textContent = taskCount + ' of 2 to 3 starter tasks selected. Time each across 5 to 10 runs.';
+    }
   }
 
   function syncUI() {
@@ -652,6 +664,7 @@
       b.setAttribute('aria-pressed', String(on));
       b.querySelector('.box').innerHTML = on ? '&#10003;' : '';
     });
+    updateTaskHint();
     habitBtns.forEach((b) => {
       const on = state.habits.has(b.dataset.habit);
       b.setAttribute('aria-pressed', String(on));
@@ -674,7 +687,7 @@
   bizInput.addEventListener('input', () => { state.bizName = bizInput.value; });
   ownerInput.addEventListener('input', () => { state.owner = ownerInput.value; });
   toolSelect.addEventListener('change', () => { state.tool = toolSelect.value; });
-  customTaskInput.addEventListener('input', () => { state.customTask = customTaskInput.value; });
+  customTaskInput.addEventListener('input', () => { state.customTask = customTaskInput.value; updateTaskHint(); });
 
   sizeBtns.forEach((b) => {
     b.addEventListener('click', () => {
@@ -733,7 +746,7 @@
   });
 
   presetBtn.addEventListener('click', () => {
-    state.bizName = 'Example Services NZ Ltd (Illustrative)';
+    state.bizName = 'Illustrative property maintenance business';
     state.owner = 'Office Manager (Privacy Officer)';
     state.teamSize = 'Growing team (6 to 12 people)';
     state.tool = 'Microsoft 365 Copilot Business';

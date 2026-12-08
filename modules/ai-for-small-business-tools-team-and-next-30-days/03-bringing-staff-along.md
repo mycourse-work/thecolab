@@ -45,7 +45,7 @@ Use a plain **total-time rule** across five to ten real runs of a task:
 
 $$\text{Net time saved} = \text{Manual time} - (\text{Prompting time} + \text{Checking and fixing time})$$
 
-Always count checking and editing time. If an AI writes a quote draft in 20 seconds, then you spend 15 minutes fixing wrong prices and stiff wording on a job that normally took 12 minutes, AI cost you 3 minutes. Drop that task or fix the prompt.
+Always count checking and editing time. If an AI writes a quote draft in 20 seconds, then you spend 15 minutes fixing wrong prices and stiff wording on a job that normally took 12 minutes, AI cost you more than 3 minutes. Drop that task or fix the prompt.
 
 ### Illustrative example: a two-week task log
 
@@ -73,10 +73,5 @@ Before renewing or expanding paid seats after your first month, check three hone
 - Run a 30-minute hands-on session covering work sign-in, safety rules, and live examples, then save working prompts in one shared place.
 - Measure total time including prompting, checking, and fixing across five to ten runs; keep tasks with clear net savings and drop tasks that add rework.
 - Review seat usage after 30 days so you pay only for seats that genuinely help.
-
-## Official sources
-
-- [Office of the Privacy Commissioner: Artificial Intelligence and the Information Privacy Principles](https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/)
-- [Own Your Online: Protect your business with 2FA](https://www.ownyouronline.govt.nz/business/get-protected/guides/protect-your-business-with-2fa/)
 
 > **Important:** General information only, not legal or financial advice. Check with your privacy officer, accountant, or a lawyer if you are unsure.

@@ -12,9 +12,9 @@ You do not need a twenty-page legal binder before your team uses AI. You do need
 |---|---|---|
 | **1. Strip secrets and customer identifiers** | Never paste passwords, bank logins, or API keys. Remove names, IRD numbers, addresses, phone numbers, health records, and HR details before prompting. | [Privacy Act 2020](https://www.legislation.govt.nz/act/public/2020/0031/latest/LMS23223.html) (IPP 5 security, IPP 11 disclosure, IPP 12 offshore disclosure) |
 | **2. Use individual work accounts with MFA** | Sign into approved business workspaces only, with two-factor authentication turned on and no shared logins. Remove seats on the day someone leaves. | [Own Your Online: 2FA](https://www.ownyouronline.govt.nz/business/get-protected/guides/protect-your-business-with-2fa/) and [Password policy](https://www.ownyouronline.govt.nz/business/get-protected/guides/create-a-password-policy-for-your-business/) |
-| **3. Check every draft before it leaves the business** | A human verifies every figure, date, product claim, and policy promise before sending a quote, email, or social post. | [Commerce Commission: Making accurate claims](https://www.comcom.govt.nz/business/dealing-with-typical-situations/making-accurate-claims/) (Fair Trading Act 1986) |
+| **3. Check every draft before it leaves the business** | A human verifies every figure, date, product claim, and policy promise before sending a quote, email, or social post. | [Commerce Commission: Making accurate claims](https://www.comcom.govt.nz/business/dealing-with-typical-situations/making-accurate-claims/) and [AI and the Fair Trading Act fact sheet](https://www.comcom.govt.nz/assets/Uploads/Fact-sheet-AI-and-Fair-Trading-November-2026.pdf) (Fair Trading Act 1986) |
 | **4. Know your privacy officer and report slips early** | If sensitive data is pasted by mistake, stop the chat, do not click thumbs-up or thumbs-down, and tell your privacy officer straight away without fear of blame. | [Privacy Act 2020, s 201](https://www.legislation.govt.nz/act/public/2020/31/en/latest/sections/LMS23683/) and [OPC: Privacy breaches](https://www.privacy.org.nz/responsibilities/privacy-breaches/) |
-| **5. Keep all rules on one short page** | List your approved tools, red lines, review rule, and contact person on one page that sits where staff actually look, and review it every 3 to 6 months. | [OPC: AI and the IPPs](https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/) |
+| **5. Keep all rules on one short page** | List your approved tools, red lines, review rule, and contact person on one page that sits where staff actually look, and review it every 3 to 6 months. | Good practice, not a legal rule. The [OPC](https://www.privacy.org.nz/resources-and-learning/a-z-topics/ai/) says the Privacy Act applies to everyone using AI tools. |
 
 ## Rule 1: Strip secrets and customer identifiers before you paste
 
@@ -22,7 +22,7 @@ New Zealand's Office of the Privacy Commissioner (OPC) notes that the Informatio
 
 - **IPP 5 (Storage and security):** You must take reasonable security safeguards to protect personal information against loss or unauthorised access ([OPC Principle 5](https://www.privacy.org.nz/privacy-principles/5/)).
 - **IPP 11 (Limits on disclosure):** You must not disclose personal information to another party unless an exception applies ([OPC Principle 11](https://www.privacy.org.nz/privacy-principles/11/)).
-- **IPP 12 (Disclosure outside New Zealand):** Sending personal information to an overseas AI provider triggers specific offshore-disclosure checks, such as confirming comparable safeguards or getting clear authorisation ([OPC Principle 12](https://www.privacy.org.nz/privacy-principles/12/)).
+- **IPP 12 (Disclosure outside New Zealand):** If an overseas AI provider can use your prompts for its own purposes, such as training its models, sending it personal information is a disclosure overseas and IPP 12 applies: you need comparable safeguards or the person's informed authorisation. If the provider only stores or processes the information for you, OPC treats your business as still holding it (section 11), so IPP 12 does not apply, but IPP 5 security still does ([OPC: Working with third-party providers](https://www.privacy.org.nz/resources-and-learning/a-z-topics/working-with-third-party-providers/), [OPC Principle 12](https://www.privacy.org.nz/privacy-principles/12/)).
 
 The easiest everyday habit for a small team is simple: replace real details with placeholders before pasting, then put the real names and numbers back inside your own email or accounting app.
 
@@ -30,7 +30,7 @@ The easiest everyday habit for a small team is simple: replace real details with
 
 *This example is illustrative.*
 
-- **Do not paste:** "Write a firm overdue invoice follow-up to Aroha Smith at 14 Kauri Road, Hamilton, invoice #4812 for $2,450, mobile 021 555 0199, who told us she was in hospital last week."
+- **Do not paste:** "Write a firm overdue invoice follow-up to Aroha Smith at [street address], Hamilton, invoice #4812 for $2,450, mobile 021 XXX XXXX, who told us she was in hospital last week."
 - **Safe version:** "Draft a polite, clear follow-up email for a customer whose invoice is 21 days overdue. Keep the tone understanding because they mentioned a recent personal delay, offer a simple payment plan option, and leave placeholders for [Customer Name], [Invoice Number], and [Amount]."
 
 ## Rule 2: Individual work accounts, MFA, and clean offboarding
@@ -41,7 +41,7 @@ Sharing one `office@` AI login across four desks breaks MFA, mixes sensitive man
 
 ## Rule 3: A human checks every output
 
-AI tools still invent dates, misread GST figures, and write confident claims you cannot back up. Under the Fair Trading Act 1986, your business must ensure claims made to customers are accurate, not misleading, and backed by reasonable grounds. Saying "the AI drafted that quote" is not a defence. Treat every AI reply as a rough first draft that a person checks and signs off.
+AI tools still invent dates, misread GST figures, and write confident claims you cannot back up. Under the Fair Trading Act 1986, your business must ensure claims made to customers are accurate, not misleading, and backed by reasonable grounds. The Commerce Commission's [AI and the Fair Trading Act fact sheet](https://www.comcom.govt.nz/assets/Uploads/Fact-sheet-AI-and-Fair-Trading-November-2026.pdf) says using AI "does not transfer responsibility away from a business". Saying "the AI drafted that quote" is not a defence. Treat every AI reply as a rough first draft that a person checks and signs off.
 
 ## Rule 4: Name your privacy officer and make reporting slips blame-free
 
@@ -54,7 +54,7 @@ Tell your team what to do if they accidentally paste confidential or personal in
 3. If a password or API key was pasted, change or revoke it immediately.
 4. Tell your privacy officer straight away.
 
-Under the Privacy Act 2020, if a privacy breach has caused or is likely to cause serious harm, you must notify the Office of the Privacy Commissioner via [NotifyUs](https://www.privacy.org.nz/responsibilities/privacy-breaches/notify-us/) and tell affected people as soon as practicable. Staff will only flag mistakes quickly if they know they will not be blamed for speaking up.
+Under the Privacy Act 2020, if a privacy breach has caused or is likely to cause serious harm, you must notify the Office of the Privacy Commissioner via [NotifyUs](https://www.privacy.org.nz/responsibilities/privacy-breaches/notify-us/) and tell affected people as soon as practicable (unless an exception applies; OPC asks you to notify it within 72 hours of becoming aware). Staff will only flag mistakes quickly if they know they will not be blamed for speaking up.
 
 ## Rule 5: Put your rules on one page
 
@@ -75,11 +75,13 @@ Write your approved tools, data rules, review rule, and privacy contact on one p
 - [Office of the Privacy Commissioner: Principle 5 - Storage and security](https://www.privacy.org.nz/privacy-principles/5/)
 - [Office of the Privacy Commissioner: Principle 11 - Limits on disclosure](https://www.privacy.org.nz/privacy-principles/11/)
 - [Office of the Privacy Commissioner: Principle 12 - Disclosure outside New Zealand](https://www.privacy.org.nz/privacy-principles/12/)
+- [Office of the Privacy Commissioner: Working with third-party providers](https://www.privacy.org.nz/resources-and-learning/a-z-topics/working-with-third-party-providers/)
 - [Office of the Privacy Commissioner: Sorting out privacy breaches](https://www.privacy.org.nz/responsibilities/privacy-breaches/)
 - [Office of the Privacy Commissioner: NotifyUs of a serious privacy breach](https://www.privacy.org.nz/responsibilities/privacy-breaches/notify-us/)
 - [Privacy Act 2020, section 201: Privacy officers (New Zealand Legislation)](https://www.legislation.govt.nz/act/public/2020/31/en/latest/sections/LMS23683/)
 - [Own Your Online: Protect your business with 2FA](https://www.ownyouronline.govt.nz/business/get-protected/guides/protect-your-business-with-2fa/)
 - [Own Your Online: Create a password policy for your business](https://www.ownyouronline.govt.nz/business/get-protected/guides/create-a-password-policy-for-your-business/)
 - [Commerce Commission: Making accurate claims (Fair Trading Act)](https://www.comcom.govt.nz/business/dealing-with-typical-situations/making-accurate-claims/)
+- [Commerce Commission: AI and the Fair Trading Act fact sheet (November 2026)](https://www.comcom.govt.nz/assets/Uploads/Fact-sheet-AI-and-Fair-Trading-November-2026.pdf)
 
 > **Important:** General information only, not legal advice. Check with your privacy officer, a lawyer, or the Office of the Privacy Commissioner if you are unsure.

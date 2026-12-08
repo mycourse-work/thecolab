@@ -5,23 +5,23 @@
     {
       "id": "q1",
       "type": "MULTIPLE_CHOICE",
-      "question": "A seven-person New Zealand business already runs Microsoft 365 for email and files, and three office staff are currently pasting customer notes into free personal AI accounts. What is the most practical first upgrade?",
+      "question": "A six-person New Zealand property-maintenance business already runs Microsoft 365 for email and quotes, and three office staff are currently pasting customer notes into free personal AI accounts. What is the most practical first upgrade?",
       "answers": [
         {
           "id": "q1_a",
-          "text": "Buy paid business seats across three different AI vendors for all seven staff straight away so everyone can pick a favourite.",
+          "text": "Keep the free accounts but turn on each person's training opt-out, and buy seats later once you can see which tasks save time.",
           "correct": false,
-          "feedback": "Paying for three overlapping platforms for every staff member wastes budget before you know which tasks actually save time."
+          "feedback": "Opt-outs depend on each person's settings, and free personal accounts give you no central control or clean offboarding, so customer notes stay in accounts the business cannot manage."
         },
         {
           "id": "q1_b",
-          "text": "Set up individual seats for the active office users on one approved commercial workspace (such as Microsoft 365 Copilot Business, ChatGPT Business, or Claude Team) with MFA enabled and default no-training protections.",
+          "text": "Give the three office users individual seats on one business workspace, such as Microsoft 365 Copilot Business, with MFA turned on.",
           "correct": true,
           "feedback": "Correct. Starting with individual seats for active users on one commercial workspace removes personal-account risk, keeps billing central, and avoids paying for unused licences."
         },
         {
           "id": "q1_c",
-          "text": "Create one shared paid consumer login (`office@`) so all seven staff can share a single monthly fee.",
+          "text": "Buy one paid business seat under a shared office@ login so all three office staff can use the paid workspace for a single monthly fee.",
           "correct": false,
           "feedback": "Shared logins break MFA, mix sensitive manager chats with everyday admin, and make offboarding messy when someone leaves."
         }
@@ -35,21 +35,21 @@
       "answers": [
         {
           "id": "q2_a",
-          "text": "Click thumbs-down on the AI reply so the vendor flags it, keep finishing the draft, and say nothing unless the customer notices.",
+          "text": "Delete the chat from their history straight away, then carry on with the draft in the same tool, since deleting it removes the problem.",
           "correct": false,
-          "feedback": "Clicking thumbs-down can submit the chat for review or training on some plans, and hiding an accidental leak stops the business from assessing Privacy Act 2020 breach duties."
+          "feedback": "Deleting the chat does not undo the disclosure, and staying quiet stops the privacy officer assessing whether serious harm is likely and NotifyUs is needed."
         },
         {
           "id": "q2_b",
-          "text": "Stop using the chat thread, do not rate the reply with thumbs-up or thumbs-down, and tell the business privacy officer straight away so they can contain and assess the slip.",
+          "text": "Stop using that chat, skip the thumbs-up/down buttons, and tell the privacy officer straight away.",
           "correct": true,
           "feedback": "Correct. Stopping the thread, avoiding feedback buttons, and alerting your privacy officer early lets the business assess whether serious harm is likely and whether OPC NotifyUs reporting is needed."
         },
         {
           "id": "q2_c",
-          "text": "Close the browser tab and switch to a different free AI website to finish the email.",
+          "text": "Click thumbs-down so the vendor's reviewers know the reply contains personal information and can remove it from the conversation.",
           "correct": false,
-          "feedback": "Moving the same customer details to another free tool repeats the privacy risk and still leaves the original slip unassessed."
+          "feedback": "Feedback buttons can send the conversation to the vendor for review or training on some plans, which spreads the information further."
         }
       ],
       "feedback": "When sensitive details are pasted by mistake, stop the chat immediately, avoid thumbs-up or thumbs-down feedback, revoke any exposed credentials, and alert your privacy officer straight away so the business can assess Privacy Act 2020 breach obligations."
@@ -121,21 +121,21 @@
       "answers": [
         {
           "id": "q5_a",
-          "text": "Buy annual licences for every staff member regardless of whether they used AI during the trial.",
+          "text": "Roll the two tested tasks out to every staff member at once, adding seats for everyone so the whole team starts together in Month 2.",
           "correct": false,
-          "feedback": "Locking in annual seats for unused accounts wastes budget; match paid seats to real weekly use."
+          "feedback": "Scaling up before you check the time log and seat usage risks paying for seats nobody uses; Week 4 is for deciding, not expanding."
         },
         {
           "id": "q5_b",
-          "text": "Review your time log, rework notes, and seat usage so you keep tasks that clearly paid off, drop what did not, trim unused seats, and book a three-month check-in.",
+          "text": "Review your time log and seat usage, keep what paid off, drop the rest, and book a three-month check-in.",
           "correct": true,
           "feedback": "Correct. A structured Day 30 review turns a trial into a repeatable business habit while keeping costs and safety settings under control."
         },
         {
           "id": "q5_c",
-          "text": "Stop reviewing your AI rules permanently because your one-page policy is already written.",
+          "text": "Add a third and fourth AI tool so staff can compare them against your first choice before Month 2.",
           "correct": false,
-          "feedback": "AI pricing, connectors, and settings change regularly, so scheduling a short review every three to six months keeps your rules accurate."
+          "feedback": "Adding tools in Week 4 restarts the trial and muddies your time log; compare tools in Week 1 if you are undecided."
         }
       ],
       "feedback": "Week 4 closes the loop on your 30-day trial: review logged time and accuracy, keep the tasks that genuinely pay back, drop those that add rework, adjust paid seats to real usage, and book a recurring check-in."
