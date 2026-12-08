@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick your first AI jobs</title>
+<style>
+:root{color-scheme:light;--ink:#263341;--blue:#036da0;--paper:#f4f1ea;--line:#cec8ba}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.35 system-ui,sans-serif;color:var(--ink)}
+main{max-width:600px;margin:auto;padding:10px}h1{font-size:23px;line-height:1.14;margin:0 0 5px}p{margin:0 0 9px}small{font-size:13px}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:7px;margin:0 0 5px;background:white;min-width:0}legend{font-weight:700;color:var(--blue);font-size:13px;padding:0 4px}
+label{font-size:13px;font-weight:600;display:block;min-width:0}input,select,button,textarea{font:inherit;color:inherit}input,select{width:100%;border:1px solid #8995a0;border-radius:6px;padding:7px;background:white;min-width:0;min-height:32px}input:focus,select:focus,button:focus,textarea:focus{outline:3px solid #036da0;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1.55fr;gap:6px;margin-top:5px}
+.rank{border-top:1px solid var(--line);padding-top:7px}h2{font-size:17px;margin:0 0 4px}ol{padding-left:22px;margin:0 0 9px}li{font-size:14px;overflow-wrap:anywhere;margin:3px 0}.tag{font-weight:700}.ready{color:#26573e}.defer{color:#765016}
+button{background:var(--blue);color:white;border:0;border-radius:8px;padding:10px;width:100%;font-weight:700;min-height:44px;cursor:pointer}button:disabled{background:#687884;cursor:default}#status{font-size:13px;margin-top:5px;min-height:18px}textarea{width:100%;margin-top:5px;border:1px solid #8995a0;padding:6px;border-radius:6px}
+@media(max-width:340px){main{padding:9px}.grid{gap:4px}input,select{padding:5px;font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Pick your first AI jobs</h1>
+<p><small>Give each job a general label, time, frequency and risk. No private details.</small></p>
+<form id="jobs" novalidate></form>
+<section class="rank" aria-labelledby="results-heading">
+<h2 id="results-heading">Your trial order</h2>
+<p><small>Minutes × runs per week = current workload. Low-risk jobs rank first; defer others.</small></p>
+<ol id="results" aria-live="polite"></ol>
+<button type="button" id="copy" disabled>Copy trial list</button>
+<div id="status" role="status"></div>
+<textarea id="manual" hidden readonly aria-label="Trial list to select and copy" rows="4"></textarea>
+</section>
+</main>
+<script>
+'use strict';
+const form=document.getElementById('jobs'), results=document.getElementById('results'), copy=document.getElementById('copy'), status=document.getElementById('status'), manual=document.getElementById('manual');
+const risks=['Low','Needs safeguards','High'];
+const examples=[['Collection notice',10,5,0],['Packing checklist',20,1,0],['Contract decision',60,1,2]];
+for (let i=0;i<3;i++){
+  const field=document.createElement('fieldset');
+  field.innerHTML='<legend>Job '+(i+1)+' · illustrative values, edit yours</legend>'+
+  '<label>Job <input name="job" maxlength="48" required></label>'+
+  '<div class="grid"><label>Min/run <input name="minutes" type="number" inputmode="decimal" min="0.1" max="10080" step="any" required></label>'+
+  '<label>Runs/week <input name="runs" type="number" inputmode="decimal" min="0.01" max="10080" step="any" required></label>'+
+  '<label>Risk <select name="risk"><option value="0">Low</option><option value="1">Needs safeguards</option><option value="2">High</option></select></label></div>';
+  form.append(field);
+  const [job,mins,runs,risk]=examples[i];
+  field.querySelector('[name=job]').value=job;
+  field.querySelector('[name=minutes]').value=mins;
+  field.querySelector('[name=runs]').value=runs;
+  field.querySelector('[name=risk]').value=risk;
+}
+let report='';
+const fmt=n=>n.toLocaleString('en-NZ',{maximumFractionDigits:4});
+function update(){
+  status.textContent=''; manual.hidden=true; manual.value='';
+  const valid=[]; let blanks=0;
+  Array.from(form.elements).filter(el=>el.tagName==='FIELDSET').forEach((field,index)=>{
+    const job=field.querySelector('[name=job]'), mins=field.querySelector('[name=minutes]'), runs=field.querySelector('[name=runs]'), risk=Number(field.querySelector('[name=risk]').value);
+    const value=mins.valueAsNumber*runs.valueAsNumber;
+    if(!job.value.trim()||!mins.validity.valid||!runs.validity.valid||!Number.isFinite(value)||value<=0){blanks++;return;}
+    valid.push({name:job.value.trim(),mins:value,risk,index});
+  });
+  valid.sort((a,b)=>a.risk-b.risk||b.mins-a.mins||a.index-b.index);
+  results.replaceChildren(); const lines=['AI trial list (current workload, not savings)'];
+  valid.forEach((j,i)=>{
+    const li=document.createElement('li'), tag=document.createElement('span');
+    const state=j.risk===0?'Try after approval':j.risk===1?'Defer: safeguards':'Defer: high risk';
+    tag.className='tag '+(j.risk?'defer':'ready'); tag.textContent=state;
+    li.append(document.createTextNode(j.name+' · '+fmt(j.mins)+' min/wk · '),tag);
+    results.append(li); lines.push((i+1)+'. '+j.name+' | '+fmt(j.mins)+' min/week | '+state);
+  });
+  if(blanks){const li=document.createElement('li');li.textContent=blanks+' incomplete job'+(blanks===1?'':'s')+'; fill in valid positive values.';results.append(li);}
+  lines.push('Check input permission, review the finished draft and measure total time.');
+  report=lines.join('\n'); copy.disabled=valid.length===0||blanks>0;
+}
+form.addEventListener('input',update);form.addEventListener('submit',e=>e.preventDefault());
+copy.addEventListener('click',async()=>{
+  try{if(!navigator.clipboard)throw Error('No clipboard');await navigator.clipboard.writeText(report);status.textContent='Trial list copied.';}
+  catch{manual.hidden=false;manual.value=report;manual.focus();manual.select();status.textContent='Copy the selected text manually.';}
+});
+window.addEventListener('message',event=>{if(event.source===window.parent&&event.data&&event.data.type==='widget-init')window.parent.postMessage({type:'widget-ready'},'*');});
+update();window.parent.postMessage({type:'widget-ready'},'*');
+</script>
+</body>
+</html>

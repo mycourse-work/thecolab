@@ -1,0 +1,142 @@
+{
+  "type": "quiz",
+  "title": "Where AI pays quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which task is a suitable starter trial?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Draft a door notice from approved public opening hours.",
+          "correct": true,
+          "feedback": "You can check the facts and approve the draft before posting."
+        },
+        {
+          "id": "q1_b",
+          "text": "Decide whether a disputed contract is enforceable.",
+          "correct": false,
+          "feedback": "That is a consequential legal decision. Seek appropriate advice."
+        },
+        {
+          "id": "q1_c",
+          "text": "Send payment instructions automatically from chat.",
+          "correct": false,
+          "feedback": "Keep payment details and sending under human control."
+        }
+      ],
+      "feedback": "Choose a reversible draft whose facts you can independently check."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A job takes 15 minutes and happens four times a week. What does multiplying these figures tell you?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Guaranteed weekly savings of 60 minutes.",
+          "correct": false,
+          "feedback": "The assistant may take time to instruct and check. Savings have not been measured."
+        },
+        {
+          "id": "q2_b",
+          "text": "Current weekly workload of 60 minutes.",
+          "correct": true,
+          "feedback": "15 multiplied by 4 is 60 minutes of current work."
+        },
+        {
+          "id": "q2_c",
+          "text": "The job is low risk.",
+          "correct": false,
+          "feedback": "Risk must be assessed separately."
+        }
+      ],
+      "feedback": "Time multiplied by frequency estimates workload, not savings or risk."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which checks should you make before using a collection notice? Select all that apply.",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Compare collection times with the approved records.",
+          "correct": true,
+          "feedback": "Check specific commitments against their source."
+        },
+        {
+          "id": "q3_b",
+          "text": "Trust any detail that sounds professional.",
+          "correct": false,
+          "feedback": "Fluency is not evidence of accuracy."
+        },
+        {
+          "id": "q3_c",
+          "text": "Check that conditions and uncertainties are preserved.",
+          "correct": true,
+          "feedback": "A draft can omit an important qualification."
+        },
+        {
+          "id": "q3_d",
+          "text": "Review tone and approve the finished message.",
+          "correct": true,
+          "feedback": "Keep the final decision with a person."
+        }
+      ],
+      "feedback": "Check facts, missing conditions, fit and approval. A confident answer still needs review."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A low-risk notice takes 30 minutes a week. A confidential contract decision takes 90. Which do you try?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "The contract decision because it takes more time.",
+          "correct": false,
+          "feedback": "A larger workload cannot override consequential risk."
+        },
+        {
+          "id": "q4_b",
+          "text": "Both, if the tool is paid for.",
+          "correct": false,
+          "feedback": "Payment does not establish permission or make a decision safe."
+        },
+        {
+          "id": "q4_c",
+          "text": "The notice, after confirming approved input and checks.",
+          "correct": true,
+          "feedback": "Start with a draft that has clear facts and limited consequences."
+        }
+      ],
+      "feedback": "Use risk as a gate. Rank suitable work by workload and defer consequential tasks."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your normal draft takes 12 minutes. With AI you spend 4 minutes prompting, 3 editing and 7 checking. What happened?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "The AI-assisted version took 14 minutes, two minutes longer.",
+          "correct": true,
+          "feedback": "Add all steps: 4 + 3 + 7 = 14 minutes."
+        },
+        {
+          "id": "q5_b",
+          "text": "You saved 8 minutes by prompting quickly.",
+          "correct": false,
+          "feedback": "This ignores editing and review."
+        },
+        {
+          "id": "q5_c",
+          "text": "You must buy a different tool.",
+          "correct": false,
+          "feedback": "One trial does not establish which tool or approach is suitable."
+        }
+      ],
+      "feedback": "Measure the finished job including all checks. A shorter generation step does not guarantee a shorter job."
+    }
+  ]
+}
