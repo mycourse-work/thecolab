@@ -1,0 +1,204 @@
+{
+  "title": "Quiz: Biosecurity and compliance",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "kiwi-nz-m2-q01-source",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A colleague forwards an AI answer about an orchard rule. What should you do before using it?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m2-q01-source-a",
+          "text": "Forward it if the reply sounds confident.",
+          "correct": false,
+          "feedback": "Confident wording does not establish that the rule is current or applicable."
+        },
+        {
+          "id": "kiwi-nz-m2-q01-source-b",
+          "text": "Open the current issuing organisation's document and check the relevant section.",
+          "correct": true,
+          "feedback": "Check the source itself and confirm that it applies to your orchard."
+        },
+        {
+          "id": "kiwi-nz-m2-q01-source-c",
+          "text": "Ask another AI whether it agrees.",
+          "correct": false,
+          "feedback": "Agreement between tools does not verify the source."
+        },
+        {
+          "id": "kiwi-nz-m2-q01-source-d",
+          "text": "Check whether the answer is short enough for a staff message.",
+          "correct": false,
+          "feedback": "Clear wording is useful after the source has been checked."
+        }
+      ],
+      "feedback": "Check the source itself and confirm that it applies to your orchard."
+    },
+    {
+      "id": "kiwi-nz-m2-q02-biosecurity",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A worker raises a biosecurity concern. Which response is appropriate?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m2-q02-biosecurity-a",
+          "text": "Ask AI to decide whether it is safe to carry on.",
+          "correct": false,
+          "feedback": "AI cannot assess or clear biosecurity concerns."
+        },
+        {
+          "id": "kiwi-nz-m2-q02-biosecurity-b",
+          "text": "Wait until AI has finished searching before contacting anyone.",
+          "correct": false,
+          "feedback": "Do not delay reporting while consulting a chat tool."
+        },
+        {
+          "id": "kiwi-nz-m2-q02-biosecurity-c",
+          "text": "Use the current official reporting instructions and alert the supervisor.",
+          "correct": true,
+          "feedback": "Follow current instructions from KVH or MPI as appropriate."
+        },
+        {
+          "id": "kiwi-nz-m2-q02-biosecurity-d",
+          "text": "Treat a photo-based AI answer as a diagnosis.",
+          "correct": false,
+          "feedback": "A chat-generated diagnosis is not an authoritative assessment."
+        }
+      ],
+      "feedback": "Follow current instructions from KVH or MPI as appropriate."
+    },
+    {
+      "id": "kiwi-nz-m2-q03-scheme",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your orchard has a certificate, but you are unsure which checklist applies. What should you do?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m2-q03-scheme-a",
+          "text": "Confirm the applicable programme with your grower liaison or certification body.",
+          "correct": true,
+          "feedback": "The applicable current standard and scheme determine which checklist to use."
+        },
+        {
+          "id": "kiwi-nz-m2-q03-scheme-b",
+          "text": "Use whichever checklist the AI finds.",
+          "correct": false,
+          "feedback": "The checklist may belong to a different scheme."
+        },
+        {
+          "id": "kiwi-nz-m2-q03-scheme-c",
+          "text": "Assume NZGAP and Zespri GAP always meet the same requirements.",
+          "correct": false,
+          "feedback": "Check your actual scheme; the programmes are distinct."
+        },
+        {
+          "id": "kiwi-nz-m2-q03-scheme-d",
+          "text": "Use an old checklist because it worked last year.",
+          "correct": false,
+          "feedback": "Confirm the version that applies now."
+        }
+      ],
+      "feedback": "The applicable current standard and scheme determine which checklist to use."
+    },
+    {
+      "id": "kiwi-nz-m2-q04-label",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The current label is missing, but an AI answer says a proposed spray is permitted. What next?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m2-q04-label-a",
+          "text": "Ask AI for its confidence score.",
+          "correct": false,
+          "feedback": "A confidence score cannot substitute for approved sources."
+        },
+        {
+          "id": "kiwi-nz-m2-q04-label-b",
+          "text": "Use the old label because the product name looks similar.",
+          "correct": false,
+          "feedback": "Verify the exact current label and applicable requirements."
+        },
+        {
+          "id": "kiwi-nz-m2-q04-label-c",
+          "text": "Treat the chat answer as a temporary spray plan.",
+          "correct": false,
+          "feedback": "AI cannot approve spray work."
+        },
+        {
+          "id": "kiwi-nz-m2-q04-label-d",
+          "text": "Stop and have the responsible person obtain and check the current sources.",
+          "correct": true,
+          "feedback": "The label, approved sources and spray plan govern the decision, not the chat."
+        }
+      ],
+      "feedback": "The label, approved sources and spray plan govern the decision, not the chat."
+    },
+    {
+      "id": "kiwi-nz-m2-q05-evidence",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your audit index lists a spray diary file, but the manager has not reviewed it. Which status belongs in the index?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m2-q05-evidence-a",
+          "text": "Compliant, because the file exists.",
+          "correct": false,
+          "feedback": "The contents still need to be reviewed against the current standard."
+        },
+        {
+          "id": "kiwi-nz-m2-q05-evidence-b",
+          "text": "Needs review, with an assigned person to check the original.",
+          "correct": true,
+          "feedback": "The index should preserve the uncertainty and identify the follow-up."
+        },
+        {
+          "id": "kiwi-nz-m2-q05-evidence-c",
+          "text": "Missing, then replace the file with an AI draft.",
+          "correct": false,
+          "feedback": "Never replace original records with invented evidence."
+        },
+        {
+          "id": "kiwi-nz-m2-q05-evidence-d",
+          "text": "Approved by AI, awaiting audit.",
+          "correct": false,
+          "feedback": "AI cannot approve audit evidence."
+        }
+      ],
+      "feedback": "The index should preserve the uncertainty and identify the follow-up."
+    },
+    {
+      "id": "kiwi-nz-m2-q06-privacy",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "What should you supply to AI when preparing an evidence index?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m2-q06-privacy-a",
+          "text": "The entire staff and business record folder.",
+          "correct": false,
+          "feedback": "Use permitted, relevant information and keep sensitive records in approved systems."
+        },
+        {
+          "id": "kiwi-nz-m2-q06-privacy-b",
+          "text": "An invented certificate to fill a gap.",
+          "correct": false,
+          "feedback": "Keep missing evidence marked as missing."
+        },
+        {
+          "id": "kiwi-nz-m2-q06-privacy-c",
+          "text": "A permitted excerpt of the current checklist and redacted record descriptions.",
+          "correct": true,
+          "feedback": "This gives the AI useful context while keeping the original evidence private."
+        },
+        {
+          "id": "kiwi-nz-m2-q06-privacy-d",
+          "text": "Your account login so AI can check the files itself.",
+          "correct": false,
+          "feedback": "Do not share account credentials."
+        }
+      ],
+      "feedback": "This gives the AI useful context while keeping the original evidence private."
+    }
+  ]
+}

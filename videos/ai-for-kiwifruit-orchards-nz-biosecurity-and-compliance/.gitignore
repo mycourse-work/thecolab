@@ -1,0 +1,4 @@
+out/
+profiles/
+assets/plates/
+vo/*.request.json

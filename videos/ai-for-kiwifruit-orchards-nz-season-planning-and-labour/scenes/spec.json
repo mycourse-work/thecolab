@@ -1,0 +1,188 @@
+[
+  {
+    "heading": "What can AI plan?",
+    "plate": "weather",
+    "label": "Draft the plan",
+    "body": "Show gaps in the draft"
+  },
+  {
+    "heading": "Keep the evidence",
+    "plate": "weather",
+    "label": "Local forecast",
+    "body": "Orchard measurements"
+  },
+  {
+    "heading": "Ask for a handover",
+    "plate": "",
+    "label": "Forecast",
+    "body": "Date, area and link",
+    "cards": [
+      [
+        "Forecast",
+        "Date, area and link"
+      ],
+      [
+        "Next check",
+        "Write down the evidence"
+      ]
+    ]
+  },
+  {
+    "heading": "A missing frost contact",
+    "plate": "",
+    "label": "Duty contact",
+    "body": "Not confirmed",
+    "cards": [
+      [
+        "Duty contact",
+        "Not confirmed"
+      ],
+      [
+        "Next check",
+        "Confirm the contact"
+      ]
+    ]
+  },
+  {
+    "heading": "Irrigation notes",
+    "plate": "",
+    "label": "Block A sensor",
+    "body": "Reading missing",
+    "cards": [
+      [
+        "Block A sensor",
+        "Reading missing"
+      ],
+      [
+        "Next check",
+        "Retrieve a dated reading"
+      ]
+    ]
+  },
+  {
+    "heading": "Canopy notes",
+    "plate": "weather",
+    "label": "Block B",
+    "body": "Dense growth noted"
+  },
+  {
+    "heading": "Who decides?",
+    "plate": "",
+    "label": "AI draft",
+    "body": "Manager decides",
+    "cards": [
+      [
+        "AI draft",
+        "Questions to check"
+      ],
+      [
+        "Manager",
+        "Decides the work"
+      ]
+    ]
+  },
+  {
+    "heading": "Plan seasonal work",
+    "plate": "roster",
+    "label": "Staff codes",
+    "body": "Private records stay out"
+  },
+  {
+    "heading": "Check RSE requirements",
+    "plate": "",
+    "label": "RSE checks",
+    "body": "Immigration New Zealand",
+    "cards": [
+      [
+        "Immigration New Zealand",
+        "Status and approval"
+      ],
+      [
+        "Employer checks",
+        "Actual visa conditions"
+      ]
+    ]
+  },
+  {
+    "heading": "Roster the known shifts",
+    "plate": "roster",
+    "label": "Tuesday",
+    "body": "Lead + helper available"
+  },
+  {
+    "heading": "Leave the gap",
+    "plate": "",
+    "label": "Wednesday",
+    "body": "Helper uncovered",
+    "cards": [
+      [
+        "Tuesday",
+        "Lead + helper available"
+      ],
+      [
+        "Wednesday",
+        "Helper uncovered"
+      ]
+    ]
+  },
+  {
+    "heading": "Check before publishing",
+    "plate": "",
+    "label": "Roster draft",
+    "body": "Check agreements and skills",
+    "cards": [
+      [
+        "Roster draft",
+        "Agreements and breaks"
+      ],
+      [
+        "Manager checks",
+        "Work rights and skills"
+      ]
+    ]
+  },
+  {
+    "heading": "Induction is practical",
+    "plate": "induction",
+    "label": "Site rules",
+    "body": "Draft a short briefing"
+  },
+  {
+    "heading": "Preserve restrictions",
+    "plate": "",
+    "label": "Restricted rows",
+    "body": "Wait for supervisor clearance",
+    "cards": [
+      [
+        "Changed rule",
+        "Enter if it looks clear"
+      ],
+      [
+        "Approved rule",
+        "Wait for supervisor clearance"
+      ]
+    ]
+  },
+  {
+    "heading": "Check understanding",
+    "plate": "induction",
+    "label": "Review translations",
+    "body": "Demonstrate and check"
+  },
+  {
+    "heading": "Your plan, your call",
+    "plate": "",
+    "label": "Keep gaps visible",
+    "body": "A person checks before use",
+    "cards": [
+      [
+        "AI draft",
+        "Keep gaps visible"
+      ],
+      [
+        "Manager",
+        "Check before use"
+      ]
+    ]
+  }
+]
