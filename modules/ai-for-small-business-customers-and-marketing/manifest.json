@@ -1,0 +1,38 @@
+{
+  "id": "ai-for-small-business-customers-and-marketing",
+  "title": "Customers and marketing",
+  "description": "Draft customer replies, FAQs and marketing in your own voice. Check research and advertising claims before publishing.",
+  "estimatedDuration": "24 minutes",
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Customer and marketing tasks with AI",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "customer-replies",
+      "title": "Reply to customers without losing the personal touch",
+      "type": "content",
+      "markdownPath": "01-customer-replies.md"
+    },
+    {
+      "id": "your-business-voice",
+      "title": "Make website and social copy sound like your business",
+      "type": "content",
+      "markdownPath": "02-your-business-voice.md"
+    },
+    {
+      "id": "research-and-honest-claims",
+      "title": "Research your market and check advertising claims",
+      "type": "content",
+      "markdownPath": "03-research-and-honest-claims.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Customers and marketing quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

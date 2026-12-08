@@ -1,0 +1,136 @@
+{
+  "title": "Customers and marketing quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A customer asks about a repair appointment. Tomorrow is full; Friday has openings but nothing is reserved. Which reply is suitable?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Drop off tomorrow and we'll fit you in.",
+          "correct": false,
+          "feedback": "Tomorrow is full. This promises a slot that doesn't exist."
+        },
+        {
+          "id": "q1_b",
+          "text": "Friday has openings. Would you like us to check a time?",
+          "correct": true,
+          "feedback": "Correct. It offers a next step without committing to a booking."
+        },
+        {
+          "id": "q1_c",
+          "text": "Friday has openings, so I've booked you for Friday morning.",
+          "correct": false,
+          "feedback": "A booking has not been reserved. Check before confirming."
+        }
+      ],
+      "feedback": "Offer to check a time on Friday. The diary says tomorrow is full, and a Friday booking has not been confirmed."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A public review complains about a delay. You don't know what happened. What should you do?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Reply publicly with their booking details so other customers can see what caused the delay.",
+          "correct": false,
+          "feedback": "Public replies are not a place for private order details."
+        },
+        {
+          "id": "q2_b",
+          "text": "Ask AI to invent a plausible explanation.",
+          "correct": false,
+          "feedback": "Check the actual circumstances instead of guessing."
+        },
+        {
+          "id": "q2_c",
+          "text": "Acknowledge the concern and invite the customer to contact the shop privately.",
+          "correct": true,
+          "feedback": "Correct. Keep the public reply brief and investigate privately."
+        }
+      ],
+      "feedback": "Acknowledge the concern and move detailed follow-up to a private channel. Check the circumstances before deciding what to do."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "What should you include in a prompt for a website paragraph?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Your approved style guide, confirmed facts and a clear purpose.",
+          "correct": true,
+          "feedback": "Correct. Give the tool your voice and the facts separately."
+        },
+        {
+          "id": "q3_b",
+          "text": "Your competitor's style guide, your own facts and a goal for the copy.",
+          "correct": false,
+          "feedback": "Use your own writing samples and confirmed facts instead of matching another business's copy."
+        },
+        {
+          "id": "q3_c",
+          "text": "An instruction to make up an impressive guarantee.",
+          "correct": false,
+          "feedback": "Only use promises the business can actually honour."
+        }
+      ],
+      "feedback": "Give the tool your approved style guide, confirmed facts and the purpose for the copy. Check any suggested claims."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "AI says another shop offers Saturday repairs. How should you use that information?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Record the AI answer and the date you asked, along with its source link.",
+          "correct": false,
+          "feedback": "A link supplied by AI is not a check. Open the page yourself and record what it says."
+        },
+        {
+          "id": "q4_b",
+          "text": "Open the original booking page, record what it says and the date you checked.",
+          "correct": true,
+          "feedback": "Correct. The page may confirm availability, but it cannot establish demand."
+        },
+        {
+          "id": "q4_c",
+          "text": "Treat it as proof of high weekend demand.",
+          "correct": false,
+          "feedback": "The stated hours alone don't tell you how many customers book."
+        }
+      ],
+      "feedback": "Open and check the original booking page. Published hours may show availability, but don't prove demand."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "AI adds an unsupported comparative claim to an advert. It also offers to generate five-star customer reviews. Which actions should you take?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Publish the claim while you gather evidence and ask customers for honest reviews.",
+          "correct": false,
+          "feedback": "Claims requiring substantiation need reasonable grounds when made."
+        },
+        {
+          "id": "q5_b",
+          "text": "Remove the unsupported claim and ask genuine customers for honest reviews.",
+          "correct": true,
+          "feedback": "Correct. Keep advertising supported and reviews genuine. See the Commerce Commission AI and Fair Trading Act fact sheet in the preceding lesson."
+        },
+        {
+          "id": "q5_c",
+          "text": "Use generated reviews but give them fictional names.",
+          "correct": false,
+          "feedback": "Fictional names do not make fake reviews genuine."
+        }
+      ],
+      "feedback": "Remove claims you cannot support and let real customers write their own honest reviews. The Commerce Commission's guidance in the preceding lesson explains why."
+    }
+  ]
+}

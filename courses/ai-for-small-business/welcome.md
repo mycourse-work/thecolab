@@ -1,47 +1,32 @@
-# Welcome to AI For Small Business
+# Welcome to AI for Small Business
 
-You've probably heard a lot about AI lately — from the news, from your accountant, maybe even from your competitors. It can feel overwhelming, but here's the good news: **you don't need to be a tech expert to use AI in your business.**
+This course is for New Zealand small business owners and staff in teams of 1 to 20 people. You can start here even if you have never used an AI chat tool before.
 
-This course is built for everyday Kiwi business owners and operators. Whether you're running a café in Ponsonby, a building company in Christchurch, a farm in the Waikato, or a consultancy in Wellington — there are practical, affordable AI tools that can save you time, money, and headaches.
+Bring a few jobs from your own working week that take up time. By the end, you will have a shortlist of tasks to try with AI, a way to check its output, and a 30-day plan for your business.
 
-## What You'll Learn
+Allow 127 minutes for the four modules, plus two minutes for this welcome. Each module starts with a short video, followed by practical lessons and a five-question quiz.
 
-By the end of this course, you'll be able to:
+## What you will learn
 
-- **Understand** what AI actually is (and isn't) — without the jargon
-- **Assess** whether your business is ready for AI and where to start
-- **Choose** the right AI tools for your specific needs and budget
-- **Use** AI for everyday tasks like marketing, admin, and finances
-- **Stay legal** with NZ privacy law, the Fair Trading Act, and your responsibilities
-- **Implement** AI step-by-step without wasting money on the wrong things
-- **Set up** simple governance so your team uses AI safely
-- **Plan ahead** for where AI is going and what it means for your business
+| Module | What you will do | Time |
+|---|---|---|
+| Where AI pays | Compare chat tools, pick your first low-risk jobs, and check whether AI actually saves time. | 25 minutes |
+| Everyday admin, email, quotes and notes | Draft emails and quotes, turn notes into action lists and checklists, and work with spreadsheet formulas. | 40 minutes |
+| Customers and marketing | Draft replies and marketing in your business's voice, check research, and avoid misleading claims. | 24 minutes |
+| Tools, team, and your next 30 days | Choose a plan, set safety rules for your team, and measure results over a month. | 38 minutes |
 
-## Who Is This For?
+Use the job sorter in the first module to choose a suitable task. In the final module, build a 30-day plan you can copy into your own document.
 
-This course is designed for:
+You only need a web browser. Use invented information for practice rather than real customer, staff or financial records. The worked examples are illustrative.
 
-- Small business owners and operators (1-50 employees)
-- Sole traders and freelancers
-- Managers and team leaders in small organisations
-- Anyone curious about using AI to work smarter
+## Go further
 
-**No technical skills required.** If you can use email and a smartphone, you can do this course.
+- For more on privacy, accounts and safe working habits: [Using AI safely at work](https://thecolab.mycourse.work/courses/using-ai-safely-nz).
+- For hands-on tool introductions: [ChatGPT at work: a free introduction for NZ businesses](https://thecolab.mycourse.work/courses/chatgpt-intro-nz), [Claude for NZ work: a free introduction](https://thecolab.mycourse.work/courses/claude-intro-nz), and [Microsoft 365 Copilot: a free introduction for NZ businesses](https://thecolab.mycourse.work/courses/copilot-intro-nz).
+- For industry-specific tasks: [AI for NZ trades and construction](https://thecolab.mycourse.work/courses/ai-for-trades-nz) and [AI for NZ real estate](https://thecolab.mycourse.work/courses/ai-for-real-estate-nz).
 
-## How It Works
+## Completion
 
-The course has **8 modules**, each with 5 short lessons and a quiz. You can work through them in order, or jump to the topics that matter most to you right now. Most people complete the full course in 4-6 hours, but there's no rush — go at your own pace.
+Mark the lessons complete and pass the four quizzes at 80% or higher. Read the feedback and retry if needed.
 
-## The NZ Context
-
-This isn't a generic "AI for business" course from overseas. Everything here is grounded in the New Zealand context:
-
-- NZ case studies from businesses like yours
-- NZ-specific tools (Xero, MYOB, Hnry, Tradify, and more)
-- NZ law (Privacy Act, Fair Trading Act, Te Tiriti obligations)
-- NZ government support and funding you can actually access
-- Real stats from the AI Forum of New Zealand
-
-## Ready?
-
-Let's get started. Your first module covers what AI actually is, why it matters right now, and what other Kiwi businesses are already doing with it.
+> General information only, not legal or financial advice. Check current tool terms and New Zealand guidance before using AI with business data. This is independent training by TheColab.

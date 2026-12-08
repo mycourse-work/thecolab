@@ -1,0 +1,45 @@
+{
+  "id": "ai-for-small-business-tools-team-and-next-30-days",
+  "title": "Tools, team, and your next 30 days",
+  "description": "Compare free and paid business AI plans, apply five core safety rules, bring your team along, measure time saved honestly, and build a 30-day rollout plan.",
+  "estimatedDuration": "38 minutes",
+  "tags": ["small-business", "ai-plans", "safety", "team-rollout", "30-day-plan", "nz-sme"],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Tools, team, and your next 30 days video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "choosing-an-ai-plan",
+      "title": "Choose an AI plan without overpaying",
+      "type": "content",
+      "markdownPath": "01-choosing-an-ai-plan.md"
+    },
+    {
+      "id": "five-safety-rules",
+      "title": "Five safety rules for a small team",
+      "type": "content",
+      "markdownPath": "02-five-safety-rules.md"
+    },
+    {
+      "id": "bringing-staff-along",
+      "title": "Bring staff along and measure time saved",
+      "type": "content",
+      "markdownPath": "03-bringing-staff-along.md"
+    },
+    {
+      "id": "your-30-day-plan",
+      "title": "Build your 30-day AI plan",
+      "type": "content",
+      "markdownPath": "04-your-30-day-plan.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Tools, team, and 30-day plan quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

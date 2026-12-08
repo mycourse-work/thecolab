@@ -1,0 +1,144 @@
+{
+  "title": "Tools, team, and 30-day plan quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A six-person New Zealand property-maintenance business already runs Microsoft 365 for email and quotes, and three office staff are currently pasting customer notes into free personal AI accounts. What is the most practical first upgrade?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Keep the free accounts but turn on each person's training opt-out, and buy seats later once you can see which tasks save time.",
+          "correct": false,
+          "feedback": "Opt-outs depend on each person's settings, and free personal accounts give you no central control or clean offboarding, so customer notes stay in accounts the business cannot manage."
+        },
+        {
+          "id": "q1_c",
+          "text": "Buy one paid business seat under a shared office@ login so all three office staff can use the paid workspace for a single monthly fee.",
+          "correct": false,
+          "feedback": "Shared logins break MFA, mix sensitive manager chats with everyday admin, and make offboarding messy when someone leaves."
+        },
+        {
+          "id": "q1_b",
+          "text": "Give the three office users individual seats on one business workspace, such as Microsoft 365 Copilot Business, with MFA turned on.",
+          "correct": true,
+          "feedback": "Correct. Starting with individual seats for active users on one commercial workspace removes personal-account risk, keeps billing central, and avoids paying for unused licences."
+        }
+      ],
+      "feedback": "Moving active users onto individual seats in one commercial workspace gives you default model-training exclusions, working MFA, central billing, and clean offboarding without paying for overlapping tools or idle seats."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "During a busy afternoon, a staff member accidentally pastes a customer's full name, address, and health note into an unapproved free AI chat. What should they do first?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Delete the chat from their history straight away, then carry on with the draft in the same tool, since deleting it removes the problem.",
+          "correct": false,
+          "feedback": "Deleting the chat does not undo the disclosure, and staying quiet stops the privacy officer assessing whether serious harm is likely and NotifyUs is needed."
+        },
+        {
+          "id": "q2_b",
+          "text": "Stop using that chat, skip the thumbs-up/down buttons, and tell the privacy officer straight away.",
+          "correct": true,
+          "feedback": "Correct. Stopping the thread, avoiding feedback buttons, and alerting your privacy officer early lets the business assess whether serious harm is likely and whether OPC NotifyUs reporting is needed."
+        },
+        {
+          "id": "q2_c",
+          "text": "Click thumbs-down so the vendor's reviewers know the reply contains personal information and can remove it from the conversation.",
+          "correct": false,
+          "feedback": "Feedback buttons can send the conversation to the vendor for review or training on some plans, which spreads the information further."
+        }
+      ],
+      "feedback": "When sensitive details are pasted by mistake, stop the chat immediately, avoid thumbs-up or thumbs-down feedback, revoke any exposed credentials, and alert your privacy officer straight away so the business can assess Privacy Act 2020 breach obligations."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which statements are true about measuring whether an AI task actually saves time in a small business? Select all that apply.",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Count total time, including writing the prompt, waiting for the reply, checking facts, and editing the draft.",
+          "correct": true,
+          "feedback": "Correct. Net time saved must include checking and editing time, not just how fast the AI generated text."
+        },
+        {
+          "id": "q3_b",
+          "text": "Test a task across five to ten real runs before deciding whether to keep it or drop it.",
+          "correct": true,
+          "feedback": "Correct. Logging several real runs shows whether a prompt holds up across normal variations, not just one lucky test."
+        },
+        {
+          "id": "q3_c",
+          "text": "Assume every staff member will automatically save ten hours a week as soon as you buy them a licence.",
+          "correct": false,
+          "feedback": "Headline savings claims rarely match real workflows; some tasks save clear time while complex one-off jobs can take longer to fix than writing manually."
+        },
+        {
+          "id": "q3_d",
+          "text": "If AI consistently takes longer to prompt and fix than doing the job manually, drop that task or rework the prompt.",
+          "correct": true,
+          "feedback": "Correct. Dropping tasks that add rework keeps the team focused on jobs where AI genuinely pays back."
+        }
+      ],
+      "feedback": "Honest measurement tracks total time (prompting plus checking and editing) across five to ten real runs, keeps tasks with clear net savings, and drops tasks that add rework."
+    },
+    {
+      "id": "q4",
+      "type": "MATCHING",
+      "question": "Match each New Zealand obligation or guidance source to the small-business AI habit it supports.",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Privacy Act 2020 (IPP 5, 11, and 12)",
+          "matchText": "Strip customer identifiers before pasting and check offshore disclosure rules."
+        },
+        {
+          "id": "q4_b",
+          "text": "Privacy Act 2020, section 201",
+          "matchText": "Appoint a privacy officer (often the owner or office manager) as the contact for AI privacy questions and slips."
+        },
+        {
+          "id": "q4_c",
+          "text": "Own Your Online (NCSC NZ)",
+          "matchText": "Turn on two-factor authentication (2FA/MFA) and use unique passphrases on individual work seats."
+        },
+        {
+          "id": "q4_d",
+          "text": "Fair Trading Act 1986 (Commerce Commission)",
+          "matchText": "Have a human check every AI-drafted quote, email, or ad so claims are accurate and substantiated."
+        }
+      ],
+      "feedback": "Small-business AI safety rests on existing New Zealand duties: the Privacy Act 2020 covers security, disclosure, offshore transfers, and appointing a privacy officer; Own Your Online guides 2FA and passphrases; and the Fair Trading Act holds your business responsible for accurate customer claims."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "What is the main goal of Week 4 in a small-business 30-day AI rollout plan?",
+      "answers": [
+        {
+          "id": "q5_b",
+          "text": "Review your time log and seat usage, keep what paid off, drop the rest, and book a three-month check-in.",
+          "correct": true,
+          "feedback": "Correct. A structured Day 30 review turns a trial into a repeatable business habit while keeping costs and safety settings under control."
+        },
+        {
+          "id": "q5_a",
+          "text": "Roll the two tested tasks out to every staff member at once, adding seats for everyone so the whole team starts together in Month 2.",
+          "correct": false,
+          "feedback": "Scaling up before you check the time log and seat usage risks paying for seats nobody uses; Week 4 is for deciding, not expanding."
+        },
+        {
+          "id": "q5_c",
+          "text": "Add a third and fourth AI tool so staff can compare them against your first choice before Month 2.",
+          "correct": false,
+          "feedback": "Adding tools in Week 4 restarts the trial and muddies your time log; compare tools in Week 1 if you are undecided."
+        }
+      ],
+      "feedback": "Week 4 closes the loop on your 30-day trial: review logged time and accuracy, keep the tasks that genuinely pay back, drop those that add rework, adjust paid seats to real usage, and book a recurring check-in."
+    }
+  ]
+}
