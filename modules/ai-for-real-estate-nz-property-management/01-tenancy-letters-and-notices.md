@@ -37,7 +37,7 @@ Tenancy Services explains that the other party is not notified until they receiv
 - **Posted to the address or PO box:** received on the 4th working day after posting.
 - **Sent to an electronic address for service listed on the tenancy agreement:** sent before 5pm is received that same day; sent after 5pm is received the next working day.
 
-Check the difference between **calendar days** and **working days**. Termination notices, notices to remedy, and rent increase notices are counted in calendar days (Monday to Sunday). Service times, lodging a bond online, and notifying a change of address for service are counted in working days (excluding weekends, public holidays, and the RTA's Christmas-New Year period; check Tenancy Services Serving notices or section 2 of the Residential Tenancies Act 1986 for excluded dates).
+Check the difference between **calendar days** and **working days**. Termination notices, notices to remedy, and rent increase notices are counted in calendar days (Monday to Sunday). Service times, lodging a bond online, and notifying a change of address for service are counted in working days (excluding weekends, public holidays, and the RTA's Christmas–New Year period; check Tenancy Services Serving notices or section 2 of the Residential Tenancies Act 1986 for excluded dates).
 
 ![A property manager at a sunlit timber desk checks a spiral desk calendar with a pen beside a printed document folder, ceramic mug, and open laptop overlooking a leafy New Zealand suburb](./assets/tenancy-notice-review.png)
 
