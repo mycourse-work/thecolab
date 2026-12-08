@@ -1,0 +1,39 @@
+{
+  "id": "using-ai-safely-nz-what-not-to-paste",
+  "title": "What not to paste and the Privacy Act 2020",
+  "description": "Learn where pasted data goes in AI tools, how New Zealand's Privacy Act 2020 applies to prompts, and what to do if sensitive information is pasted by mistake.",
+  "estimatedDuration": "25 minutes",
+  "tags": ["privacy", "data-leakage", "privacy-act-2020", "nz-sme"],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "What not to paste at work video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "what-happens-when-you-paste",
+      "title": "Where pasted data goes and what to leave out",
+      "type": "content",
+      "markdownPath": "what-happens-when-you-paste.md"
+    },
+    {
+      "id": "privacy-act-2020-and-ai",
+      "title": "The Privacy Act 2020 rules that apply to AI prompts",
+      "type": "content",
+      "markdownPath": "privacy-act-2020-and-ai.md"
+    },
+    {
+      "id": "when-something-gets-pasted",
+      "title": "What to do if someone pastes sensitive data",
+      "type": "content",
+      "markdownPath": "when-something-gets-pasted.md"
+    },
+    {
+      "id": "quiz",
+      "title": "What not to paste quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

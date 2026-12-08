@@ -1,0 +1,203 @@
+WEBVTT
+
+1
+00:00:00.430 --> 00:00:02.480
+Pause before you paste.
+
+2
+00:00:03.510 --> 00:00:07.260
+Welcome to Using AI Safely
+at Work from The Colab.
+
+3
+00:00:08.290 --> 00:00:13.090
+Learn what stays out,
+Privacy Act rules, redaction, and slips.
+
+4
+00:00:14.330 --> 00:00:20.080
+ChatGPT, Claude, and Microsoft Copilot
+send prompts to external servers.
+
+5
+00:00:21.110 --> 00:00:24.130
+Consumer plans can train
+unless you opt out.
+
+6
+00:00:24.410 --> 00:00:26.760
+Commercial plans still log traffic.
+
+7
+00:00:28.030 --> 00:00:31.110
+Temporary chats skip history and training,
+
+8
+00:00:31.110 --> 00:00:33.990
+yet providers can keep
+copies up to 30 days.
+
+9
+00:00:35.020 --> 00:00:37.360
+Never paste private records.
+
+10
+00:00:38.650 --> 00:00:40.730
+Keep four categories out:
+
+11
+00:00:40.730 --> 00:00:44.810
+passwords and API keys,
+IRD or health details,
+
+12
+00:00:45.290 --> 00:00:47.410
+client contracts, and payroll.
+
+13
+00:00:48.630 --> 00:00:53.040
+New Zealand’s Privacy Act 2020
+has no AI exemption.
+
+14
+00:00:54.070 --> 00:00:58.110
+Even without a name,
+unique details still identify someone.
+
+15
+00:00:59.330 --> 00:01:03.800
+Principle 5 requires reasonable
+safeguards for personal information.
+
+16
+00:01:04.830 --> 00:01:07.270
+Take reasonable steps to stop providers
+
+17
+00:01:07.270 --> 00:01:10.590
+misusing it or disclosing it
+without authority.
+
+18
+00:01:11.830 --> 00:01:14.420
+Principle 11 generally limits disclosure
+
+19
+00:01:14.420 --> 00:01:17.320
+to the collected purpose,
+or with permission.
+
+20
+00:01:18.350 --> 00:01:21.820
+Delivery addresses
+do not belong in consumer AI.
+
+21
+00:01:23.030 --> 00:01:27.410
+Under section 11,
+an overseas provider acting only for you
+
+22
+00:01:27.410 --> 00:01:31.840
+does not trigger Principle 12.
+Principle 5 still applies.
+
+23
+00:01:32.870 --> 00:01:37.050
+If it can train,
+Principles 11 and 12 both apply.
+
+24
+00:01:38.230 --> 00:01:40.410
+Strip identifiers first.
+
+25
+00:01:41.520 --> 00:01:44.670
+Remove the name, email, phone, address,
+
+26
+00:01:44.670 --> 00:01:47.520
+and invoice number, keeping plain facts.
+
+27
+00:01:48.730 --> 00:01:53.000
+Unsure? Try the “Should I paste this?”
+checker in the next lesson.
+
+28
+00:01:54.030 --> 00:01:57.870
+Draft with placeholders,
+finish in your app, and verify.
+
+29
+00:01:59.130 --> 00:02:02.140
+If someone slips, speak up immediately.
+
+30
+00:02:03.170 --> 00:02:07.160
+Then follow key steps from the
+Privacy Commissioner’s breach guidance:
+
+31
+00:02:07.160 --> 00:02:10.690
+contain, assess, notify, and reflect.
+
+32
+00:02:11.930 --> 00:02:16.080
+First, contain:
+stop the chat and skip feedback.
+
+33
+00:02:17.110 --> 00:02:21.620
+Delete it, check saved memory,
+and rotate pasted credentials.
+
+34
+00:02:22.850 --> 00:02:27.200
+Next, assess serious harm
+under section 113,
+
+35
+00:02:27.200 --> 00:02:30.210
+using OPC’s NotifyUs self-assessment.
+
+36
+00:02:31.430 --> 00:02:33.400
+If serious harm is likely,
+
+37
+00:02:33.400 --> 00:02:38.480
+notify OPC via NotifyUs and tell
+affected people promptly.
+
+38
+00:02:39.510 --> 00:02:43.150
+OPC’s guide is notice within 72 hours.
+
+39
+00:02:44.280 --> 00:02:46.160
+Without reasonable excuse,
+
+40
+00:02:46.160 --> 00:02:50.710
+failing to notify OPC
+carries a fine up to $10,000.
+
+41
+00:02:51.930 --> 00:02:55.680
+Pause, strip identifiers,
+protect credentials,
+
+42
+00:02:55.680 --> 00:02:59.350
+and Contain, Assess, Notify, Reflect.
+
+43
+00:03:00.380 --> 00:03:03.650
+General information only,
+not legal advice.
+
+44
+00:03:04.680 --> 00:03:08.790
+Continue to the next lesson and try
+the “Should I paste this?” checker.

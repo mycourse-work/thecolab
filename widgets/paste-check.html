@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should I paste this?</title>
+<style>
+  :root {
+    --bg: #F4F1EA;
+    --surface: #FFFFFF;
+    --surface-soft: #FAF8F3;
+    --ink: #263341;
+    --ink-2: #465565;
+    --line: #DCD6C8;
+    --accent: #036DA0;
+    --accent-soft: #E4F4FD;
+    --safe-bg: #E7F3EB;
+    --safe-fg: #1F5130;
+    --safe-bd: #8BC49E;
+    --warn-bg: #FEF4E2;
+    --warn-fg: #7C3E06;
+    --warn-bd: #E6B15C;
+    --stop-bg: #FDECEC;
+    --stop-fg: #8E1B1B;
+    --stop-bd: #E59898;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.4;
+    padding: 12px;
+  }
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 2px 10px rgba(38, 51, 65, 0.06);
+  }
+  .top-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 1.12rem;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .lead {
+    font-size: 0.84rem;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+  .done-btn {
+    display: none;
+    flex-shrink: 0;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  body.focus-mode .done-btn {
+    display: inline-block;
+  }
+  .section {
+    margin-top: 10px;
+  }
+  .label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 6px;
+  }
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .preset-btn {
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .preset-btn:hover, .preset-btn:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    outline: none;
+  }
+  .option-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.86rem;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .opt-btn:hover {
+    border-color: var(--accent);
+  }
+  .opt-btn[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 600;
+  }
+  .box {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #8A96A3;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: #FFFFFF;
+  }
+  .opt-btn[aria-pressed="true"] .box {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .acct-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  @media (max-width: 335px) {
+    .acct-row { grid-template-columns: 1fr; }
+  }
+  .acct-btn {
+    padding: 8px 9px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.83rem;
+    font-weight: 600;
+    line-height: 1.25;
+    cursor: pointer;
+    text-align: center;
+  }
+  .acct-btn[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+  .verdict {
+    margin-top: 12px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    border: 1.5px solid var(--line);
+    background: var(--surface-soft);
+  }
+  .verdict.safe {
+    background: var(--safe-bg);
+    border-color: var(--safe-bd);
+    color: var(--safe-fg);
+  }
+  .verdict.warn {
+    background: var(--warn-bg);
+    border-color: var(--warn-bd);
+    color: var(--warn-fg);
+  }
+  .verdict.stop {
+    background: var(--stop-bg);
+    border-color: var(--stop-bd);
+    color: var(--stop-fg);
+  }
+  .verdict-title {
+    font-size: 0.94rem;
+    font-weight: 800;
+    margin-bottom: 3px;
+  }
+  .verdict-body {
+    font-size: 0.83rem;
+    line-height: 1.38;
+  }
+  .verdict-action {
+    margin-top: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .foot {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .note {
+    font-size: 0.74rem;
+    color: var(--ink-2);
+  }
+  .reset-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .reset-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top-bar">
+    <div>
+      <h1>Should I paste this?</h1>
+      <p class="lead">Check before you paste into ChatGPT, Claude, or Copilot.</p>
+    </div>
+    <button type="button" class="done-btn" id="doneBtn">Done</button>
+  </div>
+
+  <div class="presets" aria-label="Try an illustrative example">
+    <button type="button" class="preset-btn" data-preset="email">Try: customer email</button>
+    <button type="button" class="preset-btn" data-preset="secret">Try: API key</button>
+    <button type="button" class="preset-btn" data-preset="public">Try: public FAQ</button>
+  </div>
+
+  <section class="section" aria-labelledby="step1-label">
+    <span class="label" id="step1-label">1. What is in the text? (Select all that apply)</span>
+    <div class="option-grid" id="dataOptions">
+      <button type="button" class="opt-btn" data-key="secret" aria-pressed="false">
+        <span class="box" aria-hidden="true"></span>
+        <span>Passwords, API keys, or login tokens</span>
+      </button>
+      <button type="button" class="opt-btn" data-key="personal" aria-pressed="false">
+        <span class="box" aria-hidden="true"></span>
+        <span>Personal details (names, IRD, contact, health, HR)</span>
+      </button>
+      <button type="button" class="opt-btn" data-key="client" aria-pressed="false">
+        <span class="box" aria-hidden="true"></span>
+        <span>Client confidential, quotes, contracts, or payroll</span>
+      </button>
+      <button type="button" class="opt-btn" data-key="public" aria-pressed="false">
+        <span class="box" aria-hidden="true"></span>
+        <span>Only public, generic, or anonymised text</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="step2-label">
+    <span class="label" id="step2-label">2. Which account are you using?</span>
+    <div class="acct-row" id="acctOptions">
+      <button type="button" class="acct-btn" data-acct="personal" aria-pressed="true">Personal / free account</button>
+      <button type="button" class="acct-btn" data-acct="work" aria-pressed="false">Approved work plan</button>
+    </div>
+  </section>
+
+  <section class="verdict" id="verdict" aria-live="polite">
+    <div class="verdict-title" id="vTitle">Select what is in your text above</div>
+    <p class="verdict-body" id="vBody">Pick one or more categories and your account type to see the safest move.</p>
+    <p class="verdict-action" id="vAction"></p>
+  </section>
+
+  <div class="foot">
+    <span class="note">General guidance only, not legal advice.</span>
+    <button type="button" class="reset-btn" id="resetBtn">Reset</button>
+  </div>
+</main>
+
+<script>
+(function () {
+  const selected = new Set();
+  let account = 'personal';
+
+  const dataButtons = Array.from(document.querySelectorAll('#dataOptions .opt-btn'));
+  const acctButtons = Array.from(document.querySelectorAll('#acctOptions .acct-btn'));
+  const presetButtons = Array.from(document.querySelectorAll('.preset-btn'));
+  const verdictEl = document.getElementById('verdict');
+  const vTitle = document.getElementById('vTitle');
+  const vBody = document.getElementById('vBody');
+  const vAction = document.getElementById('vAction');
+  const resetBtn = document.getElementById('resetBtn');
+  const doneBtn = document.getElementById('doneBtn');
+
+  function syncButtons() {
+    dataButtons.forEach((btn) => {
+      const on = selected.has(btn.dataset.key);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.querySelector('.box').textContent = on ? '✓' : '';
+    });
+    acctButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', btn.dataset.acct === account ? 'true' : 'false');
+    });
+  }
+
+  function renderVerdict() {
+    verdictEl.className = 'verdict';
+    if (selected.size === 0) {
+      vTitle.textContent = 'Select what is in your text above';
+      vBody.textContent = 'Pick one or more categories and your account type to see the safest move.';
+      vAction.textContent = '';
+      sendResize();
+      return;
+    }
+
+    if (selected.has('secret')) {
+      verdictEl.classList.add('stop');
+      vTitle.textContent = 'Do not paste';
+      vBody.textContent = 'Never paste passwords, API keys, or login tokens into any AI chat, even on an approved work plan.';
+      vAction.textContent = 'Next step: replace the credential with a placeholder such as [API_KEY] before asking for help.';
+      sendResize();
+      return;
+    }
+
+    const hasPersonal = selected.has('personal');
+    const hasClient = selected.has('client');
+
+    if (hasPersonal || hasClient) {
+      if (account === 'personal') {
+        verdictEl.classList.add('stop');
+        vTitle.textContent = 'Do not paste into a personal account';
+        vBody.textContent = hasPersonal
+          ? 'Personal details in a personal or free account can be retained or used for model training, risking a breach of Privacy Act 2020 IPP 5, IPP 11, and IPP 12.'
+          : 'Confidential business or client records do not belong in an unapproved personal account without commercial data terms.';
+        vAction.textContent = 'Next step: remove all names, IDs, and unique facts first, or switch to your approved work workspace.';
+      } else {
+        verdictEl.classList.add('warn');
+        vTitle.textContent = 'Strip identifiers and check policy first';
+        vBody.textContent = hasPersonal
+          ? 'Even on an approved work plan, paste personal details only if your workplace policy allows it and Privacy Act IPP 5, IPP 11, and IPP 12 checks are in place.'
+          : 'Confirm your client agreement and workplace policy allow pasting confidential material into this approved work tool.';
+        vAction.textContent = 'Next step: replace real names, IRD numbers, and addresses with placeholders like [Client A] whenever the task works without them.';
+      }
+      sendResize();
+      return;
+    }
+
+    verdictEl.classList.add('safe');
+    vTitle.textContent = 'Safe to paste';
+    vBody.textContent = 'Public, generic, or properly anonymised text carries low leakage risk on this account.';
+    vAction.textContent = 'Next step: double-check for hidden metadata or identifying clues, and verify the AI reply before you send it.';
+    sendResize();
+  }
+
+  dataButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.key;
+      if (key === 'public') {
+        if (selected.has('public')) {
+          selected.delete('public');
+        } else {
+          selected.clear();
+          selected.add('public');
+        }
+      } else {
+        selected.delete('public');
+        if (selected.has(key)) selected.delete(key);
+        else selected.add(key);
+      }
+      syncButtons();
+      renderVerdict();
+    });
+  });
+
+  acctButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      account = btn.dataset.acct;
+      syncButtons();
+      renderVerdict();
+    });
+  });
+
+  presetButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selected.clear();
+      const p = btn.dataset.preset;
+      if (p === 'email') {
+        selected.add('personal');
+        account = 'personal';
+      } else if (p === 'secret') {
+        selected.add('secret');
+        account = 'work';
+      } else if (p === 'public') {
+        selected.add('public');
+        account = 'work';
+      }
+      syncButtons();
+      renderVerdict();
+    });
+  });
+
+  resetBtn.addEventListener('click', () => {
+    selected.clear();
+    account = 'personal';
+    syncButtons();
+    renderVerdict();
+  });
+
+  doneBtn.addEventListener('click', () => {
+    window.parent.postMessage({ type: 'widget-focus-exit' }, '*');
+  });
+
+  window.addEventListener('message', (event) => {
+    const msg = event && event.data;
+    if (!msg || msg.type !== 'widget-mode') return;
+    document.body.classList.toggle('focus-mode', msg.mode === 'focus');
+    sendResize();
+  });
+
+  function sendResize() {
+    const height = document.documentElement.scrollHeight;
+    window.parent.postMessage({ type: 'widget-resize', height }, '*');
+  }
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(sendResize).observe(document.body);
+  }
+
+  syncButtons();
+  renderVerdict();
+  window.parent.postMessage({ type: 'widget-ready' }, '*');
+  setTimeout(sendResize, 60);
+})();
+</script>
+</body>
+</html>
