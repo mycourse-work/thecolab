@@ -1,0 +1,52 @@
+{
+  "id": "ai-for-real-estate-nz-rules-and-agency-ai-policy",
+  "title": "Rules and agency AI policy",
+  "description": "Apply the Real Estate Agents Act 2008, Code of Conduct, Fair Trading Act 1986, and Privacy Act 2020 to agency AI use, write a one-page agency AI policy, and run a 30-day rollout.",
+  "estimatedDuration": "30 minutes",
+  "tags": [
+    "real-estate",
+    "nz",
+    "compliance",
+    "privacy",
+    "ai-policy",
+    "rea"
+  ],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Rules and agency AI policy video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "rea-rules-and-fair-trading",
+      "title": "Real Estate Agents Act, Code of Conduct, and Fair Trading Act",
+      "type": "content",
+      "markdownPath": "01-rea-rules-and-fair-trading.md"
+    },
+    {
+      "id": "privacy-act-and-ai-data-rules",
+      "title": "Privacy Act 2020, overseas AI tools, and privacy breaches",
+      "type": "content",
+      "markdownPath": "02-privacy-act-and-ai-data-rules.md"
+    },
+    {
+      "id": "one-page-agency-ai-policy",
+      "title": "Write a one-page agency AI policy",
+      "type": "content",
+      "markdownPath": "03-one-page-agency-ai-policy.md"
+    },
+    {
+      "id": "thirty-day-agency-rollout",
+      "title": "Run a 30-day agency AI rollout",
+      "type": "content",
+      "markdownPath": "04-thirty-day-agency-rollout.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Rules and agency AI policy quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ai-for-real-estate-nz-vendors-buyers-and-social",
+  "title": "Vendors, buyers, and social",
+  "description": "Draft vendor updates, buyer follow-ups, and social media posts with AI while upholding the Privacy Act 2020 and REA Code of Conduct.",
+  "estimatedDuration": "28 minutes",
+  "tags": [
+    "real-estate",
+    "nz",
+    "privacy-act",
+    "vendors",
+    "buyers",
+    "social-media",
+    "rea"
+  ],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Vendors, buyers, and social video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "privacy-act-and-what-you-paste",
+      "title": "Privacy Act 2020 and what you paste into AI",
+      "type": "content",
+      "markdownPath": "01-privacy-act-and-what-you-paste.md"
+    },
+    {
+      "id": "vendor-updates-and-campaign-reports",
+      "title": "Draft vendor updates and campaign reports",
+      "type": "content",
+      "markdownPath": "02-vendor-updates-and-campaign-reports.md"
+    },
+    {
+      "id": "buyer-emails-and-open-home-follow-up",
+      "title": "Write buyer emails and open home follow-ups",
+      "type": "content",
+      "markdownPath": "03-buyer-emails-and-open-home-follow-up.md"
+    },
+    {
+      "id": "social-posts-and-agency-tone",
+      "title": "Draft social posts with a consistent agency tone",
+      "type": "content",
+      "markdownPath": "04-social-posts-and-agency-tone.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Vendors, buyers, and social quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

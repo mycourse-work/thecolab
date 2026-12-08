@@ -1,0 +1,52 @@
+{
+  "id": "ai-for-real-estate-nz-listings-and-appraisals",
+  "title": "Listings and appraisals",
+  "description": "Draft listing copy, marketing checks, photo disclosures, and appraisal write-ups with AI while meeting REA and Fair Trading Act obligations.",
+  "estimatedDuration": "28 minutes",
+  "tags": [
+    "real-estate",
+    "nz",
+    "listings",
+    "appraisals",
+    "fair-trading-act",
+    "rea"
+  ],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Draft listings and appraisals safely video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "writing-listing-copy",
+      "title": "Draft listing copy from verified facts",
+      "type": "content",
+      "markdownPath": "01-writing-listing-copy.md"
+    },
+    {
+      "id": "fact-checking-and-marketing-rules",
+      "title": "Check every claim before you publish",
+      "type": "content",
+      "markdownPath": "02-fact-checking-and-marketing-rules.md"
+    },
+    {
+      "id": "photos-and-virtual-staging",
+      "title": "Use property photos and virtual staging honestly",
+      "type": "content",
+      "markdownPath": "03-photos-and-virtual-staging.md"
+    },
+    {
+      "id": "appraisals-and-cma-write-ups",
+      "title": "Draft appraisal and CMA write-ups with AI",
+      "type": "content",
+      "markdownPath": "04-appraisals-and-cma-write-ups.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Listings and appraisals quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

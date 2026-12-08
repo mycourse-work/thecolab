@@ -1,0 +1,17 @@
+{
+  "id": "ai-for-real-estate-nz",
+  "title": "AI for NZ real estate",
+  "coverImage": "cover.png",
+  "description": "Practical AI training for New Zealand real estate salespeople, agency principals, admin staff, and property managers. Use ChatGPT, Claude, or Microsoft Copilot to draft listing copy, appraisal write-ups, vendor and buyer updates, tenancy communications, and a one-page agency AI policy while meeting REA, Fair Trading Act, Privacy Act, and Residential Tenancies Act obligations.",
+  "estimatedDuration": "114 minutes",
+  "welcomePath": "welcome.md",
+  "quizPassingThreshold": 80,
+  "quizMaxAttempts": 10,
+  "quizRevealMode": "immediate",
+  "modules": [
+    "ai-for-real-estate-nz-listings-and-appraisals",
+    "ai-for-real-estate-nz-vendors-buyers-and-social",
+    "ai-for-real-estate-nz-property-management",
+    "ai-for-real-estate-nz-rules-and-agency-ai-policy"
+  ]
+}
