@@ -1,0 +1,38 @@
+{
+  "id": "ai-for-accounting-nz-client-communication",
+  "title": "AI for client communication",
+  "description": "Draft client emails and engagement correspondence, explain reports in plain English and review AI output against checked sources.",
+  "estimatedDuration": "25 minutes",
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Draft, check and send",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "prompting-for-practice",
+      "title": "Prompting for practice work",
+      "type": "content",
+      "markdownPath": "prompting-for-practice.md"
+    },
+    {
+      "id": "client-emails-and-engagement",
+      "title": "Draft client emails and engagement letters",
+      "type": "content",
+      "markdownPath": "client-emails-and-engagement.md"
+    },
+    {
+      "id": "explaining-reports-and-variances",
+      "title": "Explain reports and variances in plain English",
+      "type": "content",
+      "markdownPath": "explaining-reports-and-variances.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Client communication quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

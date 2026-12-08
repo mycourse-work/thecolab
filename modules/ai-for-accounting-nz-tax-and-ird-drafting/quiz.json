@@ -1,0 +1,196 @@
+{
+  "title": "Tax and Inland Revenue drafting quiz",
+  "type": "quiz",
+  "passingScore": 80,
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "An AI summary gives a link to a tax provision. What do you do before relying on it?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Ask AI to restate its reference and explain the section in more detail.",
+          "correct": false,
+          "feedback": "A citation is a research lead. Check the original provision and its applicable version; refer uncertain interpretation to the qualified reviewer."
+        },
+        {
+          "id": "q1_b",
+          "text": "Check the official provision, its version and supporting passage.",
+          "correct": true,
+          "feedback": "A citation is a research lead. Check the original provision and its applicable version; refer uncertain interpretation to the qualified reviewer."
+        },
+        {
+          "id": "q1_c",
+          "text": "Accept the link if both the section number and the Act look familiar.",
+          "correct": false,
+          "feedback": "A citation is a research lead. Check the original provision and its applicable version; refer uncertain interpretation to the qualified reviewer."
+        }
+      ],
+      "feedback": "A citation is a research lead. Check the original provision and its applicable version; refer uncertain interpretation to the qualified reviewer."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A draft requests an original document labelled tax invoice for every GST purchase. What should you do?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Check the current guidance and required supply information.",
+          "correct": true,
+          "feedback": "Inland Revenue explains that taxable supply information replaced the earlier tax invoice requirement from 1 April 2023, while tax invoices may still be used. The required information depends on the supply."
+        },
+        {
+          "id": "q2_b",
+          "text": "Keep the instruction because tax invoices can still be used.",
+          "correct": false,
+          "feedback": "Inland Revenue explains that taxable supply information replaced the earlier tax invoice requirement from 1 April 2023, while tax invoices may still be used. The required information depends on the supply."
+        },
+        {
+          "id": "q2_c",
+          "text": "Remove the request for records because the invoice rules changed.",
+          "correct": false,
+          "feedback": "Inland Revenue explains that taxable supply information replaced the earlier tax invoice requirement from 1 April 2023, while tax invoices may still be used. The required information depends on the supply."
+        }
+      ],
+      "feedback": "Inland Revenue explains that taxable supply information replaced the earlier tax invoice requirement from 1 April 2023, while tax invoices may still be used. The required information depends on the supply."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A GST reminder uses the 28th as a universal filing and payment date. What is the appropriate check?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Use the date the practice has set for receiving client records.",
+          "correct": false,
+          "feedback": "IRD's general guidance has exceptions for periods ending in March and November. Check the actual applicable deadline separately from the practice's requested records date."
+        },
+        {
+          "id": "q3_b",
+          "text": "Use the 28th unless the AI identifies a different date.",
+          "correct": false,
+          "feedback": "IRD's general guidance has exceptions for periods ending in March and November. Check the actual applicable deadline separately from the practice's requested records date."
+        },
+        {
+          "id": "q3_c",
+          "text": "Check the period and year against Inland Revenue guidance.",
+          "correct": true,
+          "feedback": "IRD's general guidance has exceptions for periods ending in March and November. Check the actual applicable deadline separately from the practice's requested records date."
+        }
+      ],
+      "feedback": "IRD's general guidance has exceptions for periods ending in March and November. Check the actual applicable deadline separately from the practice's requested records date."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The draft contains a GST amount that agrees with the arithmetic in the working paper. What still needs checking?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Whether the amount is presented consistently throughout the response",
+          "correct": false,
+          "feedback": "Correct arithmetic does not prove that a tax treatment or amount is appropriate. Trace the figure to approved records and have the qualified reviewer assess the treatment."
+        },
+        {
+          "id": "q4_b",
+          "text": "Whether the records, period, context and tax treatment support it",
+          "correct": true,
+          "feedback": "Correct arithmetic does not prove that a tax treatment or amount is appropriate. Trace the figure to approved records and have the qualified reviewer assess the treatment."
+        },
+        {
+          "id": "q4_c",
+          "text": "Whether a separate AI tool agrees with the amount in the working paper",
+          "correct": false,
+          "feedback": "Correct arithmetic does not prove that a tax treatment or amount is appropriate. Trace the figure to approved records and have the qualified reviewer assess the treatment."
+        }
+      ],
+      "feedback": "Correct arithmetic does not prove that a tax treatment or amount is appropriate. Trace the figure to approved records and have the qualified reviewer assess the treatment."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You need a draft for an Inland Revenue enquiry. What information should you give a general-purpose AI chat?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "A blank outline with placeholders, the drafting task and checks for the qualified reviewer",
+          "correct": true,
+          "feedback": "Keep identifiable client material in the approved practice system. A blank outline can help with structure without exposing records or delegating the tax decision."
+        },
+        {
+          "id": "q5_b",
+          "text": "The original enquiry, IRD number and complete supporting records",
+          "correct": false,
+          "feedback": "Keep identifiable client material in the approved practice system. A blank outline can help with structure without exposing records or delegating the tax decision."
+        },
+        {
+          "id": "q5_c",
+          "text": "A request to decide the tax treatment and reply automatically",
+          "correct": false,
+          "feedback": "Keep identifiable client material in the approved practice system. A blank outline can help with structure without exposing records or delegating the tax decision."
+        }
+      ],
+      "feedback": "Keep identifiable client material in the approved practice system. A blank outline can help with structure without exposing records or delegating the tax decision."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A response says that all supporting information is complete, but that has not been checked. What should happen?",
+      "answers": [
+        {
+          "id": "q6_a",
+          "text": "Soften the claim to say the information appears complete and send it.",
+          "correct": false,
+          "feedback": "Changing the tone does not establish the facts. Resolve gaps in the working draft and keep evidence of the final review."
+        },
+        {
+          "id": "q6_b",
+          "text": "Send the response and ask Inland Revenue to identify any missing material.",
+          "correct": false,
+          "feedback": "Changing the tone does not establish the facts. Resolve gaps in the working draft and keep evidence of the final review."
+        },
+        {
+          "id": "q6_c",
+          "text": "Check the claim against records and get qualified reviewer approval.",
+          "correct": true,
+          "feedback": "Changing the tone does not establish the facts. Resolve gaps in the working draft and keep evidence of the final review."
+        }
+      ],
+      "feedback": "Changing the tone does not establish the facts. Resolve gaps in the working draft and keep evidence of the final review."
+    },
+    {
+      "id": "q7",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You cannot find the legal section that an AI draft names. What should the working paper record?",
+      "answers": [
+        {
+          "id": "q7_a",
+          "text": "Record the AI answer as evidence of the legal provision.",
+          "correct": false,
+          "feedback": "Do not replace an unverified citation with a guess. Record what was checked and refer the question for qualified judgement. Leave unsupported claims out of released correspondence."
+        },
+        {
+          "id": "q7_b",
+          "text": "Record the unresolved reference for the qualified reviewer.",
+          "correct": true,
+          "feedback": "Do not replace an unverified citation with a guess. Record what was checked and refer the question for qualified judgement. Leave unsupported claims out of released correspondence."
+        },
+        {
+          "id": "q7_c",
+          "text": "Record a nearby section as the supporting legal reference.",
+          "correct": false,
+          "feedback": "Do not replace an unverified citation with a guess. Record what was checked and refer the question for qualified judgement. Leave unsupported claims out of released correspondence."
+        }
+      ],
+      "feedback": "Do not replace an unverified citation with a guess. Record what was checked and refer the question for qualified judgement. Leave unsupported claims out of released correspondence."
+    }
+  ]
+}

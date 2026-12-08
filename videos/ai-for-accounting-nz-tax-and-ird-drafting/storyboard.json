@@ -1,0 +1,215 @@
+[
+  {
+    "chapter": "Research",
+    "title": "Can you trust a tax draft?",
+    "hero": "Draft ≠ evidence",
+    "lines": [
+      "AI can get facts wrong.",
+      "Check before passing them on."
+    ],
+    "kind": "intro",
+    "narration": "An A I draft can sound like a tax expert, even when its facts are wrong. How can you use it for Inland Revenue work without passing on an error?",
+    "take": "s01",
+    "facts": [
+      0
+    ]
+  },
+  {
+    "chapter": "Research",
+    "title": "Give AI a narrower job",
+    "hero": "Research assistant",
+    "lines": [
+      "Organise questions.",
+      "Summarise public guidance.",
+      "List gaps for review."
+    ],
+    "kind": "steps",
+    "narration": "Use Chat G P T, Claude or Microsoft Copilot to organise questions and summarise public material. Keep client records in the approved system and ask the tool to mark anything it cannot verify.",
+    "take": "s02"
+  },
+  {
+    "chapter": "Research",
+    "title": "Open the original",
+    "hero": "ird.govt.nz",
+    "lines": [
+      "Read the guidance.",
+      "Check date and scope.",
+      "Record the passage."
+    ],
+    "kind": "source",
+    "narration": "Open the original Inland Revenue page yourself. A convincing reference or search snippet is not enough. Read the surrounding text, check when it applies and record the passage with the link.",
+    "take": "s03"
+  },
+  {
+    "chapter": "Research",
+    "title": "Check the law too",
+    "hero": "legislation.govt.nz",
+    "lines": [
+      "Find the relevant Act.",
+      "Check the version for the period.",
+      "Read conditions and exceptions."
+    ],
+    "kind": "source",
+    "narration": "If a draft cites legislation, find the actual Act on the New Zealand Legislation site. Check the version for the relevant period, including conditions and exceptions. Refer uncertain interpretation to the qualified reviewer.",
+    "take": "s04"
+  },
+  {
+    "chapter": "Research",
+    "title": "GST invoice rules changed",
+    "hero": "ird.govt.nz",
+    "lines": [
+      "Taxable supply information",
+      "Tax invoices may still be used.",
+      "Required information varies by supply."
+    ],
+    "kind": "source",
+    "narration": "For example, Inland Revenue explains that taxable supply information replaced the old tax invoice requirement from the first of April twenty twenty three. Tax invoices can still be used. Check what information is required for the particular supply.",
+    "take": "s13",
+    "facts": [
+      0,
+      1,
+      2
+    ],
+    "detail": "From 1 April 2023",
+    "detailBeat": 7.02
+  },
+  {
+    "chapter": "Check the claims",
+    "title": "A due date can be wrong",
+    "hero": "“Always the 28th”",
+    "lines": [
+      "Unsupported generalisation",
+      "Check the specific taxable period."
+    ],
+    "kind": "warning",
+    "narration": "Suppose a draft says every G S T return and payment is due on the twenty eighth. Inland Revenue’s Paying G S T page lists two exceptions: periods ending thirty one March and thirty November.",
+    "take": "s05",
+    "facts": [
+      0
+    ]
+  },
+  {
+    "chapter": "Check the claims",
+    "title": "Keep exceptions visible",
+    "hero": "Two exceptions",
+    "lines": [
+      "31 March → 7 May",
+      "30 November → 15 January",
+      "Confirm the actual year’s due date."
+    ],
+    "kind": "compare",
+    "narration": "The page gives seven May for a period ending thirty one March and fifteen January for one ending thirty November. Confirm the actual date for the relevant year before sending a reminder.",
+    "take": "s06",
+    "facts": [
+      0,
+      1
+    ]
+  },
+  {
+    "chapter": "Check the claims",
+    "title": "Check the figures",
+    "hero": "[amount to verify]",
+    "lines": [
+      "Use a placeholder until verified.",
+      "Reconcile to approved records.",
+      "Review tax treatment separately."
+    ],
+    "kind": "steps",
+    "narration": "Leave an amount as a placeholder until you have checked it against the ledger, return working papers and calculation. A correctly added column still does not prove the tax treatment is right.",
+    "take": "s07"
+  },
+  {
+    "chapter": "Check the claims",
+    "title": "What does the amount mean?",
+    "hero": "Liability? Credit? Estimate?",
+    "lines": [
+      "Check entity and period.",
+      "Check whether tax is included."
+    ],
+    "kind": "compare",
+    "narration": "Read the figures in context. Does the amount represent a liability, a credit or an estimate? Check the entity, taxable period and whether the number includes tax before writing the explanation.",
+    "take": "s14"
+  },
+  {
+    "chapter": "Draft and review",
+    "title": "Ask for evidence in the draft",
+    "hero": "Claim  |  Source  |  Gap",
+    "lines": [
+      "Show the source for each claim.",
+      "Use supplied public text.",
+      "Leave uncertain conclusions for review."
+    ],
+    "kind": "steps",
+    "narration": "Prompt for a short table with each claim, its supporting passage and any gap. Tell the tool to use the public text you have supplied and leave uncertain conclusions for the qualified reviewer.",
+    "take": "s08"
+  },
+  {
+    "chapter": "Draft and review",
+    "title": "Draft an Inland Revenue response",
+    "hero": "[facts to confirm]",
+    "lines": [
+      "List facts to check.",
+      "List evidence to attach.",
+      "Keep unresolved points visible."
+    ],
+    "kind": "document",
+    "narration": "For a response to an Inland Revenue enquiry, start with placeholders and a neutral outline. State the facts that need checking, list supporting records and flag anything that remains unresolved.",
+    "take": "s09"
+  },
+  {
+    "chapter": "Draft and review",
+    "title": "Review before release",
+    "hero": "Qualified reviewer",
+    "lines": [
+      "Check the sources.",
+      "Check amounts and dates.",
+      "Approve final wording."
+    ],
+    "kind": "review",
+    "narration": "Insert the verified details locally. The qualified reviewer checks the sources, dates, figures and context, then resolves open tax questions before approving the final wording.",
+    "take": "s10"
+  },
+  {
+    "chapter": "Draft and review",
+    "title": "Check the outgoing reply",
+    "hero": "Ready to send?",
+    "lines": [
+      "Resolve drafting notes.",
+      "Check recipient and attachments.",
+      "Confirm approval."
+    ],
+    "kind": "review",
+    "narration": "Before sending, resolve all internal notes and placeholders. Check the recipient, channel and attachments in the approved practice system. Hold the reply until the qualified reviewer has approved it.",
+    "take": "s15"
+  },
+  {
+    "chapter": "Draft and review",
+    "title": "Keep a review trail",
+    "hero": "Practice file",
+    "lines": [
+      "What was checked",
+      "Supporting records",
+      "Approval"
+    ],
+    "kind": "document",
+    "narration": "In your practice file, keep a record of what was checked, the version or date of each source, the supporting records and the approval. This helps the next person understand the reasoning.",
+    "take": "s11",
+    "facts": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "chapter": "Recap",
+    "title": "Use AI to draft carefully",
+    "hero": "Research → Check → Draft",
+    "lines": [
+      "Trace claims to evidence.",
+      "Stop if the evidence is missing."
+    ],
+    "kind": "intro",
+    "narration": "Use artificial intelligence to organise research and prepare wording. Trace every claim and figure back to evidence and keep uncertainties visible. If the evidence is missing, stop and ask the qualified reviewer.",
+    "take": "s12"
+  }
+]

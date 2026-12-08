@@ -1,0 +1,6 @@
+/build/
+/assets/source-check.png
+/assets/review-draft.png
+/vo/takes/*.wav
+/vo/chars.log
+__pycache__/

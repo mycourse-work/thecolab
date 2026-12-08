@@ -1,0 +1,17 @@
+{
+  "id": "ai-for-accounting-nz",
+  "title": "AI for NZ accountants and bookkeepers",
+  "coverImage": "cover.png",
+  "description": "Practise using AI to draft client communications, check month-end commentary and prepare tax research and correspondence while protecting confidential information.",
+  "estimatedDuration": "105 minutes, plus a 2-minute welcome",
+  "welcomePath": "welcome.md",
+  "quizPassingThreshold": 80,
+  "quizMaxAttempts": 10,
+  "quizRevealMode": "immediate",
+  "modules": [
+    "ai-for-accounting-nz-client-communication",
+    "ai-for-accounting-nz-month-end-and-reconciliation",
+    "ai-for-accounting-nz-tax-and-ird-drafting",
+    "ai-for-accounting-nz-confidentiality-and-professional-duty"
+  ]
+}

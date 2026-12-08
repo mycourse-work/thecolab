@@ -1,0 +1,38 @@
+{
+  "id": "ai-for-accounting-nz-month-end-and-reconciliation",
+  "title": "AI for month-end and reconciliation",
+  "description": "Prepare safe exports, investigate reconciliation exceptions and check variance commentary against source reports.",
+  "estimatedDuration": "25 minutes",
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Review the month-end numbers",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "safe-exports",
+      "title": "Prepare a safe month-end extract",
+      "type": "content",
+      "markdownPath": "safe-exports.md"
+    },
+    {
+      "id": "reconciliation-exceptions",
+      "title": "Investigate reconciliation exceptions",
+      "type": "content",
+      "markdownPath": "reconciliation-exceptions.md"
+    },
+    {
+      "id": "variance-checks",
+      "title": "Check variance numbers and commentary",
+      "type": "content",
+      "markdownPath": "variance-checks.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Month-end and reconciliation quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

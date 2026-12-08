@@ -1,0 +1,97 @@
+[00:00:00.180 -> 00:00:01.740] You are drafting a client email
+[00:00:01.740 -> 00:00:03.820] and have a payroll export open.
+[00:00:03.820 -> 00:00:05.300] Before you paste anything
+[00:00:05.300 -> 00:00:06.580] into an AI chat,
+[00:00:06.580 -> 00:00:09.000] decide what the task actually needs.
+[00:00:09.847 -> 00:00:11.487] If you only need a template,
+[00:00:11.487 -> 00:00:13.747] keep the spreadsheet in your practice system.
+[00:00:13.747 -> 00:00:15.387] Ask for a generic draft
+[00:00:15.387 -> 00:00:17.127] with placeholders for the period
+[00:00:17.127 -> 00:00:18.567] and documents required.
+[00:00:19.280 -> 00:00:20.480] Removing a name
+[00:00:20.480 -> 00:00:22.820] does not necessarily remove identity.
+[00:00:22.820 -> 00:00:25.060] A job title, pay details
+[00:00:25.060 -> 00:00:27.340] or a combination of dates and locations
+[00:00:27.340 -> 00:00:29.500] could still identify somebody.
+[00:00:29.500 -> 00:00:31.320] Check the whole file.
+[00:00:31.980 -> 00:00:33.500] Before using a file,
+[00:00:33.500 -> 00:00:35.500] consider what else it contains.
+[00:00:35.500 -> 00:00:37.320] Hidden worksheets and comments
+[00:00:37.320 -> 00:00:39.000] can expose information.
+[00:00:39.000 -> 00:00:41.460] A shared chat link might also expose
+[00:00:41.460 -> 00:00:43.100] the prompt and the reply.
+[00:00:43.847 -> 00:00:45.407] For a firm policy,
+[00:00:45.407 -> 00:00:47.427] use green for generic material
+[00:00:47.427 -> 00:00:49.547] in an approved workflow,
+[00:00:49.547 -> 00:00:51.487] amber when checks are unresolved
+[00:00:51.487 -> 00:00:53.407] and red when restricted data
+[00:00:53.407 -> 00:00:55.567] would enter an unapproved workflow.
+[00:00:56.213 -> 00:00:57.413] The Privacy Act applies
+[00:00:57.413 -> 00:01:00.253] to personal information in AI workflows.
+[00:01:00.253 -> 00:01:02.513] Check why the data was collected,
+[00:01:02.513 -> 00:01:04.353] how the provider uses it,
+[00:01:04.353 -> 00:01:05.733] who can access it
+[00:01:05.733 -> 00:01:06.953] and what is retained.
+[00:01:07.713 -> 00:01:09.733] There is also a collection check.
+[00:01:09.733 -> 00:01:11.713] If you collect employee information
+[00:01:11.713 -> 00:01:13.933] from a client's payroll system,
+[00:01:13.933 -> 00:01:15.773] ask whether the indirect collection
+[00:01:15.773 -> 00:01:17.273] notification rules apply
+[00:01:17.273 -> 00:01:19.513] and whether an exception is available.
+[00:01:20.247 -> 00:01:22.487] Overseas processing on the firm's behalf
+[00:01:22.487 -> 00:01:23.947] differs from disclosure
+[00:01:23.947 -> 00:01:26.087] for a provider's own purposes.
+[00:01:26.087 -> 00:01:27.807] Check the actual arrangement
+[00:01:27.807 -> 00:01:30.787] and whether the overseas disclosure rules apply.
+[00:01:30.787 -> 00:01:32.527] Ask your privacy officer.
+[00:01:33.180 -> 00:01:35.640] When overseas disclosure rules apply,
+[00:01:35.640 -> 00:01:37.560] comparable safeguards in an agreement
+[00:01:37.560 -> 00:01:39.420] may be one way to meet them.
+[00:01:39.420 -> 00:01:41.140] Review the actual terms
+[00:01:41.140 -> 00:01:42.640] with your privacy officer.
+[00:01:42.640 -> 00:01:45.040] A marketing promise is not enough.
+[00:01:45.813 -> 00:01:47.013] Apply the same checks
+[00:01:47.013 -> 00:01:50.933] to ChatGPT, Claude and Microsoft Copilot.
+[00:01:50.933 -> 00:01:52.973] Approval for one account or feature
+[00:01:52.973 -> 00:01:55.513] does not mean every version is approved.
+[00:01:56.280 -> 00:01:58.780] If you're a CA ANZ member,
+[00:01:58.780 -> 00:01:59.980] confidentiality
+[00:01:59.980 -> 00:02:01.940] and professional competence and due care
+[00:02:01.940 -> 00:02:03.860] are fundamental principles.
+[00:02:03.860 -> 00:02:05.340] Protect the information
+[00:02:05.340 -> 00:02:07.020] and have the qualified reviewer
+[00:02:07.020 -> 00:02:08.820] verify the facts and calculations
+[00:02:08.820 -> 00:02:10.460] before using the draft.
+[00:02:11.347 -> 00:02:12.547] What if someone uploads
+[00:02:12.547 -> 00:02:14.507] a payroll export by mistake?
+[00:02:14.507 -> 00:02:16.487] Stop further sharing.
+[00:02:16.487 -> 00:02:18.627] Tell the privacy officer promptly,
+[00:02:18.627 -> 00:02:19.927] take authorised steps
+[00:02:19.927 -> 00:02:21.447] to contain the exposure
+[00:02:21.447 -> 00:02:23.407] and preserve evidence securely.
+[00:02:24.080 -> 00:02:25.760] Help the privacy officer assess
+[00:02:25.760 -> 00:02:27.020] who is affected,
+[00:02:27.020 -> 00:02:28.800] who may have gained access
+[00:02:28.800 -> 00:02:31.120] and how serious the harm could be.
+[00:02:31.120 -> 00:02:33.560] Do not assume that deleting a chat
+[00:02:33.560 -> 00:02:34.820] resolves everything.
+[00:02:35.480 -> 00:02:36.800] A breach is notifiable
+[00:02:36.800 -> 00:02:38.500] if it is reasonable to believe
+[00:02:38.500 -> 00:02:40.900] it has caused or is likely to cause
+[00:02:40.900 -> 00:02:42.460] serious harm.
+[00:02:42.460 -> 00:02:44.160] Notify the Privacy Commissioner
+[00:02:44.160 -> 00:02:45.500] as soon as practicable
+[00:02:45.500 -> 00:02:46.880] and affected people,
+[00:02:46.880 -> 00:02:49.400] subject to the Act's notification provisions.
+[00:02:50.213 -> 00:02:51.913] Record what the firm has approved
+[00:02:51.913 -> 00:02:54.193] and where the checked work belongs.
+[00:02:54.193 -> 00:02:55.953] If a tool changes,
+[00:02:55.953 -> 00:02:57.153] review its approval
+[00:02:57.153 -> 00:02:59.013] before using the new feature.
+[00:02:59.013 -> 00:03:01.413] Make sure new staff know the rules.
+[00:03:02.180 -> 00:03:03.940] Agree a short firm policy
+[00:03:03.940 -> 00:03:06.220] covering approved tasks and tools,
+[00:03:06.220 -> 00:03:07.420] the qualified reviewer
+[00:03:07.420 -> 00:03:09.060] and the incident contact.
+[00:03:09.060 -> 00:03:11.020] Use the template in this module
+[00:03:11.020 -> 00:03:13.140] before widening your AI use.
