@@ -1,0 +1,174 @@
+{
+  "title": "Property management quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You email a formal notice to a tenant's electronic address for service (listed on the tenancy agreement) at 6:15pm on a Friday (with no public holidays the next week). Under Tenancy Services serving-notices rules, when is the notice treated as received and when does the notice period start?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Received on Friday, and the notice period starts on Saturday.",
+          "correct": false,
+          "feedback": "Electronic notices sent after 5pm are not treated as received on the same day."
+        },
+        {
+          "id": "q1_b",
+          "text": "Received on Monday (the next working day), and the notice period starts on Tuesday.",
+          "correct": true,
+          "feedback": "Correct. Under Tenancy Services serving-notices rules, a notice sent to an electronic address for service after 5pm is treated as received on the next working day (Monday), and the notice period begins the day after receipt (Tuesday)."
+        },
+        {
+          "id": "q1_c",
+          "text": "Received 4 working days later, the same as posted mail.",
+          "correct": false,
+          "feedback": "Four working days applies to posted mail or PO box delivery, not to an electronic address for service listed on the tenancy agreement."
+        }
+      ],
+      "feedback": "Under Tenancy Services serving-notices rules, a notice sent to an agreed electronic address for service after 5pm is treated as received on the next working day (Monday), and the notice period starts the day after receipt (Tuesday)."
+    },
+    {
+      "id": "q2",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A landlord wants to hold two open homes next weekend to sell a tenanted rental property. You ask an AI tool to draft a message and it produces a '48-hour mandatory notice of entry for open homes'. What should you do?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Send the 48-hour notice as drafted, because 48 hours covers all landlord access.",
+          "correct": false,
+          "feedback": "Forty-eight hours' notice applies to routine inspections and meth testing, not to open homes or showing prospective buyers."
+        },
+        {
+          "id": "q2_b",
+          "text": "Notify the tenant in writing that the property is being sold, and rewrite the message to ask the tenant's permission for viewing times and any reasonable conditions.",
+          "correct": true,
+          "feedback": "Correct. Under Tenancy Services Access guidance, landlords must notify tenants in writing when selling and must ask permission to show prospective buyers or hold open homes. Tenants cannot unreasonably refuse, and may set reasonable conditions."
+        },
+        {
+          "id": "q2_c",
+          "text": "Change the notice period to 24 hours and schedule both open homes between 8am and 7pm.",
+          "correct": false,
+          "feedback": "Twenty-four hours' notice is for necessary repairs and maintenance, not for open homes."
+        }
+      ],
+      "feedback": "You cannot simply serve notice to hold open homes or show a rental property to prospective buyers or tenants. Notify the tenant in writing if the property is being sold, and ask the tenant's permission to agree viewing times and reasonable conditions."
+    },
+    {
+      "id": "q3",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You want to schedule a routine property inspection for a standard residential tenancy (not a boarding house). Which combination matches Tenancy Services inspection rules?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "At least 24 hours' notice, up to 30 days ahead, between 7am and 8pm, once every 2 weeks.",
+          "correct": false,
+          "feedback": "All four limits are wrong for a standard residential routine inspection."
+        },
+        {
+          "id": "q3_b",
+          "text": "At least 48 hours' notice (and no more than 14 days in advance), between 8am and 7pm, no more than once every 4 weeks.",
+          "correct": true,
+          "feedback": "Correct. Standard residential routine inspections require at least 48 hours' notice (no more than 14 days ahead), between 8am and 7pm, at most once every 4 weeks."
+        },
+        {
+          "id": "q3_c",
+          "text": "At least 48 hours' notice, any time of day, provided the tenant is home.",
+          "correct": false,
+          "feedback": "Inspections must be between 8am and 7pm, cannot be given more than 14 days in advance, and the tenant does not have to be present (though you should ask if they want to be)."
+        }
+      ],
+      "feedback": "Under Tenancy Services inspection rules for standard residential tenancies, routine inspections require at least 48 hours' notice (and no more than 14 days in advance), must occur between 8am and 7pm, and can happen no more than once every 4 weeks."
+    },
+    {
+      "id": "q4",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A tenant carelessly drops a heavy pan and cracks a kitchen tile, costing $1,400 to repair. Weekly rent is $650 and the landlord's insurance excess is $500. Before you draft the email to the tenant, what is the maximum amount the landlord can legally ask the tenant to pay?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "$1,400, because that is the actual trade quote.",
+          "correct": false,
+          "feedback": "For careless damage, liability is capped by law even when the repair quote is higher."
+        },
+        {
+          "id": "q4_b",
+          "text": "$2,600 (4 weeks' rent), because 4 weeks' rent is the statutory allowance.",
+          "correct": false,
+          "feedback": "The cap is the LOWER of 4 weeks' rent or the landlord's insurance excess, not the higher figure."
+        },
+        {
+          "id": "q4_c",
+          "text": "$500, because careless-damage liability is capped at 4 weeks' rent ($2,600) or the landlord's insurance excess ($500), whichever is lower.",
+          "correct": true,
+          "feedback": "Correct. Under Tenancy Services Damage and repairs guidance, careless damage by tenants or guests is capped at 4 weeks' rent or the landlord's insurance excess, whichever is lower, and landlords cannot ask for or accept more."
+        }
+      ],
+      "feedback": "For careless damage by tenants or their guests, liability is capped at 4 weeks' rent (or 4 weeks' market rent for income-related rents) or the landlord's insurance excess, whichever is lower. Here the $500 excess is lower than 4 weeks' rent ($2,600), and landlords cannot ask for or accept more."
+    },
+    {
+      "id": "q5",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "On a periodic tenancy, a tenant misses rent repeatedly. You want to check whether the landlord can apply to the Tenancy Tribunal under section 55(1)(aa) of the Residential Tenancies Act 1986. Which set of requirements must be met?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Rent due remained unpaid for at least 5 working days on 3 separate occasions within a 90-day period, a compliant written Notice of overdue rent was given on each occasion, and the Tribunal application is filed within 28 days of the third notice.",
+          "correct": true,
+          "feedback": "Correct. Section 55(1)(aa) requires 3 separate occasions within 90 days where rent due stayed unpaid for at least 5 working days, a compliant written Notice of overdue rent each time, and filing within 28 days after the third notice."
+        },
+        {
+          "id": "q5_b",
+          "text": "Rent was paid 1 day late on 3 occasions in a year, and the property manager sent reminder text messages each time.",
+          "correct": false,
+          "feedback": "Each occasion must remain unpaid for at least 5 working days within a 90-day window, and each written notice must include the specific details required by the Act."
+        },
+        {
+          "id": "q5_c",
+          "text": "The AI tool can issue an immediate 7-day eviction notice after the second missed payment.",
+          "correct": false,
+          "feedback": "There is no 7-day eviction notice for repeated arrears, and AI tools never replace official Tenancy Services notices or Tribunal processes."
+        }
+      ],
+      "feedback": "Under section 55(1)(aa) of the Residential Tenancies Act 1986, a landlord can apply to terminate a periodic tenancy when rent due remains unpaid for at least 5 working days on 3 separate occasions within a 90-day period, compliant written Notices of overdue rent are given on all 3 occasions, and the application is filed within 28 days after the third notice."
+    },
+    {
+      "id": "q6",
+      "questionNumber": 6,
+      "type": "MULTIPLE_RESPONSE",
+      "question": "You use ChatGPT, Claude, or Microsoft Copilot to help tidy tenancy admin records and draft a renewal cover letter. Which practices follow Tenancy Services guidance and the Privacy Act 2020? Select all that apply.",
+      "answers": [
+        {
+          "id": "q6_a",
+          "text": "Strip tenant names, phone numbers, bank details, and exact street addresses before pasting notes into a public AI chat, using bracketed placeholders instead.",
+          "correct": true,
+          "feedback": "Removing identifiable personal details protects tenant privacy under the Privacy Act 2020 Information Privacy Principles."
+        },
+        {
+          "id": "q6_b",
+          "text": "Delete any AI-suggested clause requiring professional carpet cleaning at exit or requiring tenants to replace worn stove elements.",
+          "correct": true,
+          "feedback": "Tenancy Services explicitly lists both as unenforceable clauses that conflict with the Residential Tenancies Act 1986."
+        },
+        {
+          "id": "q6_c",
+          "text": "Keep general tenancy records during the tenancy and for 12 months after it ends, keep rent and bond records for 7 years after the relevant tax year, and be ready to supply healthy homes compliance records within 10 working days if requested.",
+          "correct": true,
+          "feedback": "These match Tenancy Services statutory record-keeping and compliance-production timeframes."
+        },
+        {
+          "id": "q6_d",
+          "text": "Let the AI tool fill out and auto-sign the healthy homes compliance statement from an old listing description without checking physical records.",
+          "correct": false,
+          "feedback": "The landlord or property manager must verify and sign accurate healthy homes, insulation, and insurance statements; missing or false insulation or compliance statements carry penalties up to $500 per tenancy, and breaching healthy homes standards carries penalties up to $7,200."
+        }
+      ],
+      "feedback": "Keep identifiable personal details out of public AI tools, cut unenforceable clauses that conflict with the Residential Tenancies Act 1986 (such as mandatory professional carpet cleaning or tenant-paid worn elements), retain general records for 12 months post-tenancy and rent/bond records for 7 years after the tax year, supply healthy homes records within 10 working days if requested, and verify and sign mandatory tenancy statements from real physical records."
+    }
+  ]
+}

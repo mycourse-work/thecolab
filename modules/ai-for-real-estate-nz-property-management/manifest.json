@@ -1,0 +1,52 @@
+{
+  "id": "ai-for-real-estate-nz-property-management",
+  "title": "Property management",
+  "description": "Draft tenancy letters, inspection notices, rent arrears and maintenance communications, and tenancy administration records with AI while verifying notice periods and Residential Tenancies Act 1986 requirements.",
+  "estimatedDuration": "28 minutes",
+  "tags": [
+    "real-estate",
+    "nz",
+    "property-management",
+    "tenancy",
+    "rta-1986",
+    "tenancy-services"
+  ],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Draft property management comms safely video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "tenancy-letters-and-notices",
+      "title": "Draft tenancy letters and check notice rules",
+      "type": "content",
+      "markdownPath": "01-tenancy-letters-and-notices.md"
+    },
+    {
+      "id": "inspection-notices-and-access",
+      "title": "Write clear inspection and access notices",
+      "type": "content",
+      "markdownPath": "02-inspection-notices-and-access.md"
+    },
+    {
+      "id": "rent-arrears-and-maintenance-comms",
+      "title": "Handle rent arrears and maintenance comms calmly",
+      "type": "content",
+      "markdownPath": "03-rent-arrears-and-maintenance-comms.md"
+    },
+    {
+      "id": "tenancy-admin-and-records",
+      "title": "Organise tenancy admin, statements, and records",
+      "type": "content",
+      "markdownPath": "04-tenancy-admin-and-records.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Property management quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}
