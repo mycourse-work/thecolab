@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label and source check</title>
+<style>
+:root{color-scheme:light;--paper:#f4f1ea;--white:#fff;--ink:#263341;--muted:#465565;--line:#cec8ba;--accent:#244a35;--notice:#f6edd3;--notice-ink:#614607}
+[data-theme="dark"]{color-scheme:dark;--paper:#18222d;--white:#1f2b38;--ink:#eef1f4;--muted:#d3d9e0;--line:#4a5868;--accent:#8fd3aa;--notice:#3a3220;--notice-ink:#ecd08a}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{font:1rem/1.25 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+#app{display:flow-root;max-width:640px;margin:0 auto;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+h1{font-family:Georgia,serif;font-size:1.25rem;line-height:1.2;margin:0 0 6px}
+p{margin:0}
+fieldset{border:0;padding:0;margin:6px 0;min-width:0;display:grid;gap:6px}
+legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+label{display:flex;align-items:center;gap:8px;padding:5px 8px;min-height:44px;background:var(--white);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+input[type=checkbox]{width:1.25em;height:1.25em;flex:none;margin:0;accent-color:var(--accent)}
+label:has(input:checked){border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.status{background:var(--notice);color:var(--notice-ink);border-radius:8px;padding:5px}
+.status p+p{margin-top:4px}
+.controls{display:flex;gap:8px;margin-top:6px}
+button{min-height:44px;flex:1;font:inherit;font-weight:650;border:1px solid var(--accent);border-radius:8px;background:var(--white);color:var(--accent);padding:6px 10px;cursor:pointer}
+button.done{background:var(--accent);color:var(--white)}
+[hidden]{display:none!important}
+html.focus,html.focus body{height:100%;background:var(--paper)}
+.focus #app{border:0;border-radius:0}
+@media(max-width:400px){#app{padding:6px}fieldset{margin:6px 0;gap:4px}label{padding:5px 8px}}
+</style>
+</head>
+<body>
+<main id="app">
+<h1>Source check</h1>
+<p>Tick your own checks.</p>
+<fieldset>
+<legend>Checklist</legend>
+<label><input type="checkbox"><span>Current official source open.</span></label>
+<label><input type="checkbox"><span>Exact rule or label checked.</span></label>
+<label><input type="checkbox"><span>Approved sources and plan checked.</span></label>
+<label><input type="checkbox"><span>No unresolved doubts.</span></label>
+</fieldset>
+<div class="status" role="status" aria-live="polite">
+<p><strong id="count">0 of 4 checked</strong></p>
+<p id="result">Pause for source checks.</p>
+<p>No approval given.</p>
+</div>
+<div class="controls">
+<button type="button" id="reset">Reset</button>
+<button type="button" class="done" id="done" hidden>Done</button>
+</div>
+</main>
+<script>
+(() => {
+  const app=document.getElementById('app');
+  const boxes=[...app.querySelectorAll('input[type=checkbox]')];
+  const count=document.getElementById('count');
+  const result=document.getElementById('result');
+  const done=document.getElementById('done');
+  let lastHeight=0;
+  function reportHeight(){
+    const height=Math.ceil(app.getBoundingClientRect().height);
+    if(height!==lastHeight){lastHeight=height;window.parent.postMessage({type:'widget-resize',height},'*');}
+  }
+  function update(){
+    const n=boxes.filter(box=>box.checked).length;
+    count.textContent=n+' of '+boxes.length+' checked';
+    result.textContent=n===boxes.length?'Refer to the manager.':'Pause for source checks.';
+    reportHeight();
+  }
+  boxes.forEach(box=>box.addEventListener('change',update));
+  document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(box=>{box.checked=false;});update();});
+  done.addEventListener('click',()=>window.parent.postMessage({type:'widget-focus-exit'},'*'));
+  window.addEventListener('message',ev=>{
+    if(ev.source!==window.parent)return;
+    const d=ev.data||{};
+    if(d.type==='widget-mode'){
+      const focus=d.mode==='focus';
+      document.documentElement.classList.toggle('focus',focus);
+      done.hidden=!focus;
+      lastHeight=0;reportHeight();
+    }
+    if(d.type==='widget-theme'&&['light','dark'].includes(d.theme))document.documentElement.dataset.theme=d.theme;
+  });
+  if(typeof ResizeObserver==='function')new ResizeObserver(reportHeight).observe(app);
+  update();
+  window.parent.postMessage({type:'widget-ready',title:'Label and source check'},'*');
+})();
+</script>
+</body>
+</html>

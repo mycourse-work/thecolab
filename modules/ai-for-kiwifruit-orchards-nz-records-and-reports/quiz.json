@@ -1,0 +1,270 @@
+{
+  "title": "Quiz: Orchard records and reports",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "kiwi-records-q01-planned",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The notebook says \"Block B spray job planned, contractor to confirm completion.\" What belongs in the draft record?",
+      "answers": [
+        {
+          "id": "kiwi-records-q01-planned-a",
+          "text": "Completed, pending paperwork",
+          "correct": false,
+          "feedback": "The note does not establish that the work happened."
+        },
+        {
+          "id": "kiwi-records-q01-planned-b",
+          "text": "Planned; confirm completion with the contractor",
+          "correct": true,
+          "feedback": "This keeps the planned job and the outstanding confirmation visible."
+        },
+        {
+          "id": "kiwi-records-q01-planned-c",
+          "text": "Cancelled, because there is no completion record",
+          "correct": false,
+          "feedback": "The note does not say the job was cancelled."
+        },
+        {
+          "id": "kiwi-records-q01-planned-d",
+          "text": "Leave the job out until the diary is finished",
+          "correct": false,
+          "feedback": "Keep the planned job in the draft so it can be followed up."
+        }
+      ],
+      "feedback": "Preserve the status from the source. Change it when the responsible person confirms what happened."
+    },
+    {
+      "id": "kiwi-records-q02-rate",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "An AI-formatted spray diary includes a rate that does not appear in your original notes. What should you do?",
+      "answers": [
+        {
+          "id": "kiwi-records-q02-rate-a",
+          "text": "Keep the rate if it looks familiar",
+          "correct": false,
+          "feedback": "A familiar value may still be wrong for this application."
+        },
+        {
+          "id": "kiwi-records-q02-rate-b",
+          "text": "Ask a second AI to agree with the rate",
+          "correct": false,
+          "feedback": "Agreement does not establish what the operator used."
+        },
+        {
+          "id": "kiwi-records-q02-rate-c",
+          "text": "Remove the invented rate and ask the operator for the actual record",
+          "correct": true,
+          "feedback": "Use the checked operator record. For decisions about spraying, refer to the current approved label and spray plan."
+        },
+        {
+          "id": "kiwi-records-q02-rate-d",
+          "text": "Enter the rate with a note that AI estimated it",
+          "correct": false,
+          "feedback": "An estimate does not belong in an official record of what happened."
+        }
+      ],
+      "feedback": "AI can format confirmed entries and flag gaps. It cannot supply facts that were never recorded."
+    },
+    {
+      "id": "kiwi-records-q03-scope",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The AI summarises a public industry report as \"Your orchard results improved.\" What is wrong with the statement?",
+      "answers": [
+        {
+          "id": "kiwi-records-q03-scope-a",
+          "text": "Nothing, if the report discusses kiwifruit",
+          "correct": false,
+          "feedback": "The same crop does not mean the same reporting scope."
+        },
+        {
+          "id": "kiwi-records-q03-scope-b",
+          "text": "It should include the name of the orchard",
+          "correct": false,
+          "feedback": "Adding a name would make the unsupported claim more specific."
+        },
+        {
+          "id": "kiwi-records-q03-scope-c",
+          "text": "Nothing, because a public industry report establishes the result for every orchard",
+          "correct": false,
+          "feedback": "An industry-level report does not establish the performance of an individual orchard."
+        },
+        {
+          "id": "kiwi-records-q03-scope-d",
+          "text": "The source scope is industry-wide; check the orchard report for your own results",
+          "correct": true,
+          "feedback": "Read the actual orchard or packhouse report before making an orchard-level claim."
+        }
+      ],
+      "feedback": "Keep each claim at the scope supported by its source."
+    },
+    {
+      "id": "kiwi-records-q04-provisional",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A packhouse extract reads \"Block A result provisional. Final figures pending.\" Which meeting note is accurate?",
+      "answers": [
+        {
+          "id": "kiwi-records-q04-provisional-a",
+          "text": "Block A result confirmed",
+          "correct": false,
+          "feedback": "The source explicitly says the result is provisional."
+        },
+        {
+          "id": "kiwi-records-q04-provisional-b",
+          "text": "Block A result provisional; final figures pending",
+          "correct": true,
+          "feedback": "The status is preserved and the pending issue is clear."
+        },
+        {
+          "id": "kiwi-records-q04-provisional-c",
+          "text": "Block A performed poorly",
+          "correct": false,
+          "feedback": "The extract contains no finding about performance."
+        },
+        {
+          "id": "kiwi-records-q04-provisional-d",
+          "text": "Block A result will be final tomorrow",
+          "correct": false,
+          "feedback": "The source supplies no date for final figures."
+        }
+      ],
+      "feedback": "A draft or provisional result stays that way until the publisher issues confirmed information."
+    },
+    {
+      "id": "kiwi-records-q05-page",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "AI gives a page number and a finding from a packhouse report. What should you check before using the finding?",
+      "answers": [
+        {
+          "id": "kiwi-records-q05-page-a",
+          "text": "Open the page; check the wording, period, units and scope against the finding",
+          "correct": true,
+          "feedback": "A real reference can still support a different claim. Compare the table headings and footnotes too."
+        },
+        {
+          "id": "kiwi-records-q05-page-b",
+          "text": "Check the page number exists, then accept the finding",
+          "correct": false,
+          "feedback": "The page might exist without supporting the finding."
+        },
+        {
+          "id": "kiwi-records-q05-page-c",
+          "text": "Check whether the summary is short enough for the meeting",
+          "correct": false,
+          "feedback": "Length tells you nothing about accuracy."
+        },
+        {
+          "id": "kiwi-records-q05-page-d",
+          "text": "Ask AI to confirm it has read the report",
+          "correct": false,
+          "feedback": "Use the report itself to establish whether the claim is supported."
+        }
+      ],
+      "feedback": "Check each source reference and its context before sharing the summary."
+    },
+    {
+      "id": "kiwi-records-q06-photo",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A canopy photo shows a shoot hanging below the surrounding foliage. Your notes include no cause. What should the observation say?",
+      "answers": [
+        {
+          "id": "kiwi-records-q06-photo-a",
+          "text": "The vine requires treatment",
+          "correct": false,
+          "feedback": "A single visible feature does not establish that treatment is necessary."
+        },
+        {
+          "id": "kiwi-records-q06-photo-b",
+          "text": "The cause is established because the AI recognised it",
+          "correct": false,
+          "feedback": "An AI description does not establish a diagnosis."
+        },
+        {
+          "id": "kiwi-records-q06-photo-c",
+          "text": "A shoot hangs below the canopy; ask the manager to check it on site",
+          "correct": true,
+          "feedback": "That describes the visible detail and leaves a clear follow-up."
+        },
+        {
+          "id": "kiwi-records-q06-photo-d",
+          "text": "The whole block has the same canopy issue",
+          "correct": false,
+          "feedback": "The photo does not show the whole block."
+        }
+      ],
+      "feedback": "Write down what you saw. Leave causes, diagnoses and action decisions to an appropriate person."
+    },
+    {
+      "id": "kiwi-records-q07-share",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You have a private packhouse report with grower identifiers and commercial figures. Your business has not approved AI sharing. How can you get useful help?",
+      "answers": [
+        {
+          "id": "kiwi-records-q07-share-a",
+          "text": "Upload the entire report and ask the AI to keep it confidential",
+          "correct": false,
+          "feedback": "A prompt is not a privacy control or a sharing permission."
+        },
+        {
+          "id": "kiwi-records-q07-share-b",
+          "text": "Remove the grower name and upload the remaining report",
+          "correct": false,
+          "feedback": "Other details may still identify the grower or reveal confidential information."
+        },
+        {
+          "id": "kiwi-records-q07-share-c",
+          "text": "Upload a screenshot instead of the document",
+          "correct": false,
+          "feedback": "A screenshot can contain the same private information."
+        },
+        {
+          "id": "kiwi-records-q07-share-d",
+          "text": "Ask for a blank report-reading checklist and fill it out privately",
+          "correct": true,
+          "feedback": "You can get a useful structure without disclosing the report."
+        }
+      ],
+      "feedback": "Use a blank template if you cannot share the underlying data."
+    },
+    {
+      "id": "kiwi-records-q08-location",
+      "questionNumber": 8,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The AI photo note says the picture was taken in Block C on Tuesday. You did not supply a date or block. How do you fix it?",
+      "answers": [
+        {
+          "id": "kiwi-records-q08-location-a",
+          "text": "Mark both as \"Not recorded\" until you can confirm them from your own records",
+          "correct": true,
+          "feedback": "The missing facts stay visible and can be corrected with checked information."
+        },
+        {
+          "id": "kiwi-records-q08-location-b",
+          "text": "Keep the date and block because the note reads well",
+          "correct": false,
+          "feedback": "Clarity does not make an invented detail true."
+        },
+        {
+          "id": "kiwi-records-q08-location-c",
+          "text": "Ask the AI to estimate the date from the leaf colour",
+          "correct": false,
+          "feedback": "The image cannot establish the date in this way."
+        },
+        {
+          "id": "kiwi-records-q08-location-d",
+          "text": "Delete the original photo and keep the polished note",
+          "correct": false,
+          "feedback": "Keep the original so that the note can be traced to its source."
+        }
+      ],
+      "feedback": "Use the date and location you actually recorded, with the photo reference."
+    }
+  ]
+}

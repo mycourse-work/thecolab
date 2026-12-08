@@ -1,0 +1,46 @@
+{
+  "id": "ai-for-kiwifruit-orchards-nz-season-planning-and-labour",
+  "title": "Season planning and labour",
+  "description": "Turn weather and block notes into checked handovers, draft seasonal staff rosters and RSE administration checklists, and prepare induction messages from approved site rules.",
+  "estimatedDuration": "25-30 minutes",
+  "tags": [
+    "kiwifruit",
+    "season planning",
+    "frost",
+    "rosters",
+    "health and safety",
+    "seasonal labour"
+  ],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Season planning and labour: video",
+      "type": "content",
+      "markdownPath": "00-season-planning-video.md"
+    },
+    {
+      "id": "weather-and-orchard-work",
+      "title": "Weather and orchard work",
+      "type": "content",
+      "markdownPath": "01-weather-and-orchard-work.md"
+    },
+    {
+      "id": "seasonal-staff-and-rosters",
+      "title": "Seasonal staff and rosters",
+      "type": "content",
+      "markdownPath": "02-seasonal-staff-and-rosters.md"
+    },
+    {
+      "id": "induction-and-safety-messages",
+      "title": "Induction and safety messages",
+      "type": "content",
+      "markdownPath": "03-induction-and-safety-messages.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Quiz: Season planning and labour",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

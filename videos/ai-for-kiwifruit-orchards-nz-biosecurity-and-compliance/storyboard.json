@@ -1,0 +1,204 @@
+[
+  {
+    "chapter": "01 / Source check",
+    "title": [
+      "Can I trust this",
+      "orchard answer?"
+    ],
+    "sub": "Keep the original source open.",
+    "side": [
+      "AI answer",
+      "Source document"
+    ],
+    "say": "A contractor asks a question about a spray rule. Your chat assistant gives a neat answer. It sounds certain, but where did that answer come from?"
+  },
+  {
+    "chapter": "01 / Source check",
+    "title": [
+      "Keep the source",
+      "beside the chat"
+    ],
+    "sub": "AI can help you read. You decide.",
+    "side": [
+      "Source document",
+      "AI draft"
+    ],
+    "say": "Here is the rule for this module. Keep the original source beside your chat. Use A I to organise information, not to decide what is permitted."
+  },
+  {
+    "chapter": "01 / Source check",
+    "title": [
+      "Know where to",
+      "check"
+    ],
+    "sub": "Different questions, different authorities.",
+    "side": [
+      "KVH: kiwifruit biosecurity (Psa)",
+      "MPI: report suspected exotic pests or diseases"
+    ],
+    "say": "Start with the right organisation. Kiwifruit Vine Health is a source for industry biosecurity information, including P S A. For suspected exotic pests or diseases, contact M P I promptly."
+  },
+  {
+    "chapter": "01 / Source check",
+    "title": [
+      "Report concerns",
+      "promptly"
+    ],
+    "sub": "Do not wait for an AI diagnosis.",
+    "side": [
+      "Record your observation",
+      "Report promptly"
+    ],
+    "say": "Record what you actually observed and report a concern promptly to the appropriate authority. Do not wait for a chatbot to diagnose it, or for it to tell you whether to report."
+  },
+  {
+    "chapter": "01 / Source check",
+    "title": [
+      "Find the current",
+      "grower documents"
+    ],
+    "sub": "Use the requirements for your operation.",
+    "side": [
+      "Zespri GAP",
+      "GLOBALG.A.P.",
+      "NZGAP / NZGAP-Global"
+    ],
+    "say": "Zespri G A P is based on Global G A P. N Z G A P publishes its own programme documents, including N Z G A P Global. Check the requirements for your operation."
+  },
+  {
+    "chapter": "02 / Before you act",
+    "title": [
+      "A confident answer",
+      "isn't permission"
+    ],
+    "sub": "Never rely on AI for spray instructions.",
+    "side": [
+      "AI says: permitted",
+      "Source not checked",
+      "HOLD: verify source"
+    ],
+    "say": "Suppose a chat assistant tells you that a spray is permitted, but provides no current source. That isn't evidence. Put the decision on hold until it can be checked."
+  },
+  {
+    "chapter": "02 / Before you act",
+    "title": [
+      "Check the label",
+      "and approved plan"
+    ],
+    "sub": "Use the exact current documents.",
+    "side": [
+      "Exact product and label",
+      "Applicable approved plan",
+      "Current grower standard"
+    ],
+    "say": "Open the current label for the exact product and check the approved spray plan and applicable grower standard. Do not use a suggested rate or withholding period from A I."
+  },
+  {
+    "chapter": "02 / Before you act",
+    "title": [
+      "Ask for a",
+      "plain-English draft"
+    ],
+    "sub": "Keep the source reference.",
+    "side": [
+      "Explain this excerpt",
+      "Point to the clause"
+    ],
+    "say": "With the authorised text open, ask the assistant to explain the excerpt in plain English, give the source reference and flag anything unclear. Don't let it fill in missing text."
+  },
+  {
+    "chapter": "02 / Before you act",
+    "title": [
+      "Check each claim",
+      "against the source"
+    ],
+    "sub": "Missing or conflicting? Stop.",
+    "side": [
+      "Claim in AI draft",
+      "Matching source passage"
+    ],
+    "say": "Read the source yourself and compare it with the draft. If a claim is missing, uncertain or conflicts with another source, stop and ask the appropriate adviser before acting."
+  },
+  {
+    "chapter": "02 / Before you act",
+    "title": [
+      "Tick what you",
+      "actually checked"
+    ],
+    "sub": "A checklist is a reminder, not approval.",
+    "side": [
+      "Current official source open",
+      "Exact rule or label checked",
+      "Approved sources and plan",
+      "No unresolved doubts"
+    ],
+    "say": "Try the label and source check in this module. Tick a check only when you've actually done it. Even a completed checklist is not an approval to spray."
+  },
+  {
+    "chapter": "03 / Audit preparation",
+    "title": [
+      "Prepare for",
+      "the audit"
+    ],
+    "sub": "Use permitted, non-sensitive extracts.",
+    "side": [
+      "Current checklist",
+      "Existing records"
+    ],
+    "say": "The same habit works for audit preparation. Open your current checklist and gather your existing records. Use non-sensitive extracts that your business permits you to share."
+  },
+  {
+    "chapter": "03 / Audit preparation",
+    "title": [
+      "Turn it into",
+      "a working table"
+    ],
+    "sub": "Evidence, status, next action.",
+    "side": [
+      "Requirement | Evidence | Follow-up",
+      "Clause ref. | Provided or missing | Next action"
+    ],
+    "say": "Ask Chat G P T, Claude or Microsoft Copilot to draft a table. Have it list each requirement, the evidence you've provided, and any gaps or questions for follow-up."
+  },
+  {
+    "chapter": "03 / Audit preparation",
+    "title": [
+      "Keep missing",
+      "records visible"
+    ],
+    "sub": "Never invent an entry for an audit.",
+    "side": [
+      "Record supplied",
+      "Missing: follow up"
+    ],
+    "say": "Say a record hasn't been supplied. The assistant must mark it missing, rather than invent an entry. Follow up with whoever holds the original, then update your table."
+  },
+  {
+    "chapter": "03 / Audit preparation",
+    "title": [
+      "Review before",
+      "you submit"
+    ],
+    "sub": "A human owns the final decision.",
+    "side": [
+      "Draft evidence table",
+      "Original records",
+      "Human review"
+    ],
+    "say": "Before submitting, compare the draft with your actual records and the current programme requirements. Check any uncertainty with your adviser or auditor. Keep the verified source references."
+  },
+  {
+    "chapter": "Summary",
+    "title": [
+      "Open. Check.",
+      "Then decide."
+    ],
+    "sub": "Keep AI in its proper role.",
+    "side": [
+      "Open the source",
+      "Check the draft",
+      "Resolve doubts and decide"
+    ],
+    "say": "The next time you use A I on an orchard rule, remember the sequence. Open the source, check the draft, and resolve any uncertainty before deciding what to do."
+  }
+]

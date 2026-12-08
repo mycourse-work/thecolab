@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+    canvas { display: block; width: 1920px; height: 1080px; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="1920" height="1080"></canvas>
+  <script type="module">
+    import { initEngine, beginFrame, setCtx } from './lib/engine.js';
+
+    const params = new URLSearchParams(location.search);
+    const lessonId = params.get('lesson') || 'm1';
+
+    const mainCv = document.getElementById('c');
+    const mainCtx = mainCv.getContext('2d');
+
+
+    let lessonMod = null;
+    let TL = null;
+
+    window.setupLesson = async (timeline) => {
+      TL = timeline;
+      lessonMod = await import(`./scenes/${lessonId}.js`);
+      await initEngine(mainCv, lessonMod.PLATES || []);
+      window.__ready = true;
+      return { ok: true, scenes: lessonMod.SCENES.length, total: TL.total };
+    };
+
+    function drawSceneTo(targetCtx, idx, t, trackBoxes) {
+      const beat = TL.beats[idx];
+      const lt = Math.max(0, t - beat.start);
+      const fn = lessonMod.SCENES[idx] || lessonMod.SCENES[lessonMod.SCENES.length - 1];
+      setCtx(targetCtx, trackBoxes);
+      fn(beat, lt, beat.dur, TL, t);
+    }
+
+    window.renderAt = (t) => {
+      beginFrame();
+      const bs = TL.beats;
+      let idx = bs.findIndex((b) => t < b.start + b.dur);
+      if (idx < 0) idx = bs.length - 1;
+      // Cut straight to each beat, avoiding overlapping or ghosted text.
+      drawSceneTo(mainCtx, idx, t, true);
+
+      return idx;
+    };
+
+    window.grabFrames = (times, quality = 0.94) => {
+      return times.map((t) => {
+        window.renderAt(t);
+        return mainCv.toDataURL('image/jpeg', quality).slice(23);
+      });
+    };
+  </script>
+</body>
+</html>

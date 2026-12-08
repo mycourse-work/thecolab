@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+    canvas { display: block; width: 1920px; height: 1080px; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="1920" height="1080"></canvas>
+  <script type="module">
+    import { W, H, ease, initEngine, beginFrame, setCtx, drawProgressBar } from './lib/engine.js';
+
+    const params = new URLSearchParams(location.search);
+    const lessonId = params.get('lesson') || 'season';
+
+    const mainCv = document.getElementById('c');
+    const mainCtx = mainCv.getContext('2d');
+    const offA = document.createElement('canvas'); offA.width = W; offA.height = H;
+    const offB = document.createElement('canvas'); offB.width = W; offB.height = H;
+    const ctxA = offA.getContext('2d');
+    const ctxB = offB.getContext('2d');
+
+    const X = 0; // hard cuts keep successive text from overlapping
+
+    let lessonMod = null;
+    let TL = null;
+
+    window.setupLesson = async (timeline) => {
+      TL = timeline;
+      lessonMod = await import(`./scenes/${lessonId}.js`);
+      await initEngine(mainCv, lessonMod.PLATES || []);
+      window.__ready = true;
+      return { ok: true, scenes: lessonMod.SCENES.length, total: TL.total };
+    };
+
+    function drawSceneTo(targetCtx, idx, t, trackBoxes) {
+      const beat = TL.beats[idx];
+      const lt = Math.max(0, t - beat.start);
+      const fn = lessonMod.SCENES[idx] || lessonMod.SCENES[lessonMod.SCENES.length - 1];
+      setCtx(targetCtx, trackBoxes);
+      fn(beat, lt, beat.dur, TL, t);
+    }
+
+    window.renderAt = (t) => {
+      beginFrame();
+      const bs = TL.beats;
+      let idx = bs.findIndex((b) => t < b.start + b.dur);
+      if (idx < 0) idx = bs.length - 1;
+      const b = bs[idx];
+
+      let pair = null;
+      if (idx + 1 < bs.length && t > b.start + b.dur - X) {
+        pair = [idx, idx + 1, (t - (b.start + b.dur - X)) / (2 * X)];
+      } else if (idx > 0 && t < b.start + X) {
+        pair = [idx - 1, idx, (t - (b.start - X)) / (2 * X)];
+      }
+
+      if (pair) {
+        const dominant = pair[2] < 0.5 ? pair[0] : pair[1];
+        drawSceneTo(ctxA, pair[0], t, pair[0] === dominant);
+        drawSceneTo(ctxB, pair[1], t, pair[1] === dominant);
+        setCtx(mainCtx, false);
+        mainCtx.globalAlpha = 1;
+        mainCtx.drawImage(offA, 0, 0);
+        mainCtx.globalAlpha = ease.inOut(pair[2]);
+        mainCtx.drawImage(offB, 0, 0);
+        mainCtx.globalAlpha = 1;
+      } else {
+        drawSceneTo(mainCtx, idx, t, true);
+      }
+
+      setCtx(mainCtx, false);
+      drawProgressBar(t, TL.total);
+      return idx;
+    };
+
+    window.grabFrames = (times, quality = 0.94) => {
+      return times.map((t) => {
+        window.renderAt(t);
+        return mainCv.toDataURL('image/jpeg', quality).slice(23);
+      });
+    };
+  </script>
+</body>
+</html>
