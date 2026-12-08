@@ -1,6 +1,6 @@
 # Meeting notes, actions, and simple SOPs
 
-Allow 8 minutes, including practice. All meetings, team roles, and shop procedures in this lesson are illustrative examples.
+Allow 8 minutes, including practice. All meetings, team roles, and workplace procedures in this lesson are illustrative examples.
 
 Small businesses run on half-written notes: a few scribbled lines after a Monday catch-up, a phone memo recorded in the van, or a messy whiteboard photo after a supplier call. Decisions get forgotten because nobody has 20 minutes to type them up properly, and key processes live only in the owner's head.
 
@@ -35,9 +35,9 @@ You do not need a full recording to save time. Five minutes of rough dot points 
 ### Illustrative messy notes (before)
 
 ```text
-Mon morning catchup - Owner, Ops Lead, Front Desk.
-Supplier A freight went up again, Ops Lead to ask Supplier B for price list by Wed.
-Front Desk says 2 customers asked about Saturday hours - not changing yet, check winter foot traffic first.
+Mon morning catch-up (garden-care team) - Owner, Ops Lead, Front Desk.
+Supplier A bark price went up again, Ops Lead to ask Supplier B for price list by Wed.
+Front Desk had 2 enquiries about Saturday work - not adding Saturday crews yet, check winter demand first.
 Printer toner low, order 2 black cartridges today (Front Desk).
 Website contact form didn't email Owner on Fri - IT contractor to look at it, need to confirm cost first.
 ```
@@ -65,18 +65,18 @@ Rules:
 ### Checked output
 
 **Decisions made**
-- Saturday opening hours will stay unchanged for now while winter foot traffic is reviewed.
+- Saturday work will not be added yet while winter demand is reviewed.
 
 **Action list**
 
 | Action | Owner | Due | Status / Question to confirm |
 | --- | --- | --- | --- |
-| Request updated price list from Supplier B | Ops Lead | Wednesday | Compare against Supplier A freight increase |
+| Request updated price list from Supplier B | Ops Lead | Wednesday | Compare against Supplier A bark price increase |
 | Order 2 black printer toner cartridges | Front Desk | Today | Confirm stock level |
 | Check why website contact form failed to email Owner | IT contractor | [TBC] | Confirm repair cost before work starts |
 
 **Open questions**
-- Should Saturday hours change after winter foot traffic is reviewed?
+- Should we add Saturday work after winter demand is reviewed?
 - What is the IT contractor's cost to fix the contact form?
 
 Notice how the prompt prevented the AI from making up a Friday deadline for the IT contractor or claiming the team decided to switch to Supplier B.
@@ -95,19 +95,18 @@ flowchart LR
 
 ### Illustrative SOP prompt
 
-Run this in ChatGPT, Claude, or Microsoft Copilot using an illustrative packing process for a small New Zealand online retail store:
+Run this in ChatGPT, Claude, or Microsoft Copilot using an illustrative end-of-day trailer and tool check for the same garden-care business:
 
 ```text
 Turn these rough notes into a one-page Standard Operating Procedure (SOP) checklist for a new staff member in plain New Zealand English.
 
 Rough notes:
-Check order packing slip matches every item on the bench.
-Fragile glass jars get double wrap in honeycomb paper.
-Put thank-you card inside, never include the price on gift orders.
-Print courier label from shipping system, stick flat on top face so barcode isn't folded over edge.
-Rural delivery addresses need the RD ticket checked before pickup.
-Stack ready parcels in the courier cage before 3 pm cutoff.
-If an item is out of stock, stop and message Ops Lead before packing.
+Count all hedge trimmers, blowers, and hand tools back into the locked toolboxes.
+Tip green waste at the transfer station and file the weighbridge docket in the cab folder.
+Check fuel cans are capped tightly and strapped upright in the trailer cage.
+Test trailer brake lights, indicators, and safety chains before unhitching.
+Hose mud off mower decks and clear air filters if dusty.
+If any tool is damaged or missing, stop and message Ops Lead before locking up.
 
 Format:
 - Purpose (1 sentence)
@@ -116,14 +115,14 @@ Format:
 - Add "[TO CONFIRM]" anywhere a detail seems missing instead of guessing.
 ```
 
-When the draft comes back, walk through it physically at the packing bench or ask a current staff member to test it once. AI is good at clean numbering and plain verbs, while only your team knows whether the courier cutoff changed to 2.30 pm or whether fragile items need a specific box size.
+When the draft comes back, walk through it physically at the trailer and yard or ask a crew member to test it once. AI is good at clean numbering and plain verbs, while only your team knows which shed key locks the fuel cage or where the weighbridge dockets are filed.
 
 ## Using ChatGPT, Claude, or Microsoft Copilot for notes and SOPs
 
 - **ChatGPT** and **Claude** can convert typed notes, cleaned transcripts, or a photo of an anonymised whiteboard into tables and checklists in one prompt.
-- **Microsoft Copilot** in Microsoft 365 can summarise Teams meetings (once attendees know transcription is on) or turn rough Word notes into a formatted SOP document, and it also works in the browser with the same prompts above.
+- **Microsoft Copilot** can summarise Teams meetings (once attendees know transcription is on) or format SOP drafts in Word depending on your Microsoft 365 plan (see [Microsoft 365 Copilot overview](https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview), as at December 2026), and it also works in the browser with the same prompts above.
 
-Keep your finished SOPs in your own shared folder (such as SharePoint, Google Drive, or a printed folder behind the counter) with a "Last reviewed" date at the top so the team always works from one current version.
+Keep your finished SOPs in your own shared folder (such as SharePoint, Google Drive, or a printed folder in the yard office) with a "Last reviewed" date at the top so the team always works from one current version.
 
 ## Key takeaways
 

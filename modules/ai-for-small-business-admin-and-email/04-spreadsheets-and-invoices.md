@@ -18,7 +18,7 @@ ChatGPT, Claude, and Microsoft Copilot are genuinely helpful at explaining formu
 | --- | --- | --- |
 | Explaining an existing Excel or Google Sheets formula in plain English | Yes | You can read the explanation and verify it against your sheet |
 | Writing a formula (`SUMIFS`, `XLOOKUP`, `IFERROR`) from a sample header row | Yes | Once pasted into Excel or Google Sheets, the spreadsheet calculates the exact result |
-| Drafting polite 7-day and 14-day overdue invoice reminder templates | Yes | Saves writing time while you insert real amounts and dates locally |
+| Drafting polite 7-day and 21-day overdue invoice reminder templates | Yes | Saves writing time while you insert real amounts and dates locally |
 | Calculating your GST return, payroll, or final invoice totals directly in chat | No | Language models predict text and can make arithmetic or tax-rule errors |
 | Uploading full customer ledgers or bank CSVs with real names and account numbers | No | Exposes personal and financial data unnecessarily outside your accounting software |
 
@@ -26,7 +26,7 @@ The rule is straightforward: **use AI to build the formula or wording, and let y
 
 ## Worked example 1: writing and testing a spreadsheet formula
 
-Imagine an illustrative Auckland wholesale bakery tracking unpaid invoices in Excel or Google Sheets. The columns are:
+Imagine the same illustrative garden-care business tracking unpaid invoices in Excel or Google Sheets. The columns are:
 
 - Column A: `Invoice_Ref` (e.g. `INV-001`)
 - Column B: `Status` (`Paid`, `Unpaid`, `Disputed`)
@@ -89,7 +89,7 @@ If you ask an AI tool "what has to go on a New Zealand GST invoice?", check the 
 
 Under IRD's [How taxable supply information for GST works](https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-taxable-supply-information-for-gst-works) rules (which replaced the old single "tax invoice" document rule):
 
-- **Taxable supply information** can be held across records such as invoices, bank statements, supplier agreements, and contracts (or still on a single document labelled "tax invoice").
+- **Taxable supply information** can be held across records such as invoices, bank statements, supplier agreements, and contracts.
 - **What must be shown depends on the supply value:**
   - **$200 or less:** seller's name or trade name, date, description of goods or services, and amount paid or payable.
   - **More than $200 and up to $1,000:** adds the seller's GST registration number (and GST details).
@@ -102,9 +102,9 @@ Under IRD's [How taxable supply information for GST works](https://www.ird.govt.
 ## ChatGPT, Claude, and Microsoft Copilot with spreadsheets
 
 - **ChatGPT** and **Claude** are handy for writing formulas, troubleshooting spreadsheet errors, and drafting invoice reminder templates from column headers and small anonymised samples.
-- **Microsoft Copilot** can also work directly inside Excel on an approved Microsoft 365 Copilot plan (or via browser chat). Even inside Excel, test every generated formula on a copy before saving over your live file.
+- **Microsoft Copilot** can also help build formulas directly inside Excel depending on your Microsoft 365 plan (see [Microsoft 365 Copilot overview](https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview), as at December 2026), or via browser chat. Even inside Excel, test every generated formula on a copy before saving over your live file.
 
-If you want step-by-step setup and workspace tips for a specific tool, explore *ChatGPT Intro NZ*, *Claude Intro NZ*, or *Microsoft Copilot Intro NZ* in the catalogue. For full privacy and account-safety rules, see *Using AI safely at work*.
+If you want step-by-step setup and workspace tips for a specific tool, explore *ChatGPT at work: a free introduction for NZ businesses*, *Claude for NZ work: a free introduction*, or *Microsoft 365 Copilot: a free introduction for NZ businesses* in the catalogue. For full privacy and account-safety rules, see *Using AI safely at work*.
 
 <div class="reflection" data-id="sb-m2-admin-workflow" data-min-chars="40">
 <div class="reflection-prompt">Pick one admin job from this module (email replies, quotes, meeting notes/SOPs, or spreadsheet formulas) that eats up your week. Write down the exact placeholder inputs you would give an AI tool and the one human check you will always do before using the output.</div>

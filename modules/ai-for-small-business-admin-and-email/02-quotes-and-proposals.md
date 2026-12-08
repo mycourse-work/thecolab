@@ -29,7 +29,7 @@ AI tools often mix up the words "quote" and "estimate" or quietly add language l
 
 ## Worked example: turning rough notes into a structured proposal
 
-Suppose you run an illustrative small commercial garden-care business in Christchurch. You walk around a café courtyard and type quick notes on your phone:
+Suppose you are using the same illustrative small commercial garden-care business in Christchurch. You walk around a café courtyard and type quick notes on your phone:
 
 ```text
 Courtyard tidy up - 2 staff, probably 1 full day.
@@ -49,7 +49,7 @@ Turn these notes into a professional quote for a café courtyard tidy up.
 
 An unchecked prompt like this commonly invents details to make the quote look finished:
 
-- It may guess a dollar price or add "GST excluded" when consumer prices should show GST clearly.
+- It may guess a dollar price or add "GST excluded", when Commerce Commission guidance says quotes and estimates should be inclusive of GST.
 - It may promise "complete removal of all green waste" instead of your limit of one trailer load.
 - It may drop your exclusions (no irrigation repairs, no tree work over 3 m) or add a made-up "100% satisfaction guarantee".
 
@@ -98,7 +98,7 @@ Before you copy the draft into your quoting or accounting software (or Word temp
 ## ChatGPT, Claude, and Microsoft Copilot for proposals
 
 - **ChatGPT** and **Claude** work well when you paste rough phone notes and your standard section headings, then copy the clean text into your quoting software.
-- **Microsoft Copilot** can apply the same structured prompt directly inside Word if your business already keeps proposal templates in Microsoft 365, or in the browser on an approved account.
+- **Microsoft Copilot** can apply the same structured prompt inside Word depending on your Microsoft 365 plan (see [Microsoft 365 Copilot overview](https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview), as at December 2026), or in the browser on an approved account.
 
 Whichever tool you pick, keep a master prompt with your standard sections (Summary, Inclusions, Exclusions, Assumptions, Pricing placeholders, Next steps) so every proposal goes out in a consistent format.
 

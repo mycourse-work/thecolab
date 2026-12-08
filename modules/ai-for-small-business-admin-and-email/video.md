@@ -16,7 +16,9 @@ Before drafting pricing documents, know the New Zealand difference between a quo
 
 If you record a meeting for AI notes, tell everyone first. Under Privacy Act 2020 Principle 3, explain why you are recording and who will receive it, and offer written notes instead as good practice. Paste rough notes with role titles instead of personal names to pull out decisions, an action table, and TBC flags for missing dates, and turn voice memos into one-page checklists you walk through in your real workplace before sharing.
 
-With spreadsheets, use AI to write or explain formulas from column headers, work on a copy, and test every formula on three sample rows. Never ask a chat tool to calculate GST returns or final invoices. Keep polite overdue-reminder templates ready (checking your bank feed first), and verify GST rules directly with Inland Revenue: taxable supply details scale at $200 and $1,000, and business tax records must be kept for at least 7 tax years.
+With spreadsheets, use AI to write or explain formulas from column headers, work on a copy, and test every formula on three sample rows. Never ask a chat tool to calculate GST returns or final invoices. Save polite overdue-reminder templates, always check your bank feed before sending a reminder, and verify GST rules directly with Inland Revenue: taxable supply details scale at $200 and $1,000, and business tax records must be kept for at least 7 tax years.
+
+Sources: [Commerce Commission quotes and estimates](https://www.comcom.govt.nz/business/dealing-with-typical-situations/quotes-estimates-and-invoicing/), [Privacy Principle 3](https://www.privacy.org.nz/privacy-principles/3/), [IRD taxable supply information](https://www.ird.govt.nz/gst/tax-invoices-for-gst/how-taxable-supply-information-for-gst-works), [IRD record keeping](https://www.ird.govt.nz/managing-my-tax/record-keeping).
 
 > **Important:** General information only, not tax, financial or legal advice. Check with IRD, an accountant or a licensed adviser if you are unsure.
 

@@ -15,15 +15,15 @@
         },
         {
           "id": "q1_b",
-          "text": "Use placeholders like [Customer Name], give the plain facts, state your goal and plain NZ English tone, and explicitly ban unapproved discounts or promises.",
+          "text": "Use [Customer Name] placeholders, then give the facts, your goal, plain NZ English tone and a ban on unapproved discounts.",
           "correct": true,
           "feedback": "Correct. Stripping identifiers protects customer privacy, and giving facts, goal, tone, and hard limits produces a natural draft you can finish in your own email app."
         },
         {
           "id": "q1_c",
-          "text": "Ask the AI to write the email and send it straight from your inbox without reading it to save time.",
+          "text": "Remove names and phone numbers, ask for a polite, professional reply, and send the first draft as soon as it reads well so the customer hears back quickly.",
           "correct": false,
-          "feedback": "Always review every AI draft line by line before sending so wrong dates, stiff phrases, or unapproved commitments never go out under your business name."
+          "feedback": "Removing details helps, but a prompt with no facts or limits can still invent a time or a discount, and every draft needs a line-by-line check before you send it."
         }
       ],
       "feedback": "Replace personal and account details with placeholders before pasting, give plain facts, goal, NZ English tone rules, and explicit limits (such as no unapproved discounts), then add real details and check the draft in your own email app."
@@ -35,13 +35,13 @@
       "answers": [
         {
           "id": "q2_a",
-          "text": "An accepted quote forms a binding contract to do the covered work for that price, whereas an estimate is an honest nearest price or range whose limits and possible variations must be spelled out clearly.",
+          "text": "An accepted quote is a contract for that price; an estimate is an honest nearest price or range with its limits spelled out.",
           "correct": true,
-          "feedback": "Correct. Once a customer accepts a quote, you cannot change the price for covered work without customer agreement on extra work; an estimate must still be honest and clearly state limits and conditions."
+          "feedback": "Correct. Once a customer accepts a quote, there is a contract for that price; if extra work comes up that the quote did not cover, you need the customer's agreement to change the price. An estimate must be honest, on reasonable grounds, with limits spelled out."
         },
         {
           "id": "q2_b",
-          "text": "Written quotes are binding, whereas spoken quotes and estimates have no legal standing in New Zealand.",
+          "text": "Only a written quote is binding. A spoken quote or estimate given on site can be changed later, because New Zealand law treats oral quotes as informal.",
           "correct": false,
           "feedback": "Commerce Commission guidance notes there is no distinction in law between an oral or written quote or estimate, though putting them in writing is good business practice."
         },
@@ -73,9 +73,9 @@
         },
         {
           "id": "q3_c",
-          "text": "Record quietly without telling anyone so the conversation stays natural.",
+          "text": "Start recording as people join and mention it at the end, so the conversation stays natural.",
           "correct": false,
-          "feedback": "Secretly recording attendees conflicts with being open under Principle 3 and damages trust with staff and suppliers."
+          "feedback": "Privacy Act 2020 Principle 3 expects you to take reasonable steps so people know before or at collection why you are recording and who will receive the notes, not after the meeting."
         },
         {
           "id": "q3_d",
@@ -94,22 +94,26 @@
         {
           "id": "q4_a",
           "text": "Drafting a quote from site-visit notes",
-          "matchText": "Let AI organise inclusions, exclusions, and assumptions with [PRICE INCL. GST] placeholders; calculate numbers yourself."
+          "matchText": "Let AI organise inclusions, exclusions, and assumptions with [PRICE INCL. GST] placeholders; calculate numbers yourself.",
+          "feedback": "AI is strong at structuring scope wording, while labour, materials, margin, and GST must always be calculated in your own pricing sheet or quoting app."
         },
         {
           "id": "q4_b",
           "text": "Turning voice memos into a staff SOP",
-          "matchText": "Ask for numbered steps and [TO CONFIRM] flags, then test the checklist physically in the workplace."
+          "matchText": "Ask for numbered steps and [TO CONFIRM] flags, then test the checklist physically in the workplace.",
+          "feedback": "Flagging missing details as [TO CONFIRM] and walking through the checklist on site stops guessed steps from reaching staff."
         },
         {
           "id": "q4_c",
           "text": "Fixing or writing a spreadsheet formula",
-          "matchText": "Share column headers and invented sample rows, then verify the formula on a copy with a 3-row test."
+          "matchText": "Share column headers and invented sample rows, then verify the formula on a copy with a 3-row test.",
+          "feedback": "Using headers and sample rows protects real customer data, and testing on a copy confirms the formula returns the expected result before you trust it."
         },
         {
           "id": "q4_d",
           "text": "Calculating GST returns or issuing final invoices",
-          "matchText": "Keep inside your accounting software and verify rules against IRD or your accountant."
+          "matchText": "Keep inside your accounting software and verify rules against IRD or your accountant.",
+          "feedback": "Language models predict text rather than guarantee arithmetic or tax compliance, so GST returns and final invoices belong in your accounting software."
         }
       ],
       "feedback": "Use AI for structure, wording, and formula generation with placeholders and sample rows, then verify numbers, workplace steps, and tax compliance in your own systems and against primary NZ sources."
@@ -121,21 +125,21 @@
       "answers": [
         {
           "id": "q5_a",
-          "text": "Taxable supply information details depend on supply value ($200 or less, over $200 to $1,000, and over $1,000), must be provided within 28 days of a GST-registered buyer's request for supplies over $200, and business tax records must be kept for at least 7 tax years.",
+          "text": "Required details depend on the supply value, with steps at $200 and $1,000, and tax records must be kept for at least 7 tax years.",
           "correct": true,
-          "feedback": "Correct. IRD's taxable supply information rules set three value tiers, a 28-day provision window on request for supplies over $200 (unless another date is agreed), and a minimum 7-tax-year record-keeping requirement."
+          "feedback": "Correct. IRD's taxable supply information rules set three value tiers ($200 or less, over $200 to $1,000, and over $1,000), a 28-day provision window on request for supplies over $200, and a minimum 7-tax-year record-keeping requirement."
         },
         {
           "id": "q5_b",
-          "text": "IRD still requires a single paper document titled 'Tax Invoice' for every sale over $50, kept for 3 years.",
+          "text": "Every sale needs one document titled 'tax invoice' showing the buyer's name and GST number, and records can be discarded 5 years after the return is filed.",
           "correct": false,
-          "feedback": "IRD replaced the single 'tax invoice' rule with taxable supply information across records, uses a $200 threshold for GST-number details, and requires keeping tax records for at least 7 tax years."
+          "feedback": "IRD replaced the single 'tax invoice' document rule with taxable supply information held across records, buyer details are only required above $1,000, and tax records must be kept for at least 7 tax years."
         },
         {
           "id": "q5_c",
-          "text": "An AI chat summary of your monthly bank statement replaces official GST records if you keep it for 2 years.",
+          "text": "Required details depend on the supply value, but records only need to be kept for 3 years unless Inland Revenue starts an audit.",
           "correct": false,
-          "feedback": "An AI chat summary does not replace official taxable supply records or banking records, and IRD requires business tax records to be kept for at least 7 tax years."
+          "feedback": "Value tiers are right, but IRD requires businesses to keep all tax records (including electronic records) for at least 7 tax years, not 3."
         }
       ],
       "feedback": "Under IRD guidance, taxable supply information requirements scale across three value tiers ($200 or less, over $200 up to $1,000, and over $1,000), must be provided to GST-registered buyers within 28 days of request (or an agreed date) for supplies over $200, and all business tax records (including electronic records) must be kept for at least 7 tax years."

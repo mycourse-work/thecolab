@@ -37,7 +37,7 @@ When an AI draft sounds robotic, the prompt is usually missing context or guardr
 
 ## Worked example: rescheduling a late-running job
 
-Here is an illustrative example from a small Wellington signage installer who needs to move a Thursday afternoon installation to Friday morning because a morning job overran in high wind.
+Here is an illustrative example from the same small Christchurch garden-care business used through this module. It needs to move a Thursday afternoon hedge trim to Friday morning because high wind stopped a morning job.
 
 ### Weak prompt (before)
 
@@ -60,9 +60,9 @@ Run this in ChatGPT, Claude, or Microsoft Copilot using an account approved for 
 Draft a short email reply in plain New Zealand English to [Customer Name].
 
 Facts:
-- Their shopfront sign install is booked for Thursday at 2 pm.
-- High wind delayed our morning exterior job, so we cannot safely finish on Thursday.
-- We can install on Friday at 9 am instead, and the job takes about two hours.
+- Their courtyard hedge trim is booked for Thursday at 2 pm.
+- High wind delayed our morning job, so we cannot safely finish on Thursday.
+- We can do the hedge trim on Friday at 9 am instead, and the job takes about two hours.
 
 Goal:
 - Ask them to reply or call [Phone] to confirm if Friday at 9 am suits, or suggest another time next week.
@@ -76,20 +76,20 @@ Tone and limits:
 
 ### Checked output
 
-> Subject: Moving Thursday's sign install to Friday morning
+> Subject: Moving Thursday's hedge trim to Friday morning
 >
 > Hi [Customer Name],
 >
-> High wind delayed our morning exterior job today, so we won't be able to safely fit your shopfront sign at 2 pm tomorrow.
+> High wind has delayed our morning job, so we won't be able to safely do your Thursday 2 pm booking.
 >
-> Could we move the install to Friday at 9 am instead? It will take about two hours.
+> Could we move the hedge trim to Friday at 9 am instead? It will take about two hours.
 >
 > Reply here or call me on [Phone] if Friday morning works, or let me know another time next week that suits you better. Sorry for the short notice.
 >
 > Cheers,
 > [Your Name]
 
-Compare the two drafts. The second draft is 80 words, states the real reason cleanly, asks a clear yes-or-no question, and makes no unapproved promises.
+Compare the two drafts. The second draft is under 80 words, states the real reason cleanly, asks a clear yes-or-no question, and makes no unapproved promises.
 
 ## Handling tricky emails without losing your cool
 
@@ -114,9 +114,9 @@ Reading two calm drafts takes the heat out of the moment. You still choose the r
 All three tools handle the prompts above well:
 
 - **ChatGPT** and **Claude** work smoothly in a browser or desktop app: you can save a reusable tone prompt in a project or custom instruction so you do not retype your style rules every time.
-- **Microsoft Copilot** sits inside Outlook if you have a Microsoft 365 Copilot licence, which can help draft replies in place, or you can use it in the browser with the same placeholder workflow.
+- **Microsoft Copilot** can draft replies inside Outlook depending on your Microsoft 365 plan (see [Microsoft 365 Copilot overview](https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-overview), as at December 2026), or you can use it in the browser with the same placeholder workflow.
 
-Whichever tool you use, keep the same habit: check every date, time, price, and promise yourself before sending. For tool-specific setup steps, see our *ChatGPT Intro NZ*, *Claude Intro NZ*, and *Microsoft Copilot Intro NZ* courses.
+Whichever tool you use, keep the same habit: check every date, time, price, and promise yourself before sending. For tool-specific setup steps, see our *ChatGPT at work: a free introduction for NZ businesses*, *Claude for NZ work: a free introduction*, and *Microsoft 365 Copilot: a free introduction for NZ businesses* courses.
 
 <div class="reflection" data-id="sb-m2-email-tone" data-min-chars="40">
 <div class="reflection-prompt">Write three short rules for your own business email voice (for example: how you greet customers, how you sign off, and two phrases you never want an AI draft to use).</div>
