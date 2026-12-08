@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30-Day AI Plan Builder</title>
+<style>
+  :root {
+    --bg: #F4F1EA;
+    --surface: #FFFFFF;
+    --surface-soft: #FAF8F3;
+    --ink: #263341;
+    --ink-2: #465565;
+    --line: #DCD6C8;
+    --accent: #036DA0;
+    --accent-dark: #02537A;
+    --accent-soft: #E4F4FD;
+    --ok-bg: #E7F3EB;
+    --ok-fg: #1F5130;
+    --ok-bd: #8BC49E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.4;
+    padding: 12px;
+  }
+  .wrap {
+    max-width: 540px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 2px 10px rgba(38, 51, 65, 0.06);
+  }
+  .top-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 1.1rem;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .lead {
+    font-size: 0.84rem;
+    color: var(--ink-2);
+    margin-top: 2px;
+  }
+  .done-btn {
+    display: none;
+    flex-shrink: 0;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  body.focus-mode .done-btn {
+    display: inline-block;
+  }
+  .steps-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .step-pill {
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink-2);
+    border-radius: 8px;
+    padding: 6px 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    line-height: 1.2;
+    word-break: break-word;
+  }
+  .step-pill[aria-current="step"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+  .step-pill.done-step {
+    background: var(--accent-soft);
+    border-color: #9CCCE6;
+    color: var(--accent-dark);
+  }
+  .preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .preset-btn {
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .preset-btn:hover, .preset-btn:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    outline: none;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .field { margin-bottom: 10px; }
+  .label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 5px;
+  }
+  .hint {
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    margin-bottom: 6px;
+  }
+  input[type="text"], select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--surface);
+  }
+  input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(3, 109, 160, 0.15);
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .size-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  @media (max-width: 335px) {
+    .size-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .choice-btn {
+    flex: 1 1 82px;
+    padding: 8px 8px;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    line-height: 1.25;
+  }
+  .choice-btn[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+  .opt-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    text-align: left;
+    padding: 7px 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.84rem;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  .opt-btn[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    font-weight: 600;
+  }
+  .box {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #8A96A3;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: #FFFFFF;
+  }
+  .opt-btn[aria-pressed="true"] .box {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+  .rule-fixed {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 7px 10px;
+    border: 1.5px solid var(--ok-bd);
+    border-radius: 9px;
+    background: var(--ok-bg);
+    color: var(--ok-fg);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .rule-fixed .box {
+    border-color: var(--ok-fg);
+    background: var(--ok-fg);
+    color: #FFFFFF;
+  }
+  .rule-tag {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--ok-fg);
+    border: 1px solid var(--ok-bd);
+  }
+  .plan-box {
+    width: 100%;
+    min-height: 230px;
+    padding: 10px 11px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.79rem;
+    line-height: 1.45;
+    resize: vertical;
+  }
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .primary-btn {
+    flex: 1 1 160px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--accent);
+    border-radius: 10px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .primary-btn:hover, .primary-btn:focus-visible {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    outline: none;
+  }
+  .secondary-btn {
+    flex: 0 1 auto;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .secondary-btn:hover, .secondary-btn:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    outline: none;
+  }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-btn {
+    padding: 8px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nav-btn.next {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+    margin-left: auto;
+  }
+  .nav-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .status-msg {
+    margin-top: 8px;
+    min-height: 1.2em;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ok-fg);
+  }
+  .warn-note {
+    font-size: 0.76rem;
+    color: var(--ink-2);
+    margin-top: 6px;
+  }
+  @media (max-width: 360px) {
+    body { padding: 8px; }
+    .wrap { padding: 11px; }
+    .steps-bar { gap: 4px; }
+    .step-pill { font-size: 0.72rem; padding: 5px 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <div>
+      <h1>30-Day AI Plan Builder</h1>
+      <p class="lead">Pick your tool, first tasks, and checks, then copy your four-week plan.</p>
+    </div>
+    <button type="button" class="done-btn" id="doneBtn">Done</button>
+  </div>
+
+  <div class="steps-bar" role="tablist" aria-label="Builder steps">
+    <button type="button" class="step-pill" data-step="0" aria-current="step">1. Setup</button>
+    <button type="button" class="step-pill" data-step="1">2. Tasks</button>
+    <button type="button" class="step-pill" data-step="2">3. Team</button>
+    <button type="button" class="step-pill" data-step="3">4. Plan</button>
+  </div>
+
+  <div class="preset-bar">
+    <button type="button" class="preset-btn" id="presetBtn">Try illustrative example</button>
+    <button type="button" class="preset-btn" id="resetBtn">Reset</button>
+  </div>
+
+  <section class="panel active" data-panel="0" aria-label="Step 1: Setup">
+    <div class="field">
+      <label class="label" for="bizInput">Business name (optional)</label>
+      <input type="text" id="bizInput" placeholder="e.g. Harbour Plumbing Ltd" maxlength="80">
+    </div>
+    <div class="field">
+      <label class="label" for="ownerInput">Privacy officer / plan owner</label>
+      <input type="text" id="ownerInput" placeholder="e.g. Owner or Office Manager" maxlength="80">
+    </div>
+    <div class="field">
+      <span class="label">Team size</span>
+      <div class="size-grid" role="group" aria-label="Team size">
+        <button type="button" class="choice-btn" data-size="Solo (1 person)" aria-pressed="false">Solo</button>
+        <button type="button" class="choice-btn" data-size="Small team (2 to 5 people)" aria-pressed="true">2-5</button>
+        <button type="button" class="choice-btn" data-size="Growing team (6 to 12 people)" aria-pressed="false">6-12</button>
+        <button type="button" class="choice-btn" data-size="Team (13 to 20 people)" aria-pressed="false">13-20</button>
+      </div>
+    </div>
+    <div class="field">
+      <label class="label" for="toolSelect">Starting AI workspace</label>
+      <select id="toolSelect">
+        <option value="ChatGPT Business">ChatGPT Business (OpenAI)</option>
+        <option value="Claude Team">Claude Team (Anthropic)</option>
+        <option value="Microsoft 365 Copilot Business">Microsoft 365 Copilot Business</option>
+        <option value="Google Workspace Business with Gemini">Google Workspace Business with Gemini</option>
+        <option value="Compare two business plans in Week 1">Undecided (compare two in Week 1)</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="1" aria-label="Step 2: Starter tasks">
+    <div class="field">
+      <span class="label">Pick 2 or 3 tasks to test first</span>
+      <p class="hint">Keep Month 1 focused on repeatable jobs you can time across 5 to 10 runs.</p>
+      <div class="opt-list" id="taskList">
+        <button type="button" class="opt-btn" data-task="Drafting routine customer enquiry replies" aria-pressed="true">
+          <span class="box" aria-hidden="true">&#10003;</span>
+          <span>Drafting routine customer enquiry replies</span>
+        </button>
+        <button type="button" class="opt-btn" data-task="Turning rough job or meeting notes into checklists and SOPs" aria-pressed="true">
+          <span class="box" aria-hidden="true">&#10003;</span>
+          <span>Turning rough notes into checklists and SOPs</span>
+        </button>
+        <button type="button" class="opt-btn" data-task="Drafting quotes, proposals, and scope summaries" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span>Drafting quotes, proposals, and scope summaries</span>
+        </button>
+        <button type="button" class="opt-btn" data-task="Writing Google review replies and FAQ answers" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span>Writing Google review replies and FAQ answers</span>
+        </button>
+        <button type="button" class="opt-btn" data-task="Drafting website updates and social posts in our business voice" aria-pressed="false">
+          <span class="box" aria-hidden="true"></span>
+          <span>Drafting website and social copy in our voice</span>
+        </button>
+      </div>
+    </div>
+    <div class="field">
+      <label class="label" for="customTaskInput">Optional custom task</label>
+      <input type="text" id="customTaskInput" placeholder="e.g. Weekly supplier price check summary" maxlength="90">
+    </div>
+  </section>
+
+  <section class="panel" data-panel="2" aria-label="Step 3: Safety and team habits">
+    <div class="field">
+      <span class="label">Always-on safety baseline</span>
+      <div class="opt-list">
+        <div class="rule-fixed">
+          <span class="box" aria-hidden="true">&#10003;</span>
+          <span>Strip secrets and customer identifiers before pasting</span>
+          <span class="rule-tag">Core</span>
+        </div>
+        <div class="rule-fixed">
+          <span class="box" aria-hidden="true">&#10003;</span>
+          <span>Human checks every draft before it goes to a customer</span>
+          <span class="rule-tag">Core</span>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <span class="label">Rollout and measurement habits</span>
+      <div class="opt-list" id="habitList">
+        <button type="button" class="opt-btn" data-habit="Turn on MFA on individual work seats (no shared logins)" aria-pressed="true">
+          <span class="box" aria-hidden="true">&#10003;</span>
+          <span>Turn on MFA on individual work seats (no shared logins)</span>
+        </button>
+        <button type="button" class="opt-btn" data-habit="Save our five safety rules on one shared page" aria-pressed="true">
+          <span class="box" aria-hidden="true">&#10003;</span>
+          <span>Save our five safety rules on one shared page</span>
+        </button>
+        <button type="button" class="opt-btn" data-habit="Log manual time vs AI total time (prompt + check + edit) for 5 to 10 runs" aria-pressed="true">
+          <span class="box" aria-hidden="true">&#10003;</span>
+          <span>Log manual vs AI total time across 5 to 10 runs</span>
+        </button>
+        <button type="button" class="opt-btn" data-habit="Save working prompts in one shared team folder" aria-pressed="true">
+          <span class="box" aria-hidden="true">&#10003;</span>
+          <span>Save working prompts in one shared team folder</span>
+        </button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="label">Day 30 check-in cycle</span>
+      <div class="pill-row" role="group" aria-label="Follow-up review cycle">
+        <button type="button" class="choice-btn" data-review="3" aria-pressed="true">Every 3 months</button>
+        <button type="button" class="choice-btn" data-review="6" aria-pressed="false">Every 6 months</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="3" aria-label="Step 4: Your 30-day plan">
+    <div class="field">
+      <label class="label" for="planOut">Your tailored 30-day AI plan</label>
+      <textarea id="planOut" class="plan-box" readonly aria-label="Generated 30-day AI plan"></textarea>
+    </div>
+    <div class="action-row">
+      <button type="button" class="primary-btn" id="copyBtn">Copy 30-day plan</button>
+      <button type="button" class="secondary-btn" id="selectBtn">Select all</button>
+    </div>
+    <p class="status-msg" id="statusMsg" role="status" aria-live="polite"></p>
+    <p class="warn-note">Paste the copied text into Word, Google Docs, email, or your task tracker. General guidance only, not legal or financial advice.</p>
+  </section>
+
+  <div class="nav-row">
+    <button type="button" class="nav-btn" id="prevBtn" disabled>Back</button>
+    <button type="button" class="nav-btn next" id="nextBtn">Next</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULT_TASKS = [
+    'Drafting routine customer enquiry replies',
+    'Turning rough job or meeting notes into checklists and SOPs'
+  ];
+  const DEFAULT_HABITS = [
+    'Turn on MFA on individual work seats (no shared logins)',
+    'Save our five safety rules on one shared page',
+    'Log manual time vs AI total time (prompt + check + edit) for 5 to 10 runs',
+    'Save working prompts in one shared team folder'
+  ];
+
+  const state = {
+    bizName: '',
+    owner: '',
+    teamSize: 'Small team (2 to 5 people)',
+    tool: 'ChatGPT Business',
+    tasks: new Set(DEFAULT_TASKS),
+    customTask: '',
+    habits: new Set(DEFAULT_HABITS),
+    reviewMonths: '3'
+  };
+
+  let step = 0;
+
+  const panels = Array.from(document.querySelectorAll('.panel'));
+  const stepPills = Array.from(document.querySelectorAll('.step-pill'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const bizInput = document.getElementById('bizInput');
+  const ownerInput = document.getElementById('ownerInput');
+  const toolSelect = document.getElementById('toolSelect');
+  const customTaskInput = document.getElementById('customTaskInput');
+  const sizeBtns = Array.from(document.querySelectorAll('[data-size]'));
+  const taskBtns = Array.from(document.querySelectorAll('[data-task]'));
+  const habitBtns = Array.from(document.querySelectorAll('[data-habit]'));
+  const reviewBtns = Array.from(document.querySelectorAll('[data-review]'));
+  const presetBtn = document.getElementById('presetBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const planOut = document.getElementById('planOut');
+  const copyBtn = document.getElementById('copyBtn');
+  const selectBtn = document.getElementById('selectBtn');
+  const statusMsg = document.getElementById('statusMsg');
+  const doneBtn = document.getElementById('doneBtn');
+
+  function formatDateNZ(date) {
+    try {
+      return date.toLocaleDateString('en-NZ', { day: 'numeric', month: 'short', year: 'numeric' });
+    } catch (_) {
+      return date.toISOString().slice(0, 10);
+    }
+  }
+
+  function addDays(base, days) {
+    const d = new Date(base.getTime());
+    d.setDate(d.getDate() + days);
+    return d;
+  }
+
+  function buildPlanText() {
+    const biz = state.bizName.trim() || '[Business Name]';
+    const owner = state.owner.trim() || '[Privacy Officer / Plan Owner]';
+    const today = new Date();
+    const day30 = addDays(today, 30);
+
+    const chosenTasks = Array.from(state.tasks);
+    if (state.customTask.trim()) {
+      chosenTasks.push(state.customTask.trim());
+    }
+    const taskLines = chosenTasks.length
+      ? chosenTasks.map((t, i) => '  ' + (i + 1) + '. ' + t).join('\n')
+      : '  1. [Pick two repeatable tasks to test first]';
+
+    const isSolo = state.teamSize.indexOf('Solo') === 0;
+    const week3Line = isSolo
+      ? '- Review your saved prompts, refine your business voice notes, and double-check that MFA and privacy settings are active on every device you use.'
+      : '- Run a 30-minute hands-on walkthrough with participating staff: show work account sign-in, practise one redaction example, and share your tested prompts.\n- Open one clear channel to ' + owner + ' for new-tool requests and blame-free mistake reporting.';
+
+    const extraHabits = Array.from(state.habits).map((h) => '- ' + h);
+
+    return [
+      biz.toUpperCase() + ' - 30-DAY AI PLAN',
+      'Team size: ' + state.teamSize,
+      'Privacy officer / plan owner: ' + owner,
+      'Starting workspace: ' + state.tool,
+      'Start date: ' + formatDateNZ(today) + ' | Day 30 review: ' + formatDateNZ(day30),
+      '',
+      'STARTER TASKS FOR MONTH 1',
+      taskLines,
+      '',
+      'WEEK 1: SET UP SAFELY',
+      '- Confirm pricing and no-training business terms on the vendor page before activating seats for active trial users only.',
+      '- Set up ' + state.tool + ' with individual work logins and MFA enabled (no shared accounts).',
+      '- Save our five safety rules on one page with ' + owner + ' listed as privacy contact (Privacy Act 2020 s 201).',
+      '',
+      'WEEK 2: TEST AND TIME THE TASKS YOURSELF',
+      '- Run each starter task across 5 to 10 real examples using anonymised inputs (placeholders for names, addresses, IRD numbers, and sensitive notes).',
+      '- Log manual time against AI total time (prompting + checking + editing).',
+      '- Keep prompts that produce clean drafts and note what a human must always verify.',
+      '',
+      'WEEK 3: BRING STAFF ALONG AND LOCK IN HABITS',
+      week3Line,
+      '',
+      'WEEK 4: DAY 30 REVIEW (' + formatDateNZ(day30) + ')',
+      '- Check your time log and error notes: keep tasks that saved real net time, and drop or rework tasks that added editing work.',
+      '- Check seat usage: keep paid seats for weekly users and remove unused seats.',
+      '- Schedule a 20-minute review every ' + state.reviewMonths + ' months to check vendor settings, billing, and our one-page rules.',
+      '',
+      'AGREED SAFETY AND ROLLOUT CHECKS',
+      '- Strip secrets and customer identifiers before pasting into any AI chat.',
+      '- Human review required before any AI draft goes to a customer (Fair Trading Act accuracy).',
+      extraHabits.join('\n'),
+      '',
+      'Note: General planning template only, not legal or financial advice.'
+    ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === '')).join('\n');
+  }
+
+  function syncUI() {
+    panels.forEach((p, idx) => p.classList.toggle('active', idx === step));
+    stepPills.forEach((pill, idx) => {
+      if (idx === step) {
+        pill.setAttribute('aria-current', 'step');
+        pill.classList.remove('done-step');
+      } else {
+        pill.removeAttribute('aria-current');
+        pill.classList.toggle('done-step', idx < step);
+      }
+    });
+
+    bizInput.value = state.bizName;
+    ownerInput.value = state.owner;
+    toolSelect.value = state.tool;
+    customTaskInput.value = state.customTask;
+
+    sizeBtns.forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.size === state.teamSize));
+    });
+    taskBtns.forEach((b) => {
+      const on = state.tasks.has(b.dataset.task);
+      b.setAttribute('aria-pressed', String(on));
+      b.querySelector('.box').innerHTML = on ? '&#10003;' : '';
+    });
+    habitBtns.forEach((b) => {
+      const on = state.habits.has(b.dataset.habit);
+      b.setAttribute('aria-pressed', String(on));
+      b.querySelector('.box').innerHTML = on ? '&#10003;' : '';
+    });
+    reviewBtns.forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.review === state.reviewMonths));
+    });
+
+    prevBtn.disabled = step === 0;
+    nextBtn.style.display = step === 3 ? 'none' : 'inline-block';
+    nextBtn.textContent = step === 2 ? 'Build plan' : 'Next';
+
+    if (step === 3) {
+      planOut.value = buildPlanText();
+    }
+    sendResize();
+  }
+
+  bizInput.addEventListener('input', () => { state.bizName = bizInput.value; });
+  ownerInput.addEventListener('input', () => { state.owner = ownerInput.value; });
+  toolSelect.addEventListener('change', () => { state.tool = toolSelect.value; });
+  customTaskInput.addEventListener('input', () => { state.customTask = customTaskInput.value; });
+
+  sizeBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      state.teamSize = b.dataset.size;
+      syncUI();
+    });
+  });
+
+  taskBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      const t = b.dataset.task;
+      if (state.tasks.has(t)) state.tasks.delete(t);
+      else state.tasks.add(t);
+      syncUI();
+    });
+  });
+
+  habitBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      const h = b.dataset.habit;
+      if (state.habits.has(h)) state.habits.delete(h);
+      else state.habits.add(h);
+      syncUI();
+    });
+  });
+
+  reviewBtns.forEach((b) => {
+    b.addEventListener('click', () => {
+      state.reviewMonths = b.dataset.review;
+      syncUI();
+    });
+  });
+
+  stepPills.forEach((p) => {
+    p.addEventListener('click', () => {
+      step = Number(p.dataset.step);
+      statusMsg.textContent = '';
+      syncUI();
+    });
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (step > 0) {
+      step -= 1;
+      statusMsg.textContent = '';
+      syncUI();
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    if (step < 3) {
+      step += 1;
+      statusMsg.textContent = '';
+      syncUI();
+    }
+  });
+
+  presetBtn.addEventListener('click', () => {
+    state.bizName = 'Example Services NZ Ltd (Illustrative)';
+    state.owner = 'Office Manager (Privacy Officer)';
+    state.teamSize = 'Growing team (6 to 12 people)';
+    state.tool = 'Microsoft 365 Copilot Business';
+    state.tasks = new Set([
+      'Drafting routine customer enquiry replies',
+      'Turning rough job or meeting notes into checklists and SOPs'
+    ]);
+    state.customTask = 'Weekly supplier update summaries';
+    state.habits = new Set(DEFAULT_HABITS);
+    state.reviewMonths = '3';
+    statusMsg.textContent = '';
+    syncUI();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    state.bizName = '';
+    state.owner = '';
+    state.teamSize = 'Small team (2 to 5 people)';
+    state.tool = 'ChatGPT Business';
+    state.tasks = new Set(DEFAULT_TASKS);
+    state.customTask = '';
+    state.habits = new Set(DEFAULT_HABITS);
+    state.reviewMonths = '3';
+    step = 0;
+    statusMsg.textContent = '';
+    syncUI();
+  });
+
+  copyBtn.addEventListener('click', async () => {
+    const text = buildPlanText();
+    planOut.value = text;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        statusMsg.textContent = '30-day plan copied to clipboard.';
+        return;
+      }
+    } catch (_) {
+      // Fallback for sandboxed iframe clipboard restrictions
+    }
+    try {
+      planOut.focus();
+      planOut.select();
+      planOut.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      statusMsg.textContent = ok
+        ? '30-day plan copied to clipboard.'
+        : 'Plan selected. Press Ctrl+C or Cmd+C to copy.';
+    } catch (_) {
+      statusMsg.textContent = 'Plan selected. Press Ctrl+C or Cmd+C to copy.';
+    }
+  });
+
+  selectBtn.addEventListener('click', () => {
+    const text = buildPlanText();
+    planOut.value = text;
+    planOut.focus();
+    planOut.select();
+    planOut.setSelectionRange(0, text.length);
+    statusMsg.textContent = 'All text selected. Press Ctrl+C or Cmd+C to copy.';
+  });
+
+  doneBtn.addEventListener('click', () => {
+    window.parent.postMessage({ type: 'widget-focus-exit' }, '*');
+  });
+
+  window.addEventListener('message', (event) => {
+    const msg = event && event.data;
+    if (!msg || msg.type !== 'widget-mode') return;
+    document.body.classList.toggle('focus-mode', msg.mode === 'focus');
+    sendResize();
+  });
+
+  function sendResize() {
+    const height = Math.ceil(document.body.getBoundingClientRect().height);
+    window.parent.postMessage({ type: 'widget-resize', height }, '*');
+  }
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(sendResize).observe(document.body);
+  }
+
+  syncUI();
+  window.parent.postMessage({ type: 'widget-ready' }, '*');
+  setTimeout(sendResize, 60);
+})();
+</script>
+</body>
+</html>
