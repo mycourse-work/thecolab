@@ -32,7 +32,7 @@ AI tools drift into American phrasing ("stunning curb appeal", "dream turnkey ho
 Agency tone rules:
 - Plain, warm New Zealand English (spelling: modernise, colour, centre, neighbour, programme).
 - Calm, helpful, local tone. Write the way a trusted salesperson talks at an open home.
-- Short sentences and clear facts. Zero ALL CAPS, zero hype clichés ("dream home", "won't last long", "rare gem"), and at most one exclamation mark per post.
+- Short sentences and clear facts. No ALL CAPS or hype clichés ("dream home", "won't last long", "rare gem"), and at most one exclamation mark per post.
 - Never invent distances, school zones, subdivision potential, or rental returns.
 - End with one clear next step (open home time, viewing booking, or link to full listing) plus our required agency licence line placeholder: [Name], Licensed Salesperson | [Agency], Licensed under the REAA 2008.
 ```
