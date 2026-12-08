@@ -42,7 +42,7 @@ window.renderAt=(t)=>{
  const fact=j=>row.facts?.includes(j);
  const heroColor=warning?amber:dark;
  const x=photo?486:96,w=1824-x;
- if(photo)photoCrop(96,247,350,491);
+ if(photo)photoCrop(96,247,350,499);
  if(visible(heroBeat)){
   rect(x,247,w,130,26,heroColor);
   if(row.detail && visible(row.detailBeat)){
@@ -53,7 +53,7 @@ window.renderAt=(t)=>{
    fit(row.hero,x+w/2,262,100,w-80,white,'body','center',heroColor);
   }
  }
- const n=row.lines.length,h=104,gap=14,start=398+(3-n)*(h+gap)/2;
+ const h=104,gap=18,start=398;
  row.lines.forEach((line,j)=>{
   if(!visible(beats[j]))return;
   const y=start+j*(h+gap);
@@ -61,10 +61,10 @@ window.renderAt=(t)=>{
   const p=S.appear(t,Math.round(beats[j]*30)/30,0.38);
   if(!fact(j))check(x+23,y+(h-58)/2,p);
   const tx=x+(fact(j)?32:112),maxW=1824-tx-36;
-  let z=photo?78:80;
+  let z=78;
   ctx.font=S.font('body',z);
   while(ctx.measureText(line).width>maxW&&z>48){z-=2;ctx.font=S.font('body',z);}
-  if(photo && z!==78)throw Error('Photo-side row must use uniform 78px type: '+line);
+  if(z!==78)throw Error('All rows must use uniform 78px type: '+line);
   fit(line,tx,y+(h-z*1.05)/2,z,maxW,ink,'body','left',white);
  });
  // The last 330 px are intentionally empty for native captions and controls on narrow players.
