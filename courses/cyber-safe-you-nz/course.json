@@ -1,0 +1,17 @@
+{
+  "id": "cyber-safe-you-nz",
+  "title": "Protect yourself online",
+  "coverImage": "cover.png",
+  "description": "A free, practical course for any adult in New Zealand. See how scams and attacks actually reach people, lock your accounts, keep your devices up to date, and know what to do and who to contact in New Zealand when something goes wrong. Based on publicly available guidance from the National Cyber Security Centre (NCSC) and Own Your Online.",
+  "estimatedDuration": "85 minutes, plus a 2-minute welcome",
+  "welcomePath": "welcome.md",
+  "quizPassingThreshold": 80,
+  "quizMaxAttempts": 10,
+  "quizRevealMode": "immediate",
+  "modules": [
+    "cyber-safe-you-nz-how-attacks-reach-you",
+    "cyber-safe-you-nz-lock-your-accounts",
+    "cyber-safe-you-nz-keep-devices-current",
+    "cyber-safe-you-nz-when-something-goes-wrong"
+  ]
+}

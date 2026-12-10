@@ -2,7 +2,7 @@
 
 Allow about 15 minutes, plus time to try the account planner.
 
-Your accounts hold your money, your messages and your photos. Own Your Online, the National Cyber Security Centre's (NCSC) public advice site, says most online security attacks are random: attackers look for easy ways in and aren't picky about whose account it is. Four steps make your accounts a much harder target. You can do the first one tonight.
+Your accounts hold your money, your messages and your photos. Own Your Online, the National Cyber Security Centre's (NCSC) public website, says most online security attacks are random: attackers look for easy ways in and aren't picky about whose account it is. Four steps make your accounts a much harder target. You can do the first one tonight.
 
 ![A man in a dark jumper sits on a couch in a lamp-lit lounge, looking down at his phone, with a laptop and a mug on the coffee table and rain on the window behind him.](./assets/couch-setup.jpg)
 
@@ -20,7 +20,7 @@ Attackers don't need to guess who you are. Own Your Online lists some of the way
 - **lists of passwords** sold online
 - software that works through combinations to "guess" passwords. A weak password can be cracked in milliseconds.
 
-Phishing, from the last lesson, is another route: a fake login page simply asks you to type your password in.
+Phishing, from the previous lesson, is another route: a fake login page simply asks you to type your password in.
 
 If you use the same password in several places, one leak opens all of them. That's why step one matters so much.
 
@@ -53,7 +53,7 @@ This course doesn't recommend a particular product.
 Two-factor authentication (2FA) adds a second check when you log in, such as a code from an app on your phone, a security key, or your fingerprint. It might also be called two-step verification or multi-factor authentication (MFA). It makes it much harder for someone with your password to get in, because they need the second factor too.
 
 - **Start with your most important accounts**: email, internet banking, social media, then other accounts with financial details, such as Inland Revenue, investment or online shopping accounts.
-- **Choose the strongest option you're offered.** The NCSC recommends a security key or an authentication app where they're available. These are more secure than codes sent by text or email, but any 2FA is better than none.
+- **Choose the strongest option you're offered.** The NCSC recommends a security key or an authenticator app where they're available. These are more secure than codes sent by text or email, but any 2FA is better than none.
 - **Look in settings.** The option is usually in the account's security or privacy settings.
 - **Watch for unexpected codes.** If you get a login code for an account you weren't trying to log in to, change that password. Someone may have it.
 - **Keep any recovery codes** a service gives you somewhere safe, such as your password manager's secure notes.
@@ -85,7 +85,7 @@ description: Tick your accounts and what's already done, then copy your next ste
 
 ## Do this week
 
-1. **Turn on 2FA for your email**, using an authentication app or security key if it's offered.
+1. **Turn on 2FA for your email**, using an authenticator app or security key if it's offered.
 2. **Give your email a fresh passphrase** that you use nowhere else.
 3. **Set up a password manager**, starting with your email, bank and social media accounts.
 

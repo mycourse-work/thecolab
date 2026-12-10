@@ -1,6 +1,6 @@
 # When something goes wrong
 
-Allow 4 minutes for the video. Read the summary below before continuing.
+Allow about 3.5 minutes for the video. A text summary follows it.
 
 <video controls poster="/api/content/cyber-safe-you-nz/@modules/cyber-safe-you-nz-when-something-goes-wrong/assets/cyber-safe-you-nz-when-something-goes-wrong-poster.jpg" playsinline preload="metadata" aria-label="When something goes wrong" style="width: 100%; max-width: 800px; border-radius: 12px; margin: 1.5rem auto; display: block;">
   <source src="./assets/cyber-safe-you-nz-when-something-goes-wrong.mp4" type="video/mp4">
@@ -10,15 +10,31 @@ Allow 4 minutes for the video. Read the summary below before continuing.
 
 ## Text summary
 
-When something goes wrong online, calm, quick steps limit the damage. First, stop all contact: do not reply, click links or pay any more money. If someone has remote access to your device, disconnect it from the internet and restart it. If money or bank details are involved, contact your bank straight away on its official number: it can try to reverse a payment, and you can block a card in its app. Be very suspicious of anyone other than your bank who offers to recover lost money.
+A payment you didn't make. A call that felt wrong. An email account that won't let you in. When something goes wrong online, calm, quick steps limit the damage.
 
-If someone got into an account, change the password and turn on two-factor authentication, use the platform's official recovery steps if you are locked out, and change any other account that used the same password. Keep screenshots, then report it to the NCSC online, or call 0800 114 115 for help. Forward scam texts free to 7726. Netsafe is on 0508 638 723, IDCARE on 0800 121 068, and Police on 111 in an emergency or 105 to report scams and fraud. Scams can happen to anyone, so ask for help without shame.
+First, stop all contact: don't reply, click links or pay any more money. If someone has remote access to your device, disconnect it from the internet and restart it. If money or bank details are involved, contact your bank straight away. Your bank can try to reverse a payment, and you can block a card in its app, even after hours. Use the bank's official number, not one a caller or message gives you, and be very suspicious of anyone, other than your bank, who offers to recover lost money.
 
-> **Important:** General information, not professional security advice.
+If someone got into an account, change the password now, then turn on two-factor authentication. Locked out? Use the platform's official recovery steps. And change any other account that used the same password.
+
+Keep screenshots of the messages as evidence, then report it to the National Cyber Security Centre (NCSC): report online at ncsc.govt.nz/report or call 0800 114 115. Reports give the NCSC a better picture of threats across New Zealand.
+
+Other help depends on what happened. Scam texts: forward them free to 7726. Online scams and harm: Netsafe, on 0508 638 723. Identity details stolen: IDCARE, on 0800 121 068. Someone in danger, or a crime happening now: call 111. To report scams and fraud to Police, go online or call 105.
+
+Scams can happen to anyone. In the year to June 2026, individuals made 3,627 reports of online security issues to the NCSC. Netsafe's advice: don't be ashamed or embarrassed to seek help, for yourself or for someone you care about.
+
+That is the end of Protect yourself online.
+
+## Do this week
+
+- Save your bank's official fraud or contact number in your phone.
+- Save the NCSC and Netsafe numbers next to it.
+- Tell one family member where to find them.
 
 ## By the end of this lesson
 - Take the first steps in the right order when money, a device or an account is affected.
 - Choose the right New Zealand contact for what happened.
 - Prepare this week so you are not searching for numbers on a bad day.
 
-If the video does not load, read this summary and continue to the next lesson.
+> **Important:** General information, not professional security advice. Based on publicly available guidance from the National Cyber Security Centre (NCSC) and Own Your Online.
+
+If the video does not load, read this summary, then continue to the reading for this lesson.

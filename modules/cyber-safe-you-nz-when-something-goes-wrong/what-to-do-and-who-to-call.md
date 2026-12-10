@@ -8,7 +8,7 @@ Something has gone wrong online: a payment you did not make, a call that felt wr
 
 ## Signs something is wrong
 
-Own Your Online, the NCSC's public website, lists signs such as:
+Own Your Online, the National Cyber Security Centre's (NCSC) public website, lists signs such as:
 
 - messages you have not sent, or emails about login attempts you did not make
 - unusual account activity: new logins, changed settings, or being locked out of an account
@@ -45,9 +45,9 @@ Take screenshots and keep copies of the emails, texts or social media messages. 
 
 ### 5. Report it
 
-Report it to the National Cyber Security Centre (NCSC). Its online reporting tool for individuals and small businesses "will help you identify what's happening and let you know what the next steps are to resolve it." If you would like help using the tool, call **0800 114 115** (free within New Zealand, 7am to 7pm, Monday to Friday, closed on public holidays).
+Report it to the NCSC: report online at ncsc.govt.nz/report or call 0800 114 115. Its online reporting tool for individuals and small businesses "will help you identify what's happening and let you know what the next steps are to resolve it."
 
-> **Note:** The old "0800 CERT NZ" number has changed and is no longer the way to reach the NCSC, and Own Your Online has warned that scammers have made calls appearing to come from it. The NCSC will never make unsolicited calls from that number. Use 0800 114 115.
+> **Note:** The old "0800 CERT NZ" number has changed and is no longer the way to reach the NCSC, and Own Your Online has warned that scammers have made calls appearing to come from it. The NCSC doesn't generally make unsolicited phone calls. To reach the NCSC, report online at ncsc.govt.nz/report or call 0800 114 115.
 
 Reporting helps beyond your own case. The NCSC says a single reporting platform gives it "a better understanding of the cyber threat landscape across the New Zealand economy" so it can prioritise its advice and support. Its figures for 1 July 2025 to 30 June 2026 show 4,673 reports in total, of which individuals made 3,627. Total reported direct financial loss across all reports was $23.8 million.
 
@@ -55,10 +55,10 @@ Reporting helps beyond your own case. The NCSC says a single reporting platform 
 
 | What happened | Who to contact | How |
 |---|---|---|
-| Any online security incident or scam | NCSC | Online reporting tool at ncsc.govt.nz/report, or 0800 114 115 for help with it |
+| Any online security incident or scam | NCSC | Report online at ncsc.govt.nz/report or call **0800 114 115** |
 | Money sent, or card or bank details shared | Your bank | Its official phone number or app, as soon as you can |
 | A scam or spam text message | Department of Internal Affairs (DIA) | Forward the text free to **7726** |
-| Online scams and online harm | Netsafe | **0508 638 723**, text "Netsafe" to 4282, or help@netsafe.org.nz (Monday to Friday, 9am to 5pm) |
+| Online scams and online harm | Netsafe | **0508 638 723**, text "Netsafe" to 4282, or help@netsafe.org.nz |
 | Identity documents or details stolen (licence, passport, IRD number) | IDCARE | **0800 121 068**, or the Get Help form on idcare.org |
 | A passport or driver licence used without permission | The agency that issued it | Report it straight away, as Own Your Online advises |
 | Someone in danger, or a crime happening now | Police | **111** |
@@ -88,9 +88,11 @@ description: Pick what happened and get the steps and New Zealand contacts, in o
 - [ ] Save the NCSC (0800 114 115) and Netsafe (0508 638 723) numbers next to it.
 - [ ] Tell one family member where you keep them, and what the first steps are.
 
-> **Important:** General information, not professional security, legal or financial advice. Based on publicly available guidance from the NCSC, Own Your Online, Netsafe, NZ Police, DIA, IDCARE and the Office of the Privacy Commissioner, checked on 10 December 2026. Phone numbers and hours can change, so check the official page before you rely on them.
+> **Important:** General information, not professional security, legal or financial advice. Based on publicly available guidance from the NCSC, Own Your Online, Netsafe, NZ Police, DIA, IDCARE and the Office of the Privacy Commissioner, checked on 10 December 2026. Phone numbers can change, so check the official page before you rely on them.
 
 ## Sources
+
+Checked 10 December 2026.
 
 - [Own Your Online: Get help now](https://www.ownyouronline.govt.nz/personal/get-help-now/)
 - [Own Your Online: Protect yourself from recovery room scams](https://www.ownyouronline.govt.nz/personal/get-protected/guides/protect-yourself-from-recovery-room-scams/)

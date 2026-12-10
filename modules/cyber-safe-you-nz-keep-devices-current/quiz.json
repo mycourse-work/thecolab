@@ -95,7 +95,7 @@
           "id": "q4_b",
           "text": "Turn on remote management so the provider can reach it from anywhere.",
           "correct": false,
-          "feedback": "The NCSC recommends turning remote management off unless you really need it, because it makes the router more exposed."
+          "feedback": "The NCSC suggests turning remote management off unless you really need it, because it makes the router more exposed."
         },
         {
           "id": "q4_c",

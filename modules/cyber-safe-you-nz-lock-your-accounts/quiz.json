@@ -57,13 +57,13 @@
     {
       "id": "q3",
       "type": "MULTIPLE_CHOICE",
-      "question": "You set up two-factor authentication. Your bank offers an authentication app or text message codes. Which does the NCSC recommend?",
+      "question": "You set up two-factor authentication. Your bank offers an authenticator app or text message codes. Which does the NCSC recommend?",
       "answers": [
         {
           "id": "q3_a",
-          "text": "The authentication app, though any 2FA is better than none.",
+          "text": "The authenticator app, though any 2FA is better than none.",
           "correct": true,
-          "feedback": "Correct. The NCSC recommends a security key or authentication app where available. Text codes are still much safer than no 2FA."
+          "feedback": "Correct. The NCSC recommends a security key or authenticator app where available. Any 2FA is better than none."
         },
         {
           "id": "q3_b",
@@ -115,7 +115,7 @@
           "id": "q5_a",
           "text": "It lets you share one login with your family safely.",
           "correct": false,
-          "feedback": "A passkey is kept by your own device or password manager and unlocked with your screen lock. Own Your Online says not to share passwords with anyone."
+          "feedback": "A passkey is unlocked with your own face, fingerprint or screen lock. Own Your Online says not to share passwords, even with family."
         },
         {
           "id": "q5_b",

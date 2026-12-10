@@ -109,28 +109,28 @@
     {
       "id": "q5",
       "type": "MULTIPLE_CHOICE",
-      "question": "Which number should you call for help using the NCSC's online reporting tool?",
+      "question": "You want to report a scam to the NCSC. How do you contact it?",
       "answers": [
         {
           "id": "q5_a",
-          "text": "0800 114 115, free within New Zealand on weekdays.",
+          "text": "Report online at ncsc.govt.nz/report or call 0800 114 115.",
           "correct": true,
-          "feedback": "Correct. The NCSC's line is 0800 114 115, 7am to 7pm, Monday to Friday. The old 0800 CERT NZ number has changed."
+          "feedback": "Correct. Report online at ncsc.govt.nz/report or call 0800 114 115."
         },
         {
           "id": "q5_b",
-          "text": "0800 CERT NZ, the number scammers also use in calls.",
+          "text": "Reply to the scam message with the word REPORT.",
           "correct": false,
-          "feedback": "The 0800 CERT NZ number has changed, and scammers have made calls appearing to come from it. Use 0800 114 115."
+          "feedback": "Don't reply to scam messages. Report online at ncsc.govt.nz/report or call 0800 114 115."
         },
         {
           "id": "q5_c",
           "text": "Whatever number appears in the scam message you received.",
           "correct": false,
-          "feedback": "Never use contact details from a suspicious message. Use the NCSC's published number, 0800 114 115."
+          "feedback": "Never use contact details from a suspicious message. Report online at ncsc.govt.nz/report or call 0800 114 115."
         }
       ],
-      "feedback": "Report online through the NCSC's reporting tool, or call 0800 114 115 for help with it (free, 7am to 7pm, Monday to Friday). The old 0800 CERT NZ number has changed."
+      "feedback": "Report online at ncsc.govt.nz/report or call 0800 114 115. Never use contact details from a suspicious message."
     }
   ]
 }

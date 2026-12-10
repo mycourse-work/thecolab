@@ -1,6 +1,6 @@
 {
   "type": "quiz",
-  "title": "How attacks reach you quiz",
+  "title": "How attacks actually reach you quiz",
   "questions": [
     {
       "id": "q1",
@@ -11,13 +11,13 @@
           "id": "q1_a",
           "text": "Reply to the new number and ask a question only your child would know.",
           "correct": false,
-          "feedback": "Replying keeps you talking to the scammer. The NCSC's advice is not to respond to the message at all."
+          "feedback": "Replying keeps you talking to the scammer. CERT NZ (now part of the NCSC) advised not responding to the message at all."
         },
         {
           "id": "q1_b",
           "text": "Call your child on the number you already have for them.",
           "correct": true,
-          "feedback": "Right. The NCSC advises checking with your family member on their regular number, and not replying to the text."
+          "feedback": "Right. CERT NZ (now part of the NCSC) advised checking with your family member on their regular number, and not replying to the text."
         },
         {
           "id": "q1_c",
@@ -115,7 +115,7 @@
           "id": "q5_a",
           "text": "Use the link, but check the page has a padlock symbol first.",
           "correct": false,
-          "feedback": "Own Your Online says to use bookmarks or the bank's app instead of links in emails. A fake page can still look convincing."
+          "feedback": "Use a bookmark or the bank's app instead of a link in a message. A fake page can still look convincing."
         },
         {
           "id": "q5_b",
@@ -127,7 +127,7 @@
           "id": "q5_c",
           "text": "Ignore the link and open your bank's app or website yourself.",
           "correct": true,
-          "feedback": "Correct. Own Your Online says a bank should never email you a link to online banking and ask you to log in."
+          "feedback": "Correct. Own Your Online says your bank will never ask for your password or login details by phone or text. Log in through the bank's app or a bookmark instead."
         }
       ],
       "feedback": "Log in through apps or bookmarks you already trust, never through a link in an unexpected message."

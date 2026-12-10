@@ -16,7 +16,7 @@ Timing matters. In Own Your Online's words: "the sooner your system is updated, 
 
 The United States Cybersecurity and Infrastructure Security Agency (CISA) keeps a public catalogue of flaws it knows attackers have used, called the Known Exploited Vulnerabilities catalog. As at 9 December 2026 (catalog version 2026.12.09) it held **1,821 entries**.
 
-This count started from a lead in The Colab's Cyber Defence Commons, a draft reference compiled from public advisory data such as this catalogue. We re-counted directly from CISA's catalogue. At least this many entries mention each kind of device in the product name or title:
+At least this many entries in CISA's catalogue mention each kind of device in the product name or title:
 
 | Kind of device | Entries that mention it (at least) | Of those, entries that say the product is or may be end-of-life or end-of-service |
 |---|---|---|
@@ -32,7 +32,7 @@ These are keyword counts from CISA's catalogue as at 9 December 2026, so treat t
 
 ![An old, dusty wifi router with yellowed plastic and two antennas sits on top of a white modem on a wooden hallway shelf, with tangled cables and a potted plant beside it.](./assets/old-router.png)
 
-Makers only support a device for a set time. Own Your Online describes this as "like a best-before date for your phone or tablet. After that date, they are known as end-of-life devices and any new security issues will not be fixed – leaving you at higher risk of cyber attack."
+Makers only support a device for a set time. Own Your Online describes this as "like a best-before date for your phone or tablet. After that date, they are known as end-of-life devices and any new security issues will not be fixed", which leaves you at higher risk of cyber attack.
 
 For some old routers the advice is to stop using them altogether. For example, CISA's entry CVE-2023-33538 (added 16 June 2025) covers several older home router models and says: "The impacted products could be end-of-life (EoL) and/or end-of-service (EoS). Users should discontinue product utilization." The NCSC's own advice is to "Avoid using end-of-life products".
 
@@ -87,6 +87,8 @@ Own Your Online's checklist: back up the files you want to keep, do a factory re
 
 ## Sources
 
+Checked 10 December 2026.
+
 - [Own Your Online: Keep up with your updates](https://www.ownyouronline.govt.nz/personal/get-protected/guides/keep-up-with-your-updates/)
 - [Own Your Online: Five quick steps to online security](https://www.ownyouronline.govt.nz/personal/get-protected/guides/five-quick-steps-to-online-security/)
 - [Own Your Online: Manage the risks of an older device](https://www.ownyouronline.govt.nz/personal/get-protected/guides/managing-an-older-device/)
@@ -100,3 +102,5 @@ Own Your Online's checklist: back up the files you want to keep, do a factory re
 - [Microsoft: Windows 10 Extended Security Updates (NZ)](https://www.microsoft.com/en-nz/windows/extended-security-updates)
 - [Microsoft: Windows 11 release information](https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information)
 - [Google: Android updates](https://support.google.com/android/answer/7680439?hl=en)
+
+Where this came from: this lesson was researched with the help of The Colab's Cyber Defence Commons, a draft collection of public security advisories.

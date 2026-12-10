@@ -20,11 +20,11 @@ These are the incidents people and organisations chose to report. By the NCSC's 
 
 ## Five everyday doors
 
-We read through the NCSC's published alerts while building this course (The Colab's Cyber Defence Commons collects them alongside other public security advisories). Most NCSC alerts are about software and devices that organisations run, but several describe scams aimed at people. Here is how each door looks in a real alert or in Own Your Online's guidance.
+We read through the alerts published by the NCSC (and, before 2024, by CERT NZ, now part of the NCSC) while building this course. Most of these alerts are about software and devices that organisations run, but several describe scams aimed at people. Here is how each door looks in a real alert or in the guidance on Own Your Online, the NCSC's public website.
 
 ### 1. Text messages
 
-In August 2023 the NCSC warned about texts claiming to be from your child or another family member. The message says their phone has been damaged and gives a new number. If you reply, the scammer asks for bank or card details so they can buy a new phone. The NCSC's advice: don't respond, and contact your family member on their regular number to check.
+In August 2023 CERT NZ (now part of the NCSC) warned about texts claiming to be from your child or another family member. The message says their phone has been damaged and gives a new number. If you reply, the scammer asks for bank or card details so they can buy a new phone. CERT NZ's advice: don't respond, and contact your family member on their regular number to check.
 
 If a text asks you to click a link to download an attachment or install an update, don't.
 
@@ -40,7 +40,7 @@ Own Your Online also describes callers pretending to be from a well-known tech c
 
 ### 4. Messaging apps and social media
 
-In August 2025 the NCSC warned about investment scams in WhatsApp groups that look popular but are mostly filled with bots. Scammers posing as staff of a New Zealand bank or investment firm encourage people to turn off the phone setting that blocks unknown apps, then install an app that gives them full access to the phone. That setting is off when you buy your phone. Leave it off, and don't let anyone talk you into changing it.
+In August 2025 the NCSC warned about investment scams in WhatsApp groups that look popular but are mostly filled with bots. Scammers posing as staff of a New Zealand bank or investment firm encourage people to turn on the phone setting that lets unknown apps install, then install an app that gives them full access to the phone. That setting is off when you buy your phone. Leave it off, and don't let anyone talk you into changing it.
 
 Social media scams can also come from someone pretending to be a friend or relative who suddenly needs money.
 
@@ -78,7 +78,7 @@ Own Your Online's rule of thumb: if something sounds too good to be true, it pro
 
 ## If you've already clicked, replied or paid
 
-Anyone can be caught out: Own Your Online says scammers send thousands of phishing messages a day and "anyone can fall for one". Act quickly. If you paid money or gave card or bank details, contact your bank straight away; the NCSC says the sooner you do, the more likely the bank can help. If you entered a password, change it, along with any other account that uses the same password, and turn on two-factor authentication (the next lesson shows how). You can also report what happened to the NCSC through its website or on 0800 114 115. A later lesson in this course covers reporting and recovery in full.
+Anyone can be caught out: Own Your Online says scammers send thousands of phishing messages a day and "anyone can fall for one". Act quickly. If you paid money or gave card or bank details, contact your bank straight away; the NCSC says the sooner you do, the more likely the bank can help. If you entered a password, change it, along with any other account that uses the same password, and turn on two-factor authentication (the next lesson shows how). You can also tell the NCSC what happened: report online at ncsc.govt.nz/report or call 0800 114 115. A later lesson in this course covers reporting and recovery in full.
 
 ## Do this week
 
@@ -95,7 +95,7 @@ Checked 10 December 2026.
 - NCSC news release, [Cyber security incidents hit highest level in two years and financial losses surge](https://www.ncsc.govt.nz/news/cyber-security-incidents-hit-highest-level-in-two-years-and-financial-losses-surge/) (Quarter Three Cyber Security Insights 2026, released 25 November 2026)
 - NCSC, [Alerts](https://www.ncsc.govt.nz/alerts/)
 - NCSC, [Quarterly Cyber Security Insights: incident categories](https://www.ncsc.govt.nz/insights-and-research/insights-reports/)
-- NCSC alert, ["Mum I dropped my phone" SMS scam targeting New Zealanders](https://www.ncsc.govt.nz/alerts/mum-i-dropped-my-phone-sms-scam-targeting-new-zealanders/) (8 August 2023)
+- CERT NZ (now part of the NCSC) alert, ["Mum I dropped my phone" SMS scam targeting New Zealanders](https://www.ncsc.govt.nz/alerts/mum-i-dropped-my-phone-sms-scam-targeting-new-zealanders/) (8 August 2023)
 - NCSC alert, [Investment scam linked to remote access](https://www.ncsc.govt.nz/alerts/investment-scam-linked-to-remote-access/) (18 August 2025)
 - NCSC alert, [Scammers impersonating police to target victims for cryptocurrency theft](https://www.ncsc.govt.nz/alerts/scammers-impersonating-police-to-target-victims-for-cryptocurrency-theft/) (17 July 2026)
 - NCSC alert, [Scammers impersonating the NCSC](https://www.ncsc.govt.nz/alerts/scammers-impersonating-the-ncsc/) (29 July 2026)
@@ -106,3 +106,5 @@ Checked 10 December 2026.
 - Own Your Online, [Scams and fraud](https://www.ownyouronline.govt.nz/personal/know-the-risks/common-risks-and-threats/scams-and-fraud/)
 - Own Your Online, [Five quick steps to online security](https://www.ownyouronline.govt.nz/personal/get-protected/guides/five-quick-steps-to-online-security/)
 - Department of Internal Affairs, [Report TXT spam to 7726](https://www.dia.govt.nz/Digital-Safety-Report-TXT-Spam)
+
+Where this came from: this lesson was researched with the help of The Colab's Cyber Defence Commons, a draft collection of public security advisories.
