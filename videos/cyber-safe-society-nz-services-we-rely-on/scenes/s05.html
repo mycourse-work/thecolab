@@ -1,0 +1,82 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg, lerp, clamp } = S;
+const SC = 's05', D = dur(SC);
+window.SCENE = { duration: D };
+const CH2 = ['Why it matters', 'Shared suppliers', 'What good looks like', 'Where you come in', 'This week'];
+const RED = E.STATUS.stop.solid;
+const tMay = at(SC, 'May'), tPlat = at(SC, 'a learning'), tUsed = at(SC, 'used by some major tertiary providers');
+const tBreach = at(SC, 'breached'), tEst = at(SC, 'an estimated'), tStu = at(SC, 'students');
+// platform node (left), campus cards (right)
+const NX = 120, NY = 300, NW = 460, NH = 140;
+const CX = 1260, CW = 440, CHt = 76, CYS = [262, 360, 458, 556];
+function mix(a, b, p) {
+	const pa = a.match(/\w\w/g).map((h) => parseInt(h, 16)), pb = b.match(/\w\w/g).map((h) => parseInt(h, 16));
+	return 'rgb(' + pa.map((v, i) => Math.round(v + (pb[i] - v) * clamp(p))).join(',') + ')';
+}
+// small campus glyph: building with a pediment
+function campus(cx, cy, a) {
+	const ctx = S.getCtx();
+	ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = C.heading;
+	ctx.beginPath(); ctx.moveTo(cx - 26, cy - 10); ctx.lineTo(cx, cy - 24); ctx.lineTo(cx + 26, cy - 10); ctx.closePath(); ctx.fill();
+	for (let i = 0; i < 4; i++) ctx.fillRect(cx - 21 + i * 13, cy - 7, 6, 22);
+	ctx.fillRect(cx - 28, cy + 16, 56, 6);
+	ctx.restore();
+}
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 2, 'One platform, many campuses', { chapters: CH2 });
+	const pr = ease.inOut(seg(t, tBreach, tBreach + 0.5));
+	const ox = NX + NW, oy = NY + NH / 2;
+	// lines + campus cards on "used by some major tertiary providers"
+	CYS.forEach((cy, i) => {
+		const t0 = tUsed + i * 0.2;
+		const pl = ease.out(seg(t, t0 + 0.05, t0 + 0.6));
+		if (pl <= 0) return;
+		const x1 = CX - 14, mx = (ox + x1) / 2;
+		ctx.save(); ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.strokeStyle = C.lineStrong;
+		ctx.beginPath(); ctx.moveTo(ox, oy);
+		for (let k = 1; k <= 40 * pl; k++) {
+			const u = k / 40, a = (1 - u) ** 3, b = 3 * u * (1 - u) ** 2, c = 3 * u * u * (1 - u), d = u ** 3;
+			ctx.lineTo(a * ox + (b + c) * mx + d * x1, (a + b) * oy + (c + d) * cy);
+		}
+		ctx.stroke(); ctx.restore();
+		const pa = pop(t, t0, 0.5);
+		const y = cy - CHt / 2 + (1 - pa) * 12;
+		S.card(CX, y, CW, CHt, { alpha: pa, r: 16 });
+		campus(CX + 52, y + CHt / 2, pa);
+		S.text('Tertiary provider', CX + 100, y + CHt / 2 + 2, { size: 36, color: C.ink, baseline: 'middle', alpha: pa, bg: C.surface });
+	});
+	// platform node, red on "breached"
+	const pn = pop(t, tPlat, 0.6);
+	if (pn > 0) {
+		ctx.save(); ctx.globalAlpha = pn;
+		ctx.shadowColor = 'rgba(38,51,65,0.16)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10;
+		const s = lerp(0.94, 1, pn);
+		ctx.translate(NX + NW / 2, NY + NH / 2); ctx.scale(s, s);
+		S.rrect(-NW / 2, -NH / 2, NW, NH, 26); ctx.fillStyle = mix(C.accent, RED, pr); ctx.fill();
+		ctx.restore();
+		S.text('Learning platform', NX + NW / 2, NY + NH / 2 + 2, { size: 44, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: pn, bg: pr > 0.5 ? RED : C.accent });
+	}
+	const pm = pop(t, tMay, 0.5);
+	if (pm > 0) S.chip('May 2026', NX, 222 + (1 - pm) * 10, { size: 30, alpha: pm });
+	const pb = pop(t, tBreach + 0.2, 0.5);
+	if (pb > 0) {
+		ctx.save(); ctx.font = S.font('body', 36); const w = ctx.measureText('Breached').width + 40; ctx.restore();
+		E.badge('Breached', NX + NW - w + 24, NY - 34 + (1 - pb) * -8, 'stop', { size: 36, alpha: pb });
+	}
+	// the estimate: the whole range slides in on "an estimated" (no count-up through non-fact numbers)
+	const p1 = pop(t, tEst, 0.6);
+	if (p1 > 0) S.text('110,000–120,000', 112, 648 + (1 - p1) * 16, { kind: 'display', size: 120, color: C.ink, alpha: p1, bg: C.bg });
+	const pl = pop(t, tStu, 0.6);
+	S.text('students and staff: data taken (estimate)', 120, 714 + (1 - pl) * 12, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: pl, bg: C.bg });
+	source('Source: NCSC Cyber Threat Report 2026, Judgement 3 · checked 11 Dec 2026', t, 0.6);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

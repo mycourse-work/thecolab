@@ -1,0 +1,66 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop, count } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg, lerp } = S;
+const SC = 's05', D = dur(SC);
+window.SCENE = { duration: D };
+const tDec = at(SC, 'December 2025'), tCont = at(SC, 'contacted'), tNZ = at(SC, 'New Zealanders');
+const tResold = at(SC, 'resold'), tRisk = at(SC, 'the risk lingers');
+const RED = E.STATUS.stop.solid;
+// dot field: 26 x 10 = 260 dots, each = 100 people
+const COLS = 26, ROWS = 10, GX = 872, GY = 300, STEP = 27, R = 9.5;
+const FW = (COLS - 1) * STEP, FH = (ROWS - 1) * STEP;
+const FILL0 = tCont, FILL1 = tCont + 1.8;
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 2, 'Stolen logins have a long tail');
+	// empty field from the start (the subject), fills left to right on "contacted 26,000"
+	const pe = pop(t, 0.3, 0.6), pf = ease.out(seg(t, FILL0, FILL1));
+	for (let c = 0; c < COLS; c++) {
+		const on = ease.out(seg(pf * (COLS + 4) - c, 0, 4));
+		for (let r = 0; r < ROWS; r++) {
+			const x = GX + c * STEP, y = GY + r * STEP;
+			ctx.save(); ctx.globalAlpha = pe;
+			ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fillStyle = C.line; ctx.fill();
+			if (on > 0) { ctx.beginPath(); ctx.arc(x, y, R * lerp(0.4, 1, on), 0, Math.PI * 2); ctx.globalAlpha = pe * on; ctx.fillStyle = C.accent; ctx.fill(); }
+			ctx.restore();
+		}
+	}
+	const pk = pop(t, FILL1 - 0.2, 0.5);
+	S.text('each dot = 100 people', GX - R, GY + FH + R + 50, { kind: 'bodyReg', size: 36, color: C.ink2, alpha: pk, bg: C.bg });
+	// left column: date chip, number, label
+	const pd = pop(t, tDec, 0.5);
+	if (pd > 0) S.chip('December 2025', 120, 226 + (1 - pd) * 10, { size: 30, alpha: pd });
+	const pn = pop(t, tCont, 0.5);
+	if (pn > 0) S.text(count(t, tCont, FILL1, 26000), 112, 440 + (1 - pn) * 18, { kind: 'display', size: 160, color: C.ink, alpha: pn, bg: C.bg });
+	const pl = pop(t, tNZ, 0.6);
+	['New Zealanders warned their logins', 'were stolen by malware'].forEach((ln, i) =>
+		S.text(ln, 120, 516 + i * 54 + (1 - pl) * 14, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: pl, bg: C.bg, maxW: 700 }));
+	// "resold": three lines branch out of the field to the right
+	const ex = GX + FW + R + 18, ey = GY + FH / 2;
+	const ends = [[1644, GY + 10], [1656, ey], [1644, GY + FH - 10]];
+	ends.forEach(([x1, y1], i) => {
+		const p = ease.out(seg(t, tResold + i * 0.2, tResold + i * 0.2 + 0.6));
+		if (p <= 0) return;
+		const x = lerp(ex, x1, p), y = lerp(ey, y1, p);
+		ctx.save(); ctx.strokeStyle = RED; ctx.fillStyle = RED; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+		ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(x, y); ctx.stroke();
+		const a = Math.atan2(y1 - ey, x1 - ex);
+		ctx.translate(x, y); ctx.rotate(a); ctx.globalAlpha = ease.out(seg(p, 0.5, 1));
+		ctx.beginPath(); ctx.moveTo(4, 0); ctx.lineTo(-14, -9); ctx.lineTo(-14, 9); ctx.closePath(); ctx.fill();
+		ctx.restore();
+	});
+	const pr = pop(t, tResold + 0.3, 0.5);
+	S.text('Resold', 1674, ey + 1, { size: 36, color: RED, baseline: 'middle', alpha: pr, bg: C.bg });
+	// the closing line
+	const pg = pop(t, tRisk, 0.6);
+	S.text('The risk lingers', GX - R, 700 + (1 - pg) * 14, { kind: 'display', size: 56, color: C.ink, alpha: pg, bg: C.bg });
+	source('Source: NCSC Cyber Threat Report 2026, Judgement 3 · checked 11 Dec 2026', t, 0.5);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

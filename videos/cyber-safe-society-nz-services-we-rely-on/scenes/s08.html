@@ -1,0 +1,80 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg } = S;
+const SC = 's08', D = dur(SC);
+window.SCENE = { duration: D };
+const CH2 = ['Why it matters', 'Shared suppliers', 'What good looks like', 'Where you come in', 'This week'];
+const tBreach = at(SC, 'privacy breach'), tHarm = at(SC, 'has caused'), tAct = at(SC, 'Privacy Act');
+const tComm = at(SC, 'Privacy Commissioner'), tPeople = at(SC, 'people affected'), tSoon = at(SC, 'as soon as');
+const ST = E.STATUS;
+// flow geometry: step 1 -> step 2 -> two stacked steps
+const MID = 432;
+const B1 = { x: 120, y: MID - 90, w: 430, h: 180 };
+const B2 = { x: 630, y: MID - 110, w: 440, h: 220 };
+const B3 = { x: 1160, w: 640, h: 150 };
+const B3a = { ...B3, y: 246 }, B3b = { ...B3, y: 468 };
+
+function arrow(x0, y0, x1, y1, p, col) {
+	if (p <= 0) return;
+	const ctx = S.getCtx();
+	const xe = x0 + (x1 - x0) * p, ye = y0 + (y1 - y0) * p;
+	ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 5; ctx.lineCap = 'round';
+	ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(xe, ye); ctx.stroke();
+	const a = Math.atan2(y1 - y0, x1 - x0);
+	ctx.translate(xe, ye); ctx.rotate(a);
+	ctx.beginPath(); ctx.moveTo(4, 0); ctx.lineTo(-14, -11); ctx.lineTo(-14, 11); ctx.closePath(); ctx.fill();
+	ctx.restore();
+}
+function stepCard(b, label, p, o) {
+	if (p <= 0) return;
+	const ctx = S.getCtx();
+	const dy = (1 - p) * 14;
+	S.card(b.x, b.y + dy, b.w, b.h, { alpha: p, fill: o.fill, stroke: o.stroke });
+	if (o.bar) { ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = o.bar; S.rrect(b.x, b.y + dy, 8, b.h, 4); ctx.fill(); ctx.restore(); }
+	if (o.ring) { ctx.save(); ctx.globalAlpha = p; ctx.lineWidth = 4; ctx.strokeStyle = o.ring; S.rrect(b.x, b.y + dy, b.w, b.h, 20); ctx.stroke(); ctx.restore(); }
+	const maxW = b.w - 80;
+	const lines = S.wrap(label, 'body', 44, maxW), lh = 54;
+	const y0 = b.y + dy + b.h / 2 - ((lines.length - 1) * lh) / 2 + 16;
+	lines.forEach((ln, k) => S.text(ln, b.x + 44, y0 + k * lh, { size: 44, color: o.color || C.ink, alpha: p, bg: o.fill || C.surface, maxW }));
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 3, 'When personal information leaks', { chapters: CH2 });
+	// badge top-right on "Privacy Act"
+	const pb = pop(t, tAct, 0.5);
+	if (pb > 0) {
+		ctx.save(); ctx.font = S.font('body', 30); const bw = ctx.measureText('Privacy Act 2020').width + 40; ctx.restore();
+		E.badge('Privacy Act 2020', 1800 - bw, 128 + (1 - pb) * 10, 'info', { alpha: pb });
+	}
+
+	// arrows (draw behind cards)
+	arrow(B1.x + B1.w + 14, MID, B2.x - 14, MID, ease.inOut(seg(t, tHarm - 0.05, tHarm + 0.35)), C.muted);
+	const fx = B2.x + B2.w + 14;
+	arrow(fx, MID, B3.x - 14, B3a.y + B3.h / 2, ease.inOut(seg(t, tComm - 0.25, tComm + 0.2)), ST.safe.solid);
+	arrow(fx, MID, B3.x - 14, B3b.y + B3.h / 2, ease.inOut(seg(t, tPeople - 0.25, tPeople + 0.2)), ST.safe.solid);
+
+	stepCard(B1, 'Privacy breach', pop(t, tBreach, 0.55), { bar: ST.stop.solid });
+	stepCard(B2, 'Serious harm caused or likely?', pop(t, tHarm, 0.55), { fill: ST.warn.bg, stroke: ST.warn.bd, color: ST.warn.fg });
+	stepCard(B3a, 'Tell the Privacy Commissioner', pop(t, tComm, 0.55), { ring: ST.safe.solid });
+	stepCard(B3b, 'Tell the people affected', pop(t, tPeople, 0.55), { ring: ST.safe.solid });
+
+	// timing line under the flow: an accent rule draws, then the words
+	const pr = ease.out(seg(t, tSoon, tSoon + 0.7));
+	if (pr > 0) {
+		ctx.save(); ctx.strokeStyle = C.accent; ctx.lineWidth = 4; ctx.lineCap = 'round';
+		ctx.beginPath(); ctx.moveTo(120, 652); ctx.lineTo(120 + 1680 * pr, 652); ctx.stroke(); ctx.restore();
+	}
+	const ps = pop(t, tSoon, 0.55);
+	S.text('As soon as practically able', 120, 710 + (1 - ps) * 10, { size: 40, color: C.accent, alpha: ps, bg: C.bg });
+
+	source('Source: Office of the Privacy Commissioner · checked 11 Dec 2026', t);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

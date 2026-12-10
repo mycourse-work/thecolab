@@ -1,0 +1,62 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg, lerp } = S;
+const SC = 's03', D = dur(SC);
+window.SCENE = { duration: D };
+const CH2 = ['Why it matters', 'Shared suppliers', 'What good looks like', 'Where you come in', 'This week'];
+const tPub = at(SC, 'Public administration'), tThird = at(SC, 'a third');
+const tAtt = at(SC, 'attacks'), tHealth = at(SC, 'health care'), tDbl = at(SC, 'and education');
+// donut (left)
+const DX = 440, DY = 405, DR = 176, DT = 52;
+// doubling bars (right)
+const BX = 980, L = 340, BH = 56;
+const ROWS = [
+	{ label: 'Health care', y: 440, t0: tHealth },
+	{ label: 'Education', y: 600, t0: tDbl },
+];
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 1, 'A third, and doubling', { chapters: CH2 });
+	// donut: grey track, then one third sweeps in accent on "a third"
+	const pt = 1; // the empty track is the subject from frame 0
+	ctx.save(); ctx.lineWidth = DT; ctx.strokeStyle = C.line; ctx.lineCap = 'butt';
+	ctx.beginPath(); ctx.arc(DX, DY, DR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * pt); ctx.stroke(); ctx.restore();
+	const pa = ease.inOut(seg(t, tThird, tThird + 0.9));
+	if (pa > 0) {
+		ctx.save(); ctx.lineWidth = DT; ctx.strokeStyle = C.accent; ctx.lineCap = 'butt';
+		ctx.beginPath(); ctx.arc(DX, DY, DR, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 / 3) * pa); ctx.stroke(); ctx.restore();
+	}
+	const pc = pop(t, tThird, 0.6);
+	S.text('A third', DX, DY + 22 + (1 - pc) * 12, { kind: 'display', size: 64, color: C.accent, align: 'center', alpha: pc, bg: C.bg });
+	const pl = pop(t, tPub, 0.6);
+	['Public administration', 'and safety'].forEach((ln, k) => S.text(ln, DX, 664 + k * 48 + (1 - pl) * 12, { size: 40, color: C.ink, align: 'center', alpha: pl, bg: C.bg }));
+	// right: attacks doubled
+	const ph = pop(t, tAtt, 0.6);
+	S.text('Attacks doubled', BX, 330 + (1 - ph) * 12, { size: 44, color: C.ink, alpha: ph, bg: C.bg });
+	ctx.save(); ctx.globalAlpha = ph; ctx.fillStyle = C.lineStrong; ctx.fillRect(BX, 360, 820, 3); ctx.restore();
+	const pd = ease.inOut(seg(t, tDbl, tDbl + 0.55));
+	ROWS.forEach((r, i) => {
+		const pr = pop(t, r.t0, 0.6);
+		if (pr <= 0) return;
+		S.text(r.label, BX, r.y + (1 - pr) * 12, { size: 44, color: C.ink, alpha: pr, bg: C.bg });
+		const by = r.y + 26;
+		const w0 = L * ease.out(seg(t, r.t0, r.t0 + 0.5));
+		ctx.save(); ctx.globalAlpha = pr;
+		S.rrect(BX, by, w0 + L * pd, BH, 10); ctx.clip();
+		ctx.fillStyle = C.ink2; ctx.fillRect(BX, by, L, BH);
+		ctx.fillStyle = C.accent; ctx.fillRect(BX + L, by, L * pd, BH);
+		ctx.fillStyle = C.bg; if (pd > 0) ctx.fillRect(BX + L - 2, by, 4, BH);
+		ctx.restore();
+		const pb = pop(t, tDbl + 0.05 + i * 0.1, 0.45);
+		if (pb > 0) E.badge('x2', BX + 2 * L + 24, by + BH / 2 - 40 + (1 - pb) * 8, 'info', { size: 44, h: 80, alpha: pb, solid: true });
+	});
+	source('Source: NCSC Cyber Threat Report 2026 · checked 11 Dec 2026', t, 0.4);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

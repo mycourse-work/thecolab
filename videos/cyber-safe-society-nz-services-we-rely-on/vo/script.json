@@ -1,0 +1,181 @@
+{
+ "module": "cyber-safe-society-nz-services-we-rely-on",
+ "scenes": [
+  {
+   "id": "s01",
+   "chapter": 1,
+   "clips": [
+    [
+     "Think about one ordinary week: the council’s water, the school, the medical centre, the pharmacy.",
+     "Think about one ordinary week: the council's water, the school, the medical centre, the pharmacy."
+    ],
+    [
+     "Many of these services rely on outside platforms and suppliers.",
+     "Many of these services rely on outside platforms and suppliers."
+    ]
+   ]
+  },
+  {
+   "id": "s02",
+   "chapter": 1,
+   "clips": [
+    [
+     "In the year to June 2026, three sectors were hardest hit by incidents of potential national significance.",
+     "In the year to June twenty twenty-six, three sectors were hardest hit by incidents of potential national significance."
+    ],
+    [
+     "Public administration, which includes local councils. Health and social assistance. And education and training.",
+     "Public administration, which includes local councils. Health and social assistance. And education and training."
+    ]
+   ]
+  },
+  {
+   "id": "s03",
+   "chapter": 1,
+   "clips": [
+    [
+     "Public administration had a third of those incidents.",
+     "Public administration had a third of those incidents."
+    ],
+    [
+     "And the NCSC saw attacks on health care and education double.",
+     "And the N C S C saw attacks on health care and education double."
+    ]
+   ]
+  },
+  {
+   "id": "s04",
+   "chapter": 2,
+   "clips": [
+    [
+     "A common way in is a shared supplier.",
+     "A common way in is a shared supplier."
+    ],
+    [
+     "In February 2026, a hacked medication management platform disrupted many aged care facilities, hospices and community pharmacies.",
+     "In February twenty twenty-six, a hacked medication management platform disrupted many aged care facilities, hospices and community pharmacies."
+    ],
+    [
+     "Some patient records were altered.",
+     "Some patient records were altered."
+    ]
+   ]
+  },
+  {
+   "id": "s05",
+   "chapter": 2,
+   "clips": [
+    [
+     "In May 2026, a learning platform used by some major tertiary providers was breached.",
+     "In May twenty twenty-six, a learning platform used by some major tertiary providers was breached."
+    ],
+    [
+     "Data was taken from an estimated 110,000 to 120,000 students and staff.",
+     "Data was taken from an estimated one hundred and ten thousand to one hundred and twenty thousand students and staff."
+    ]
+   ]
+  },
+  {
+   "id": "s06",
+   "chapter": 2,
+   "clips": [
+    [
+     "Some attacks go straight at the service.",
+     "Some attacks go straight at the service."
+    ],
+    [
+     "A December 2025 joint advisory warned that hacktivists were reaching infrastructure control systems in the US and elsewhere, through poorly secured remote connections.",
+     "A December twenty twenty-five joint advisory warned that hacktivists were reaching infrastructure control systems in the US and elsewhere, through poorly secured remote connections."
+    ]
+   ]
+  },
+  {
+   "id": "s07",
+   "chapter": 3,
+   "clips": [
+    [
+     "The NCSC says most common cybercrime could be prevented with simple actions, like multi-factor authentication and long, strong passwords.",
+     "The N C S C says most common cybercrime could be prevented with simple actions, like multi-factor authentication and long, strong passwords."
+    ],
+    [
+     "Its report also lists basics: access only for people who need it, and patching.",
+     "Its report also lists basics: access only for people who need it, and patching."
+    ]
+   ]
+  },
+  {
+   "id": "s08",
+   "chapter": 3,
+   "clips": [
+    [
+     "When a privacy breach has caused, or is likely to cause, serious harm, the Privacy Act requires the organisation to tell the Privacy Commissioner and the people affected, as soon as they practically can.",
+     "When a privacy breach has caused, or is likely to cause, serious harm, the Privacy Act requires the organisation to tell the Privacy Commissioner and the people affected, as soon as they practically can."
+    ]
+   ]
+  },
+  {
+   "id": "s09",
+   "chapter": 4,
+   "clips": [
+    [
+     "Many of us sit on a school board, a trust or a club committee.",
+     "Many of us sit on a school board, a trust or a club committee."
+    ],
+    [
+     "The NCSC suggests leaders ask: do we check a supplier’s security before we sign? And have we planned for that supplier being breached?",
+     "The N C S C suggests leaders ask: do we check a supplier's security before we sign? And have we planned for that supplier being breached?"
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "chapter": 4,
+   "clips": [
+    [
+     "As a patient, parent or ratepayer, know how your services contact you.",
+     "As a patient, parent or ratepayer, know how your services contact you."
+    ],
+    [
+     "After a breach, Own Your Online says change the affected passwords and watch out for phishing.",
+     "After a breach, Own Your Online says change the affected passwords and watch out for phishing."
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "chapter": 5,
+   "clips": [
+    [
+     "This week, do three things.",
+     "This week, do three things."
+    ],
+    [
+     "On a board or committee? Ask how cyber risks reach the table.",
+     "On a board or committee? Ask how cyber risks reach the table."
+    ],
+    [
+     "Check how your school, clinic and council will contact you.",
+     "Check how your school, clinic and council will contact you."
+    ],
+    [
+     "And report anything suspicious to the NCSC.",
+     "And report anything suspicious to the N C S C."
+    ]
+   ]
+  },
+  {
+   "id": "s12",
+   "chapter": 5,
+   "clips": [
+    [
+     "General information only, not professional security advice.",
+     "General information only, not professional security advice."
+    ],
+    [
+     "Next: who does what in New Zealand.",
+     "Next: who does what in New Zealand."
+    ]
+   ]
+  }
+ ]
+}

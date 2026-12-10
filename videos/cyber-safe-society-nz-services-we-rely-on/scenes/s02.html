@@ -1,0 +1,46 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg, lerp } = S;
+const SC = 's02', D = dur(SC);
+window.SCENE = { duration: D };
+const CH2 = ['Why it matters', 'Shared suppliers', 'What good looks like', 'Where you come in', 'This week'];
+const tYear = at(SC, 'In the year'), tThree = at(SC, 'three sectors');
+// three ranked cards, stacked as rows; each enters whole on its words
+const CX = 120, CW = 1680, RH = 118, RY = 316, GAP = 18;
+const CARDS = [
+	{ n: '1', title: 'Public administration and safety', note: 'includes local councils', t0: at(SC, 'Public administration') },
+	{ n: '2', title: 'Health care and social assistance', t0: at(SC, 'Health') },
+	{ n: '3', title: 'Education and training', t0: at(SC, 'education and training') },
+];
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 1, 'Three sectors hit hardest', { chapters: CH2 });
+	const ps = pop(t, tYear, 0.6);
+	S.text('Incidents of potential national significance, year to 30 June 2026', 120, 256 + (1 - ps) * 12, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: ps, bg: C.bg, maxW: 1680 });
+	// big "3" holds the stage between "three sectors" and the first card, then gives way
+	const p3 = pop(t, tThree, 0.6) * (1 - ease.out(seg(t, CARDS[0].t0 - 0.6, CARDS[0].t0 - 0.1)));
+	if (p3 > 0.01) {
+		S.text('3', 960, 560 + (1 - p3) * 20, { kind: 'display', size: 260, color: C.accent, align: 'center', alpha: p3, bg: C.bg });
+		S.text('sectors hit hardest', 960, 660 + (1 - p3) * 20, { size: 48, color: C.ink, align: 'center', alpha: p3, bg: C.bg });
+	}
+	CARDS.forEach((c, i) => {
+		const pf = pop(t, c.t0, 0.6);
+		if (pf <= 0) return;
+		const y = RY + i * (RH + GAP) + (1 - pf) * 16;
+		S.card(CX, y, CW, RH, { alpha: pf, r: 22 });
+		ctx.save(); ctx.globalAlpha = pf;
+		ctx.beginPath(); ctx.arc(CX + 80, y + RH / 2, 40, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+		S.text(c.n, CX + 80, y + RH / 2 + 2, { kind: 'display', size: 44, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: pf, bg: C.accent });
+		const tw = S.text(c.title, CX + 160, y + RH / 2 + 2, { size: 44, color: C.ink, baseline: 'middle', alpha: pf, bg: C.surface, maxW: 1000 }).w;
+		if (c.note) S.text(c.note, CX + 160 + tw + 40, y + RH / 2 + 2, { kind: 'bodyReg', size: 36, color: C.ink2, baseline: 'middle', alpha: pf * pop(t, at(SC, 'includes'), 0.5), bg: C.surface });
+	});
+	source('Source: NCSC Cyber Threat Report 2026 · checked 11 Dec 2026', t, tYear + 0.3);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

@@ -47,7 +47,7 @@ Own Your Online explains the household side: "An attacker could also use your de
 So a forgotten router in a spare room is not only your problem. Own Your Online's router guide gives simple steps:
 
 - [ ] **Change the default login details** for the router's admin page. Many routers of the same model ship with the same default username and password.
-- [ ] **Keep it updated.** Own Your Online calls updating your router "one of best ways to prevent an attack on your home network."
+- [ ] **Keep it updated.** Own Your Online says updating your router is one of the best ways to prevent an attack on your home network.
 - [ ] **If your internet provider supplied it**, ask them what they do to keep it secure. Some providers manage and patch routers remotely.
 - [ ] **If it no longer gets updates**, consider a newer model or ask your provider what routers they supply.
 

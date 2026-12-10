@@ -14,17 +14,19 @@
   fieldset { border:0; margin-top:10px; }
   legend { font-size:0.86rem; font-weight:700; margin-bottom:5px; }
   .chips { display:flex; flex-wrap:wrap; gap:6px; }
-  .chips label { display:flex; align-items:center; gap:6px; font-size:0.86rem; background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:6px 10px; cursor:pointer; }
+  .chips label { display:flex; align-items:center; gap:6px; font-size:0.86rem; background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:6px 12px; min-height:38px; cursor:pointer; }
   .chips input { accent-color:var(--accent); width:16px; height:16px; flex:none; }
   .chips label:has(input:checked) { background:var(--accent-soft); border-color:var(--accent); }
-  .out { margin-top:12px; background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:0.86rem; }
+  .out { margin-top:10px; background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:0.86rem; }
   .out h2 { font-size:0.92rem; margin-bottom:4px; }
   .out ol { padding-left:20px; }
   .out li { margin:3px 0; }
   .src { font-size:0.75rem; color:var(--ink2); margin-top:6px; }
   .row { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }
   button { font:inherit; font-size:0.92rem; font-weight:700; background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 16px; cursor:pointer; min-height:44px; }
-  button:focus-visible, .chips input:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+  button:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+  .chips input:focus-visible { outline:none; }
+  .chips label:has(input:focus-visible) { outline:3px solid var(--ink); outline-offset:2px; }
   .status { font-size:0.84rem; color:var(--ok); }
   textarea { position:absolute; left:-9999px; }
   .top-bar { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
@@ -62,12 +64,12 @@
     </div>
   </fieldset>
 
-  <div class="out" id="out" aria-live="polite"></div>
-
   <div class="row">
     <button type="button" id="copy">Copy agenda item</button>
     <span class="status" id="status" role="status"></span>
   </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
   <textarea id="buf" aria-hidden="true" tabindex="-1"></textarea>
   <p class="note">Based on publicly available guidance from the NCSC Cyber Threat Report 2026, the Ministry of Education and the Office of the Privacy Commissioner. General information only, not professional security advice.</p>
 </div>
@@ -81,10 +83,10 @@
   function build() {
     var g = document.querySelector('input[name="group"]:checked').value;
     var picked = Array.prototype.slice.call(document.querySelectorAll('#services input:checked')).map(function (i) { return i.value; });
-    var list = picked.map(function (v) { return NAMES[v]; });
-    var what = list.length ? list.join(', ') : 'our main online services';
+    var list = picked.filter(function (v) { return v !== 'it'; }).map(function (v) { return NAMES[v]; });
+    var what = list.length ? (list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1] : list[0]) : 'our main online services';
     var qs = [];
-    qs.push('Which outside services do we use for ' + what + ', and who looks after each one?');
+    qs.push(list.length ? 'Which outside services do we use for ' + what + ', and who looks after each one?' : 'Which outside online services do we use, and who looks after each one?');
     qs.push('When we sign up a new supplier, do we check its cyber security first?');
     qs.push('Have we planned what we would do if one of these services was breached or went offline?');
     qs.push('Is multi-factor authentication turned on for every account that can reach ' + what + '?');
@@ -119,12 +121,14 @@
     b.value = text; b.select();
     var ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    b.value = '';
+    document.getElementById('copy').focus();
     return ok;
   }
 
   document.getElementById('copy').addEventListener('click', function () {
     var text = asText();
-    function done(ok) { statusEl.textContent = ok ? 'Copied. Paste it into your meeting papers.' : 'Copy was blocked here. Select the questions above and copy them.'; }
+    function done(ok) { statusEl.textContent = ok ? 'Copied. Paste it into your meeting papers.' : 'Copy was blocked here. Select the questions below and copy them.'; }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
     } else { done(fallbackCopy(text)); }

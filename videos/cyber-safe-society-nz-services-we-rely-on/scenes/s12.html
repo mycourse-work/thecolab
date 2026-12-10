@@ -1,0 +1,37 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, pop } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg } = S;
+const SC = 's12', D = dur(SC);
+window.SCENE = { duration: D };
+const CH2 = ['Why it matters', 'Shared suppliers', 'What good looks like', 'Where you come in', 'This week'];
+const tGeneral = at(SC, 'General'), tNext = at(SC, 'Next');
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 5, '', { chapters: CH2 });
+	// logo: already on screen at frame 0, settles from a slight scale
+	const pl = ease.out(seg(t, 0, 0.8));
+	S.logoCentre(960, 255, 420, 0.6 + 0.4 * pl, 0.97 + 0.03 * pl);
+	// disclaimer on "General"
+	const pd = pop(t, tGeneral, 0.6);
+	S.text('General information only, not professional security advice.', 960, 440 + (1 - pd) * 16, { size: 40, color: C.ink, align: 'center', alpha: pd, bg: C.bg });
+	// accent rule draws, then the next-lesson line on "Next"
+	const pr = ease.inOut(seg(t, tNext - 0.1, tNext + 0.5));
+	if (pr > 0) {
+		ctx.save(); ctx.strokeStyle = C.accent; ctx.lineWidth = 4; ctx.lineCap = 'round';
+		ctx.beginPath(); ctx.moveTo(960 - 60 * pr, 512); ctx.lineTo(960 + 60 * pr, 512); ctx.stroke(); ctx.restore();
+	}
+	const pn = pop(t, tNext, 0.65);
+	S.text('Next: Who does what in New Zealand', 960, 612 + (1 - pn) * 20, { kind: 'display', size: 64, color: C.ink, align: 'center', alpha: pn, bg: C.bg });
+	// small attribution lines, settle with the disclaimer
+	const pa = pop(t, tGeneral + 0.6, 0.6);
+	const lines = S.wrap('Based on publicly available guidance from the NCSC, Own Your Online, the Privacy Commissioner and the Ministry of Education', 'bodyReg', 32, 1240);
+	lines.forEach((ln, k) => S.text(ln, 960, 706 + k * 46, { kind: 'bodyReg', size: 32, color: C.ink2, align: 'center', alpha: pa, bg: C.bg, maxW: 1400 }));
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

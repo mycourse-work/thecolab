@@ -1,0 +1,103 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg, clamp } = S;
+const SC = 's07', D = dur(SC);
+window.SCENE = { duration: D };
+const tQuote = at(SC, 'Own Your Online'), tNotice = at(SC, 'without you noticing');
+const items = [
+	{ label: 'Change the default login', t: at(SC, 'change your router’s default login') },
+	{ label: 'Keep it updated', t: at(SC, 'keep it updated') },
+	{ label: 'No updates? Ask your provider', t: at(SC, 'ask your provider') },
+];
+const RED = E.STATUS.stop.solid, SAFE = E.STATUS.safe.solid;
+// router geometry (left column)
+const RX = 140, RY = 300, RW = 560, RH = 150;
+
+function routerBig(t, redP) {
+	const ctx = S.getCtx();
+	const a = pop(t, 0, 0.6), lift = (1 - a) * 16;
+	ctx.save(); ctx.globalAlpha = a; ctx.translate(0, lift);
+	// soft floor shadow
+	const g = ctx.createRadialGradient(RX + RW / 2, RY + RH + 26, 10, RX + RW / 2, RY + RH + 26, RW * 0.55);
+	g.addColorStop(0, 'rgba(38,51,65,0.12)'); g.addColorStop(1, 'rgba(38,51,65,0)');
+	ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(RX + RW / 2, RY + RH + 26, RW * 0.55, 30, 0, 0, Math.PI * 2); ctx.fill();
+	// feet
+	ctx.fillStyle = C.lineStrong; S.rrect(RX + 60, RY + RH - 6, 70, 20, 8); ctx.fill(); S.rrect(RX + RW - 130, RY + RH - 6, 70, 20, 8); ctx.fill();
+	// body
+	ctx.shadowColor = 'rgba(38,51,65,0.16)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 14;
+	S.rrect(RX, RY, RW, RH, 34); ctx.fillStyle = C.surface; ctx.fill();
+	ctx.shadowColor = 'transparent';
+	ctx.lineWidth = 2; ctx.strokeStyle = C.line; ctx.stroke();
+	// top face highlight
+	S.rrect(RX + 18, RY + 12, RW - 36, 26, 13); ctx.fillStyle = C.surface2; ctx.fill();
+	// front strip with three status lights
+	S.rrect(RX + 36, RY + 70, 200, 44, 22); ctx.fillStyle = C.bg; ctx.fill();
+	for (let i = 0; i < 3; i++) {
+		const cx = RX + 70 + i * 66, cy = RY + 92;
+		let col = C.accent;
+		if (i === 2 && redP > 0) col = mix(C.accent, RED, redP * (0.6 + 0.4 * Math.sin(t * 9)));
+		ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+	}
+	// vents
+	ctx.strokeStyle = C.line; ctx.lineWidth = 4; ctx.lineCap = 'round';
+	for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(RX + 320 + i * 34, RY + 76); ctx.lineTo(RX + 320 + i * 34, RY + 108); ctx.stroke(); }
+	ctx.restore();
+}
+function mix(a, b, p) {
+	const pa = a.match(/\w\w/g).map((h) => parseInt(h, 16)), pb = b.match(/\w\w/g).map((h) => parseInt(h, 16));
+	return 'rgb(' + pa.map((v, i) => Math.round(v + (pb[i] - v) * clamp(p))).join(',') + ')';
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 3, 'Your router is part of the picture');
+
+	// the faint red line: from the router out to the right edge, fading along its length; retracts when item 1 ticks
+	const grow = ease.inOut(seg(t, tNotice, tNotice + 1.1));
+	const gone = ease.inOut(seg(t, items[0].t, items[0].t + 0.5));
+	const redP = grow * (1 - gone);
+	if (redP > 0.001) {
+		const x0 = RX + RW - 30, y0 = RY + 20, x1 = 1800, y1 = 236;
+		const cx = 1150, cy = 150;
+		const g = ctx.createLinearGradient(x0, 0, x1, 0);
+		g.addColorStop(0, 'rgba(185,28,28,0.75)'); g.addColorStop(0.7, 'rgba(185,28,28,0.35)'); g.addColorStop(1, 'rgba(185,28,28,0)');
+		ctx.save(); ctx.strokeStyle = g; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.globalAlpha = 1 - gone;
+		ctx.setLineDash([18, 12]); ctx.lineDashOffset = -t * 40;
+		ctx.beginPath(); ctx.moveTo(x0, y0);
+		const N = 48, to = grow;
+		for (let i = 1; i <= N * to; i++) { const u = i / N; ctx.lineTo((1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * cx + u * u * x1, (1 - u) * (1 - u) * y0 + 2 * u * (1 - u) * cy + u * u * y1); }
+		ctx.stroke(); ctx.restore();
+	}
+	routerBig(t, redP);
+
+	// quote card under the router
+	const pq = pop(t, tQuote, 0.6);
+	if (pq > 0) {
+		const qx = 120, qy = 530 + (1 - pq) * 14, qw = 760, qh = 168;
+		S.card(qx, qy, qw, qh, { alpha: pq, fill: C.surface });
+		ctx.save(); ctx.globalAlpha = pq; ctx.fillStyle = C.accent; S.rrect(qx, qy, 8, qh, 4); ctx.fill(); ctx.restore();
+		const lw = S.text('Own Your Online:', qx + 44, qy + 70, { size: 36, color: C.accent, alpha: pq, bg: C.surface }).w;
+		S.text('your devices could', qx + 44 + lw + 12, qy + 70, { kind: 'bodyReg', size: 36, color: C.ink, alpha: pq, bg: C.surface });
+		S.text('join an attack on someone else', qx + 44, qy + 124, { kind: 'bodyReg', size: 36, color: C.ink, alpha: pq, bg: C.surface });
+	}
+
+	// checklist (right)
+	const LX = 960, LY0 = 300, GAP = 136;
+	items.forEach((it, i) => {
+		const p = pop(t, it.t, 0.55);
+		if (p <= 0) return;
+		const y = LY0 + i * GAP;
+		S.card(LX, y + (1 - p) * 14, 840, 108, { alpha: p, r: 20 });
+		S.tick(LX + 62, y + 54 + (1 - p) * 14, 30, seg(t, it.t + 0.1, it.t + 0.55), { fill: SAFE });
+		S.text(it.label, LX + 118, y + 70 + (1 - p) * 14, { size: 44, color: C.ink, alpha: p, bg: C.surface, maxW: 700 });
+	});
+	source('Source: Own Your Online, Secure your home network · checked 11 Dec 2026', t);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>
