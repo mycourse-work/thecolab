@@ -10,7 +10,7 @@ Allow about 3 minutes for the video. A text summary is below it.
 
 ## Text summary
 
-When something goes wrong online, many people lose time working out who to tell. In a 2025 survey, New Zealanders who had never reported a scam attempt gave one reason more than any other: they were not sure who to report it to.
+When something goes wrong online, many people lose time working out who to tell. In a 2025 survey, the most common reason New Zealanders gave for not reporting a scam was that they were not sure who to report it to.
 
 - **Lost money?** Call your bank first, as soon as you can. Your bank can try to reverse the payment.
 - **Then report it to the NCSC** (National Cyber Security Centre) at ncsc.govt.nz/report or on 0800 114 115. It takes reports of every size, from one phishing message to a major breach.
@@ -21,7 +21,7 @@ When something goes wrong online, many people lose time working out who to tell.
 
 Every report helps the NCSC see which scams and attacks are hitting New Zealanders. Scammers also pretend to be these agencies: hang up, then call back on a number you look up yourself. If you spot a security hole in someone else's system, do not test it. Tell the organisation, or the NCSC, which can pass it on.
 
-> **Important:** General information only, not professional security advice.
+> **Important:** General information only, not professional security advice. Based on publicly available guidance; not endorsed by the agencies named.
 
 ## By the end of this module
 

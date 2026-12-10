@@ -6,7 +6,7 @@ Most online safety advice talks to you as one person with one phone. But scams a
 
 ## Why "each other" is the answer
 
-A recent report on scams in New Zealand, *The crime of the future that's here today* (January 2025), funded through the New Zealand Crime and Victims Survey Contestable Fund and published on the Ministry of Justice website, makes two points worth knowing:
+A 2025 report on scams in New Zealand, *The crime of the future that's here today* (January 2025), funded through the New Zealand Crime and Victims Survey Contestable Fund and published on the Ministry of Justice website, makes two points worth knowing:
 
 - Research has found that some scams, such as romance scams, "may be designed specifically to create shame as a means of isolating their victim and preventing them from going to the authorities."
 - Experts interviewed for the report "regarded shame as a significant broader influence on non-reporting patterns", and victim blaming "needlessly increased the suffering of victims, and ultimately undermined the goal of scam prevention."
@@ -19,7 +19,7 @@ So the people who keep a scam from spreading are not only experts. They are the 
 
 **Be the person they can ring.** Say it out loud: "If anything asks for money, a code or a login, ring me first. I will never be annoyed."
 
-**Agree one rule for urgent calls and messages.** If a call or message feels urgent, hang up, then call back on a number you look up yourself. Own Your Online's advice on scam calls is to contact the organisation directly through its official phone number. That one habit beats fake bank calls, fake Police calls, and people pretending to be the NCSC.
+**Agree one rule for urgent calls and messages.** If a call or message feels urgent, hang up, then call back on a number you look up yourself. Own Your Online's advice on scam calls is to contact the organisation directly through its official phone number. That one habit protects against fake bank calls, fake Police calls, and people pretending to be the NCSC.
 
 **Offer an hour of help.** Sit down together and work through Own Your Online's five quick steps:
 
@@ -28,8 +28,6 @@ So the people who keep a scam from spreading are not only experts. They are the 
 - [ ] Turn on two-step verification (also called two-factor authentication) for email, banking and social media. Own Your Online suggests choosing an option other than a text message where there is one, though text codes are still better than nothing.
 - [ ] Set social media profiles to private or friends only.
 - [ ] Practise thinking before clicking: check a surprising link by going to the website or app yourself.
-
-Own Your Online also has a recorded webinar, "Staying safe online for seniors", that you can watch together.
 
 **If a scam does land, the first words matter.** Compare:
 
@@ -49,11 +47,11 @@ Sports clubs, church groups, kapa haka groups, playcentres, residents' associati
 
 **Five things to raise at your next committee meeting:**
 
-1. **Who is our privacy officer?** If nobody, appoint one. They lead if something goes wrong.
+1. **Who is our privacy officer?** If nobody, appoint one. Their job is to make sure the group follows the Privacy Act, including if something goes wrong.
 2. **How do we check a change of bank details?** Own Your Online's guidance: treat any request to change payment details as suspicious, and check it by phone or text using contact details you already have or that are publicly listed, never the ones in the message. Write this into the treasurer's routine so nobody feels awkward checking.
 3. **Which accounts do we have, and who can get in?** List the group's email, social media, website, bank and booking accounts. Give each a long passphrase and two-step verification.
 4. **Where are the member lists?** Keep them where only the people who need them can see them.
-5. **What do we do on a bad day?** If an account is taken over, report it to the NCSC. If member details are exposed and the breach could cause serious harm, the Privacy Commissioner says the club must report it to its Office (through NotifyUs) and tell the people affected.
+5. **What do we do on a bad day?** If an account is taken over, report it to the NCSC. If member details are exposed and the breach is likely to cause serious harm, the Privacy Act says the club must report it to its Office (through NotifyUs) and tell the people affected.
 
 **Worked example (made up).** The rugby club treasurer gets an email that looks like it comes from the usual bus company: "We've changed banks, please pay this month's invoice into our new account." She rings the bus company on the number in last season's contract. They have not changed banks. She forwards the email to the committee, reports it to the NCSC, and the club adds a line to the treasurer's checklist.
 
@@ -80,7 +78,6 @@ Checked 11 December 2026.
 - *The crime of the future that's here today: a report on scams and what New Zealand needs to do* (January 2025, NZ Crime and Victims Survey Contestable Fund, published by the Ministry of Justice): [PDF](https://www.justice.govt.nz/assets/Documents/Publications/Scams-Report.pdf)
 - Own Your Online, Five quick steps to online security: [ownyouronline.govt.nz](https://www.ownyouronline.govt.nz/personal/get-protected/guides/five-quick-steps-to-online-security/)
 - Own Your Online, Recognise scam calls: [ownyouronline.govt.nz](https://www.ownyouronline.govt.nz/personal/get-protected/guides/recognising-scam-calls/)
-- Own Your Online, Replay: Staying safe online for seniors: [ownyouronline.govt.nz](https://www.ownyouronline.govt.nz/resources/for-individuals/free-webinar-staying-safe-online-for-seniors/)
 - Own Your Online, Protect yourself from invoice scams: [ownyouronline.govt.nz](https://www.ownyouronline.govt.nz/personal/get-protected/guides/protect-yourself-from-invoice-scams/)
 - Own Your Online, Top online security tips for your business: [ownyouronline.govt.nz](https://www.ownyouronline.govt.nz/business/get-protected/top-online-security-tips-for-your-business/)
 - Own Your Online, Get help now: [ownyouronline.govt.nz](https://www.ownyouronline.govt.nz/personal/get-help-now/)

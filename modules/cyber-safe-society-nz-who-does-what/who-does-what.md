@@ -1,6 +1,6 @@
 # Who does what in New Zealand
 
-When something goes wrong online, people often lose time working out who to call. In a 2025 survey of 1,000 New Zealand adults by the Global Anti-Scam Alliance with Netsafe, people who had never reported a scam attempt gave one reason more than any other: they were not sure who to report it to (40%). This lesson fixes that. Keep it handy, and share it.
+When something goes wrong online, people often lose time working out who to call. In a 2025 survey of 1,000 New Zealand adults by the Global Anti-Scam Alliance with Netsafe, the most common reason people gave for not reporting a scam was that they were unsure who to report it to (35%). This lesson fixes that. Keep it handy, and share it.
 
 > **Important:** General information only, not professional security advice. Phone numbers and services were checked on 11 December 2026. Check the official page if anything looks different.
 
@@ -10,7 +10,7 @@ When something goes wrong online, people often lose time working out who to call
 | --- | --- | --- |
 | Someone is in danger, or it is happening right now | NZ Police | Call **111** |
 | You sent money or card details to a scammer | Your bank | Call your bank's number from its website or the back of your card, **as soon as you can** |
-| A scam, a hacked account, a suspicious email, a cyber attack on a group or business | National Cyber Security Centre (NCSC) | Report at **ncsc.govt.nz/report**, or call **0800 114 115** (free in New Zealand, 7am to 7pm, Monday to Friday) |
+| A scam, a hacked account, a suspicious email, a cyber attack on a group or business | National Cyber Security Centre (NCSC) | Report at **ncsc.govt.nz/report**, or call **0800 114 115** (free in New Zealand, 7am to 7pm, Monday to Friday, not public holidays) |
 | Fraud or a scam you want Police to know about | NZ Police | Call **105**, or use 105 online reporting (choose "Fraud/Scam/Cyber") |
 | Harassment, threats or harmful posts online | Netsafe | Freephone **0508 638 723**, text "Netsafe" to **4282**, or email help@netsafe.org.nz |
 | A scam text message | Department of Internal Affairs | Forward the text, free, to **7726** |
@@ -22,7 +22,7 @@ When something goes wrong online, people often lose time working out who to call
 
 1. **Bank first.** Own Your Online's advice is to contact your bank as soon as you can if you have sent money to a scammer. The bank can try to reverse the payment. The New Zealand Banking Association says the same: if you think you have been scammed, contact your bank immediately.
 2. **Then report to the NCSC.** Once the bank knows, report it to the NCSC. It can help you work out what happened and what to do next.
-3. **Police if it is a crime you want investigated**, through 105 or online. If anyone is in danger, 111 comes before everything.
+3. **Police if you want to report it as a crime**, through 105 or online. If anyone is in danger, 111 comes before everything.
 4. **Watch for the second scam.** Own Your Online warns about "recovery" scams: do not send money to anyone who says they can get your lost money back.
 
 ## Who each one is
@@ -37,7 +37,7 @@ When something goes wrong online, people often lose time working out who to call
 
 **The Office of the Privacy Commissioner** oversees the Privacy Act 2020. If an organisation has a privacy breach that has caused or is likely to cause anyone serious harm, it must tell the Privacy Commissioner and the people affected as soon as it practically can. That duty applies to clubs, charities and community groups as well as businesses.
 
-**Your bank** can act on payments faster than anyone else. Ring the number on its website or your card, never a number from the message that worried you.
+**Your bank** is the one that can try to reverse a payment, so call it first. Ring the number on its website or your card, never a number from the message that worried you.
 
 ![A woman in her late sixties at a wooden kitchen table, on the phone and writing on a notepad, with a bank card and a cup of tea beside her.](./assets/l3-call-bank.png)
 
@@ -76,7 +76,7 @@ Sometimes people stumble on a problem: a community website shows someone else's 
 
 **Do not:**
 - Keep poking to "check" it, download what you can see, or share it online.
-- Test the system yourself. Accessing a computer system without authorisation is an offence under section 252 of the Crimes Act 1961, and testing can disrupt a live service that other people rely on. The NCSC's own guidelines ask people to avoid privacy breaches, slowing systems down, disrupting services or destroying data.
+- Test the system yourself. Deliberately accessing a computer system you know you are not authorised to use is an offence under section 252 of the Crimes Act 1961. Leave the checking and the fixing to the organisation.
 
 ## Why reporting helps everyone
 

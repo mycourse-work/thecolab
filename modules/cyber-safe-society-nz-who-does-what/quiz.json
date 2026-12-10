@@ -26,7 +26,7 @@
           "feedback": "Replying confirms your number is active and puts you back in touch with the scammer. Call your bank instead."
         }
       ],
-      "feedback": "Own Your Online's advice is to contact your bank as soon as you can if money or card details have gone to a scammer, because the bank can try to stop or reverse the payment. Then report to the NCSC and forward the text to 7726."
+      "feedback": "Own Your Online's advice is to contact your bank as soon as you can if money or card details have gone to a scammer, because the bank can try to reverse the payment. Then report to the NCSC and forward the text to 7726."
     },
     {
       "id": "q2",
@@ -93,9 +93,9 @@
       "answers": [
         {
           "id": "q4_a",
-          "text": "Do what they say, because government security agencies often phone people.",
+          "text": "Ask them to confirm your address first, and if it's right, do what they say.",
           "correct": false,
-          "feedback": "The NCSC says it does not generally initiate unsolicited contact by phone. A request to move money is a strong warning sign."
+          "feedback": "Scammers often already hold personal details, for example from past data breaches, so knowing your address proves nothing. The NCSC says it does not generally make unsolicited phone calls."
         },
         {
           "id": "q4_b",
@@ -121,7 +121,7 @@
           "id": "q5_a",
           "text": "Try a few more bookings to see how much is exposed before telling anyone.",
           "correct": false,
-          "feedback": "Testing further is not your job and can break the law: accessing a computer system without authorisation is an offence under section 252 of the Crimes Act 1961."
+          "feedback": "Testing further is not your job and can break the law: deliberately accessing a computer system you know you are not authorised to use is an offence under section 252 of the Crimes Act 1961."
         },
         {
           "id": "q5_b",
@@ -136,7 +136,7 @@
           "feedback": "Correct. The organisation, or the NCSC on your behalf, can fix it safely. You can ask to stay anonymous."
         }
       ],
-      "feedback": "Stop there and report it. Tell the organisation through its published contacts, or use the NCSC's coordinated vulnerability disclosure service, where you can ask to stay anonymous. Accessing a computer system without authorisation is an offence under section 252 of the Crimes Act 1961."
+      "feedback": "Stop there and report it. Tell the organisation through its published contacts, or use the NCSC's coordinated vulnerability disclosure service, where you can ask to stay anonymous. Deliberately accessing a computer system you know you are not authorised to use is an offence under section 252 of the Crimes Act 1961."
     }
   ]
 }

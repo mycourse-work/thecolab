@@ -26,7 +26,7 @@
           "feedback": "Correct. No blame, then quick action: the bank can try to reverse the payment, and a report helps others."
         }
       ],
-      "feedback": "A report on scams in New Zealand found experts see shame as a big reason scams go unreported, and that victim blaming makes harm worse. Thank them, then act: the bank first, then a report to the NCSC."
+      "feedback": "A report on scams in New Zealand found experts see shame as a significant influence on scams going unreported, and that victim blaming makes harm worse. Thank them, then act: the bank first, then a report to the NCSC."
     },
     {
       "id": "q2",
@@ -79,9 +79,9 @@
         },
         {
           "id": "q3_d",
-          "text": "Write all passwords on a sticky note on the screen",
+          "text": "Turn off automatic updates so apps never change without warning",
           "correct": false,
-          "feedback": "A note on the screen is visible to anyone nearby. A password manager is a safer way to remember passphrases."
+          "feedback": "Own Your Online advises the opposite: turn automatic updates on, because updates fix security weaknesses."
         }
       ],
       "feedback": "Own Your Online's five quick steps include automatic updates, long passphrases (a password manager can remember them), two-factor authentication on important accounts, private social media settings and thinking before you click."
@@ -121,7 +121,7 @@
           "id": "q5_a",
           "text": "Yes. It applies to clubs and community groups, which need a privacy officer.",
           "correct": true,
-          "feedback": "Correct. A volunteer or member can be the privacy officer, and a breach that could cause serious harm must be reported to the Privacy Commissioner."
+          "feedback": "Correct. A volunteer or member can be the privacy officer, and a breach likely to cause serious harm must be reported to the Privacy Commissioner."
         },
         {
           "id": "q5_b",
