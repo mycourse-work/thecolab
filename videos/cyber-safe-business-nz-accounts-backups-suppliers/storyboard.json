@@ -1,0 +1,58 @@
+{
+  "title": "Accounts, backups and suppliers",
+  "moduleId": "cyber-safe-business-nz-accounts-backups-suppliers",
+  "chapters": ["Log-ins", "Backups", "Suppliers", "This week"],
+  "scenes": [
+    {"id": "s01", "chapter": 1, "visual": "Photo of owner with phone (phone-approval) fills right 60%; three key labels stack on the left as spoken: Staff log-ins / Backups / Your IT provider's access.",
+     "clips": [
+      "Three things hold the keys to your business: staff log-ins, backups, and your IT provider's access.",
+      "Attackers want all three."]},
+    {"id": "s02", "chapter": 1, "visual": "Big pull quote from NCSC Critical Controls, the words 'most critical control' highlighted; small 'Control 2 of 10' tag.",
+     "clips": [
+      "Start with log-ins.",
+      "The NCSC says multi-factor authentication, a second check after the password, is the most critical control for preventing unauthorised access."]},
+    {"id": "s03", "chapter": 1, "visual": "Priority list 'Turn MFA on first' with six rows entering as each is spoken.",
+     "clips": [
+      "Turn it on first for email, finance systems, remote access, cloud services, social media and admin accounts."]},
+    {"id": "s04", "chapter": 1, "visual": "Ranked ladder of methods: 1 Security key, 2 App approval, 3 Code by text (amber, 'better than none').",
+     "clips": [
+      "Security keys come first, then app approvals.",
+      "Text message codes are easier to get around, but still beat a password alone."]},
+    {"id": "s05", "chapter": 1, "visual": "Invoice card: bank account line flips to a new number (amber 'changed'); then call-back card with phone photo.",
+     "clips": [
+      "Invoice scams, where bank details change after an invoice is sent, are among the most common incidents.",
+      "Before paying a changed account, call the supplier on a number you already have."]},
+    {"id": "s06", "chapter": 1, "visual": "Two account cards side by side: Everyday account / Admin account (admin tasks only).",
+     "clips": [
+      "And give anyone with admin rights a separate account, used only for admin tasks."]},
+    {"id": "s07", "chapter": 2, "visual": "Ransomware path as three steps on a line: Get in, Delete backups, Lock files; 'Delete backups' highlighted.",
+     "clips": [
+      "Next, backups. Ransomware attackers also delete backup copies, then lock your files."]},
+    {"id": "s08", "chapter": 2, "visual": "3-2-1-1 built as four big numerals with labels; the last '1 offline' gets a disconnected-plug cue (photo of cabinet).",
+     "clips": [
+      "So the NCSC recommends three, two, one, one: three copies, on two kinds of media, one offsite, and at least one offline."]},
+    {"id": "s09", "chapter": 2, "visual": "Horizontal bar: backup software 10 entries, 7 ransomware-linked segment; source CISA KEV 2026.12.09.",
+     "clips": [
+      "Backup software is a target too.",
+      "As at 9 December 2026, CISA's list of exploited flaws held 10 in backup software, 7 linked to ransomware."]},
+    {"id": "s10", "chapter": 2, "visual": "Restore schedule: two rows (single file: often; full system: every couple of months) with a progress fill.",
+     "clips": [
+      "A backup only counts if it restores.",
+      "Restore a single file often, and a full system every couple of months."]},
+    {"id": "s11", "chapter": 3, "visual": "Same bar chart grows a second bar: remote-support tools 21 entries, 9 ransomware-linked.",
+     "clips": [
+      "Last, suppliers. Remote-support tools let your IT provider work on your systems from afar.",
+      "The same list held 21 flaws in those tools, 9 linked to ransomware."]},
+    {"id": "s12", "chapter": 3, "visual": "Four question cards appearing as asked.",
+     "clips": [
+      "So ask your provider: Who can log in to our systems, and is MFA on?",
+      "How is your remote tool kept updated? When did you last test our backups?",
+      "Will you tell us quickly if something goes wrong?"]},
+    {"id": "s13", "chapter": 4, "visual": "Do this week: three numbered action cards, then disclaimer line and next-lesson pointer.",
+     "clips": [
+      "This week: turn on MFA for email and banking.",
+      "Agree a call-back rule for changed bank details.",
+      "Ask your IT provider when they last tested a restore.",
+      "General information, not professional security advice."]}
+  ]
+}

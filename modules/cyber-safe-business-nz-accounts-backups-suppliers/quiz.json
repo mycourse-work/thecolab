@@ -1,0 +1,142 @@
+{
+  "title": "Accounts, backups and suppliers quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "You can only turn on multi-factor authentication (MFA) for a few systems this month. Based on the NCSC's guidance, which group should come first?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Webmail, remote access, finance systems and anything admins use or the internet can reach",
+          "correct": true,
+          "feedback": "Correct. The NCSC says those systems should be prioritised for MFA, and its starter list includes remote access, webmail, financial systems and cloud services."
+        },
+        {
+          "id": "q1_b",
+          "text": "The office printer, the kitchen tablet and other devices that are quickest to set up first",
+          "correct": false,
+          "feedback": "Ease of set-up is not the test. The NCSC prioritises systems with sensitive data, admin users or internet access."
+        },
+        {
+          "id": "q1_c",
+          "text": "Whichever systems staff have complained about most often in the last few months",
+          "correct": false,
+          "feedback": "Complaints are not a risk measure. Start with internet-facing, admin and sensitive-data systems."
+        }
+      ],
+      "feedback": "The NCSC prioritises MFA for systems that hold sensitive data, are used by administrator-level users or are accessible over the internet."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your accounting system only offers sign-in codes by text message. What does the NCSC say?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Leave MFA switched off for that system until the vendor offers a better method",
+          "correct": false,
+          "feedback": "The NCSC says that if weaker methods are your only option, it is better than not having MFA at all."
+        },
+        {
+          "id": "q2_b",
+          "text": "Use the text codes for now: they are easier to bypass, but better than no MFA",
+          "correct": true,
+          "feedback": "Correct. The NCSC advises avoiding SMS codes where you have a choice, but says a weaker method is better than none."
+        },
+        {
+          "id": "q2_c",
+          "text": "Nothing more to do, because text message codes are the strongest method there is",
+          "correct": false,
+          "feedback": "The NCSC lists physical security keys first and app approvals next. SMS codes are easier to bypass, so move to a stronger method when you can."
+        }
+      ],
+      "feedback": "The NCSC's preferred order starts with physical security keys, then app approvals. SMS codes are easier to bypass, but still better than a password alone."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A regular supplier emails to say their bank account has changed and attaches a new invoice. What is the safest next step?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Reply to the supplier's email and ask them to confirm the new account in writing",
+          "correct": false,
+          "feedback": "If the supplier's email has been taken over, the reply goes to the scammer. Use a different channel."
+        },
+        {
+          "id": "q3_b",
+          "text": "Pay it, because the invoice matches their usual layout, logo and amount exactly",
+          "correct": false,
+          "feedback": "Invoice scams copy real invoices. The NCSC says payment details changed after an invoice is sent are one of the most common incidents."
+        },
+        {
+          "id": "q3_c",
+          "text": "Call the supplier on a number you already have before changing any payment details",
+          "correct": true,
+          "feedback": "Correct. The NCSC says to verify high-value requests through a different channel, such as a saved number or one listed on an official website."
+        }
+      ],
+      "feedback": "Verify any change to payment details through a second channel you already trust, never the contact details in the request itself."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which of these match the NCSC's 3-2-1-1 backup model? Select all that apply.",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Three copies of your backup",
+          "correct": true,
+          "feedback": "Correct. The model starts with three copies."
+        },
+        {
+          "id": "q4_b",
+          "text": "Two different kinds of storage media",
+          "correct": true,
+          "feedback": "Correct. For example, a tape and an external hard drive."
+        },
+        {
+          "id": "q4_c",
+          "text": "At least one copy kept offline",
+          "correct": true,
+          "feedback": "Correct. Own Your Online notes that attackers delete backup copies, so an offline copy is one they can't reach."
+        },
+        {
+          "id": "q4_d",
+          "text": "All copies kept on the same always-connected server for speed",
+          "correct": false,
+          "feedback": "Copies on one connected server can all be deleted or encrypted together. The model needs one offsite and at least one offline."
+        }
+      ],
+      "feedback": "3-2-1-1: three copies, on two kinds of media, one stored offsite and at least one offline."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Why does this lesson suggest asking your IT provider to tell you quickly about any security incident on their side?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Because every IT provider is required by law to publish its incidents online",
+          "correct": false,
+          "feedback": "That is not what the lesson says. The point is about when your business is treated as knowing about a breach."
+        },
+        {
+          "id": "q5_b",
+          "text": "Because OPC treats what your agents, such as IT providers, know as known by you",
+          "correct": true,
+          "feedback": "Correct. OPC says information known by employees or agents is treated as known by the organisation, so a provider's knowledge can start your notification clock."
+        },
+        {
+          "id": "q5_c",
+          "text": "Because IT providers are not allowed to use remote-support tools on your systems",
+          "correct": false,
+          "feedback": "Remote-support tools are normal. They need MFA, updates and oversight, which is why you ask about them."
+        }
+      ],
+      "feedback": "OPC treats information known by your agents as known by your organisation, so ask suppliers to tell you quickly about incidents that could affect you."
+    }
+  ]
+}
