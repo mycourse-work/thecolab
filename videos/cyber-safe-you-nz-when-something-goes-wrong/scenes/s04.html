@@ -1,0 +1,54 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s04 step 3, accounts: a vertical path of four checks that fills down as each is said.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const ID = 's04', D = dur(ID);
+window.SCENE = { duration: D };
+const tPw = cue(ID, 'change the password'), t2fa = cue(ID, 'two-factor'), tLock = cue(ID, 'Locked out'), tOther = cue(ID, 'other account');
+const STEPS = [
+	['Change the password now', '', () => tPw],
+	['Turn on two-factor authentication', 'An extra check when you log in', () => t2fa],
+	['Locked out?', 'Use the platform’s official recovery steps', () => tLock],
+	['Same password elsewhere?', 'Change those accounts too', () => tOther],
+];
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	K.header('Step 3', 'Someone got into an account', t, 3);
+	const x = 200, y0 = 300, gap = 122;
+	const pLine = S.ease.inOut(S.seg(t, tPw, tOther + 0.6));
+	ctx.save(); ctx.lineWidth = 6; ctx.strokeStyle = S.C.lineStrong; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + gap * 3 * pLine); ctx.stroke(); ctx.restore();
+	STEPS.forEach(([h, sub, tf], i) => {
+		const a = S.appear(t, tf() - 0.2, 0.45);
+		if (a < 0.02) return;
+		const y = y0 + i * gap;
+		K.numBadge(i === 2 ? 'or' : i === 3 ? 3 : i + 1, x, y, 34, a, i === 2 ? K.AMBER : S.C.accent);
+		S.text(h, x + 70, y + 2 + (sub ? -10 : 14), { size: 46, color: S.C.ink, alpha: a });
+		if (sub) S.text(sub, x + 70, y + 44, { kind: 'bodyReg', size: 36, color: S.C.ink2, alpha: a });
+	});
+	// right: an illustrative account-security screen that updates with the steps
+	const aP = S.appear(t, 0.3, 0.6);
+	if (aP > 0.02) {
+		S.phone(1340, 270 + (1 - aP) * 20, 400, 400, (c, x, y, w, h) => {
+			c.fillStyle = '#FFFFFF'; c.fillRect(x, y, w, h);
+			S.text('Account security', x + 26, y + 88, { size: 36, color: S.C.ink, bg: '#FFFFFF', alpha: aP });
+			const rows = [['Password', () => tPw + 0.8], ['Two-factor', () => t2fa + 0.6]];
+			rows.forEach(([n, tf], i) => {
+				const yy = y + 150 + i * 110;
+				c.save(); c.globalAlpha = aP; c.fillStyle = S.C.line; c.fillRect(x + 26, yy - 20, w - 52, 2); c.restore();
+				S.text(n, x + 26, yy + 30, { size: 36, color: S.C.ink, bg: '#FFFFFF', alpha: aP });
+				if (i < 2) K.tickCircle(x + w - 60, yy + 18, 26, t, tf());
+			});
+		}, { alpha: aP });
+	}
+	K.source('Source: Own Your Online (NCSC), “Get help now”, checked 10 Dec 2026', t, tPw, { y: 800 });
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>

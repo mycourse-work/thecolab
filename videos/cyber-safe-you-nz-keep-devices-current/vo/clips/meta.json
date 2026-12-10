@@ -1,0 +1,312 @@
+[
+ {
+  "scene": "s01",
+  "id": "s01a",
+  "caption": "Your phone, your laptop, the wifi router and the storage box on the shelf.",
+  "tts": "Your phone, your laptop, the wifi router and the storage box on the shelf.",
+  "speech_start": 0.07,
+  "speech_end": 4.91,
+  "speech_dur": 4.84,
+  "file_dur": 5.04
+ },
+ {
+  "scene": "s01",
+  "id": "s01b",
+  "caption": "Every one runs software, and software has flaws.",
+  "tts": "Every one runs software, and software has flaws.",
+  "speech_start": 0.05,
+  "speech_end": 3.7,
+  "speech_dur": 3.65,
+  "file_dur": 3.92
+ },
+ {
+  "scene": "s01",
+  "id": "s01c",
+  "caption": "Updates are how the fixes reach you.",
+  "tts": "Updates are how the fixes reach you.",
+  "speech_start": 0.03,
+  "speech_end": 2.4,
+  "speech_dur": 2.37,
+  "file_dur": 2.4
+ },
+ {
+  "scene": "s02",
+  "id": "s02a",
+  "caption": "When a maker finds a weakness, they change the code and send it to you as an update.",
+  "tts": "When a maker finds a weakness, they change the code and send it to you as an update.",
+  "speech_start": 0.07,
+  "speech_end": 4.68,
+  "speech_dur": 4.61,
+  "file_dur": 4.88
+ },
+ {
+  "scene": "s02",
+  "id": "s02b",
+  "caption": "Own Your Online, the NCSC\u2019s public site, puts it simply:",
+  "tts": "Own Your Online, the N C S C's public site, puts it simply:",
+  "speech_start": 0.03,
+  "speech_end": 4.17,
+  "speech_dur": 4.14,
+  "file_dur": 4.32
+ },
+ {
+  "scene": "s02",
+  "id": "s02c",
+  "caption": "the sooner you update, the less time an attacker has.",
+  "tts": "the sooner you update, the less time an attacker has.",
+  "speech_start": 0.06,
+  "speech_end": 3.23,
+  "speech_dur": 3.17,
+  "file_dur": 3.44
+ },
+ {
+  "scene": "s03",
+  "id": "s03a",
+  "caption": "Attackers are quick to find devices that missed an update.",
+  "tts": "Attackers are quick to find devices that missed an update.",
+  "speech_start": 0.04,
+  "speech_end": 3.2,
+  "speech_dur": 3.16,
+  "file_dur": 3.36
+ },
+ {
+  "scene": "s03",
+  "id": "s03b",
+  "caption": "The United States cyber agency, CISA, keeps a list of flaws it knows attackers have used.",
+  "tts": "The United States cyber agency, C I S A, keeps a list of flaws it knows attackers have used.",
+  "speech_start": 0.06,
+  "speech_end": 6.8,
+  "speech_dur": 6.74,
+  "file_dur": 6.8
+ },
+ {
+  "scene": "s03",
+  "id": "s03c",
+  "caption": "As at 9 December 2026, it held 1,821 entries.",
+  "tts": "As at the ninth of December, twenty twenty-six, it held one thousand, eight hundred and twenty-one entries.",
+  "speech_start": 0.06,
+  "speech_end": 6.2,
+  "speech_dur": 6.14,
+  "file_dur": 6.32
+ },
+ {
+  "scene": "s04",
+  "id": "s04a",
+  "caption": "It includes everyday kit.",
+  "tts": "It includes everyday kit.",
+  "speech_start": 0.1,
+  "speech_end": 1.77,
+  "speech_dur": 1.67,
+  "file_dur": 1.92
+ },
+ {
+  "scene": "s04",
+  "id": "s04b",
+  "caption": "At least 48 entries mention routers, 11 mention storage boxes, and 9 mention cameras.",
+  "tts": "At least forty-eight entries mention routers, eleven mention storage boxes, and nine mention cameras.",
+  "speech_start": 0.06,
+  "speech_end": 6.8,
+  "speech_dur": 6.74,
+  "file_dur": 6.96
+ },
+ {
+  "scene": "s05",
+  "id": "s05a",
+  "caption": "Every device has a best-before date: the end of support.",
+  "tts": "Every device has a best-before date: the end of support.",
+  "speech_start": 0.07,
+  "speech_end": 3.84,
+  "speech_dur": 3.77,
+  "file_dur": 4.0
+ },
+ {
+  "scene": "s05",
+  "id": "s05b",
+  "caption": "After it, Own Your Online says, new security problems are not fixed.",
+  "tts": "After it, Own Your Online says, new security problems are not fixed.",
+  "speech_start": 0.03,
+  "speech_end": 4.96,
+  "speech_dur": 4.93,
+  "file_dur": 5.12
+ },
+ {
+  "scene": "s05",
+  "id": "s05c",
+  "caption": "For several old home router models in the list, CISA\u2019s advice is blunt: stop using them.",
+  "tts": "For several old home router models in the list, C I S A's advice is blunt: stop using them.",
+  "speech_start": 0.0,
+  "speech_end": 6.51,
+  "speech_dur": 6.51,
+  "file_dur": 6.72
+ },
+ {
+  "scene": "s06",
+  "id": "s06a",
+  "caption": "Computers have end dates too.",
+  "tts": "Computers have end dates too.",
+  "speech_start": 0.03,
+  "speech_end": 2.0,
+  "speech_dur": 1.97,
+  "file_dur": 2.0
+ },
+ {
+  "scene": "s06",
+  "id": "s06b",
+  "caption": "Windows 10 support ended in October 2025.",
+  "tts": "Windows ten support ended in October, twenty twenty-five.",
+  "speech_start": 0.03,
+  "speech_end": 3.64,
+  "speech_dur": 3.61,
+  "file_dur": 3.76
+ },
+ {
+  "scene": "s06",
+  "id": "s06c",
+  "caption": "Its extra security updates scheme, called ESU, runs only until October 2027.",
+  "tts": "Its extra security updates scheme, called E S U, runs only until October, twenty twenty-seven.",
+  "speech_start": 0.05,
+  "speech_end": 6.63,
+  "speech_dur": 6.58,
+  "file_dur": 6.88
+ },
+ {
+  "scene": "s06",
+  "id": "s06d",
+  "caption": "Microsoft recommends moving to Windows 11. If your computer can\u2019t, enrol in ESU or replace it.",
+  "tts": "Microsoft recommends moving to Windows eleven. If your computer can't, enrol in E S U or replace it.",
+  "speech_start": 0.07,
+  "speech_end": 6.72,
+  "speech_dur": 6.65,
+  "file_dur": 6.96
+ },
+ {
+  "scene": "s07",
+  "id": "s07a",
+  "caption": "For phones and tablets, the maker sets that date.",
+  "tts": "For phones and tablets, the maker sets that date.",
+  "speech_start": 0.07,
+  "speech_end": 2.98,
+  "speech_dur": 2.91,
+  "file_dur": 3.12
+ },
+ {
+  "scene": "s07",
+  "id": "s07b",
+  "caption": "Know how long yours will be supported, and plan to replace it before updates stop.",
+  "tts": "Know how long yours will be supported, and plan to replace it before updates stop.",
+  "speech_start": 0.03,
+  "speech_end": 4.83,
+  "speech_dur": 4.8,
+  "file_dur": 4.96
+ },
+ {
+  "scene": "s07",
+  "id": "s07c",
+  "caption": "Not sure? Search online for your model and \u201cend of life\u201d, or ask the maker.",
+  "tts": "Not sure? Search online for your model and end of life, or ask the maker.",
+  "speech_start": 0.07,
+  "speech_end": 4.9,
+  "speech_dur": 4.83,
+  "file_dur": 5.12
+ },
+ {
+  "scene": "s08",
+  "id": "s08a",
+  "caption": "An easy win is automatic updates.",
+  "tts": "An easy win is automatic updates.",
+  "speech_start": 0.08,
+  "speech_end": 2.7,
+  "speech_dur": 2.62,
+  "file_dur": 2.88
+ },
+ {
+  "scene": "s08",
+  "id": "s08b",
+  "caption": "Turn them on for your phone, your computer and your apps.",
+  "tts": "Turn them on for your phone, your computer and your apps.",
+  "speech_start": 0.05,
+  "speech_end": 3.34,
+  "speech_dur": 3.29,
+  "file_dur": 3.52
+ },
+ {
+  "scene": "s09",
+  "id": "s09a",
+  "caption": "Then check your router.",
+  "tts": "Then check your router.",
+  "speech_start": 0.03,
+  "speech_end": 1.35,
+  "speech_dur": 1.32,
+  "file_dur": 1.52
+ },
+ {
+  "scene": "s09",
+  "id": "s09b",
+  "caption": "If your internet provider supplied it, ask them how they keep it secure.",
+  "tts": "If your internet provider supplied it, ask them how they keep it secure.",
+  "speech_start": 0.06,
+  "speech_end": 4.12,
+  "speech_dur": 4.06,
+  "file_dur": 4.32
+ },
+ {
+  "scene": "s09",
+  "id": "s09c",
+  "caption": "If it\u2019s old and no longer gets updates, consider a newer model.",
+  "tts": "If it's old and no longer gets updates, consider a newer model.",
+  "speech_start": 0.06,
+  "speech_end": 4.03,
+  "speech_dur": 3.97,
+  "file_dur": 4.24
+ },
+ {
+  "scene": "s09",
+  "id": "s09d",
+  "caption": "And change its default password.",
+  "tts": "And change its default password.",
+  "speech_start": 0.07,
+  "speech_end": 1.99,
+  "speech_dur": 1.92,
+  "file_dur": 2.16
+ },
+ {
+  "scene": "s10",
+  "id": "s10a",
+  "caption": "This week, three small jobs.",
+  "tts": "This week, three small jobs.",
+  "speech_start": 0.04,
+  "speech_end": 2.22,
+  "speech_dur": 2.18,
+  "file_dur": 2.4
+ },
+ {
+  "scene": "s10",
+  "id": "s10b",
+  "caption": "Turn on automatic updates.",
+  "tts": "Turn on automatic updates.",
+  "speech_start": 0.04,
+  "speech_end": 1.97,
+  "speech_dur": 1.93,
+  "file_dur": 2.16
+ },
+ {
+  "scene": "s10",
+  "id": "s10c",
+  "caption": "Check your phone and computer still get security updates.",
+  "tts": "Check your phone and computer still get security updates.",
+  "speech_start": 0.0,
+  "speech_end": 3.31,
+  "speech_dur": 3.31,
+  "file_dur": 3.44
+ },
+ {
+  "scene": "s10",
+  "id": "s10d",
+  "caption": "And ask who keeps your router up to date.",
+  "tts": "And ask who keeps your router up to date.",
+  "speech_start": 0.07,
+  "speech_end": 2.47,
+  "speech_dur": 2.4,
+  "file_dur": 2.64
+ }
+]

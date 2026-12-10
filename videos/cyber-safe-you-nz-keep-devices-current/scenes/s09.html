@@ -1,0 +1,39 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s09 the router: the router photo stays left; three numbered checks build on the right as they are said.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const img = await E.loadImage('../assets/living-room.png');
+const ID = 's09', D = dur(ID);
+window.SCENE = { duration: D };
+const tR = cue(ID, 'router'), tIsp = cue(ID, 'internet provider'), tOld = cue(ID, 'old'), tPw = cue(ID, 'change');
+const ITEMS = [
+	{ l1: 'Provider’s router?', l2: 'Ask how they keep it secure', t: () => tIsp },
+	{ l1: 'No more updates?', l2: 'Consider a newer model', t: () => tOld },
+	{ l1: 'Default password?', l2: 'Change it', t: () => tPw },
+];
+
+window.renderAt = (t) => {
+	S.begin();
+	K.header('Your router', 'The box that connects everything', t, 3);
+	// crop of the living-room photo on the router shelf
+	K.photo(img, 120, 270, 700, 490, t, D, { r: 24, from: 2.2, to: 2.3, fx: 0.888, fy: 0.208, px: 0.72, py: 0.45 });
+	const aO = S.appear(t, 0.2, 0.6);
+	ITEMS.forEach((it, i) => {
+		const a = S.appear(t, it.t() - 0.15, 0.5);
+		const y = 270 + i * 168;
+		S.card(880, y, 920, 148, { r: 22, alpha: aO });
+		K.numBadge(i + 1, 946, y + 74, 34, aO, a > 0.5 ? S.C.accent : '#5A6776');
+		if (a < 0.02) return;
+		S.text(it.l1, 1010, y + 62, { size: 44, color: S.C.ink, alpha: a, bg: S.C.surface });
+		S.text(it.l2, 1010, y + 114, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: a, bg: S.C.surface });
+	});
+	K.source('Source: Own Your Online (NCSC), “Secure your home network”, checked 10 Dec 2026', t, tR);
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>

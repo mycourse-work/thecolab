@@ -1,0 +1,65 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s05 step 4, evidence and report: screenshot chip, then the NCSC report card (form + phone + hours);
+// then many small report cards flow into one panel = "a better picture of threats".
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const img = await E.loadImage('../assets/report-online.png');
+const ID = 's05', D = dur(ID);
+window.SCENE = { duration: D };
+const tShot = cue(ID, 'screenshots'), tRep = cue(ID, 'report'), tForm = cue(ID, 'online form'), tCall = cue(ID, '0800'),
+	tPic = cue(ID, 'Reports'), tBetter = cue(ID, 'better picture');
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	K.header('Step 4', 'Keep evidence, then report it', t, 4);
+	const phase2 = S.ease.inOut(S.seg(t, tPic - 0.5, tPic + 0.3));
+	// left photo shrinks away in phase 2
+	K.photo(img, 120, 270, 700, 490, t, D, { r: 24, from: 1.0, to: 1.05, fx: 0.4, fy: 0.45, alpha: 1 - phase2 });
+	const aS = S.appear(t, tShot - 0.2, 0.45) * (1 - phase2);
+	if (aS > 0.02) {
+		ctx.save(); ctx.globalAlpha = aS; S.rrect(150, 300, 560, 80, 40); ctx.fillStyle = S.C.dark; ctx.fill(); ctx.restore();
+		S.text('Screenshot the messages', 186, 342, { size: 38, color: '#FFFFFF', baseline: 'middle', alpha: aS, bg: S.C.dark });
+	}
+	// report card (moves left in phase 2)
+	const aR = S.appear(t, tRep - 0.2, 0.5);
+	const cx = 880 - 760 * phase2;
+	if (aR > 0.02) {
+		S.card(cx, 270, 920, 490, { r: 26, alpha: aR });
+		S.text('Report to the NCSC', cx + 50, 360, { kind: 'display', size: 64, color: S.C.ink, alpha: aR, bg: S.C.surface });
+		const a1 = S.appear(t, tForm - 0.2, 0.45), a2 = S.appear(t, tCall - 0.2, 0.45);
+		if (a1 > 0.02) { S.text('Online form', cx + 50, 450, { size: 38, color: S.C.ink2, alpha: a1, bg: S.C.surface }); S.text('ncsc.govt.nz/report', cx + 50, 510, { size: 48, color: S.C.accent, alpha: a1, bg: S.C.surface }); }
+		if (a2 > 0.02) {
+			S.text('Help with the form', cx + 50, 600, { size: 38, color: S.C.ink2, alpha: a2, bg: S.C.surface });
+			S.text('0800 114 115', cx + 50, 670, { kind: 'display', size: 64, color: S.C.ink, alpha: a2, bg: S.C.surface });
+			S.text('Free · 7am–7pm, Mon–Fri', cx + 470, 664, { size: 36, color: S.C.ink2, alpha: a2, bg: S.C.surface });
+		}
+	}
+	// phase 2: reports flow right into a "picture" panel
+	if (phase2 > 0.02) {
+		const px = 1120, py = 270, pw = 680, ph = 490;
+		ctx.save(); ctx.globalAlpha = phase2; S.rrect(px, py, pw, ph, 26); ctx.fillStyle = S.C.dark; ctx.fill(); ctx.restore();
+		const n = 12;
+		for (let i = 0; i < n; i++) {
+			const ti = tPic + 0.1 + i * 0.12, p = S.ease.inOut(S.seg(t, ti, ti + 0.9));
+			if (p <= 0) continue;
+			const sx = cx + 920, sy = 300 + ((i * 97) % 440);
+			const ex = px + 60 + (i % 6) * 100, ey = py + 120 + Math.floor(i / 6) * 90;
+			const x = S.lerp(sx, ex, p), y = S.lerp(sy, ey, p);
+			ctx.save(); ctx.globalAlpha = phase2; S.rrect(x, y, 70, 46, 8); ctx.fillStyle = i % 5 === 0 ? '#F2A33A' : '#9CD2F2'; ctx.fill(); ctx.restore();
+		}
+		S.text('Reports come in', px + 50, py + 80, { size: 36, color: '#E4F4FD', alpha: phase2, bg: S.C.dark });
+		const aB = S.appear(t, tBetter - 0.1, 0.5);
+		S.text('A better picture of', px + 50, py + 400, { size: 40, color: '#FFFFFF', alpha: aB, bg: S.C.dark });
+		S.text('threats across New Zealand', px + 50, py + 454, { size: 40, color: '#F2C76B', alpha: aB, bg: S.C.dark });
+	}
+	K.source('Sources: NCSC contact and reporting pages; Netsafe “Scam SOS”, checked 10 Dec 2026', t, tShot, { y: 800 });
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>

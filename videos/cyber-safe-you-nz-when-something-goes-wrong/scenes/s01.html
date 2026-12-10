@@ -1,0 +1,43 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s01 hook: a Kiwi on the phone to her bank (photo). Three "something's wrong" moments stack up as they are said,
+// then they clear for the promise: calm, quick steps limit the damage.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const img = await E.loadImage('../assets/call-bank.png');
+const ID = 's01', D = dur(ID);
+window.SCENE = { duration: D };
+const tPay = cue(ID, 'payment'), tCall = cue(ID, 'call'), tMail = cue(ID, 'email'), tCalm = cue(ID, 'calm'), tHere = cue(ID, 'Here’s');
+const ITEMS = [['A payment you didn’t make', () => tPay], ['A call that felt wrong', () => tCall], ['An email account that won’t let you in', () => tMail]];
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	const dim = 0.10 + 0.45 * S.ease.out(S.seg(t, tCalm - 0.6, tCalm));
+	K.photo(img, 0, 0, 1920, 1080, t, D, { r: 0, from: 1.0, to: 1.07, fx: 0.7, fy: 0.4, dim });
+	const out = 1 - S.ease.out(S.seg(t, tCalm - 0.6, tCalm - 0.1));
+	ITEMS.forEach(([str, tf], i) => {
+		const a = S.appear(t, tf() - 0.15, 0.45) * out;
+		if (a < 0.02) return;
+		const y = 150 + i * 130;
+		ctx.save(); ctx.globalAlpha = a; ctx.font = S.font('body', 46);
+		const w = ctx.measureText(str).width + 120;
+		ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 20; S.rrect(120 - (1 - a) * 30, y, w, 96, 48); ctx.fillStyle = 'rgba(31,43,56,0.94)'; ctx.fill(); ctx.restore();
+		ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(170 - (1 - a) * 30, y + 48, 12, 0, Math.PI * 2); ctx.fillStyle = '#F2A33A'; ctx.fill(); ctx.restore();
+		S.text(str, 200 - (1 - a) * 30, y + 50, { size: 46, color: '#FFFFFF', baseline: 'middle', alpha: a, bg: '#1F2B38' });
+	});
+	const a2 = S.appear(t, tCalm - 0.1, 0.6);
+	if (a2 > 0.02) {
+		S.text('Calm, quick steps', 960, 370 + (1 - a2) * 20, { kind: 'display', size: 120, color: '#FFFFFF', align: 'center', alpha: a2, bg: '#1F2B38' });
+		S.text('limit the damage.', 960, 510 + (1 - a2) * 20, { kind: 'display', size: 120, color: '#FFFFFF', align: 'center', alpha: a2, bg: '#1F2B38' });
+	}
+	const a3 = S.appear(t, tHere - 0.1, 0.5);
+	if (a3 > 0.02) S.text('What to do, and who to contact in New Zealand', 960, 630, { size: 44, color: '#FFFFFF', align: 'center', alpha: a3, bg: '#1F2B38' });
+	K.grain(t, 0.04);
+};
+window.__ready = true;
+</script></body></html>

@@ -1,0 +1,50 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s03 the exploited list: one big number counts up as it is spoken; a stack of "entry" cards behind it
+// suggests a long list without showing any exploit detail.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const ID = 's03', D = dur(ID);
+window.SCENE = { duration: D };
+const tCisa = cue(ID, 'United'), tList = cue(ID, 'list'), tAsAt = cue(ID, 'As at'), tNum = cue(ID, '1,821');
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	K.header('The exploited list', 'Attackers are quick to find missed updates', t, 1);
+	// left: NCSC line
+	// stacked list cards on the right (decorative rows, no text) that fan in on "list"
+	const pL = S.ease.out(S.seg(t, tList - 0.2, tList + 1.0));
+	for (let i = 0; i < 7; i++) {
+		const a = S.clamp(pL * 7 - i) * (1 - S.appear(t, tAsAt - 0.3, 0.4));
+		if (a < 0.02) continue;
+		const yy = 300 + i * 64;
+		ctx.save(); ctx.globalAlpha = a * (1 - i * 0.08);
+		S.rrect(1080, yy, 720, 48, 12); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = S.C.line; ctx.stroke();
+		ctx.fillStyle = '#9CD2F2'; S.rrect(1100, yy + 14, 120, 20, 10); ctx.fill();
+		ctx.fillStyle = '#CEC8BA'; S.rrect(1240, yy + 14, 360 - (i % 3) * 60, 20, 10); ctx.fill();
+		ctx.restore();
+	}
+	const aC = S.appear(t, tCisa - 0.1, 0.5);
+	if (aC > 0.02) {
+		S.text('CISA’s Known Exploited', 120, 380 + (1 - aC) * 12, { size: 48, color: S.C.ink, alpha: aC });
+		S.text('Vulnerabilities catalog', 120, 442 + (1 - aC) * 12, { size: 48, color: S.C.ink, alpha: aC });
+		S.text('Flaws attackers are known to have used', 120, 508 + (1 - aC) * 12, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: aC });
+	}
+	// the number, over the cards
+	if (t > tAsAt - 0.3) {
+		const a = S.appear(t, tAsAt - 0.3, 0.4);
+		ctx.save(); ctx.globalAlpha = a; S.card(1080, 300, 720, 440, { r: 28 }); ctx.restore();
+		K.counter(1821, 1440, 600, t, tNum - 0.3, 0, { size: 220, align: 'center', bg: S.C.surface });
+		S.text('As at 9 Dec 2026', 1440, 390, { size: 40, color: S.C.ink2, align: 'center', alpha: a, bg: S.C.surface });
+		S.text('entries', 1440, 690, { size: 40, color: S.C.ink2, align: 'center', alpha: S.appear(t, tNum - 0.3, 0.4), bg: S.C.surface });
+	}
+	K.source('Source: CISA KEV catalog, version 2026.12.09, checked 10 Dec 2026', t, tCisa);
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>

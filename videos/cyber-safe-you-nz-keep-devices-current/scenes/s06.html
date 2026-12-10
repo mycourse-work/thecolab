@@ -1,0 +1,49 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s06 Windows 10: a timeline grows from Oct 2025 (support ended) past "today" to Oct 2027 (ESU ends);
+// then Microsoft's three options land as chips under it.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const ID = 's06', D = dur(ID);
+window.SCENE = { duration: D };
+const tW10 = cue(ID, 'Windows 10'), tEsu = cue(ID, 'ESU', 0), tUntil = cue(ID, 'until'), tRec = cue(ID, 'recommends'),
+	tW11 = cue(ID, 'Windows 11'), tEnrol = cue(ID, 'can’t'), tRep = cue(ID, 'ESU', 1) + 0.3;
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	K.header('Computers', 'Windows 10 has an end date', t, 2);
+	K.timeline([
+		{ x: 0.08, date: 'Oct 2025', label: ['Windows 10', 'support ended'], t0: tW10 - 0.1, color: K.RED, align: 'left' },
+		{ x: 0.5, date: 'Dec 2026', label: ['When we checked'], t0: tEsu - 0.4, color: S.C.ink2 },
+		{ x: 0.92, date: 'Oct 2027', label: ['ESU security', 'updates end'], t0: tUntil, color: K.AMBER, align: 'right' },
+	], 120, 420, 1680, t, tW10 - 0.4, tUntil + 0.6);
+	// ESU band between today and Oct 2027
+	const aB = S.appear(t, tEsu - 0.1, 0.5);
+	if (aB > 0.02) {
+		const x1 = 120 + 1680 * 0.5 + 40, x2 = 120 + 1680 * 0.92 - 40, w = (x2 - x1) * S.ease.out(S.seg(t, tEsu - 0.1, tUntil + 0.5));
+		ctx.save(); ctx.globalAlpha = aB; S.rrect(x1, 404, w, 32, 16); ctx.fillStyle = '#FEF4E2'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#E2AC55'; ctx.stroke(); ctx.restore();
+	}
+	// options
+	const aR = S.appear(t, tRec - 0.1, 0.5);
+	if (aR > 0.02) S.text('Microsoft’s advice', 120, 640, { size: 40, color: S.C.ink2, alpha: aR });
+	const OPTS = [['Move to Windows 11', tW11, S.C.accent], ['Or enrol in ESU', tEnrol, K.AMBER], ['Or replace it', tRep, S.C.dark]];
+	let x = 120;
+	OPTS.forEach(([str, t0, col]) => {
+		const a = S.appear(t, t0 - 0.15, 0.45);
+		const c = S.getCtx(); c.save(); c.font = S.font('body', 40); const w = c.measureText(str).width + 64; c.restore();
+		if (a > 0.02) {
+			c.save(); c.globalAlpha = a; S.rrect(x, 672 + (1 - a) * 10, w, 84, 42); c.fillStyle = col; c.fill(); c.restore();
+			S.text(str, x + 32, 716 + (1 - a) * 10, { size: 40, color: '#FFFFFF', baseline: 'middle', alpha: a, bg: col });
+		}
+		x += w + 24;
+	});
+	K.source('Source: Microsoft support and Windows 10 ESU pages, checked 10 Dec 2026', t, tW10);
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>

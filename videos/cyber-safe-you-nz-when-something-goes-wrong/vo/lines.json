@@ -1,0 +1,2403 @@
+[
+ {
+  "id": "s01",
+  "start": 0.0,
+  "dur": 22.0333,
+  "clips": [
+   {
+    "id": "s01a",
+    "caption": "A payment you didn\u2019t make. A call that felt wrong. An email account that won\u2019t let you in.",
+    "onset": 0.5,
+    "offset": 8.46,
+    "mp3_at": 0.44,
+    "segments": [
+     [
+      0.0,
+      2.04,
+      0.0
+     ],
+     [
+      2.04,
+      4.14,
+      0.9
+     ],
+     [
+      4.14,
+      null,
+      1.8
+     ]
+    ],
+    "words": [
+     {
+      "word": "A",
+      "s": 0.48,
+      "e": 0.6
+     },
+     {
+      "word": "payment",
+      "s": 0.8,
+      "e": 1.0
+     },
+     {
+      "word": "you",
+      "s": 1.08,
+      "e": 1.24
+     },
+     {
+      "word": "didn\u2019t",
+      "s": 1.32,
+      "e": 1.56
+     },
+     {
+      "word": "make.",
+      "s": 1.76,
+      "e": 2.44
+     },
+     {
+      "word": "A",
+      "s": 3.42,
+      "e": 3.5
+     },
+     {
+      "word": "call",
+      "s": 3.58,
+      "e": 3.9
+     },
+     {
+      "word": "that",
+      "s": 4.02,
+      "e": 4.14
+     },
+     {
+      "word": "felt",
+      "s": 4.22,
+      "e": 4.46
+     },
+     {
+      "word": "wrong.",
+      "s": 4.54,
+      "e": 5.42
+     },
+     {
+      "word": "An",
+      "s": 6.44,
+      "e": 6.56
+     },
+     {
+      "word": "email",
+      "s": 6.64,
+      "e": 6.88
+     },
+     {
+      "word": "account",
+      "s": 6.96,
+      "e": 7.36
+     },
+     {
+      "word": "that",
+      "s": 7.48,
+      "e": 7.6
+     },
+     {
+      "word": "won\u2019t",
+      "s": 7.64,
+      "e": 7.84
+     },
+     {
+      "word": "let",
+      "s": 7.92,
+      "e": 8.0
+     },
+     {
+      "word": "you",
+      "s": 8.08,
+      "e": 8.16
+     },
+     {
+      "word": "in.",
+      "s": 8.24,
+      "e": 8.54
+     }
+    ],
+    "global_onset": 0.5,
+    "global_offset": 8.46,
+    "mp3_at_global": 0.44
+   },
+   {
+    "id": "s01b",
+    "caption": "When something goes wrong online, calm, quick steps limit the damage.",
+    "onset": 9.91,
+    "offset": 15.95,
+    "mp3_at": 9.88,
+    "segments": [
+     [
+      0.0,
+      1.96,
+      0.0
+     ],
+     [
+      1.96,
+      2.76,
+      0.7
+     ],
+     [
+      2.76,
+      null,
+      1.4
+     ]
+    ],
+    "words": [
+     {
+      "word": "When",
+      "s": 9.89,
+      "e": 10.04
+     },
+     {
+      "word": "something",
+      "s": 10.12,
+      "e": 10.36
+     },
+     {
+      "word": "goes",
+      "s": 10.44,
+      "e": 10.6
+     },
+     {
+      "word": "wrong",
+      "s": 10.68,
+      "e": 10.92
+     },
+     {
+      "word": "online,",
+      "s": 11.2,
+      "e": 11.8
+     },
+     {
+      "word": "calm,",
+      "s": 12.58,
+      "e": 13.3
+     },
+     {
+      "word": "quick",
+      "s": 14.08,
+      "e": 14.24
+     },
+     {
+      "word": "steps",
+      "s": 14.32,
+      "e": 14.8
+     },
+     {
+      "word": "limit",
+      "s": 15.04,
+      "e": 15.28
+     },
+     {
+      "word": "the",
+      "s": 15.32,
+      "e": 15.36
+     },
+     {
+      "word": "damage.",
+      "s": 15.44,
+      "e": 16.03
+     }
+    ],
+    "global_onset": 9.91,
+    "global_offset": 15.95,
+    "mp3_at_global": 9.88
+   },
+   {
+    "id": "s01c",
+    "caption": "Here\u2019s what to do, and who to contact in New Zealand.",
+    "onset": 17.4,
+    "offset": 21.04,
+    "mp3_at": 17.36,
+    "segments": [
+     [
+      0.0,
+      1.18,
+      0.0
+     ],
+     [
+      1.18,
+      null,
+      0.7
+     ]
+    ],
+    "words": [
+     {
+      "word": "Here\u2019s",
+      "s": 17.38,
+      "e": 17.6
+     },
+     {
+      "word": "what",
+      "s": 17.68,
+      "e": 17.76
+     },
+     {
+      "word": "to",
+      "s": 17.84,
+      "e": 17.92
+     },
+     {
+      "word": "do,",
+      "s": 18.0,
+      "e": 18.48
+     },
+     {
+      "word": "and",
+      "s": 19.3,
+      "e": 19.42
+     },
+     {
+      "word": "who",
+      "s": 19.5,
+      "e": 19.58
+     },
+     {
+      "word": "to",
+      "s": 19.66,
+      "e": 19.74
+     },
+     {
+      "word": "contact",
+      "s": 19.82,
+      "e": 20.3
+     },
+     {
+      "word": "in",
+      "s": 20.34,
+      "e": 20.38
+     },
+     {
+      "word": "New",
+      "s": 20.46,
+      "e": 20.62
+     },
+     {
+      "word": "Zealand.",
+      "s": 20.66,
+      "e": 21.12
+     }
+    ],
+    "global_onset": 17.4,
+    "global_offset": 21.04,
+    "mp3_at_global": 17.36
+   }
+  ]
+ },
+ {
+  "id": "s02",
+  "start": 22.033,
+  "dur": 17.1667,
+  "clips": [
+   {
+    "id": "s02a",
+    "caption": "First, stop all contact.",
+    "onset": 0.5,
+    "offset": 3.64,
+    "mp3_at": 0.46,
+    "segments": [
+     [
+      0.0,
+      0.8,
+      0.0
+     ],
+     [
+      0.8,
+      null,
+      0.7
+     ]
+    ],
+    "words": [
+     {
+      "word": "First,",
+      "s": 22.513,
+      "e": 23.213
+     },
+     {
+      "word": "stop",
+      "s": 24.073,
+      "e": 24.393
+     },
+     {
+      "word": "all",
+      "s": 24.553,
+      "e": 24.793
+     },
+     {
+      "word": "contact.",
+      "s": 24.873,
+      "e": 25.753
+     }
+    ],
+    "global_onset": 22.533,
+    "global_offset": 25.673,
+    "mp3_at_global": 22.493
+   },
+   {
+    "id": "s02b",
+    "caption": "Don\u2019t reply, click links or pay any more money.",
+    "onset": 5.09,
+    "offset": 8.96,
+    "mp3_at": 5.05,
+    "segments": [
+     [
+      0.0,
+      1.08,
+      0.0
+     ],
+     [
+      1.08,
+      null,
+      0.7
+     ]
+    ],
+    "words": [
+     {
+      "word": "Don\u2019t",
+      "s": 27.103,
+      "e": 27.323
+     },
+     {
+      "word": "reply,",
+      "s": 27.403,
+      "e": 28.123
+     },
+     {
+      "word": "click",
+      "s": 28.903,
+      "e": 29.143
+     },
+     {
+      "word": "links",
+      "s": 29.223,
+      "e": 29.623
+     },
+     {
+      "word": "or",
+      "s": 29.703,
+      "e": 29.783
+     },
+     {
+      "word": "pay",
+      "s": 29.863,
+      "e": 30.103
+     },
+     {
+      "word": "any",
+      "s": 30.183,
+      "e": 30.423
+     },
+     {
+      "word": "more",
+      "s": 30.543,
+      "e": 30.663
+     },
+     {
+      "word": "money.",
+      "s": 30.823,
+      "e": 31.073
+     }
+    ],
+    "global_onset": 27.123,
+    "global_offset": 30.993,
+    "mp3_at_global": 27.083
+   },
+   {
+    "id": "s02c",
+    "caption": "If someone has remote access to your device, disconnect it from the internet and restart it.",
+    "onset": 10.41,
+    "offset": 16.18,
+    "mp3_at": 10.36,
+    "segments": [
+     [
+      0.0,
+      2.76,
+      0.0
+     ],
+     [
+      2.76,
+      null,
+      0.7
+     ]
+    ],
+    "words": [
+     {
+      "word": "If",
+      "s": 32.423,
+      "e": 32.553
+     },
+     {
+      "word": "someone",
+      "s": 32.633,
+      "e": 32.873
+     },
+     {
+      "word": "has",
+      "s": 32.953,
+      "e": 33.113
+     },
+     {
+      "word": "remote",
+      "s": 33.313,
+      "e": 33.513
+     },
+     {
+      "word": "access",
+      "s": 33.593,
+      "e": 33.913
+     },
+     {
+      "word": "to",
+      "s": 33.993,
+      "e": 34.033
+     },
+     {
+      "word": "your",
+      "s": 34.073,
+      "e": 34.153
+     },
+     {
+      "word": "device,",
+      "s": 34.233,
+      "e": 35.113
+     },
+     {
+      "word": "disconnect",
+      "s": 35.893,
+      "e": 36.453
+     },
+     {
+      "word": "it",
+      "s": 36.493,
+      "e": 36.533
+     },
+     {
+      "word": "from",
+      "s": 36.613,
+      "e": 36.693
+     },
+     {
+      "word": "the",
+      "s": 36.733,
+      "e": 36.773
+     },
+     {
+      "word": "internet",
+      "s": 36.853,
+      "e": 37.253
+     },
+     {
+      "word": "and",
+      "s": 37.333,
+      "e": 37.493
+     },
+     {
+      "word": "restart",
+      "s": 37.573,
+      "e": 38.053
+     },
+     {
+      "word": "it.",
+      "s": 38.133,
+      "e": 38.293
+     }
+    ],
+    "global_onset": 32.443,
+    "global_offset": 38.213,
+    "mp3_at_global": 32.393
+   }
+  ]
+ },
+ {
+  "id": "s03",
+  "start": 39.2,
+  "dur": 29.3333,
+  "clips": [
+   {
+    "id": "s03a",
+    "caption": "If money or bank details are involved, contact your bank straight away.",
+    "onset": 0.5,
+    "offset": 5.49,
+    "mp3_at": 0.44,
+    "segments": [
+     [
+      0.0,
+      2.52,
+      0.0
+     ],
+     [
+      2.52,
+      null,
+      0.7
+     ]
+    ],
+    "words": [
+     {
+      "word": "If",
+      "s": 39.68,
+      "e": 39.8
+     },
+     {
+      "word": "money",
+      "s": 39.88,
+      "e": 40.2
+     },
+     {
+      "word": "or",
+      "s": 40.28,
+      "e": 40.36
+     },
+     {
+      "word": "bank",
+      "s": 40.44,
+      "e": 40.68
+     },
+     {
+      "word": "details",
+      "s": 40.76,
+      "e": 41.16
+     },
+     {
+      "word": "are",
+      "s": 41.2,
+      "e": 41.24
+     },
+     {
+      "word": "involved,",
+      "s": 41.32,
+      "e": 42.12
+     },
+     {
+      "word": "contact",
+      "s": 42.9,
+      "e": 43.3
+     },
+     {
+      "word": "your",
+      "s": 43.38,
+      "e": 43.46
+     },
+     {
+      "word": "bank",
+      "s": 43.54,
+      "e": 43.78
+     },
+     {
+      "word": "straight",
+      "s": 43.94,
+      "e": 44.26
+     },
+     {
+      "word": "away.",
+      "s": 44.46,
+      "e": 44.77
+     }
+    ],
+    "global_onset": 39.7,
+    "global_offset": 44.69,
+    "mp3_at_global": 39.64
+   },
+   {
+    "id": "s03b",
+    "caption": "Your bank can try to reverse a payment, and you can block a card in its app, even after hours.",
+    "onset": 6.94,
+    "offset": 13.92,
+    "mp3_at": 6.92,
+    "segments": [
+     [
+      0.0,
+      2.38,
+      0.0
+     ],
+     [
+      2.38,
+      4.54,
+      0.7
+     ],
+     [
+      4.54,
+      null,
+      1.4
+     ]
+    ],
+    "words": [
+     {
+      "word": "Your",
+      "s": 46.12,
+      "e": 46.28
+     },
+     {
+      "word": "bank",
+      "s": 46.36,
+      "e": 46.6
+     },
+     {
+      "word": "can",
+      "s": 46.68,
+      "e": 46.84
+     },
+     {
+      "word": "try",
+      "s": 46.92,
+      "e": 47.08
+     },
+     {
+      "word": "to",
+      "s": 47.12,
+      "e": 47.16
+     },
+     {
+      "word": "reverse",
+      "s": 47.24,
+      "e": 47.64
+     },
+     {
+      "word": "a",
+      "s": 47.68,
+      "e": 47.72
+     },
+     {
+      "word": "payment,",
+      "s": 47.8,
+      "e": 48.44
+     },
+     {
+      "word": "and",
+      "s": 49.26,
+      "e": 49.38
+     },
+     {
+      "word": "you",
+      "s": 49.42,
+      "e": 49.46
+     },
+     {
+      "word": "can",
+      "s": 49.54,
+      "e": 49.62
+     },
+     {
+      "word": "block",
+      "s": 49.7,
+      "e": 49.86
+     },
+     {
+      "word": "a",
+      "s": 49.94,
+      "e": 50.02
+     },
+     {
+      "word": "card",
+      "s": 50.1,
+      "e": 50.34
+     },
+     {
+      "word": "in",
+      "s": 50.42,
+      "e": 50.5
+     },
+     {
+      "word": "its",
+      "s": 50.58,
+      "e": 50.66
+     },
+     {
+      "word": "app,",
+      "s": 50.74,
+      "e": 51.3
+     },
+     {
+      "word": "even",
+      "s": 52.12,
+      "e": 52.24
+     },
+     {
+      "word": "after",
+      "s": 52.32,
+      "e": 52.56
+     },
+     {
+      "word": "hours.",
+      "s": 52.64,
+      "e": 53.2
+     }
+    ],
+    "global_onset": 46.14,
+    "global_offset": 53.12,
+    "mp3_at_global": 46.12
+   },
+   {
+    "id": "s03c",
+    "caption": "Use the bank\u2019s official number, not one a caller or message gives you.",
+    "onset": 15.37,
+    "offset": 20.2,
+    "mp3_at": 15.33,
+    "segments": [
+     [
+      0.0,
+      2.12,
+      0.0
+     ],
+     [
+      2.12,
+      null,
+      0.7
+     ]
+    ],
+    "words": [
+     {
+      "word": "Use",
+      "s": 54.55,
+      "e": 54.77
+     },
+     {
+      "word": "the",
+      "s": 54.85,
+      "e": 54.93
+     },
+     {
+      "word": "bank\u2019s",
+      "s": 55.01,
+      "e": 55.33
+     },
+     {
+      "word": "official",
+      "s": 55.57,
+      "e": 55.81
+     },
+     {
+      "word": "number,",
+      "s": 55.89,
+      "e": 56.61
+     },
+     {
+      "word": "not",
+      "s": 57.39,
+      "e": 57.55
+     },
+     {
+      "word": "one",
+      "s": 57.63,
+      "e": 57.71
+     },
+     {
+      "word": "a",
+      "s": 57.79,
+      "e": 57.87
+     },
+     {
+      "word": "caller",
+      "s": 58.07,
+      "e": 58.27
+     },
+     {
+      "word": "or",
+      "s": 58.35,
+      "e": 58.43
+     },
+     {
+      "word": "message",
+      "s": 58.51,
+      "e": 58.91
+     },
+     {
+      "word": "gives",
+      "s": 58.99,
+      "e": 59.15
+     },
+     {
+      "word": "you.",
+      "s": 59.23,
+      "e": 59.48
+     }
+    ],
+    "global_onset": 54.57,
+    "global_offset": 59.4,
+    "mp3_at_global": 54.53
+   },
+   {
+    "id": "s03d",
+    "caption": "And be very suspicious of anyone, other than your bank, who offers to recover lost money.",
+    "onset": 21.65,
+    "offset": 28.35,
+    "mp3_at": 21.58,
+    "segments": [
+     [
+      0.0,
+      2.46,
+      0.0
+     ],
+     [
+      2.46,
+      3.56,
+      0.7
+     ],
+     [
+      3.56,
+      null,
+      1.4
+     ]
+    ],
+    "words": [
+     {
+      "word": "And",
+      "s": 60.83,
+      "e": 60.94
+     },
+     {
+      "word": "be",
+      "s": 61.06,
+      "e": 61.18
+     },
+     {
+      "word": "very",
+      "s": 61.26,
+      "e": 61.5
+     },
+     {
+      "word": "suspicious",
+      "s": 61.58,
+      "e": 62.14
+     },
+     {
+      "word": "of",
+      "s": 62.26,
+      "e": 62.38
+     },
+     {
+      "word": "anyone,",
+      "s": 62.46,
+      "e": 63.18
+     },
+     {
+      "word": "other",
+      "s": 64.0,
+      "e": 64.12
+     },
+     {
+      "word": "than",
+      "s": 64.2,
+      "e": 64.28
+     },
+     {
+      "word": "your",
+      "s": 64.36,
+      "e": 64.44
+     },
+     {
+      "word": "bank,",
+      "s": 64.52,
+      "e": 65.0
+     },
+     {
+      "word": "who",
+      "s": 65.78,
+      "e": 65.86
+     },
+     {
+      "word": "offers",
+      "s": 65.94,
+      "e": 66.26
+     },
+     {
+      "word": "to",
+      "s": 66.3,
+      "e": 66.34
+     },
+     {
+      "word": "recover",
+      "s": 66.42,
+      "e": 66.82
+     },
+     {
+      "word": "lost",
+      "s": 66.9,
+      "e": 67.14
+     },
+     {
+      "word": "money.",
+      "s": 67.22,
+      "e": 67.63
+     }
+    ],
+    "global_onset": 60.85,
+    "global_offset": 67.55,
+    "mp3_at_global": 60.78
+   }
+  ]
+ },
+ {
+  "id": "s04",
+  "start": 68.533,
+  "dur": 20.0,
+  "clips": [
+   {
+    "id": "s04a",
+    "caption": "If someone got into an account, change the password now, then turn on two-factor authentication.",
+    "onset": 0.5,
+    "offset": 8.27,
+    "mp3_at": 0.47,
+    "segments": [
+     [
+      0.0,
+      1.88,
+      0.0
+     ],
+     [
+      1.88,
+      3.96,
+      0.7
+     ],
+     [
+      3.96,
+      null,
+      1.4
+     ]
+    ],
+    "words": [
+     {
+      "word": "If",
+      "s": 69.013,
+      "e": 69.163
+     },
+     {
+      "word": "someone",
+      "s": 69.323,
+      "e": 69.483
+     },
+     {
+      "word": "got",
+      "s": 69.563,
+      "e": 69.643
+     },
+     {
+      "word": "into",
+      "s": 69.723,
+      "e": 69.883
+     },
+     {
+      "word": "an",
+      "s": 69.963,
+      "e": 70.003
+     },
+     {
+      "word": "account,",
+      "s": 70.043,
+      "e": 70.843
+     },
+     {
+      "word": "change",
+      "s": 71.623,
+      "e": 71.943
+     },
+     {
+      "word": "the",
+      "s": 72.023,
+      "e": 72.103
+     },
+     {
+      "word": "password",
+      "s": 72.383,
+      "e": 72.663
+     },
+     {
+      "word": "now,",
+      "s": 72.823,
+      "e": 73.623
+     },
+     {
+      "word": "then",
+      "s": 74.403,
+      "e": 74.883
+     },
+     {
+      "word": "turn",
+      "s": 74.963,
+      "e": 75.123
+     },
+     {
+      "word": "on",
+      "s": 75.203,
+      "e": 75.363
+     },
+     {
+      "word": "two-factor",
+      "s": 75.443,
+      "e": 75.923
+     },
+     {
+      "word": "authentication.",
+      "s": 76.003,
+      "e": 76.883
+     }
+    ],
+    "global_onset": 69.033,
+    "global_offset": 76.803,
+    "mp3_at_global": 69.003
+   },
+   {
+    "id": "s04b",
+    "caption": "Locked out? Use the platform\u2019s official recovery steps.",
+    "onset": 9.72,
+    "offset": 14.37,
+    "mp3_at": 9.69,
+    "segments": [
+     [
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      1.0,
+      null,
+      0.9
+     ]
+    ],
+    "words": [
+     {
+      "word": "Locked",
+      "s": 78.233,
+      "e": 78.543
+     },
+     {
+      "word": "out?",
+      "s": 78.623,
+      "e": 78.943
+     },
+     {
+      "word": "Use",
+      "s": 80.403,
+      "e": 80.563
+     },
+     {
+      "word": "the",
+      "s": 80.643,
+      "e": 80.683
+     },
+     {
+      "word": "platform\u2019s",
+      "s": 80.723,
+      "e": 81.283
+     },
+     {
+      "word": "official",
+      "s": 81.363,
+      "e": 81.843
+     },
+     {
+      "word": "recovery",
+      "s": 81.923,
+      "e": 82.323
+     },
+     {
+      "word": "steps.",
+      "s": 82.403,
+      "e": 82.983
+     }
+    ],
+    "global_onset": 78.253,
+    "global_offset": 82.903,
+    "mp3_at_global": 78.223
+   },
+   {
+    "id": "s04c",
+    "caption": "And change any other account that used the same password.",
+    "onset": 15.82,
+    "offset": 19.0,
+    "mp3_at": 15.77,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "And",
+      "s": 84.333,
+      "e": 84.463
+     },
+     {
+      "word": "change",
+      "s": 84.543,
+      "e": 84.863
+     },
+     {
+      "word": "any",
+      "s": 84.943,
+      "e": 85.183
+     },
+     {
+      "word": "other",
+      "s": 85.263,
+      "e": 85.423
+     },
+     {
+      "word": "account",
+      "s": 85.503,
+      "e": 85.903
+     },
+     {
+      "word": "that",
+      "s": 85.983,
+      "e": 86.063
+     },
+     {
+      "word": "used",
+      "s": 86.143,
+      "e": 86.383
+     },
+     {
+      "word": "the",
+      "s": 86.423,
+      "e": 86.463
+     },
+     {
+      "word": "same",
+      "s": 86.623,
+      "e": 86.863
+     },
+     {
+      "word": "password.",
+      "s": 86.943,
+      "e": 87.613
+     }
+    ],
+    "global_onset": 84.353,
+    "global_offset": 87.533,
+    "mp3_at_global": 84.303
+   }
+  ]
+ },
+ {
+  "id": "s05",
+  "start": 88.533,
+  "dur": 21.2333,
+  "clips": [
+   {
+    "id": "s05a",
+    "caption": "Keep screenshots of the messages as evidence.",
+    "onset": 0.5,
+    "offset": 3.17,
+    "mp3_at": 0.47,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Keep",
+      "s": 89.013,
+      "e": 89.243
+     },
+     {
+      "word": "screenshots",
+      "s": 89.323,
+      "e": 89.963
+     },
+     {
+      "word": "of",
+      "s": 90.003,
+      "e": 90.043
+     },
+     {
+      "word": "the",
+      "s": 90.123,
+      "e": 90.163
+     },
+     {
+      "word": "messages",
+      "s": 90.203,
+      "e": 90.763
+     },
+     {
+      "word": "as",
+      "s": 90.843,
+      "e": 91.003
+     },
+     {
+      "word": "evidence.",
+      "s": 91.083,
+      "e": 91.783
+     }
+    ],
+    "global_onset": 89.033,
+    "global_offset": 91.703,
+    "mp3_at_global": 89.003
+   },
+   {
+    "id": "s05b",
+    "caption": "Then report it to the NCSC.",
+    "onset": 4.62,
+    "offset": 6.66,
+    "mp3_at": 4.6,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Then",
+      "s": 93.133,
+      "e": 93.373
+     },
+     {
+      "word": "report",
+      "s": 93.573,
+      "e": 93.773
+     },
+     {
+      "word": "it",
+      "s": 93.853,
+      "e": 93.933
+     },
+     {
+      "word": "to",
+      "s": 94.013,
+      "e": 94.093
+     },
+     {
+      "word": "the",
+      "s": 94.133,
+      "e": 94.173
+     },
+     {
+      "word": "NCSC.",
+      "s": 94.333,
+      "e": 95.273
+     }
+    ],
+    "global_onset": 93.153,
+    "global_offset": 95.193,
+    "mp3_at_global": 93.133
+   },
+   {
+    "id": "s05c",
+    "caption": "Use the online form, or call 0800 114 115 for help.",
+    "onset": 8.11,
+    "offset": 14.51,
+    "mp3_at": 8.07,
+    "segments": [
+     [
+      0.0,
+      1.46,
+      0.0
+     ],
+     [
+      1.46,
+      null,
+      0.7
+     ]
+    ],
+    "words": [
+     {
+      "word": "Use",
+      "s": 96.623,
+      "e": 96.843
+     },
+     {
+      "word": "the",
+      "s": 96.923,
+      "e": 97.003
+     },
+     {
+      "word": "online",
+      "s": 97.083,
+      "e": 97.403
+     },
+     {
+      "word": "form,",
+      "s": 97.563,
+      "e": 98.043
+     },
+     {
+      "word": "or",
+      "s": 98.783,
+      "e": 98.823
+     },
+     {
+      "word": "call",
+      "s": 98.983,
+      "e": 99.223
+     },
+     {
+      "word": "0800",
+      "s": 99.383,
+      "e": 100.343
+     },
+     {
+      "word": "114",
+      "s": 100.423,
+      "e": 101.463
+     },
+     {
+      "word": "115",
+      "s": 101.583,
+      "e": 102.503
+     },
+     {
+      "word": "for",
+      "s": 102.583,
+      "e": 102.663
+     },
+     {
+      "word": "help.",
+      "s": 102.743,
+      "e": 103.123
+     }
+    ],
+    "global_onset": 96.643,
+    "global_offset": 103.043,
+    "mp3_at_global": 96.603
+   },
+   {
+    "id": "s05d",
+    "caption": "Reports give the NCSC a better picture of threats across New Zealand.",
+    "onset": 15.96,
+    "offset": 20.23,
+    "mp3_at": 15.89,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Reports",
+      "s": 104.473,
+      "e": 104.983
+     },
+     {
+      "word": "give",
+      "s": 105.063,
+      "e": 105.143
+     },
+     {
+      "word": "the",
+      "s": 105.223,
+      "e": 105.303
+     },
+     {
+      "word": "NCSC",
+      "s": 105.383,
+      "e": 106.183
+     },
+     {
+      "word": "a",
+      "s": 106.263,
+      "e": 106.343
+     },
+     {
+      "word": "better",
+      "s": 106.423,
+      "e": 106.663
+     },
+     {
+      "word": "picture",
+      "s": 106.743,
+      "e": 107.063
+     },
+     {
+      "word": "of",
+      "s": 107.143,
+      "e": 107.223
+     },
+     {
+      "word": "threats",
+      "s": 107.303,
+      "e": 107.623
+     },
+     {
+      "word": "across",
+      "s": 107.703,
+      "e": 108.103
+     },
+     {
+      "word": "New",
+      "s": 108.183,
+      "e": 108.343
+     },
+     {
+      "word": "Zealand.",
+      "s": 108.383,
+      "e": 108.843
+     }
+    ],
+    "global_onset": 104.493,
+    "global_offset": 108.763,
+    "mp3_at_global": 104.423
+   }
+  ]
+ },
+ {
+  "id": "s06",
+  "start": 109.766,
+  "dur": 43.7333,
+  "clips": [
+   {
+    "id": "s06a",
+    "caption": "Other help depends on what happened.",
+    "onset": 0.5,
+    "offset": 2.64,
+    "mp3_at": 0.46,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Other",
+      "s": 110.246,
+      "e": 110.466
+     },
+     {
+      "word": "help",
+      "s": 110.546,
+      "e": 110.866
+     },
+     {
+      "word": "depends",
+      "s": 111.026,
+      "e": 111.426
+     },
+     {
+      "word": "on",
+      "s": 111.506,
+      "e": 111.586
+     },
+     {
+      "word": "what",
+      "s": 111.666,
+      "e": 111.746
+     },
+     {
+      "word": "happened.",
+      "s": 111.826,
+      "e": 112.486
+     }
+    ],
+    "global_onset": 110.266,
+    "global_offset": 112.406,
+    "mp3_at_global": 110.226
+   },
+   {
+    "id": "s06b",
+    "caption": "Scam texts: forward them free to 7726.",
+    "onset": 4.09,
+    "offset": 9.05,
+    "mp3_at": 4.05,
+    "segments": [
+     [
+      0.0,
+      1.32,
+      0.0
+     ],
+     [
+      1.32,
+      null,
+      0.7
+     ]
+    ],
+    "words": [
+     {
+      "word": "Scam",
+      "s": 113.836,
+      "e": 114.216
+     },
+     {
+      "word": "texts:",
+      "s": 114.296,
+      "e": 115.016
+     },
+     {
+      "word": "forward",
+      "s": 115.956,
+      "e": 116.276
+     },
+     {
+      "word": "them",
+      "s": 116.356,
+      "e": 116.436
+     },
+     {
+      "word": "free",
+      "s": 116.596,
+      "e": 116.916
+     },
+     {
+      "word": "to",
+      "s": 116.996,
+      "e": 117.236
+     },
+     {
+      "word": "7726.",
+      "s": 117.396,
+      "e": 118.896
+     }
+    ],
+    "global_onset": 113.856,
+    "global_offset": 118.816,
+    "mp3_at_global": 113.816
+   },
+   {
+    "id": "s06c",
+    "caption": "Online scams and harm: Netsafe, on 0508 638 723.",
+    "onset": 10.5,
+    "offset": 18.94,
+    "mp3_at": 10.48,
+    "segments": [
+     [
+      0.0,
+      2.28,
+      0.0
+     ],
+     [
+      2.28,
+      3.24,
+      0.7
+     ],
+     [
+      3.24,
+      null,
+      1.4
+     ]
+    ],
+    "words": [
+     {
+      "word": "Online",
+      "s": 120.246,
+      "e": 120.726
+     },
+     {
+      "word": "scams",
+      "s": 120.806,
+      "e": 121.286
+     },
+     {
+      "word": "and",
+      "s": 121.366,
+      "e": 121.446
+     },
+     {
+      "word": "harm:",
+      "s": 121.526,
+      "e": 122.486
+     },
+     {
+      "word": "Netsafe,",
+      "s": 123.266,
+      "e": 124.146
+     },
+     {
+      "word": "on",
+      "s": 124.926,
+      "e": 125.166
+     },
+     {
+      "word": "0508",
+      "s": 125.326,
+      "e": 126.606
+     },
+     {
+      "word": "638",
+      "s": 126.686,
+      "e": 127.806
+     },
+     {
+      "word": "723.",
+      "s": 127.966,
+      "e": 128.786
+     }
+    ],
+    "global_onset": 120.266,
+    "global_offset": 128.706,
+    "mp3_at_global": 120.246
+   },
+   {
+    "id": "s06d",
+    "caption": "Identity details stolen: IDCARE, on 0800 121 068.",
+    "onset": 20.39,
+    "offset": 28.59,
+    "mp3_at": 20.37,
+    "segments": [
+     [
+      0.0,
+      2.2,
+      0.0
+     ],
+     [
+      2.2,
+      3.4,
+      0.7
+     ],
+     [
+      3.4,
+      null,
+      1.4
+     ]
+    ],
+    "words": [
+     {
+      "word": "Identity",
+      "s": 130.136,
+      "e": 130.696
+     },
+     {
+      "word": "details",
+      "s": 130.776,
+      "e": 131.256
+     },
+     {
+      "word": "stolen:",
+      "s": 131.336,
+      "e": 132.296
+     },
+     {
+      "word": "IDCARE,",
+      "s": 133.076,
+      "e": 134.196
+     },
+     {
+      "word": "on",
+      "s": 134.976,
+      "e": 135.216
+     },
+     {
+      "word": "0800",
+      "s": 135.376,
+      "e": 136.416
+     },
+     {
+      "word": "121",
+      "s": 136.536,
+      "e": 137.536
+     },
+     {
+      "word": "068.",
+      "s": 137.656,
+      "e": 138.436
+     }
+    ],
+    "global_onset": 130.156,
+    "global_offset": 138.356,
+    "mp3_at_global": 130.136
+   },
+   {
+    "id": "s06e",
+    "caption": "Someone in danger, or a crime happening now: call 111.",
+    "onset": 30.04,
+    "offset": 35.96,
+    "mp3_at": 30.02,
+    "segments": [
+     [
+      0.0,
+      1.3,
+      0.0
+     ],
+     [
+      1.3,
+      3.28,
+      0.7
+     ],
+     [
+      3.28,
+      null,
+      1.4
+     ]
+    ],
+    "words": [
+     {
+      "word": "Someone",
+      "s": 139.786,
+      "e": 140.186
+     },
+     {
+      "word": "in",
+      "s": 140.226,
+      "e": 140.266
+     },
+     {
+      "word": "danger,",
+      "s": 140.346,
+      "e": 141.066
+     },
+     {
+      "word": "or",
+      "s": 141.806,
+      "e": 141.846
+     },
+     {
+      "word": "a",
+      "s": 141.926,
+      "e": 142.006
+     },
+     {
+      "word": "crime",
+      "s": 142.086,
+      "e": 142.406
+     },
+     {
+      "word": "happening",
+      "s": 142.446,
+      "e": 142.806
+     },
+     {
+      "word": "now:",
+      "s": 142.886,
+      "e": 143.686
+     },
+     {
+      "word": "call",
+      "s": 144.546,
+      "e": 144.706
+     },
+     {
+      "word": "111.",
+      "s": 144.946,
+      "e": 145.806
+     }
+    ],
+    "global_onset": 139.806,
+    "global_offset": 145.726,
+    "mp3_at_global": 139.786
+   },
+   {
+    "id": "s06f",
+    "caption": "To report scams and fraud to Police, go online or call 105.",
+    "onset": 37.41,
+    "offset": 42.75,
+    "mp3_at": 37.34,
+    "segments": [
+     [
+      0.0,
+      2.44,
+      0.0
+     ],
+     [
+      2.44,
+      null,
+      0.7
+     ]
+    ],
+    "words": [
+     {
+      "word": "To",
+      "s": 147.156,
+      "e": 147.266
+     },
+     {
+      "word": "report",
+      "s": 147.466,
+      "e": 147.666
+     },
+     {
+      "word": "scams",
+      "s": 147.746,
+      "e": 148.146
+     },
+     {
+      "word": "and",
+      "s": 148.186,
+      "e": 148.226
+     },
+     {
+      "word": "fraud",
+      "s": 148.306,
+      "e": 148.546
+     },
+     {
+      "word": "to",
+      "s": 148.626,
+      "e": 148.706
+     },
+     {
+      "word": "Police,",
+      "s": 148.786,
+      "e": 149.506
+     },
+     {
+      "word": "go",
+      "s": 150.286,
+      "e": 150.366
+     },
+     {
+      "word": "online",
+      "s": 150.446,
+      "e": 151.006
+     },
+     {
+      "word": "or",
+      "s": 151.086,
+      "e": 151.246
+     },
+     {
+      "word": "call",
+      "s": 151.446,
+      "e": 151.646
+     },
+     {
+      "word": "105.",
+      "s": 151.686,
+      "e": 152.596
+     }
+    ],
+    "global_onset": 147.176,
+    "global_offset": 152.516,
+    "mp3_at_global": 147.106
+   }
+  ]
+ },
+ {
+  "id": "s07",
+  "start": 153.499,
+  "dur": 24.1333,
+  "clips": [
+   {
+    "id": "s07a",
+    "caption": "Scams can happen to anyone.",
+    "onset": 0.5,
+    "offset": 2.34,
+    "mp3_at": 0.48,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Scams",
+      "s": 153.979,
+      "e": 154.459
+     },
+     {
+      "word": "can",
+      "s": 154.539,
+      "e": 154.619
+     },
+     {
+      "word": "happen",
+      "s": 154.699,
+      "e": 155.019
+     },
+     {
+      "word": "to",
+      "s": 155.139,
+      "e": 155.259
+     },
+     {
+      "word": "anyone.",
+      "s": 155.339,
+      "e": 155.919
+     }
+    ],
+    "global_onset": 153.999,
+    "global_offset": 155.839,
+    "mp3_at_global": 153.979
+   },
+   {
+    "id": "s07b",
+    "caption": "In the year to June 2026, individuals made 3,627 reports of online security issues to the NCSC.",
+    "onset": 3.79,
+    "offset": 13.37,
+    "mp3_at": 3.73,
+    "segments": [
+     [
+      0.0,
+      2.6,
+      0.0
+     ],
+     [
+      2.6,
+      null,
+      0.7
+     ]
+    ],
+    "words": [
+     {
+      "word": "In",
+      "s": 157.269,
+      "e": 157.389
+     },
+     {
+      "word": "the",
+      "s": 157.429,
+      "e": 157.469
+     },
+     {
+      "word": "year",
+      "s": 157.549,
+      "e": 157.709
+     },
+     {
+      "word": "to",
+      "s": 157.789,
+      "e": 157.869
+     },
+     {
+      "word": "June",
+      "s": 157.949,
+      "e": 158.269
+     },
+     {
+      "word": "2026,",
+      "s": 158.389,
+      "e": 159.709
+     },
+     {
+      "word": "individuals",
+      "s": 160.649,
+      "e": 160.969
+     },
+     {
+      "word": "made",
+      "s": 161.049,
+      "e": 161.289
+     },
+     {
+      "word": "3,627",
+      "s": 161.369,
+      "e": 163.529
+     },
+     {
+      "word": "reports",
+      "s": 163.609,
+      "e": 164.089
+     },
+     {
+      "word": "of",
+      "s": 164.169,
+      "e": 164.249
+     },
+     {
+      "word": "online",
+      "s": 164.329,
+      "e": 164.729
+     },
+     {
+      "word": "security",
+      "s": 164.809,
+      "e": 165.289
+     },
+     {
+      "word": "issues",
+      "s": 165.489,
+      "e": 165.689
+     },
+     {
+      "word": "to",
+      "s": 165.769,
+      "e": 165.849
+     },
+     {
+      "word": "the",
+      "s": 165.929,
+      "e": 166.009
+     },
+     {
+      "word": "NCSC.",
+      "s": 166.089,
+      "e": 166.949
+     }
+    ],
+    "global_onset": 157.289,
+    "global_offset": 166.869,
+    "mp3_at_global": 157.229
+   },
+   {
+    "id": "s07c",
+    "caption": "Netsafe\u2019s advice: don\u2019t be ashamed or embarrassed to seek help, for yourself or for someone you care about.",
+    "onset": 14.82,
+    "offset": 23.14,
+    "mp3_at": 14.79,
+    "segments": [
+     [
+      0.0,
+      1.48,
+      0.0
+     ],
+     [
+      1.48,
+      4.68,
+      0.7
+     ],
+     [
+      4.68,
+      null,
+      1.4
+     ]
+    ],
+    "words": [
+     {
+      "word": "Netsafe\u2019s",
+      "s": 168.299,
+      "e": 168.809
+     },
+     {
+      "word": "advice:",
+      "s": 168.849,
+      "e": 169.489
+     },
+     {
+      "word": "don\u2019t",
+      "s": 170.749,
+      "e": 170.909
+     },
+     {
+      "word": "be",
+      "s": 170.989,
+      "e": 171.029
+     },
+     {
+      "word": "ashamed",
+      "s": 171.069,
+      "e": 171.629
+     },
+     {
+      "word": "or",
+      "s": 171.709,
+      "e": 171.869
+     },
+     {
+      "word": "embarrassed",
+      "s": 171.949,
+      "e": 172.509
+     },
+     {
+      "word": "to",
+      "s": 172.589,
+      "e": 172.669
+     },
+     {
+      "word": "seek",
+      "s": 172.749,
+      "e": 172.909
+     },
+     {
+      "word": "help,",
+      "s": 172.989,
+      "e": 173.629
+     },
+     {
+      "word": "for",
+      "s": 174.409,
+      "e": 174.489
+     },
+     {
+      "word": "yourself",
+      "s": 174.609,
+      "e": 175.129
+     },
+     {
+      "word": "or",
+      "s": 175.289,
+      "e": 175.449
+     },
+     {
+      "word": "for",
+      "s": 175.529,
+      "e": 175.609
+     },
+     {
+      "word": "someone",
+      "s": 175.689,
+      "e": 175.929
+     },
+     {
+      "word": "you",
+      "s": 176.009,
+      "e": 176.089
+     },
+     {
+      "word": "care",
+      "s": 176.209,
+      "e": 176.329
+     },
+     {
+      "word": "about.",
+      "s": 176.409,
+      "e": 176.719
+     }
+    ],
+    "global_onset": 168.319,
+    "global_offset": 176.639,
+    "mp3_at_global": 168.289
+   }
+  ]
+ },
+ {
+  "id": "s08",
+  "start": 177.632,
+  "dur": 19.7,
+  "clips": [
+   {
+    "id": "s08a",
+    "caption": "This week, three small jobs.",
+    "onset": 0.5,
+    "offset": 3.33,
+    "mp3_at": 0.44,
+    "segments": [
+     [
+      0.0,
+      0.92,
+      0.0
+     ],
+     [
+      0.92,
+      null,
+      0.7
+     ]
+    ],
+    "words": [
+     {
+      "word": "This",
+      "s": 178.112,
+      "e": 178.312
+     },
+     {
+      "word": "week,",
+      "s": 178.392,
+      "e": 178.952
+     },
+     {
+      "word": "three",
+      "s": 179.732,
+      "e": 179.972
+     },
+     {
+      "word": "small",
+      "s": 180.132,
+      "e": 180.372
+     },
+     {
+      "word": "jobs.",
+      "s": 180.452,
+      "e": 181.042
+     }
+    ],
+    "global_onset": 178.132,
+    "global_offset": 180.962,
+    "mp3_at_global": 178.072
+   },
+   {
+    "id": "s08b",
+    "caption": "Save your bank\u2019s official fraud or contact number in your phone.",
+    "onset": 4.78,
+    "offset": 8.36,
+    "mp3_at": 4.77,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Save",
+      "s": 182.402,
+      "e": 182.722
+     },
+     {
+      "word": "your",
+      "s": 182.802,
+      "e": 182.882
+     },
+     {
+      "word": "bank\u2019s",
+      "s": 182.962,
+      "e": 183.202
+     },
+     {
+      "word": "official",
+      "s": 183.282,
+      "e": 183.762
+     },
+     {
+      "word": "fraud",
+      "s": 183.922,
+      "e": 184.242
+     },
+     {
+      "word": "or",
+      "s": 184.322,
+      "e": 184.402
+     },
+     {
+      "word": "contact",
+      "s": 184.562,
+      "e": 184.962
+     },
+     {
+      "word": "number",
+      "s": 185.042,
+      "e": 185.282
+     },
+     {
+      "word": "in",
+      "s": 185.362,
+      "e": 185.442
+     },
+     {
+      "word": "your",
+      "s": 185.522,
+      "e": 185.602
+     },
+     {
+      "word": "phone.",
+      "s": 185.682,
+      "e": 186.072
+     }
+    ],
+    "global_onset": 182.412,
+    "global_offset": 185.992,
+    "mp3_at_global": 182.402
+   },
+   {
+    "id": "s08c",
+    "caption": "Save the NCSC and Netsafe numbers next to it.",
+    "onset": 9.81,
+    "offset": 13.17,
+    "mp3_at": 9.78,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Save",
+      "s": 187.422,
+      "e": 187.812
+     },
+     {
+      "word": "the",
+      "s": 187.852,
+      "e": 187.892
+     },
+     {
+      "word": "NCSC",
+      "s": 188.052,
+      "e": 188.932
+     },
+     {
+      "word": "and",
+      "s": 189.012,
+      "e": 189.172
+     },
+     {
+      "word": "Netsafe",
+      "s": 189.252,
+      "e": 189.732
+     },
+     {
+      "word": "numbers",
+      "s": 189.812,
+      "e": 190.132
+     },
+     {
+      "word": "next",
+      "s": 190.212,
+      "e": 190.452
+     },
+     {
+      "word": "to",
+      "s": 190.492,
+      "e": 190.532
+     },
+     {
+      "word": "it.",
+      "s": 190.612,
+      "e": 190.882
+     }
+    ],
+    "global_onset": 187.442,
+    "global_offset": 190.802,
+    "mp3_at_global": 187.412
+   },
+   {
+    "id": "s08d",
+    "caption": "And tell one family member where to find them.",
+    "onset": 14.62,
+    "offset": 17.09,
+    "mp3_at": 14.55,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "And",
+      "s": 192.232,
+      "e": 192.342
+     },
+     {
+      "word": "tell",
+      "s": 192.422,
+      "e": 192.662
+     },
+     {
+      "word": "one",
+      "s": 192.822,
+      "e": 192.982
+     },
+     {
+      "word": "family",
+      "s": 193.062,
+      "e": 193.382
+     },
+     {
+      "word": "member",
+      "s": 193.462,
+      "e": 193.782
+     },
+     {
+      "word": "where",
+      "s": 193.862,
+      "e": 194.022
+     },
+     {
+      "word": "to",
+      "s": 194.102,
+      "e": 194.182
+     },
+     {
+      "word": "find",
+      "s": 194.262,
+      "e": 194.502
+     },
+     {
+      "word": "them.",
+      "s": 194.622,
+      "e": 194.802
+     }
+    ],
+    "global_onset": 192.252,
+    "global_offset": 194.722,
+    "mp3_at_global": 192.182
+   }
+  ]
+ }
+]

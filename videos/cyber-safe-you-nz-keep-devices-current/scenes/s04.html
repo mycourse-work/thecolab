@@ -1,0 +1,27 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s04 everyday kit in the list: three bars grow as each kind of device is named.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const ID = 's04', D = dur(ID);
+window.SCENE = { duration: D };
+const tR = cue(ID, '48'), tN = cue(ID, '11'), tC = cue(ID, '9');
+
+window.renderAt = (t) => {
+	S.begin();
+	K.header('The exploited list', 'Everyday kit is on it too', t, 1);
+	S.text('At least this many entries mention:', 120, 330, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: S.appear(t, 0.3, 0.5) });
+	K.rankBars([
+		{ label: 'Routers', value: 48, t0: tR - 0.15 },
+		{ label: 'Storage boxes', value: 11, t0: tN - 0.15 },
+		{ label: 'Cameras', value: 9, t0: tC - 0.15 },
+	], 120, 400, 1680, t, { rowH: 120, barH: 64, labelW: 520 });
+	K.source('Source: CISA KEV catalog, version 2026.12.09; The Colab count of product names, 10 Dec 2026', t, 0.6);
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>

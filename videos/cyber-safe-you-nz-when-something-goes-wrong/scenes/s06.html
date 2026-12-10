@@ -1,0 +1,47 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s06 who else to contact: a routing board. Each row (situation -> who -> number) lights up as it is said;
+// earlier rows stay but dim, so the board builds into a reference card.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const ID = 's06', D = dur(ID);
+window.SCENE = { duration: D };
+const ROWS = [
+	{ sit: 'Scam text', who: 'Forward free to', num: '7726', t: cue(ID, 'Scam texts'), tn: cue(ID, '7726') },
+	{ sit: 'Online scams and harm', who: 'Netsafe', num: '0508 638 723', t: cue(ID, 'Online scams'), tn: cue(ID, '0508') },
+	{ sit: 'Identity details stolen', who: 'IDCARE', num: '0800 121 068', t: cue(ID, 'Identity'), tn: cue(ID, '0800') },
+	{ sit: 'Danger, or crime now', who: 'Police', num: '111', t: cue(ID, 'Someone in danger'), tn: cue(ID, '111'), red: true },
+	{ sit: 'Report a scam or fraud', who: 'Police online, or call', num: '105', t: cue(ID, 'report scams'), tn: cue(ID, '105') },
+];
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	K.header('Who else can help', 'It depends on what happened', t, 4);
+	const aO = S.appear(t, 0.3, 0.6);
+	const tAll = ROWS[ROWS.length - 1].tn + 0.3; // after the last number, every row back to full strength
+	ROWS.forEach((r, i) => {
+		const y0 = 262 + i * 104;
+		S.card(120, y0, 1680, 94, { r: 20, alpha: aO * 0.6 });
+		const a = S.appear(t, r.t - 0.2, 0.45);
+		if (a < 0.02) return;
+		const next = ROWS[i + 1];
+		const dimmed = next ? 0.35 * S.ease.out(S.seg(t, next.t - 0.2, next.t + 0.2)) * (1 - S.ease.out(S.seg(t, tAll, tAll + 0.5))) : 0;
+		const live = 1 - dimmed;
+		const y = y0 + (1 - a) * 12;
+		const fill = r.red ? '#FDECEC' : S.C.surface;
+		ctx.save(); ctx.globalAlpha = live; S.card(120, y, 1680, 94, { r: 20, alpha: a, fill, stroke: r.red ? '#DC8585' : S.C.line }); ctx.restore();
+		const aa = a * live;
+		S.text(r.sit, 160, y + 60, { size: 40, color: S.C.ink, alpha: aa, bg: fill });
+		S.text(r.who, 900, y + 60, { size: 40, color: S.C.ink2, alpha: aa, bg: fill });
+		S.text(r.num, 1760, y + 66, { kind: 'display', size: 56, color: r.red ? '#8E1B1B' : S.C.accent, align: 'right', alpha: aa * S.appear(t, r.tn - 0.2, 0.4), bg: fill });
+	});
+	K.source('Sources: DIA, Netsafe, IDCARE, NZ Police pages, checked 10 Dec 2026', t, 0.6, { y: 800 });
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>

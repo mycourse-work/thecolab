@@ -1,0 +1,29 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s10 do this week: three action rows, each ticked as it is said; closing line + disclaimer.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const ID = 's10', D = dur(ID);
+window.SCENE = { duration: D };
+const t1 = cue(ID, 'Turn on'), t2 = cue(ID, 'Check'), t3 = cue(ID, 'ask');
+const ROWS = [
+	['Turn on automatic updates', () => t1],
+	['Check your phone and computer still get updates', () => t2],
+	['Ask who keeps your router up to date', () => t3],
+];
+
+window.renderAt = (t) => {
+	S.begin();
+	K.header('Do this week', 'Three small jobs for this week', t, 4);
+	ROWS.forEach(([str, tf], i) => {
+		K.actionRow(i + 1, str, 120, 280 + i * 150, 1680, t, tf() - 0.2, { size: 46 });
+	});
+	K.disclaimer('General information, not professional security advice.', t, 0.8);
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>

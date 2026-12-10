@@ -1,0 +1,52 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s03 step 2, money: the bank call photo carries over from s01; on the right, what the bank can do,
+// then the one rule about which number to call (tick vs cross).
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const img = await E.loadImage('../assets/call-bank.png');
+const ID = 's03', D = dur(ID);
+window.SCENE = { duration: D };
+const tMoney = cue(ID, 'money'), tBank = cue(ID, 'contact your bank'), tRev = cue(ID, 'reverse'), tBlock = cue(ID, 'block'),
+	tOff = cue(ID, 'official'), tNot = cue(ID, 'not one'), tSus = cue(ID, 'suspicious');
+
+function row(ok, str, y, a) {
+	const ctx = S.getCtx();
+	const col = ok ? K.GREEN : K.RED, bg = ok ? '#E7F3EB' : '#FDECEC';
+	S.card(1000, y, 800, 100, { r: 20, alpha: a, fill: bg, stroke: ok ? '#7FBC94' : '#DC8585' });
+	ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(1056, y + 50, 26, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+	ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath();
+	if (ok) { ctx.moveTo(1044, y + 51); ctx.lineTo(1053, y + 60); ctx.lineTo(1069, y + 41); }
+	else { ctx.moveTo(1046, y + 40); ctx.lineTo(1066, y + 60); ctx.moveTo(1066, y + 40); ctx.lineTo(1046, y + 60); }
+	ctx.stroke(); ctx.restore();
+	S.text(str, 1100, y + 52, { size: 38, color: ok ? '#1F5130' : '#8E1B1B', baseline: 'middle', alpha: a, bg });
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	K.header('Step 2', 'Money involved? Contact your bank now', t, 2, { titleSize: 60 });
+	K.photo(img, 120, 270, 820, 490, t, D, { r: 24, from: 1.02, to: 1.08, fx: 0.72, fy: 0.42 });
+	const a1 = S.appear(t, tRev - 0.2, 0.5);
+	if (a1 > 0.02) { S.text('Your bank can try to', 1000, 320, { size: 42, color: S.C.ink2, alpha: a1 }); S.text('reverse a payment', 1000, 384, { kind: 'display', size: 56, color: S.C.ink, alpha: a1 }); }
+	const a2 = S.appear(t, tBlock - 0.2, 0.5);
+	if (a2 > 0.02) { S.text('Block a card in the app,', 1000, 464, { kind: 'display', size: 56, color: S.C.ink, alpha: a2 }); S.text('even after hours', 1000, 520, { size: 42, color: S.C.ink2, alpha: a2 }); }
+	const a3 = S.appear(t, tOff - 0.2, 0.45), a4 = S.appear(t, tNot - 0.1, 0.45);
+	const out = 1 - S.appear(t, tSus - 0.4, 0.35);
+	if (a3 * out > 0.02) row(true, 'The bank’s official number', 560, a3 * out);
+	if (a4 * out > 0.02) row(false, 'A number a caller or message gives', 672, a4 * out);
+	const a5 = S.appear(t, tSus - 0.1, 0.5);
+	if (a5 > 0.02) {
+		S.card(1000, 540 + (1 - a5) * 12, 800, 212, { r: 20, alpha: a5, fill: '#FEF4E2', stroke: '#E2AC55' });
+		S.text('Someone offers to get', 1040, 610, { size: 42, color: '#7C3E06', alpha: a5, bg: '#FEF4E2' });
+		S.text('your money back?', 1040, 664, { size: 42, color: '#7C3E06', alpha: a5, bg: '#FEF4E2' });
+		S.text('Be very suspicious. Call your bank', 1040, 720, { kind: 'bodyReg', size: 36, color: S.C.ink, alpha: a5, bg: '#FEF4E2' });
+	}
+	K.source('Source: Own Your Online (NCSC), “Get help now”, checked 10 Dec 2026', t, tMoney, { y: 800 });
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>
