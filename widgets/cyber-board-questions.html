@@ -89,9 +89,9 @@
     qs.push('Have we planned what we would do if one of these services was breached or went offline?');
     qs.push('Is multi-factor authentication turned on for every account that can reach ' + what + '?');
     qs.push('Does each person have only the access they need?');
-    if (picked.indexOf('email') > -1) qs.push('Does any shared login have its own unique password and two-factor authentication?');
+    if (picked.indexOf('email') > -1) qs.push('Does each shared login have its own unique password and two-factor authentication?');
     if (picked.indexOf('it') > -1) qs.push('Is our IT helper’s remote access to our systems protected with multi-factor authentication?');
-    if (picked.indexOf('records') > -1 || picked.indexOf('payments') > -1) qs.push('If personal information leaked and serious harm was likely, who would notify the Privacy Commissioner and the people affected?');
+    if (picked.indexOf('records') > -1 || picked.indexOf('payments') > -1) qs.push('If personal information leaked and serious harm had been caused or was likely, who would notify the Privacy Commissioner and the people affected?');
     if (g === 'school') qs.push('Have we agreed which cyber risks come to the board, and do we see the risk register at each meeting?');
     else qs.push('How do cyber risks reach ' + TITLE[g] + ', and how often?');
     return qs;

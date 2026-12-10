@@ -2,7 +2,7 @@
 
 Allow 10 minutes.
 
-Most cyber security advice is about protecting yourself: your passwords, your phone, your bank account. That matters. This lesson looks at the other side. The systems we use are connected, so what happens on one person's router, inbox or phone can affect people they have never met. The same is true in reverse: one person who reports a scam can protect hundreds of others.
+Most cyber security advice is about protecting yourself: your passwords, your phone, your bank account. That matters. This lesson looks at the other side. The systems we use are connected, so what happens on one person's router, inbox or phone can affect people they have never met. The same is true in reverse: one person who reports a scam can help protect many others.
 
 > **Important:** General information only, not professional security advice. It is based on publicly available guidance from New Zealand's National Cyber Security Centre (NCSC) and its Own Your Online service. Check the linked sources for the current advice.
 
@@ -18,9 +18,9 @@ Each year the NCSC publishes a Cyber Threat Report. The 2026 report covers 1 Jul
 | Reports made by individuals | 3,627 |
 | Reports made by organisations | 671 |
 | Incidents handled as being of potential national significance | 369 (up from 331 in 2024/25) |
-| Direct financial loss recorded | $23.8 million |
+| Direct financial loss recorded (where victims chose to report it) | $23.8 million |
 
-Two things stand out. First, most reports come from ordinary people, not organisations. Second, the number of the most serious incidents went up, even though total reports fell from 5,995 the year before. The NCSC is open about the limits of its numbers: it says they "should be regarded as illustrative rather than a complete overview." It also says it does not have a perfect understanding of New Zealand's cyber security environment.
+Two things stand out. First, most reports come from ordinary people, not organisations. Second, the number of incidents of potential national significance went up, even though total reports fell from 5,995 the year before. The NCSC says that fall may partly reflect changes in how and where people report, such as reporting directly to banks. The NCSC is open about the limits of its numbers: it says they "should be regarded as illustrative rather than a complete overview." It also says it does not have a perfect understanding of New Zealand's cyber security environment.
 
 ## Shared suppliers: one failure, many victims
 
@@ -34,13 +34,13 @@ You do not need to understand the technology to see the lesson. When a service y
 
 Personal devices are part of the same picture. In December 2025 the NCSC contacted 26,000 New Zealanders to warn them that their login details had been stolen by malware called Lumma Stealer. That kind of malware is designed to take passwords and login details for online accounts.
 
-The NCSC notes that once sensitive information is stolen it "is often resold by cybercriminals, creating a long tail of risk for individuals." A password taken from a home laptop can be tried on a work email account, a club's shared login or a school portal. Unique passwords and two-factor authentication (2FA) stop one stolen password from opening every other door.
+The NCSC notes that once sensitive information is stolen it "is often resold by cybercriminals, creating a long tail of risk for individuals." A password taken from a home laptop can be tried on a work email account, a club's shared login or a school portal. Unique passwords and two-factor authentication (2FA) make it much harder for one stolen password to open other doors.
 
 ## Borrowed devices: your router in someone else's attack
 
 Attackers do not only steal from devices. They also borrow them.
 
-In April 2026 the NCSC and international partners published an alert about "covert networks". The alert says these networks "are mainly made up of compromised Small Office Home Office (SOHO) routers, as well as Internet of Things (IoT), smart devices, firewalls and Network Attached Storage (NAS) devices." The NCSC says China-linked actors use them to hide where their activity really comes from.
+In April 2026 the NCSC and international partners published an alert about "covert networks". The alert says these networks "are mainly made up of compromised Small Office Home Office (SOHO) routers, as well as Internet of Things (IoT), smart devices, firewalls and Network Attached Storage (NAS) devices." The alert says most China-linked actors are believed to use them to hide their malicious activity.
 
 Own Your Online explains the household side: "An attacker could also use your devices as part of a denial-of-service attack, where many computers are joined together to attack someone else. If this happened, it's unlikely that you'd even know about it."
 
@@ -84,7 +84,7 @@ This example is made up to show the habits in this lesson. It is not a real case
 
 A volunteer treasurer for a netball club gets a text that looks like it is from the club's bank, asking her to "confirm" a payment through a link.
 
-- **They do not click.** They open the bank's app herself to check. There is no such payment.
+- **They do not click.** They open the bank's app themselves to check. There is no such payment.
 - **They report the text** at ncsc.govt.nz/report, so the link can be checked and, if confirmed, blocked and taken down.
 - **They tell the committee** in the group chat what the text looked like, so nobody else falls for it.
 - **They check the club's shared email login** has its own unique password and 2FA turned on.

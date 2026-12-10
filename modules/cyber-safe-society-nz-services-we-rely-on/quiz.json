@@ -93,7 +93,7 @@
           "id": "q3_d",
           "text": "Advanced tools that no defence can stop",
           "correct": false,
-          "feedback": "The advisory calls these less sophisticated, lower-impact attacks, and gives prevention steps that work."
+          "feedback": "The advisory calls these less sophisticated, lower-impact attacks, and gives prevention steps."
         }
       ],
       "feedback": "The advisory says the groups used minimally secured, internet-facing remote access connections. Its prevention advice: reduce exposure of control systems to the internet, know what equipment you have, and use robust authentication."
@@ -155,7 +155,7 @@
         },
         {
           "id": "q5_d",
-          "text": "Ignore it, since a school holds no useful information about you",
+          "text": "Ignore all messages from the school from now on, just in case",
           "correct": false,
           "feedback": "Schools hold personal information. Own Your Online's advice is to confirm the breach, change passwords, turn on 2FA and watch for phishing."
         }

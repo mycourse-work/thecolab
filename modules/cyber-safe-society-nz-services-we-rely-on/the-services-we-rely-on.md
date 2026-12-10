@@ -30,11 +30,11 @@ The NCSC's report gives two examples from New Zealand in 2026 that show how one 
 | February 2026 | A medication management platform was hacked. The operation of many aged care facilities, hospices and community pharmacies was disrupted. The attackers altered some patient records, and normal medication distribution was disrupted while the system was offline. |
 | May 2026 | A learning management system used by some of New Zealand's major tertiary education providers was breached in a supply chain attack. Data and identity information was stolen from an estimated 110,000 to 120,000 students and staff. |
 
-Neither attack started at the rest homes, pharmacies or universities themselves. That is the point of the NCSC's judgement that "you can't defend what you don't know". The report also notes "the healthcare sector has been targeted on multiple occasions with a focus on accessing and stealing sensitive personal information held on third party applications for the purpose of extortion."
+In both cases the attack hit a platform that many organisations shared. That is the point of the NCSC's judgement that "you can't defend what you don't know". The report also notes "the healthcare sector has been targeted on multiple occasions with a focus on accessing and stealing sensitive personal information held on third party applications for the purpose of extortion."
 
 ## Some attacks go straight at the service
 
-Not every attack comes through a supplier. In December 2025 the NCSC and international partners published a joint advisory about pro-Russia hacktivist groups. The advisory says these groups carry out "less sophisticated, lower-impact attacks" on critical infrastructure. They get in through "minimally secured, internet-facing" remote access connections to the control equipment that runs physical systems.
+Not every attack comes through a supplier. In December 2025 the NCSC and international partners published a joint advisory about pro-Russia hacktivist groups targeting critical infrastructure in the US and elsewhere. The advisory says these groups carry out "less sophisticated, lower-impact attacks" on critical infrastructure. They get in through "minimally secured, internet-facing" remote access connections to the control equipment that runs physical systems.
 
 Its prevention advice is simple to say, if not always to do:
 
@@ -58,7 +58,7 @@ Its 2026 report lists the common factors across many incidents: no multi-factor 
 
 ## When personal information leaks
 
-Councils, schools and clinics hold a lot of personal information, and the Privacy Act 2020 sets out what must happen when it leaks. The Office of the Privacy Commissioner explains the rule: "if your organisation or business has a privacy breach that either has caused (or is likely to cause) anyone serious harm, you must notify the Privacy Commissioner and any affected people as soon as you are practically able." Organisations report through the Commissioner's NotifyUs tool.
+Councils, schools and clinics hold a lot of personal information, and the Privacy Act 2020 sets out what must happen when a serious breach happens. The Office of the Privacy Commissioner explains the rule: "if your organisation or business has a privacy breach that either has caused (or is likely to cause) anyone serious harm, you must notify the Privacy Commissioner and any affected people as soon as you are practically able." Organisations report through the Commissioner's NotifyUs tool.
 
 If a breach may result in imminent harm to someone, the Commissioner says to call NZ Police on 111 straight away, before reporting through NotifyUs.
 
