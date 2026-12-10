@@ -11,8 +11,9 @@ await E.setup();
 const img = await E.loadImage('../assets/report-online.png');
 const ID = 's05', D = dur(ID);
 window.SCENE = { duration: D };
-const tShot = cue(ID, 'screenshots'), tRep = cue(ID, 'report'), tForm = cue(ID, 'NCSC'), // r2: online/URL lines on "NCSC" (same sentence), not 3 s later on "online form"
-	 tCall = cue(ID, '0800'),
+// polish item 8: the NCSC card (title + online address) comes in on "Report online" (its words), not 3 s early on "report it";
+// the photo stays full width while "Then report it to the NCSC" is said.
+const tShot = cue(ID, 'screenshots'), tRep = cue(ID, 'Report online'), tCall = cue(ID, 'or call'),
 	tPic = cue(ID, 'Reports'), tBetter = cue(ID, 'better picture');
 
 // a report form icon: white page, folded corner, three lines (reads as "a report", not an abstract block)
@@ -29,7 +30,7 @@ function doc(x, y, w, h, a, hi) {
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	K.header('Step 4', 'Keep evidence, then report it', t, 4);
+	K.header('Evidence and reporting', 'Keep evidence, then report it', t, 4); // polish D3: topic label
 	// phase 2 = "Reports give the NCSC a better picture": the photo fades out first, then the report card slides left
 	const photoOut = S.ease.inOut(S.seg(t, tPic - 1.2, tPic - 0.7));
 	const phase2 = S.ease.inOut(S.seg(t, tPic - 0.7, tPic + 0.1));
@@ -38,8 +39,10 @@ window.renderAt = (t) => {
 	if (photoOut < 0.99) K.photo(img, 120, 240, pw, 460, t, D, { r: 24, from: 1.0, to: 1.05, fx: 0.4, fy: 0.45, alpha: (1 - photoOut) * S.appear(t, 0, 0.45) }); // fades up from cream (SPEC 7)
 	const aS = S.appear(t, tShot - 0.2, 0.45) * (1 - photoOut);
 	if (aS > 0.02) {
-		ctx.save(); ctx.globalAlpha = aS; S.rrect(150, 270, 560, 80, 40); ctx.fillStyle = S.C.dark; ctx.fill(); ctx.restore();
-		S.text('Screenshot the messages', 186, 312, { size: 38, color: '#FFFFFF', baseline: 'middle', alpha: aS, bg: S.C.dark });
+		// polish item 8: pill at the photo's bottom-left (it sat over the man's head), 40 px
+		const c = S.getCtx(); c.save(); c.font = S.font('body', 40); const w = c.measureText('Screenshot the messages').width + 72; c.restore();
+		ctx.save(); ctx.globalAlpha = aS; S.rrect(150, 596, w, 76, 38); ctx.fillStyle = S.C.dark; ctx.fill(); ctx.restore();
+		S.text('Screenshot the messages', 186, 636, { size: 40, color: '#FFFFFF', baseline: 'middle', alpha: aS, bg: S.C.dark });
 	}
 	// report card (moves left in phase 2). STEER S7 wording: report online at ncsc.govt.nz/report or call 0800 114 115. No opening hours.
 	const aR = S.appear(t, tRep - 0.2, 0.5);
@@ -47,14 +50,14 @@ window.renderAt = (t) => {
 	if (aR > 0.02) {
 		// STEER S2: two cards, each complete when it arrives (no card with an empty lower half waiting for the phone number)
 		const a1 = aR, // r4 (STEER S2): the card arrives with its online lines (no lower half waiting for words)
-			 a2 = S.appear(t, cue(ID, 'call') - 0.2, 0.45); // on "or call"
+			 a2 = S.appear(t, tCall - 0.2, 0.45); // on "or call"
 		S.card(cx, 240 + (1 - aR) * 12, 920, 236, { r: 26, alpha: aR });
 		S.text('Report to the NCSC', cx + 50, 322 + (1 - aR) * 12, { kind: 'display', size: 64, color: S.C.ink, alpha: aR, bg: S.C.surface });
-		if (a1 > 0.02) { S.text('Report online at', cx + 50, 390 + (1 - aR) * 12, { size: 38, color: S.C.ink2, alpha: a1, bg: S.C.surface }); S.text('ncsc.govt.nz/report', cx + 50, 446 + (1 - aR) * 12, { size: 48, color: S.C.accent, alpha: a1, bg: S.C.surface }); }
+		if (a1 > 0.02) { S.text('Report online at', cx + 50, 392 + (1 - aR) * 12, { size: 40, color: S.C.ink2, alpha: a1, bg: S.C.surface }); S.text('ncsc.govt.nz/report', cx + 50, 446 + (1 - aR) * 12, { size: 48, color: S.C.accent, alpha: a1, bg: S.C.surface }); }
 		if (a2 > 0.02) {
 			const y2 = 496 + (1 - a2) * 12;
 			S.card(cx, y2, 920, 204, { r: 26, alpha: a2 });
-			S.text('or call', cx + 50, y2 + 66, { size: 38, color: S.C.ink2, alpha: a2, bg: S.C.surface });
+			S.text('or call', cx + 50, y2 + 66, { size: 40, color: S.C.ink2, alpha: a2, bg: S.C.surface });
 			S.text('0800 114 115', cx + 50, y2 + 160, { kind: 'display', size: 72, color: S.C.ink, alpha: a2, bg: S.C.surface });
 		}
 	}
@@ -63,7 +66,8 @@ window.renderAt = (t) => {
 	if (aPan > 0.02) {
 		const px = 1120, py = 240, pw2 = 680, ph = 460;
 		ctx.save(); ctx.globalAlpha = aPan; S.rrect(px, py, pw2, ph, 26); ctx.fillStyle = S.C.dark; ctx.fill(); ctx.restore();
-		S.text('Your report joins others', px + 50, py + 74, { size: 36, color: '#E4F4FD', alpha: aPan, bg: S.C.dark });
+		// QA r4: content moved up so the last line has >= 28 px below its descenders (was ~14 px)
+		S.text('Your report joins others', px + 50, py + 66, { size: 40, color: '#E4F4FD', alpha: aPan, bg: S.C.dark });
 		const cols = 8, n = 16, dw = 56, dh = 70, gx = 74, gy = 90;
 		for (let i = 0; i < n; i++) {
 			const me = i === 8; // yours: bottom-left, labelled
@@ -71,16 +75,16 @@ window.renderAt = (t) => {
 			const ti = me ? tPic + 0.15 : tPic + 0.05 + (i > 8 ? i - 1 : i) * 0.015;
 			const p = S.ease.out(S.seg(t, ti, ti + 0.4));
 			if (p <= 0) continue;
-			const ex = px + 50 + (i % cols) * gx, ey = py + 110 + Math.floor(i / cols) * gy;
+			const ex = px + 50 + (i % cols) * gx, ey = py + 96 + Math.floor(i / cols) * gy;
 			// yours flies in from the report card; the others drop into place
 			const sx = me ? cx + 820 : ex, sy = me ? 570 : ey - 30;
 			doc(S.lerp(sx, ex, p), S.lerp(sy, ey, p), dw, dh, me ? 1 : p, me);
 		}
 		const aY = S.appear(t, tPic + 0.3, 0.4);
-		if (aY > 0.02) S.text('Yours', px + 50, py + 316, { size: 32, color: '#F2C76B', alpha: aY, bg: S.C.dark });
+		if (aY > 0.02) S.text('Yours', px + 50, py + 306, { size: 40, color: '#F2C76B', alpha: aY, bg: S.C.dark });
 		const aB = aPan; // r4: the panel's line arrives with it (same sentence), so the panel is never half empty
-		S.text('A better picture of', px + 50, py + 390, { size: 40, color: '#FFFFFF', alpha: aB, bg: S.C.dark });
-		S.text('threats across New Zealand', px + 50, py + 440, { size: 40, color: '#F2C76B', alpha: aB, bg: S.C.dark });
+		S.text('A better picture of', px + 50, py + 366, { size: 40, color: '#FFFFFF', alpha: aB, bg: S.C.dark });
+		S.text('threats across New Zealand', px + 50, py + 414, { size: 40, color: '#F2C76B', alpha: aB, bg: S.C.dark });
 	}
 	K.source('NCSC, Report a cyber incident · Netsafe, Scam SOS · checked 10 Dec 2026', t, tShot);
 	K.creamFade(t, D, 0.35, 0.4); // STEER S6 dip in from cream; dark panel -> cream table: soft, not a hard cut (SPEC 7)

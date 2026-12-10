@@ -1,6 +1,6 @@
 {
  "name": "cyber-safe-you-nz-keep-devices-current",
- "poster_at": 9.0,
+ "poster_at": 0.5,
  "lead": 0.5,
  "gap": 1.5,
  "tail": 1.0,
@@ -17,7 +17,8 @@
   "11": "eleven",
   "10": "ten",
   "wi-fi": "wifi",
-  "us": "U S"
+  "us": "U S",
+  "3": "three"
  },
  "keep": [
   "Own Your Online",
@@ -35,6 +36,19 @@
  ],
  "scenes": [
   {
+   "id": "s01t",
+   "clips": [
+    {
+     "id": "s01ta",
+     "caption": "This is Protect yourself online, from The Colab. Lesson 3: keep your devices current.",
+     "tts": "This is Protect yourself online, from The Colab. Lesson three: keep your devices current.",
+     "comma_pause": 0.4,
+     "stop_pause": 0.6
+    }
+   ],
+   "lead": 0.8
+  },
+  {
    "id": "s01",
    "clips": [
     {
@@ -51,16 +65,6 @@
      "id": "s01c",
      "caption": "Updates are how the fixes reach you.",
      "tts": "Updates are how the fixes reach you."
-    }
-   ]
-  },
-  {
-   "id": "s01t",
-   "clips": [
-    {
-     "id": "s01ta",
-     "caption": "This is Protect yourself online, from The Colab: keep your devices current.",
-     "tts": "This is Protect yourself online, from The Colab: keep your devices current."
     }
    ]
   },
@@ -137,7 +141,8 @@
      "caption": "For several old home routers in the list, the US cyber security agency’s advice is blunt: stop using them.",
      "tts": "For several old home routers in the list, the U S cyber security agency's advice is blunt: stop using them."
     }
-   ]
+   ],
+   "tail": 1.35
   },
   {
    "id": "s06",
@@ -162,7 +167,9 @@
      "caption": "Microsoft recommends moving to Windows 11. If your computer can’t, enrol in ESU or replace it.",
      "tts": "Microsoft recommends moving to Windows eleven. If your computer can't, enrol in E S U or replace it."
     }
-   ]
+   ],
+   "lead": 0.15,
+   "tail": 1.35
   },
   {
    "id": "s07",
@@ -182,7 +189,9 @@
      "caption": "Not sure? Search your model and “end of life”, or ask the maker.",
      "tts": "Not sure? Search your model and end of life, or ask the maker."
     }
-   ]
+   ],
+   "lead": 0.15,
+   "tail": 1.35
   },
   {
    "id": "s08",
@@ -202,7 +211,8 @@
      "caption": "You’ll find the option in your device settings.",
      "tts": "You'll find the option in your device settings."
     }
-   ]
+   ],
+   "lead": 0.15
   },
   {
    "id": "s09",
@@ -235,7 +245,8 @@
     {
      "id": "s10a",
      "caption": "This week: turn on automatic updates.",
-     "tts": "This week: turn on automatic updates."
+     "tts": "This week: turn on automatic updates.",
+     "comma_pause": 0.3
     },
     {
      "id": "s10c",

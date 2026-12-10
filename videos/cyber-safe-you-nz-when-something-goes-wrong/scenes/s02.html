@@ -16,7 +16,7 @@ const DONT = [['Reply', () => tReply], ['Click links', () => tClick], ['Pay any 
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	K.header('Step 1', 'Stop all contact', t, 1);
+	K.header('Stop contact', 'Stop all contact', t, 1); // polish D3: topic label, no "STEP n"
 	// anchor visual from the start: a red stop sign with "Stop all contact", which steps aside for the "Don't" cards
 	const aStop = S.appear(t, 0.2, 0.5) * (1 - S.ease.inOut(S.seg(t, tReply - 1.0, tReply - 0.6)));
 	if (aStop > 0.02) {
@@ -30,14 +30,14 @@ window.renderAt = (t) => {
 	if (aD > 0.02) S.text('Don’t:', 120, 270, { size: 44, color: '#8E1B1B', alpha: aD });
 	DONT.forEach(([str, tf], i) => {
 		const a = S.appear(t, tf() - 0.2, 0.4);
-		const x = 120 + i * 560, y0 = 296;
+		const cw = (1680 - 2 * 40) / 3, x = 120 + i * (cw + 40), y0 = 296; // polish: three cards span 120-1800 (the last ended at 1760)
 		const y = y0 + (1 - a) * 12;
 		if (a < 0.02) return; // each card enters with its word (no empty shells)
-		S.card(x, y, 520, 140, { r: 24, alpha: a });
+		S.card(x, y, cw, 140, { r: 24, alpha: a });
 		// red cross badge, then the word
 		const c = S.getCtx(); c.save(); c.globalAlpha = a; c.beginPath(); c.arc(x + 70, y + 70, 30, 0, Math.PI * 2); c.fillStyle = K.RED; c.fill();
 		c.strokeStyle = '#FFFFFF'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(x + 58, y + 58); c.lineTo(x + 82, y + 82); c.moveTo(x + 82, y + 58); c.lineTo(x + 58, y + 82); c.stroke(); c.restore();
-		S.text(str, x + 120, y + 88, { kind: 'display', size: 56, color: S.C.ink, alpha: a, bg: S.C.surface });
+		S.text(str, x + 120, y + 87, { kind: 'body', size: 48, color: S.C.ink, alpha: a, bg: S.C.surface }); // polish: sans like the other cards
 	});
 	const aR = S.appear(t, tRemote - 0.2, 0.5);
 	if (aR > 0.02) {

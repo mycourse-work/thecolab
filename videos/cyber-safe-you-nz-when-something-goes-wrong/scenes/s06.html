@@ -10,16 +10,17 @@ import { cue, cueEnd, dur } from '../lib/cue.js';
 await E.setup();
 const ID = 's06', D = dur(ID);
 window.SCENE = { duration: D };
-// r4 (STEER S2): every row arrives complete (situation, who and number together); no row ever shows an empty Number cell.
-// Where the organisation is named before its number, the row comes in on the organisation; rows 1 and 4 name none,
-// so they come in on their first words. Numbers then hold well over 3 s.
+// Every row arrives complete (situation, where and number together) on the first words of its sentence (polish item 5/8).
+// Polish (Netsafe, 1 Jul 2026): Netsafe's phone line is for online harm only, never a scam line; "Who" -> "Where";
+// Police online carries its web address (FACTS L4-25: 105.police.govt.nz).
 const ROWS = [
 	{ sit: 'Scam text', who: 'Forward free to', num: '7726', t: cue(ID, 'Scam texts') - 0.3 },
-	{ sit: 'Online scams and harm', who: 'Netsafe', num: '0508 638 723', t: cue(ID, 'Netsafe') - 0.3 },
-	{ sit: 'Identity details stolen', who: 'IDCARE', num: '0800 121 068', t: cue(ID, 'IDCARE') - 0.3 },
+	{ sit: 'Online harm, like harassment or bullying', who: 'Netsafe', num: '0508 638 723', t: cue(ID, 'Online harm') - 0.3 },
+	{ sit: 'Identity details stolen', who: 'IDCARE', num: '0800 121 068', t: cue(ID, 'Identity') - 0.3 },
 	{ sit: 'Danger, or crime now', who: 'Police', num: '111', t: cue(ID, 'Someone in danger') - 0.3, red: true },
-	{ sit: 'Report a scam or fraud', who: 'Police online, or call', num: '105', t: cue(ID, 'Police') - 0.3 },
+	{ sit: 'Report a scam or fraud', who: 'Police online: 105.police.govt.nz', num: '105', t: cue(ID, 'To report') - 0.3 },
 ];
+const CX = [148, 990], NX = 1772; // column x: what happened, where; number right-aligned at NX
 
 window.renderAt = (t) => {
 	S.begin();
@@ -42,12 +43,13 @@ window.renderAt = (t) => {
 		});
 		ctx.restore();
 	}
-	const aL = S.appear(t, ROWS[0].t - 0.2, 0.45); // r4: column labels arrive with row 1 (they stood alone over the signpost)
-	S.text('What happened', 160, 248, { size: 30, color: S.C.ink2, alpha: aL, tag: 'col' });
-	S.text('Who', 900, 248, { size: 30, color: S.C.ink2, alpha: aL, tag: 'col' });
-	S.text('Number', 1760, 248, { size: 30, color: S.C.ink2, align: 'right', alpha: aL, tag: 'col' });
+	const aL = S.appear(t, ROWS[0].t - 0.2, 0.45); // column labels arrive with row 1
+	// polish D5: column heads 40 px
+	S.text('What happened', CX[0], 240, { size: 40, color: S.C.ink2, alpha: aL, tag: 'col' });
+	S.text('Where', CX[1], 240, { size: 40, color: S.C.ink2, alpha: aL, tag: 'col' });
+	S.text('Number', NX, 240, { size: 40, color: S.C.ink2, align: 'right', alpha: aL, tag: 'col' });
 	ROWS.forEach((r, i) => {
-		const y0 = 266 + i * 88;
+		const y0 = 264 + i * 88;
 		const a = S.appear(t, r.t - 0.2, 0.45);
 		if (a < 0.02) return;
 		const y = y0 + (1 - a) * 12;
@@ -57,9 +59,9 @@ window.renderAt = (t) => {
 		const next = ROWS[i + 1];
 		const cur = a * (next ? 1 - S.appear(t, next.t - 0.2, 0.3) : 1);
 		if (cur > 0.02) { ctx.save(); ctx.globalAlpha = cur; S.rrect(120, y + 10, 8, 60, 4); ctx.fillStyle = r.red ? K.RED : S.C.accent; ctx.fill(); ctx.restore(); }
-		S.text(r.sit, 160, y + 53, { size: 40, color: S.C.ink, alpha: a, bg: fill });
-		S.text(r.who, 900, y + 53, { size: 40, color: S.C.ink2, alpha: a, bg: fill });
-		S.text(r.num, 1760, y + 59, { kind: 'display', size: 56, color: r.red ? '#8E1B1B' : S.C.accent, align: 'right', alpha: a, bg: fill });
+		S.text(r.sit, CX[0], y + 53, { size: 40, color: S.C.ink, alpha: a, bg: fill, maxW: 800 });
+		S.text(r.who, CX[1], y + 53, { size: 40, color: S.C.ink2, alpha: a, bg: fill });
+		S.text(r.num, NX, y + 59, { kind: 'display', size: 56, color: r.red ? '#8E1B1B' : S.C.accent, align: 'right', alpha: a, bg: fill });
 	});
 	K.source('DIA, Netsafe, IDCARE and NZ Police contact pages · checked 10 Dec 2026', t, 0.6);
 	K.creamFade(t, D, 0.35, 0.4); // STEER S6: dip through cream at the scene boundary (no hard cut between same-background scenes)

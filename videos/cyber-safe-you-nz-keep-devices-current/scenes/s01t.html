@@ -1,7 +1,9 @@
 <!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
 <script type="module">
-// s01t title card (same pattern as lessons 1-2): breadcrumb, kicker, Playfair title, "Lesson 3 of 4" pill,
-// one simple illustration (a phone taking an update), logo. Logo bottom edge kept above y 800.
+// s01t title card, FIRST scene (SPEC-POLISH D1, one layout in all four lessons): frame 0 is the complete card
+// (no fade-up, no header eyebrow, no progress dots, no pill). Left: the phone-update illustration centred on
+// x 470 inside y 130-700; kicker 34 px at baseline 318, Playfair 96 title at 446/556, subtitle 40 px at 640,
+// logo right edge 1800 / bottom 700. Only gentle motion (arrows turn slowly, glow breathes); dips to cream at the end.
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
 import * as K from '../lib/cyber.js';
@@ -14,15 +16,12 @@ window.SCENE = { duration: D };
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	const a0 = S.appear(t, 0.0, 0.45);
-	// breadcrumb + chapter pills (as lesson 1's title card)
-	K.header('Protect yourself online · Lesson 3', '', t, 1); // master header (lesson 1 s02)
-	// illustration: a phone whose screen shows an update arrow; the green tick lands once it is current
-	const aP = S.appear(t, 0.1, 0.6);
-	const glow = ctx.createRadialGradient(470, 470, 40, 470, 470, 380); glow.addColorStop(0, 'rgba(228,244,253,0.9)'); glow.addColorStop(1, 'rgba(244,241,234,0)');
-	ctx.save(); ctx.globalAlpha = aP; ctx.fillStyle = glow; ctx.fillRect(90, 110, 760, 600); ctx.restore();
-	const spin = S.ease.inOut(S.seg(t, 0.6, 3.2));
-	S.phone(340, 180 + (1 - aP) * 16, 260, 520, (c, x, y, w, h) => {
+	// illustration: a phone taking an update (arrows turn slowly), progress full, green tick = current
+	const pulse = 0.85 + 0.15 * Math.sin(t * 1.4);
+	const glow = ctx.createRadialGradient(470, 420, 40, 470, 420, 360); glow.addColorStop(0, 'rgba(228,244,253,0.95)'); glow.addColorStop(1, 'rgba(244,241,234,0)');
+	ctx.save(); ctx.globalAlpha = pulse; ctx.fillStyle = glow; ctx.fillRect(100, 130, 740, 570); ctx.restore();
+	const spin = t * 0.09; // gentle, about one turn in 11 s
+	S.phone(340, 170, 260, 500, (c, x, y, w, h) => { // phone 170-670 (its soft shadow stays out of the source band)
 		const cx = x + w / 2, cy = y + h * 0.46, r = 70;
 		c.save(); c.translate(cx, cy); c.rotate(spin * Math.PI * 2);
 		c.lineWidth = 16; c.lineCap = 'round'; c.strokeStyle = S.C.accent;
@@ -33,25 +32,16 @@ window.renderAt = (t) => {
 			c.beginPath(); c.moveTo(-6, -22); c.lineTo(22, 0); c.lineTo(-6, 22); c.closePath(); c.fillStyle = S.C.accent; c.fill(); c.restore();
 		}
 		c.restore();
-		// progress bar under the arrows
-		c.fillStyle = S.C.line; S.rrect(x + 40, y + h * 0.7, w - 80, 14, 7); c.fill();
-		c.fillStyle = K.GREEN; S.rrect(x + 40, y + h * 0.7, (w - 80) * spin, 14, 7); c.fill();
-	}, { alpha: aP });
-	K.tickCircle(580, 220, 44, t, 3.2, K.GREEN);
-	// title block
-	const tb = S.appear(t, 0.2, 0.7);
-	S.text('PROTECT YOURSELF ONLINE', 760, 330 + (1 - tb) * 16, { size: 34, color: S.C.accent, alpha: tb });
-	S.text('Keep your devices', 760, 450 + (1 - tb) * 16, { kind: 'display', size: 96, color: S.C.ink, alpha: tb, tag: 'headline' });
-	S.text('current', 760, 560 + (1 - tb) * 16, { kind: 'display', size: 96, color: S.C.ink, alpha: tb, tag: 'headline' });
-	const pa = S.appear(t, 0.6, 0.6);
-	if (pa > 0.02) {
-		ctx.save(); ctx.globalAlpha = pa; ctx.font = S.font('body', 32);
-		const w = ctx.measureText('Lesson 3 of 4').width + 32 * 1.3; // master pill(): h 1.8 x size, text centred
-		S.rrect(760, 620, w, 58, 29); ctx.fillStyle = S.C.accentSoft; ctx.fill(); ctx.restore();
-		S.text('Lesson 3 of 4', 760 + w / 2, 650, { size: 32, color: S.C.accent, align: 'center', baseline: 'middle', alpha: pa, bg: S.C.accentSoft });
-	}
-	K.logo(1630, 700 - 170 * 203 / 600, 170, a0); // master logo(): right edge 1800, bottom 700 (lesson 1 r3)
-	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)
+		c.fillStyle = K.GREEN; S.rrect(x + 40, y + h * 0.7, w - 80, 14, 7); c.fill();
+	});
+	K.tickCircle(580, 210, 44, t, -1, K.GREEN); // already drawn at frame 0
+	// title block (all present from frame 0)
+	S.text('PROTECT YOURSELF ONLINE · LESSON 3 OF 4', 760, 318, { size: 34, color: S.C.accent, tag: 'kicker' });
+	S.text('Keep your devices', 760, 446, { kind: 'display', size: 96, color: S.C.ink, tag: 'headline' });
+	S.text('current', 760, 556, { kind: 'display', size: 96, color: S.C.ink, tag: 'headline' });
+	S.text('Updates, end dates and your router', 760, 640, { kind: 'bodyReg', size: 40, color: '#3D4651', tag: 'subtitle' });
+	K.logo(1630, 700 - 170 * 203 / 600, 170, 1); // right edge 1800, bottom 700
+	K.creamFade(t, D, 0, 0.3); // no fade-up (frame 0 is the card); dips to cream into the hook
 };
 window.__ready = true;
 </script></body></html>

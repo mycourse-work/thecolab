@@ -1,6 +1,6 @@
 # Welcome to Protect yourself online
 
-This course is for any adult in New Zealand who uses a phone, a computer or the internet. You don't need any technical background. It shows how scams and attacks actually reach people, and the few habits that stop most of them.
+This course is for any adult in New Zealand who uses a phone, a computer or the internet. You don't need any technical background. It shows how scams and attacks actually reach people, and the few habits that stop many of them.
 
 Allow about 85 minutes across four lessons, plus this two-minute welcome. Each lesson starts with a short video of about three and a half minutes, then a reading page with examples and a checklist, then a five-question quiz. If a video doesn't play, read its text summary and carry on. Work through the lessons in order, at your own pace.
 

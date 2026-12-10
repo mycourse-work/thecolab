@@ -1,5 +1,15 @@
 [
  {
+  "scene": "s01t",
+  "id": "s01ta",
+  "caption": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong.",
+  "tts": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong.",
+  "speech_start": 0.03,
+  "speech_end": 6.31,
+  "speech_dur": 6.28,
+  "file_dur": 6.48
+ },
+ {
   "scene": "s01",
   "id": "s01a",
   "caption": "A payment you didn\u2019t make. A call that felt wrong. An email account that won\u2019t let you in.",
@@ -11,16 +21,6 @@
  },
  {
   "scene": "s01",
-  "id": "s01b",
-  "caption": "When something goes wrong online, calm, quick steps limit the damage.",
-  "tts": "When something goes wrong online, calm, quick steps limit the damage.",
-  "speech_start": 0.03,
-  "speech_end": 4.67,
-  "speech_dur": 4.64,
-  "file_dur": 4.88
- },
- {
-  "scene": "s01",
   "id": "s01c",
   "caption": "Here\u2019s what to do, and who to contact in New Zealand.",
   "tts": "Here's what to do, and who to contact in New Zealand.",
@@ -28,16 +28,6 @@
   "speech_end": 2.98,
   "speech_dur": 2.94,
   "file_dur": 3.2
- },
- {
-  "scene": "s01t",
-  "id": "s01ta",
-  "caption": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong.",
-  "tts": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong.",
-  "speech_start": 0.03,
-  "speech_end": 6.31,
-  "speech_dur": 6.28,
-  "file_dur": 6.48
  },
  {
   "scene": "s02",
@@ -202,12 +192,12 @@
  {
   "scene": "s06",
   "id": "s06c",
-  "caption": "Online scams and harm: Netsafe, on 0508 638 723.",
-  "tts": "Online scams and harm: Netsafe, on oh five oh eight, six three eight, seven two three.",
-  "speech_start": 0.02,
-  "speech_end": 7.06,
-  "speech_dur": 7.04,
-  "file_dur": 7.28
+  "caption": "Online harm, like harassment or bullying: Netsafe, on 0508 638 723.",
+  "tts": "Online harm, like harassment or bullying: Netsafe, on oh five oh eight, six three eight, seven two three.",
+  "speech_start": 0.03,
+  "speech_end": 7.99,
+  "speech_dur": 7.96,
+  "file_dur": 8.16
  },
  {
   "scene": "s06",
@@ -271,33 +261,23 @@
  },
  {
   "scene": "s08",
-  "id": "s08a",
-  "caption": "This week, three small jobs.",
-  "tts": "This week, three small jobs.",
-  "speech_start": 0.06,
-  "speech_end": 2.19,
-  "speech_dur": 2.13,
-  "file_dur": 2.32
- },
- {
-  "scene": "s08",
   "id": "s08b",
-  "caption": "Save your bank\u2019s official fraud or contact number in your phone.",
-  "tts": "Save your bank's official fraud or contact number in your phone.",
-  "speech_start": 0.01,
-  "speech_end": 3.59,
-  "speech_dur": 3.58,
-  "file_dur": 3.76
+  "caption": "This week: save your bank\u2019s official fraud or contact number in your phone.",
+  "tts": "This week: save your bank's official fraud or contact number in your phone.",
+  "speech_start": 0.05,
+  "speech_end": 4.85,
+  "speech_dur": 4.8,
+  "file_dur": 5.04
  },
  {
   "scene": "s08",
   "id": "s08c",
-  "caption": "Save the NCSC and Netsafe numbers next to it.",
-  "tts": "Save the N C S C and Netsafe numbers next to it.",
-  "speech_start": 0.03,
-  "speech_end": 3.39,
-  "speech_dur": 3.36,
-  "file_dur": 3.52
+  "caption": "Save the NCSC number next to it.",
+  "tts": "Save the N C S C number next to it.",
+  "speech_start": 0.02,
+  "speech_end": 2.54,
+  "speech_dur": 2.52,
+  "file_dur": 2.8
  },
  {
   "scene": "s08",

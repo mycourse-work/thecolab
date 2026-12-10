@@ -89,9 +89,9 @@ export function hotspot(x, y, label, t, t0, o = {}) {
 	ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fillStyle = o.dot || C.accent; ctx.fill();
 	ctx.restore();
 	if (!label) return;
-	const size = 36, side = o.side || 'right';
+	const size = 40, side = o.side || 'right'; // polish D5: labels >= 40 px
 	ctx.save(); ctx.font = S.font('body', size); const tw = ctx.measureText(label).width; ctx.restore();
-	const pw = tw + 44, ph = 66;
+	const pw = tw + 48, ph = 70;
 	const lx = (side === 'right' ? x + r + 18 : side === 'left' ? x - r - 18 - pw : x - pw / 2) + (o.dx ?? 0);
 	const ly = side === 'below' ? y + r + 16 : side === 'above' ? y - r - 16 - ph : y - ph / 2;
 	ctx.save(); ctx.globalAlpha *= a;
@@ -104,8 +104,7 @@ export function hotspot(x, y, label, t, t0, o = {}) {
 // Big number (lining numerals, thousands comma). It fades in at t0 showing the exact value: no count-up,
 // because a paused mid-count frame would show a wrong figure next to its source and date (frame QA, 10 Dec).
 export function counter(value, x, y, t, t0, d = 0, o = {}) {
-	const p = 1;
-	const v = Math.round(value * p).toLocaleString('en-NZ');
+	const v = Math.round(value).toLocaleString('en-NZ'); // always the true value (polish D2: no count-up)
 	S.text(v, x, y, { kind: 'display', size: o.size || 220, color: o.color || C.ink, align: o.align || 'left', alpha: appear(t, t0, 0.4), bg: o.bg || C.bg, tag: 'counter' });
 }
 
@@ -124,7 +123,7 @@ export function rankBars(items, x, y, w, t, o = {}) {
 		ctx.save(); ctx.globalAlpha *= a;
 		S.rrect(x + labelW, yy, bw, barH, 12); ctx.fillStyle = it.color || C.accent; ctx.fill();
 		ctx.restore();
-		S.text(String(Math.round(it.value * p)), x + labelW + bw + 22, yy + barH / 2 + 4, { kind: 'display', size: 56, color: C.ink, baseline: 'middle', alpha: a, bg: o.bg || C.bg, tag: 'barvalue' });
+		S.text(String(it.value), x + labelW + bw + 22, yy + barH / 2 + 4, { kind: 'display', size: 56, color: C.ink, baseline: 'middle', alpha: a, bg: o.bg || C.bg, tag: 'barvalue' });
 	});
 }
 
@@ -134,23 +133,25 @@ export function quote(lines, x, y, w, t, t0, o = {}) {
 	const a = appear(t, t0, 0.6);
 	if (a < 0.02) return;
 	const size = o.size || 48, lh = Math.round(size * 1.3), pad = 48;
-	const h = pad * 2 + lines.length * lh + (o.attr ? 64 : 0);
+	const h = pad * 2 + lines.length * lh + (o.attr ? 74 : 0);
 	const yy = y + (1 - a) * 18;
 	S.card(x, yy, w, h, { r: 22, alpha: a });
 	ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = o.rule || RED; ctx.fillRect(x, yy + 22, 10, h - 44); ctx.restore();
 	lines.forEach((ln, i) => S.text(ln, x + pad + 16, yy + pad + size * 0.85 + i * lh, { kind: 'display', size, color: C.ink, alpha: a, bg: C.surface, tag: 'quote' }));
-	if (o.attr) S.text(o.attr, x + pad + 16, yy + h - pad + 8, { kind: 'bodyReg', size: 30, color: '#4A5664', alpha: a, bg: C.surface, tag: 'attr' });
+	if (o.attr) S.text(o.attr, x + pad + 16, yy + h - pad + 8, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: a, bg: C.surface, tag: 'attr' });
 	return h;
 }
 
 // Timeline: a line that grows left to right; points [{x (0..1), label, date, t0, color}]
 export function timeline(points, x, y, w, t, t0, t1, o = {}) {
 	const ctx = S.getCtx();
-	const p = ease.inOut(seg(t, t0, t1));
-	ctx.save();
-	ctx.lineCap = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = C.lineStrong;
-	ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w * p, y); ctx.stroke();
-	ctx.restore();
+	if (o.line !== false) { // o.line false: the caller draws the axis (segment by segment)
+		const p = ease.inOut(seg(t, t0, t1));
+		ctx.save();
+		ctx.lineCap = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = C.lineStrong;
+		ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w * p, y); ctx.stroke();
+		ctx.restore();
+	}
 	points.forEach((pt) => {
 		const a = appear(t, pt.t0, 0.5);
 		if (a < 0.02) return;
@@ -162,7 +163,7 @@ export function timeline(points, x, y, w, t, t0, t1, o = {}) {
 		const al = pt.align || 'center';
 		S.text(pt.date, px, y - 52 - (1 - a) * 10, { kind: 'display', size: 52, color: pt.color || C.ink, align: al, alpha: a, bg: o.bg || C.bg, tag: 'tl-date' });
 		(Array.isArray(pt.label) ? pt.label : [pt.label]).forEach((ln, i) =>
-			S.text(ln, px, y + 78 + i * 48 + (1 - a) * 10, { size: 38, color: C.ink2, align: al, alpha: a, bg: o.bg || C.bg, tag: 'tl-label' }));
+			S.text(ln, px, y + 78 + i * 48 + (1 - a) * 10, { size: 40, color: C.ink2, align: al, alpha: a, bg: o.bg || C.bg, tag: 'tl-label' }));
 	});
 }
 
@@ -214,9 +215,9 @@ export function actionRow(n, str, x, y, w, t, t0, o = {}) {
 	S.text(str, x + 145, yy + 80, { size: o.size || 44, color: C.ink, alpha: a, bg: C.surface, maxW: w - 170, tag: 'action' });
 }
 
-// Disclaimer line for the closing scene (SPEC 9): 30 px #3D4651, baseline 700 (above the source band).
+// Disclaimer line for the closing scene (SPEC-POLISH D4): 40 px Inter regular #2B333D, x 120, baseline 700 (above the source band).
 export function disclaimer(str, t, t0, x = 120, y = 700) {
-	S.text(str, x, y, { kind: 'bodyReg', size: 30, color: '#3D4651', alpha: appear(t, t0, 0.5), bg: C.bg, tag: 'disclaimer' });
+	S.text(str, x, y, { kind: 'bodyReg', size: 40, color: '#2B333D', alpha: appear(t, t0, 0.5), bg: C.bg, tag: 'disclaimer' });
 }
 
 // Light film grain over the whole frame (deterministic per frame).

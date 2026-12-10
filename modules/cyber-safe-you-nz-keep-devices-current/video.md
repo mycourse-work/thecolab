@@ -10,11 +10,13 @@ Allow about 3.5 minutes for the video. A text summary follows it.
 
 ## Text summary
 
+This is Protect yourself online, from The Colab. Lesson three: keep your devices current.
+
 Your phone, your laptop, the Wi-Fi router and the storage box: every one runs software, and software has flaws. Updates are how the fixes reach you. When a maker finds a weakness, they change the code and send it as an update. Own Your Online, the NCSC's public site, puts it simply: the sooner you update, the less time an attacker has. Attackers are quick to find devices that missed an update.
 
 The US cyber security agency (CISA) keeps a list of flaws attackers have used. As at 9 December 2026 it held 1,821 entries, and it includes everyday kit: at least 48 entries mention routers, 11 mention storage boxes and 9 mention cameras.
 
-Every device has a best-before date: the end of support. After it, Own Your Online says, new security problems are not fixed. For several old home routers in the list, CISA's advice is blunt: stop using them. Computers have end dates too. Windows 10 support ended on 14 October 2025, and its extra security updates scheme for home users, Extended Security Updates (ESU), runs only until 12 October 2027. Microsoft recommends moving to Windows 11; if your computer can't, enrol in ESU or replace it. For phones and tablets, the maker sets the date. Know how long yours will be supported, and plan to replace it before updates stop. Not sure? Search your model and "end of life", or ask the maker.
+Every device has a best-before date: the end of support. After it, Own Your Online says, new security problems are not fixed. For several old home routers in the list, CISA's advice is blunt: stop using them. Computers have end dates too. Windows 10 support ended on 14 October 2025, and its extra security updates scheme for home users, Extended Security Updates (ESU), runs only until 12 October 2027, for computers that are enrolled. Microsoft recommends moving to Windows 11; if your computer can't, enrol in ESU or replace it. For phones and tablets, the maker sets the date. Know how long yours will be supported, and plan to replace it before updates stop. Not sure? Search your model and "end of life", or ask the maker.
 
 An easy win is automatic updates. Turn them on for your phone, your computer and your apps; you'll find the option in your device settings. Then check your router. If your internet provider supplied it, ask how they keep it secure. If it's old and no longer gets updates, consider a newer model. And change its default password.
 

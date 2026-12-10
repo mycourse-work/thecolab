@@ -10,6 +10,8 @@ Allow about 3.5 minutes for the video. A text summary follows it.
 
 ## Text summary
 
+This is Protect yourself online, from The Colab. Lesson one: how attacks actually reach you.
+
 A text from your son: he has dropped his phone, and this is his new number. A call that shows the real Police headquarters number. Both are scams New Zealanders have been warned about, by CERT NZ (now part of the National Cyber Security Centre) and by the National Cyber Security Centre (NCSC). Scams like these don't break into your phone. They ask you to open the door.
 
 From July to September 2026, the NCSC received 1,694 incident reports, its busiest quarter in two years. Phishing was the most reported type, then scams and fraud, and $5.9 million in direct losses was reported across all incident types.

@@ -21,9 +21,15 @@ window.renderAt = (t) => {
 	S.begin();
 	K.header('Your router', 'The box that connects everything', t, 3);
 	// crop of the living-room photo on the router shelf; fades in/out at the scene edges
-	K.photo(img, 120, 250, 700, 460, t, D, { r: 24, from: 2.2, to: 2.3, fx: 0.888, fy: 0.208, px: 0.72, py: 0.45, alpha: K.edge(t, D) });
-	// right: a heading is the anchor from the start; each check arrives whole (card, number, text) on its words
-	const aH = S.appear(t, 0.2, 0.5);
+	const map = K.photo(img, 120, 250, 700, 460, t, D, { r: 24, from: 2.2, to: 2.3, fx: 0.888, fy: 0.208, px: 0.72, py: 0.45, alpha: K.edge(t, D) });
+	// polish: a ring marks the router on "router" (the photo is the opening anchor while "Then check your router" is said)
+	const [rx, ry] = map(1484 / 1672, 196 / 941);
+	S.getCtx().save(); S.getCtx().beginPath(); S.rrect(120, 250, 700, 460, 24); S.getCtx().clip();
+	K.hotspot(rx, ry, '', t, tR - 0.1, { alpha: K.edge(t, D) });
+	S.getCtx().restore();
+	// right: polish D6, the "Three checks" heading arrives together with check 1 (was alone for ~3 s);
+	// each check arrives whole (card, number, text) on its words
+	const aH = S.appear(t, tIsp - 0.15, 0.5);
 	S.text('Three checks', 880, 290 + (1 - aH) * 10, { kind: 'display', size: 52, color: S.C.ink, alpha: aH });
 	ITEMS.forEach((it, i) => {
 		const a = S.appear(t, it.t() - 0.15, 0.5);
@@ -32,7 +38,7 @@ window.renderAt = (t) => {
 		S.card(880, y, 920, 118, { r: 22, alpha: a });
 		K.numBadge(i + 1, 946, y + 59, 32, a);
 		S.text(it.l1, 1010, y + 52, { size: 44, color: S.C.ink, alpha: a, bg: S.C.surface });
-		S.text(it.l2, 1010, y + 98, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: a, bg: S.C.surface });
+		S.text(it.l2, 1010, y + 98, { kind: 'bodyReg', size: 40, color: S.C.ink2, alpha: a, bg: S.C.surface });
 	});
 	K.source('Own Your Online · Secure your home network · checked 10 Dec 2026', t, 0.3);
 	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)

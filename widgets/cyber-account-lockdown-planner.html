@@ -98,7 +98,7 @@ function update(){
     const ol=document.createElement('ol');steps.slice(0,4).forEach(s=>{const li=document.createElement('li');li.textContent=s;ol.appendChild(li);});
     plan.replaceChildren(ol);
     if(steps.length>4){const p=document.createElement('p');p.className='hint';p.textContent=`+ ${steps.length-4} more in your copied plan.`;plan.appendChild(p);}
-    text='My account lock-down plan (email first):\n'+steps.map((s,i)=>`${i+1}. ${s}`).join('\n')+'\nPassphrase: 4 or more random words, used nowhere else, saved in a password manager.\nTwo-factor: choose an authentication app or security key over text codes if offered.\nAlso: make up recovery answers, and change a password if a login code arrives that you didn\'t ask for.';
+    text='My account lock-down plan (email first):\n'+steps.map((s,i)=>`${i+1}. ${s}`).join('\n')+'\nPassphrase: 4 or more random words, used nowhere else, saved in a password manager.\nTwo-factor: choose an authenticator app or security key over text codes if offered.\nAlso: make up recovery answers, and change a password if a login code arrives that you didn\'t ask for.';
   }
   $('sumtext').innerHTML='';
   const b=document.createElement('b');b.textContent=have?`${have} account${have===1?'':'s'}`:'No accounts';

@@ -44,8 +44,8 @@ window.renderAt = (t) => {
 		ctx.save(); ctx.globalAlpha = aK; ctx.fillStyle = S.C.accent; S.rrect(1040, yy, 760, 16, [28, 28, 0, 0]); ctx.fill(); ctx.restore();
 		S.text('Known Exploited', 1090, yy + 82, { kind: 'display', size: 48, color: S.C.ink, alpha: aK, bg: S.C.surface });
 		S.text('Vulnerabilities catalog', 1090, yy + 140, { kind: 'display', size: 48, color: S.C.ink, alpha: aK, bg: S.C.surface });
-		S.text('Version 2026.12.09', 1090, yy + 200, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: aK, bg: S.C.surface });
-		const aD = S.appear(t, tAsAt - 0.1, 0.4);
+		S.text('Version 2026.12.09', 1090, yy + 200, { kind: 'bodyReg', size: 40, color: S.C.ink2, alpha: aK, bg: S.C.surface });
+		const aD = S.appear(t, tNum - 0.15, 0.4); // QA r4: the date arrives with the count, not alone 3.6 s before it
 		S.text('As at 9 Dec 2026', 1060, yy + 310, { size: 40, color: S.C.ink2, alpha: aD });
 		const aN = S.appear(t, tNum - 0.15, 0.4);
 		S.text('1,821', 1060, yy + 430, { kind: 'display', size: 120, color: S.C.ink, alpha: aN, tag: 'counter' });
@@ -53,7 +53,7 @@ window.renderAt = (t) => {
 		S.text('entries', 1060 + nw + 24, yy + 430, { size: 44, color: S.C.ink2, alpha: aN });
 	}
 	if (t < tUS - 0.2) K.source('NCSC · Cyber Security Insights Q4 2024 · checked 10 Dec 2026', t, 0.3);
-	else K.source('CISA · Known Exploited Vulnerabilities · 9 Dec 2026', t, tUS - 0.2);
+	else K.source('CISA · Known Exploited Vulnerabilities · as at 9 Dec 2026', t, tUS - 0.2);
 	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)
 };
 window.__ready = true;

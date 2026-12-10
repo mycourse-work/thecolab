@@ -1,5 +1,12 @@
 [
  [
+  "s02",
+  1,
+  "s02b",
+  "This is Protect yourself online, from The Colab. Lesson one: how attacks actually reach you.",
+  "This is Protect yourself online, from The Colab. Lesson one: how attacks actually reach you."
+ ],
+ [
   "s01",
   1,
   "s01a",
@@ -17,22 +24,15 @@
   "s01",
   1,
   "s01c",
-  "Both are scams New Zealanders have been warned about, by CERT NZ, now part of the NCSC, and by the NCSC.",
-  "Both are scams New Zealanders have been warned about, by cert N Z, now part of the N C S C, and by the N C S C."
+  "Both are scams New Zealanders have been warned about.",
+  "Both are scams New Zealanders have been warned about."
  ],
  [
-  "s02",
+  "s01",
   1,
   "s02a",
   "Scams like these don’t break into your phone. They ask you to open the door.",
   "Scams like these don't break into your phone. They ask you to open the door."
- ],
- [
-  "s02",
-  1,
-  "s02b",
-  "This is Protect yourself online, from The Colab: how attacks actually reach you.",
-  "This is Protect yourself online, from The Colab: how attacks actually reach you."
  ],
  [
   "s03",
@@ -115,8 +115,8 @@
   "s08",
   2,
   "s08a",
-  "And a hacked website can show a fake “verify you are human” check that tells you to copy and run a command.",
-  "And a hacked website can show a fake, verify you are human, check that tells you to copy and run a command."
+  "A hacked website can show a fake “verify you are human” check that tells you to copy and run a command.",
+  "A hacked website can show a fake, verify you are human, check that tells you to copy and run a command."
  ],
  [
   "s08",

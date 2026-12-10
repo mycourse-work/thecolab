@@ -78,13 +78,13 @@ Own Your Online's rule of thumb: if something sounds too good to be true, it pro
 
 ## If you've already clicked, replied or paid
 
-Anyone can be caught out: Own Your Online says scammers send thousands of phishing messages a day and "anyone can fall for one". Act quickly. If you paid money or gave card or bank details, contact your bank straight away; the NCSC says the sooner you do, the more likely the bank can help. If you entered a password, change it, along with any other account that uses the same password, and turn on two-factor authentication (the next lesson shows how). You can also tell the NCSC what happened: report online at ncsc.govt.nz/report or call 0800 114 115. A later lesson in this course covers reporting and recovery in full.
+Anyone can be caught out: Own Your Online says scammers send thousands of phishing messages a day and "anyone can fall for one". Act quickly. If you paid money or gave card or bank details, contact your bank as soon as you can. Own Your Online says: "Your bank can try to reverse the payment." If you entered a password, change it, along with any other account that uses the same password, and turn on two-factor authentication (the next lesson shows how). You can also tell the NCSC what happened: report online at ncsc.govt.nz/report or call 0800 114 115. A later lesson in this course covers reporting and recovery in full.
 
 ## Do this week
 
 1. **Agree a check-back rule with your family.** Anyone who gets a "new number" or an urgent money request calls back on the old number first.
 2. **Log in through apps or bookmarks, not links.** Save bookmarks for your bank and your email today.
-3. **Forward scam texts, free, to 7726.** The Department of Internal Affairs runs this service. It will reply asking for the number that sent the text, so it can try to get that number blocked.
+3. **Forward scam texts, free, to 7726.** The Department of Internal Affairs runs this service. It will reply asking for the number that sent the text.
 
 General information, not professional security advice. Based on publicly available guidance from the National Cyber Security Centre (NCSC) and Own Your Online.
 

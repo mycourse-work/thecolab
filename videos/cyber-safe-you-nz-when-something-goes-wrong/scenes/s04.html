@@ -10,6 +10,7 @@ await E.setup();
 const ID = 's04', D = dur(ID);
 window.SCENE = { duration: D };
 const tPw = cue(ID, 'change the password'), t2fa = cue(ID, 'two-factor'), tLock = cue(ID, 'Locked out'), tOther = cue(ID, 'other account');
+const tIn = cue(ID, 'into') - 0.4; // QA r4: phone + step 1 + source together on "got into an account" (left half no longer empty)
 const STEPS = [
 	['Change the password now', '', () => tPw],
 	['Turn on two-factor authentication', 'An extra check when you log in', () => t2fa],
@@ -20,34 +21,36 @@ const STEPS = [
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	K.header('Step 3', 'Someone got into an account', t, 3);
-	const x = 200, y0 = 290, gap = 118;
-	const pLine = S.ease.inOut(S.seg(t, tPw, tOther + 0.6));
-	ctx.save(); ctx.lineWidth = 6; ctx.strokeStyle = S.C.lineStrong; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + gap * 3 * pLine); ctx.stroke(); ctx.restore();
+	K.header('Accounts', 'Someone got into an account', t, 3); // polish D3: topic label
+	const x = 200, y0 = 290, gap = 124; // polish: 40 px sub-lines need more room
+	// polish item 8: the connector only reaches the steps already on screen (it ran on below "or" before step 3 arrived)
+	const reach = Math.max(0, ...STEPS.map(([, , tf], i) => i * S.ease.inOut(S.seg(t, tf() - 0.45, tf() - 0.05))));
+	if (reach > 0.01) { ctx.save(); ctx.lineWidth = 6; ctx.strokeStyle = S.C.lineStrong; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + gap * reach); ctx.stroke(); ctx.restore(); }
 	STEPS.forEach(([h, sub, tf], i) => {
-		const a = S.appear(t, tf() - 0.2, 0.45);
+		const a = S.appear(t, i === 0 ? tIn : tf() - 0.2, 0.45); // QA r4: step 1 arrives with the phone
 		if (a < 0.02) return;
 		const y = y0 + i * gap;
 		K.numBadge(i === 2 ? 'or' : i === 3 ? 3 : i + 1, x, y, 34, a, i === 2 ? K.AMBER : S.C.accent);
 		S.text(h, x + 70, y + 2 + (sub ? -10 : 14), { size: 46, color: S.C.ink, alpha: a });
-		if (sub) S.text(sub, x + 70, y + 44, { kind: 'bodyReg', size: 36, color: S.C.ink2, alpha: a });
+		if (sub) S.text(sub, x + 70, y + 46, { kind: 'bodyReg', size: 40, color: S.C.ink2, alpha: a }); // polish D5: 40 px
 	});
 	// right: an illustrative account-security screen that updates with the steps
-	const aP = S.appear(t, 0.3, 0.6);
+	const aP = S.appear(t, tIn, 0.6);
 	if (aP > 0.02) {
-		S.phone(1340, 270 + (1 - aP) * 20, 400, 400, (c, x, y, w, h) => {
+		S.phone(1300, 270 + (1 - aP) * 20, 460, 400, // polish: wider so its 40 px labels clear the screen edge
+			 (c, x, y, w, h) => {
 			c.fillStyle = '#FFFFFF'; c.fillRect(x, y, w, h);
-			S.text('Account security', x + 26, y + 88, { size: 36, color: S.C.ink, bg: '#FFFFFF', alpha: aP });
+			S.text('Account security', x + 26, y + 88, { size: 40, color: S.C.ink, bg: '#FFFFFF', alpha: aP });
 			const rows = [['Password', () => tPw + 0.8], ['Two-factor', () => t2fa + 0.6]];
 			rows.forEach(([n, tf], i) => {
 				const yy = y + 150 + i * 110;
 				c.save(); c.globalAlpha = aP; c.fillStyle = S.C.line; c.fillRect(x + 26, yy - 20, w - 52, 2); c.restore();
-				S.text(n, x + 26, yy + 30, { size: 36, color: S.C.ink, bg: '#FFFFFF', alpha: aP });
+				S.text(n, x + 26, yy + 30, { size: 40, color: S.C.ink, bg: '#FFFFFF', alpha: aP });
 				if (i < 2) K.tickCircle(x + w - 60, yy + 18, 26, t, tf());
 			});
 		}, { alpha: aP });
 	}
-	K.source('Own Your Online · Get help now · checked 10 Dec 2026', t, tPw);
+	K.source('Own Your Online · Get help now · checked 10 Dec 2026', t, tIn);
 	K.creamFade(t, D, 0.35, 0.4); // STEER S6: dip through cream at the scene boundary (no hard cut between same-background scenes)
 };
 window.__ready = true;

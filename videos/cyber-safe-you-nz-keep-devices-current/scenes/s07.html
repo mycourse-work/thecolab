@@ -12,7 +12,7 @@ const img = await E.loadImage('../assets/phone-check.png');
 const ID = 's07', D = dur(ID);
 window.SCENE = { duration: D };
 const tMaker = cue(ID, 'maker'), tKnow = cue(ID, 'Know'), tPlan = cue(ID, 'plan'), tSure = cue(ID, 'Not sure'),
-	tSearch = cue(ID, 'Search'), tAsk = cueEnd(ID, 'life') - 0.15; // r4: as "end of life" finishes, in the pause before "or ask the maker", so it holds ~2.6 s
+	tSearch = cue(ID, 'Search'), tAsk = cueEnd(ID, 'life') - 0.25; // polish: 0.1 s earlier + 0.35 s more tail, so the action holds >= 3 s // r4: as "end of life" finishes, in the pause before "or ask the maker", so it holds ~2.6 s
 
 window.renderAt = (t) => {
 	S.begin();
@@ -25,8 +25,8 @@ window.renderAt = (t) => {
 		// r3 (STEER S2): the card is sized to its three lines and never grows; the plan is its own card, complete on "Know"
 		S.card(120, 250 + (1 - a1) * 12, 820, 240, { r: 24, alpha: a1 });
 		S.text('Every phone has an end date', 170, 340, { size: 44, color: S.C.ink, alpha: a1, bg: S.C.surface });
-		S.text('Security updates stop on a date', 170, 400, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: a1, bg: S.C.surface });
-		S.text('set by the maker', 170, 448, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: a1, bg: S.C.surface });
+		S.text('Security updates stop on a date', 170, 400, { kind: 'bodyReg', size: 40, color: S.C.ink2, alpha: a1, bg: S.C.surface });
+		S.text('set by the maker', 170, 450, { kind: 'bodyReg', size: 40, color: S.C.ink2, alpha: a1, bg: S.C.surface });
 		const ap = S.appear(t, tPlan - 0.25, 0.5); // r4: on "plan" (was "Know", 3.4 s early)
 		if (ap > 0.02) {
 			ctx.save(); ctx.globalAlpha = Math.min(a1, ap); S.rrect(120, 510, 820, 196, 24); ctx.fillStyle = '#E7F3EB'; ctx.fill(); ctx.restore();

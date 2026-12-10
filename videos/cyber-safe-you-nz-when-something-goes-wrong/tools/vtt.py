@@ -10,7 +10,8 @@ S = json.loads((J / 'vo/script.json').read_text())
 KEEP = S.get('keep', []) + ['New Zealand']
 lines = json.loads((J / 'vo/lines.json').read_text())
 MAXL = 42
-MAXDUR = 7.0  # frame QA r3: cues of 8.7 / 8.4 s were too long to read as one
+MAXDUR = 7.0
+WEAK = {'or', 'and', 'to', 'at', 'the', 'a', 'an', 'of', 'in', 'on', 'for'}  # never end a split cue on these  # frame QA r3: cues of 8.7 / 8.4 s were too long to read as one
 
 
 def splits_keep(words, k):
@@ -54,6 +55,11 @@ for sc in lines:
                 for b in range(k - 1, i + 1, -1):
                     if ws[b - 1]['word'][-1] in ',;:.?!' and ws[b - 1]['e'] - ws[i]['s'] <= 6.0 and not splits_keep([w['word'] for w in ws], b):
                         k = b; break
+                else:
+                    # polish D8: no punctuation fits, so split on the last word boundary that keeps the first part <= 6 s
+                    for b in range(k - 1, i, -1):
+                        if ws[b - 1]['e'] - ws[i]['s'] <= 6.0 and ws[b - 1]['word'].lower() not in WEAK and not splits_keep([w['word'] for w in ws], b):
+                            k = b; break
             chunk = ws[i:k]
             cues.append({'s': chunk[0]['s'], 'e': chunk[-1]['e'], 'w': [w['word'] for w in chunk], 'clip': c['id'], 'last': k == len(ws), 'cap': end_scene - 0.05})
             i = k
@@ -74,3 +80,6 @@ allw = [w['word'] for sc in lines for c in sc['clips'] for w in c['words']]
 assert [w for q in cues for w in q['w']] == allw
 short = [q for q in cues if q['e'] - q['s'] < 1.0]
 print(f"{sys.argv[1]}: {len(cues)} cues, {len(allw)} words; cues under 1.0 s: {len(short)} {[' '.join(q['w']) for q in short]}")
+longest = max(cues, key=lambda q: q['e'] - q['s'])
+print(f"longest cue {longest['e'] - longest['s']:.2f} s: {' '.join(longest['w'])}")
+assert longest['e'] - longest['s'] <= MAXDUR + 1e-6, 'cue over 7 s (D8)'

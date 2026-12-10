@@ -1,6 +1,6 @@
 {
  "name": "cyber-safe-you-nz-when-something-goes-wrong",
- "poster_at": 31.03,
+ "poster_at": 0.5,
  "lead": 0.5,
  "gap": 1.45,
  "tail": 1.0,
@@ -36,6 +36,20 @@
  ],
  "scenes": [
   {
+   "id": "s01t",
+   "clips": [
+    {
+     "id": "s01ta",
+     "caption": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong.",
+     "tts": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong.",
+     "stop_pause": 0.5,
+     "comma_pause": 0.6
+    }
+   ],
+   "lead": 0.8,
+   "tail": 1.0
+  },
+  {
    "id": "s01",
    "clips": [
     {
@@ -44,24 +58,9 @@
      "tts": "A payment you didn't make. A call that felt wrong. An email account that won't let you in."
     },
     {
-     "id": "s01b",
-     "caption": "When something goes wrong online, calm, quick steps limit the damage.",
-     "tts": "When something goes wrong online, calm, quick steps limit the damage."
-    },
-    {
      "id": "s01c",
      "caption": "Here’s what to do, and who to contact in New Zealand.",
      "tts": "Here's what to do, and who to contact in New Zealand."
-    }
-   ]
-  },
-  {
-   "id": "s01t",
-   "clips": [
-    {
-     "id": "s01ta",
-     "caption": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong.",
-     "tts": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong."
     }
    ]
   },
@@ -170,8 +169,8 @@
     },
     {
      "id": "s06c",
-     "caption": "Online scams and harm: Netsafe, on 0508 638 723.",
-     "tts": "Online scams and harm: Netsafe, on oh five oh eight, six three eight, seven two three."
+     "caption": "Online harm, like harassment or bullying: Netsafe, on 0508 638 723.",
+     "tts": "Online harm, like harassment or bullying: Netsafe, on oh five oh eight, six three eight, seven two three."
     },
     {
      "id": "s06d",
@@ -214,20 +213,14 @@
    "id": "s08",
    "clips": [
     {
-     "id": "s08a",
-     "caption": "This week, three small jobs.",
-     "tts": "This week, three small jobs."
-    },
-    {
      "id": "s08b",
-     "caption": "Save your bank’s official fraud or contact number in your phone.",
-     "tts": "Save your bank's official fraud or contact number in your phone.",
-     "gap_before": 0.8
+     "caption": "This week: save your bank’s official fraud or contact number in your phone.",
+     "tts": "This week: save your bank's official fraud or contact number in your phone."
     },
     {
      "id": "s08c",
-     "caption": "Save the NCSC and Netsafe numbers next to it.",
-     "tts": "Save the N C S C and Netsafe numbers next to it."
+     "caption": "Save the NCSC number next to it.",
+     "tts": "Save the N C S C number next to it."
     },
     {
      "id": "s08d",

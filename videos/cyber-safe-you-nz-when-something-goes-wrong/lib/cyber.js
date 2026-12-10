@@ -223,19 +223,19 @@ export function numBadge(n, cx, cy, r, a = 1, col = C.accent) {
 	S.text(String(n), cx, cy + 2, { kind: 'display', size: Math.round(r * 1.26), color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: col, tag: 'num' });
 }
 
-// "Do this week" row, lesson 1 master layout (s13): white card w x 125, badge r 38 at x+75, text 44 px at y+80.
+// "Do this week" row (polish D4): white card w x h (default 112), badge r 38 at x+75, text 44 px centred on the card.
 export function actionRow(n, str, x, y, w, t, t0, o = {}) {
 	const a = appear(t, t0, 0.5);
 	if (a < 0.02) return;
-	const yy = y + (1 - a) * 12;
-	S.card(x, yy, w, 125, { r: 22, alpha: a });
-	numBadge(n, x + 75, yy + 62, 38, a);
-	S.text(str, x + 145, yy + 80, { size: o.size || 44, color: C.ink, alpha: a, bg: C.surface, maxW: w - 170, tag: 'action' });
+	const h = o.h ?? 112, yy = y + (1 - a) * 12;
+	S.card(x, yy, w, h, { r: 22, alpha: a });
+	numBadge(n, x + 75, yy + h / 2, 38, a);
+	S.text(str, x + 145, yy + h / 2 + 16, { size: o.size || 44, color: C.ink, alpha: a, bg: C.surface, maxW: w - 170, tag: 'action' });
 }
 
-// Disclaimer line for the closing scene (SPEC 9): 30 px #3D4651.
+// Disclaimer line for the closing scene (polish D4): Inter regular 40 px #2B333D, x 120, baseline 700.
 export function disclaimer(str, t, t0, o = {}) {
-	S.text(str, o.x ?? 120, o.y ?? 700, { kind: 'bodyReg', size: 30, color: '#3D4651', align: o.align || 'left', alpha: appear(t, t0, 0.5), bg: C.bg, tag: 'disclaimer' });
+	S.text(str, o.x ?? 120, o.y ?? 700, { kind: 'bodyReg', size: 40, color: '#2B333D', align: o.align || 'left', alpha: appear(t, t0, 0.5), bg: C.bg, tag: 'disclaimer' });
 }
 
 // Light film grain over the whole frame (deterministic per frame).

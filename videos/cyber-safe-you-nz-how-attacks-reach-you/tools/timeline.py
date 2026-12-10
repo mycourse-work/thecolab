@@ -24,7 +24,8 @@ hp = J / "vo" / "holds.json"
 if hp.exists():
     MIN_HOLD = json.loads(hp.read_text())
 # optional per-clip pause overrides (vo/clip_gaps.json), e.g. {"s03a": {"comma": 0.5, "sent": 0.8, "keep": ["thousand,"]}}
-# "comma"/"sent" replace GAP_COMMA/GAP_SENT for the pieces inside that clip; "keep" lists TTS words never split after.
+# "comma"/"sent" replace GAP_COMMA/GAP_SENT for the pieces inside that clip; "keep" lists TTS words never split after;
+# "lead" (first clip of a scene only) replaces LEAD, the silence before the scene's first word.
 # No file = old behaviour (backward compatible).
 CLIP_GAPS = {}
 cg = J / "vo" / "clip_gaps.json"
@@ -131,7 +132,7 @@ for si, sid in enumerate(scene_ids):
     for p in pieces:
         first_s = p["words"][0][1]
         if prev_end is None:
-            onset = LEAD
+            onset = CLIP_GAPS.get(p["clip"], {}).get("lead", LEAD)  # optional per-clip scene lead (e.g. title card 0.8 s)
         else:
             g = {"sent": GAP_SENT, "comma": GAP_COMMA, "clip": GAP_CLIP}[p["kind"]]
             g = CLIP_GAPS.get(p["clip"], {}).get(p["kind"], g) if p["kind"] != "clip" else g

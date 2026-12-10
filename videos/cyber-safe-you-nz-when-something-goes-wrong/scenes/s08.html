@@ -1,7 +1,10 @@
 <!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
 <script type="module">
-// s08 do this week: three jobs. The numbers to save appear inside a phone "contacts" card that fills in;
-// then the end-of-course card (this lesson ends the course), disclaimer, summary sources, logo (SPEC 9).
+// s08 closing, polish D4 layout (same in all four lessons): eyebrow "THIS WEEK", heading "Three things to do this week",
+// three action cards x 120 w 1160 at y 230 / 358 / 486 (h 112), each on its words; right slot x 1360 w 440 y 230-598.
+// The right slot first holds the phone contacts the voice asks you to save (bank + NCSC, polish item 5; no Netsafe),
+// then the "End of the course" card replaces it on "That is the end". Disclaimer Inter 40 px #2B333D at baseline 700,
+// logo right 1800 / bottom 700, dated summary source line alone in the band.
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
 import * as K from '../lib/cyber.js';
@@ -10,51 +13,44 @@ import { cue, dur } from '../lib/cue.js';
 await E.setup();
 const ID = 's08', D = dur(ID);
 window.SCENE = { duration: D };
-const tJobs = cue(ID, 'three small jobs'), t1 = cue(ID, 'Save your'), t2 = cue(ID, 'Save the'), t3 = cue(ID, 'tell'), tEnd = cue(ID, 'That is the end');
-const CONTACTS = [
-	['My bank', 'official number', () => 0.3], // r2: the phone never shows as an empty shell
-	// r4 (STEER S2): all three entries arrive with the phone (its screen sat two-thirds empty for ~9 s, filling in later)
-	['NCSC', '0800 114 115', () => 0.3],
-	['Netsafe', '0508 638 723', () => 0.3],
-];
+const tWk = cue(ID, 'This week'), t1 = cue(ID, 'save your'), t2 = cue(ID, 'Save the'), t3 = cue(ID, 'tell'), tEnd = cue(ID, 'That is the end');
 
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	K.header('Do this week', 'Three small jobs', t, 4, { allDone: true }); // closing: all dots done, as lesson 1 s13
-	K.actionRow(1, 'Save your bank’s official number', 120, 236, 1180, t, tJobs - 0.2); // r2: on "three small jobs" (left half was blank 3.4 s)
-	K.actionRow(2, 'Save the NCSC and Netsafe numbers', 120, 376, 1180, t, t2 - 0.2);
-	K.actionRow(3, 'Tell one family member where to find them', 120, 516, 1180, t, t3 - 0.2);
-	// right: phone contacts fill in with the jobs, then give way to the end-of-course card on "That is the end"
-	const aP = S.appear(t, 0.3, 0.6) * (1 - S.appear(t, tEnd - 0.3, 0.4));
+	K.header('This week', 'Three things to do this week', t, 4, { allDone: true }); // closing: all dots done
+	K.actionRow(1, 'Save your bank’s official number', 120, 230, 1160, t, tWk - 0.1); // with "This week:" (no heading-only stage)
+	K.actionRow(2, 'Save the NCSC number: 0800 114 115', 120, 358, 1160, t, t2 - 0.2);
+	K.actionRow(3, 'Tell one family member where to find them', 120, 486, 1160, t, t3 - 0.2);
+	// right slot: phone contacts (arrive complete with the heading), then the end card on "That is the end"
+	const aP = S.appear(t, tWk - 0.1, 0.5) * (1 - S.appear(t, tEnd - 0.3, 0.4)); // phone + both rows arrive complete with card 1 (no part-empty screen)
 	if (aP > 0.02) {
-		S.phone(1380, 236 + (1 - aP) * 20, 400, 380, (c, x, y, w, h) => {
+		S.phone(1360, 230 + (1 - aP) * 12, 440, 368, (c, x, y, w, h) => {
 			c.fillStyle = '#FFFFFF'; c.fillRect(x, y, w, h);
-			S.text('Contacts', x + 28, y + 66, { size: 34, color: S.C.ink, bg: '#FFFFFF', alpha: aP });
-			CONTACTS.forEach(([n, v, tf], i) => {
-				const a = Math.min(aP, S.appear(t, tf(), 0.4));
-				if (a < 0.02) return;
-				const yy = y + 84 + i * 80; // r4: tighter so the third number ends ~36 px above the screen edge (it was cut off)
-				c.save(); c.globalAlpha = a; c.fillStyle = S.C.line; c.fillRect(x + 28, yy, w - 56, 2); c.restore();
-				S.text(n, x + 28, yy + 34, { size: 30, color: S.C.ink, bg: '#FFFFFF', alpha: a });
-				S.text(v, x + 28, yy + 64, { kind: 'bodyReg', size: 30, color: S.C.accent, bg: '#FFFFFF', alpha: a });
+			S.text('Contacts', x + 30, y + 84, { size: 40, color: S.C.ink, bg: '#FFFFFF', alpha: aP });
+			// polish: both rows arrive together with the phone (a later row left the screen half empty for ~7 s)
+			[['My bank', 'official number', aP], ['NCSC', '0800 114 115', aP]].forEach(([n, v, ar], i) => {
+				if (ar < 0.02) return;
+				const yy = y + 96 + i * 108 + (1 - ar / aP) * 10 * i;
+				c.save(); c.globalAlpha = ar; c.fillStyle = S.C.line; c.fillRect(x + 30, yy, w - 60, 2); c.restore();
+				S.text(n, x + 30, yy + 46, { size: 40, color: S.C.ink, bg: '#FFFFFF', alpha: ar });
+				S.text(v, x + 30, yy + 94, { kind: 'bodyReg', size: 40, color: S.C.accent, bg: '#FFFFFF', alpha: ar });
 			});
 		}, { alpha: aP });
 	}
 	const aE = S.appear(t, tEnd - 0.1, 0.5);
 	if (aE > 0.02) {
-		const y = 236 + (1 - aE) * 12;
-		S.card(1360, y, 440, 380, { r: 22, alpha: aE, fill: S.C.accentSoft, stroke: S.C.accentLine });
-		S.text('End of the course', 1400, y + 80, { size: 34, color: S.C.accent, alpha: aE, bg: S.C.accentSoft });
-		S.text('Protect', 1400, y + 170, { kind: 'display', size: 64, color: S.C.ink, alpha: aE, bg: S.C.accentSoft });
-		S.text('yourself online', 1400, y + 250, { kind: 'display', size: 52, color: S.C.ink, alpha: aE, bg: S.C.accentSoft });
-		K.tickCircle(1428, y + 336, 28, t, tEnd + 0.3);
-		S.text('Lesson 4 of 4', 1472, y + 346, { size: 34, color: S.C.ink, alpha: aE, bg: S.C.accentSoft });
+		const y = 230 + (1 - aE) * 12;
+		S.card(1360, y, 440, 368, { r: 22, alpha: aE, fill: S.C.accentSoft, stroke: S.C.accentLine });
+		S.text('End of the course', 1400, y + 66, { size: 40, color: S.C.accent, alpha: aE, bg: S.C.accentSoft, maxW: 370 });
+		// course title in ONE size (polish item 6)
+		['Protect', 'yourself', 'online'].forEach((ln, i) => S.text(ln, 1400, y + 140 + i * 64, { kind: 'display', size: 60, color: S.C.ink, alpha: aE, bg: S.C.accentSoft }));
+		S.text('Thank you', 1400, y + 338, { kind: 'bodyReg', size: 40, color: '#2B333D', alpha: aE, bg: S.C.accentSoft, maxW: 370 });
 	}
-	K.disclaimer('General information, not professional security advice.', t, 0.8);
-	K.source('NCSC, Netsafe, DIA, IDCARE, NZ Police · checked 10 Dec 2026', t, 0.8);
+	K.disclaimer('General information, not professional security advice.', t, 0.6);
+	K.source('NCSC, Netsafe, DIA, IDCARE, NZ Police · checked 10 Dec 2026', t, 0.6);
 	S.logoAt(1800, 700, 170, S.appear(t, 0.3, 0.6));
-	K.creamFade(t, D, 0.35, 0); // STEER S6: dip through cream at the scene boundary (no hard cut between same-background scenes)
+	K.creamFade(t, D, 0.35, 0); // dip in from cream (no hard cut)
 };
 window.__ready = true;
 </script></body></html>

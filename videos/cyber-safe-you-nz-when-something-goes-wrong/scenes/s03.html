@@ -1,7 +1,7 @@
 <!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
 <script type="module">
-// s03 step 2, money: the bank call photo carries over from s01; on the right, what the bank can do,
-// then the one rule about which number to call (tick vs cross).
+// s03 money: the bank call photo carries over from s01; on the right, what to do with the bank as two bullets
+// (one style, polish item 3), then the one rule about which number to call (tick vs cross), then the recovery warning.
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
 import * as K from '../lib/cyber.js';
@@ -11,7 +11,7 @@ await E.setup();
 const img = await E.loadImage('../assets/call-bank.png');
 const ID = 's03', D = dur(ID);
 window.SCENE = { duration: D };
-const tMoney = cue(ID, 'money'), tBank = cue(ID, 'contact your bank'), tRev = cue(ID, 'reverse'), tBlock = cue(ID, 'block'),
+const tMoney = cue(ID, 'money'), tBank = cue(ID, 'contact your bank'), tYour = cue(ID, 'Your bank can'), tBlock = cue(ID, 'and you can block'),
 	tOff = cue(ID, 'official'), tNot = cue(ID, 'not one'), tSus = cue(ID, 'suspicious');
 
 function row(ok, str, y, a) {
@@ -19,24 +19,29 @@ function row(ok, str, y, a) {
 	const col = ok ? K.GREEN : K.RED, bg = ok ? '#E7F3EB' : '#FDECEC';
 	S.card(1000, y, 800, 90, { r: 20, alpha: a, fill: bg, stroke: ok ? '#7FBC94' : '#DC8585' });
 	y -= 5; // centre the badge + label in the 90 px row
-	ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(1056, y + 50, 26, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+	ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(1046, y + 50, 24, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
 	ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath();
-	if (ok) { ctx.moveTo(1044, y + 51); ctx.lineTo(1053, y + 60); ctx.lineTo(1069, y + 41); }
-	else { ctx.moveTo(1046, y + 40); ctx.lineTo(1066, y + 60); ctx.moveTo(1066, y + 40); ctx.lineTo(1046, y + 60); }
+	if (ok) { ctx.moveTo(1034, y + 51); ctx.lineTo(1043, y + 60); ctx.lineTo(1059, y + 41); }
+	else { ctx.moveTo(1036, y + 40); ctx.lineTo(1056, y + 60); ctx.moveTo(1056, y + 40); ctx.lineTo(1036, y + 60); }
 	ctx.stroke(); ctx.restore();
-	S.text(str, 1100, y + 52, { size: 38, color: ok ? '#1F5130' : '#8E1B1B', baseline: 'middle', alpha: a, bg });
+	S.text(str, 1084, y + 52, { size: 40, color: ok ? '#1F5130' : '#8E1B1B', baseline: 'middle', alpha: a, bg, maxW: 700 }); // polish D5: 40 px, dark ink (8:1 on the pink)
 }
 
 window.renderAt = (t) => {
 	S.begin();
-	K.header('Step 2', 'Money involved? Contact your bank now', t, 2, { titleSize: 60 });
-	// photo fills the stage while step 2 is introduced, then makes room for what the bank can do (no half-empty stage)
-	const pw = S.lerp(1680, 820, S.ease.inOut(S.seg(t, tRev - 0.9, tRev - 0.2)));
+	K.header('Money', 'Money involved? Contact your bank now', t, 2); // polish D3 topic label; 64 px like every scene
+	// photo fills the stage while the step is introduced, then makes room for the two bullets (no half-empty stage)
+	const pw = S.lerp(1680, 820, S.ease.inOut(S.seg(t, tYour - 0.9, tYour - 0.2)));
 	K.photo(img, 120, 250, pw, 460, t, D, { r: 24, from: 1.12, to: 1.18, fx: 0.66, fy: 0.5, alpha: S.appear(t, 0, 0.45) }); // fades up from cream (SPEC 7)
-	const a1 = S.appear(t, tRev - 0.2, 0.5);
-	if (a1 > 0.02) { S.text('Your bank can try to', 1000, 300, { size: 42, color: S.C.ink2, alpha: a1 }); S.text('reverse a payment', 1000, 364, { kind: 'display', size: 56, color: S.C.ink, alpha: a1 }); }
+	// polish item 3: two bullets in one style (Inter 600 40 px ink), each on its own words
+	const bullet = (lines, y, a) => {
+		const c = S.getCtx(); c.save(); c.globalAlpha = a; c.beginPath(); c.arc(1012, y - 14, 8, 0, Math.PI * 2); c.fillStyle = S.C.accent; c.fill(); c.restore();
+		lines.forEach((ln, k) => S.text(ln, 1040, y + k * 50 + (1 - a) * 10, { size: 40, color: S.C.ink, alpha: a, maxW: 760 }));
+	};
+	const a1 = S.appear(t, tYour - 0.2, 0.5);
+	if (a1 > 0.02) bullet(['Ask your bank to try to', 'reverse the payment'], 300, a1);
 	const a2 = S.appear(t, tBlock - 0.2, 0.5);
-	if (a2 > 0.02) { S.text('Block a card in the app,', 1000, 438, { kind: 'display', size: 56, color: S.C.ink, alpha: a2 }); S.text('even after hours', 1000, 492, { size: 42, color: S.C.ink2, alpha: a2 }); }
+	if (a2 > 0.02) bullet(['Block a card in its app,', 'even after hours'], 426, a2); // QA r4: matches the voice
 	const a3 = S.appear(t, tOff - 0.2, 0.45), a4 = S.appear(t, tNot - 0.1, 0.45);
 	const out = 1 - S.appear(t, tSus - 0.4, 0.35);
 	if (a3 * out > 0.02) row(true, 'The bank’s official number', 524, a3 * out);
@@ -44,9 +49,9 @@ window.renderAt = (t) => {
 	const a5 = S.appear(t, tSus - 0.1, 0.5);
 	if (a5 > 0.02) {
 		S.card(1000, 510 + (1 - a5) * 12, 800, 200, { r: 20, alpha: a5, fill: '#FEF4E2', stroke: '#E2AC55' });
-		S.text('Someone offers to get', 1040, 570, { size: 42, color: '#7C3E06', alpha: a5, bg: '#FEF4E2' });
-		S.text('your money back?', 1040, 622, { size: 42, color: '#7C3E06', alpha: a5, bg: '#FEF4E2' });
-		S.text('Be very suspicious. Call your bank', 1040, 678, { kind: 'bodyReg', size: 36, color: S.C.ink, alpha: a5, bg: '#FEF4E2' });
+		S.text('Someone offers to get', 1040, 576, { size: 40, color: '#7C3E06', alpha: a5, bg: '#FEF4E2' });
+		S.text('your money back?', 1040, 626, { size: 40, color: '#7C3E06', alpha: a5, bg: '#FEF4E2' });
+		S.text('Be very suspicious.', 1040, 680, { size: 40, color: S.C.ink, alpha: a5, bg: '#FEF4E2' }); // polish D5: 40 px (was 36)
 	}
 	K.source('Own Your Online · Get help now · checked 10 Dec 2026', t, tMoney);
 	K.creamFade(t, D, 0.35, 0.4); // STEER S6: dip through cream at the scene boundary (no hard cut between same-background scenes)

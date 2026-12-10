@@ -51,12 +51,14 @@ def map_words(cap, tw, cid):
 COMMA, STOP = S.get('comma_pause', 0.0), S.get('stop_pause', 0.0)  # silence added inside a clip after , ; : and after . ? !
 
 
-def segments(ws, al_words):
-    """Split a clip at punctuation into short lines. Returns [(mp3_from, mp3_to, extra_before)] and per-word extra."""
+def segments(ws, c=None):
+    """Split a clip at punctuation into short lines. Returns [(mp3_from, mp3_to, extra_before)] and per-word extra.
+    A clip may override the added pauses with its own "stop_pause" / "comma_pause" (polish round: the title line)."""
     cuts, extra, add = [], [0.0] * len(ws), 0.0
+    stop, comma = (c or {}).get('stop_pause', STOP), (c or {}).get('comma_pause', COMMA)
     for i in range(len(ws) - 1):
         p = ws[i]['word'][-1]
-        pause = STOP if p in '.?!' else COMMA if p in ',;:' else 0.0
+        pause = stop if p in '.?!' else comma if p in ',;:' else 0.0
         if pause > 0:
             cuts.append(((ws[i]['e'] + ws[i + 1]['s']) / 2, pause))
     segs, start, add = [], 0.0, 0.0
@@ -76,7 +78,7 @@ for sc in S['scenes']:
         if i: pos += c.get('gap_before', GAP)
         al = json.loads((J / f"vo/clips/{c['id']}.align.json").read_text())['alignment']
         ws = map_words(c['caption'], tts_words(al), c['id'])
-        segs, extra = segments(ws, None)
+        segs, extra = segments(ws, c)
         on = pos; off = on + m['speech_dur'] + segs[-1][2]
         shift = on - m['speech_start']  # local time of the mp3's t=0 (first segment)
         words = [{'word': w['word'], 's': round(shift + extra[k] + w['s'], 3), 'e': round(shift + extra[k] + w['e'], 3)} for k, w in enumerate(ws)]

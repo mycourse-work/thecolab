@@ -37,7 +37,7 @@
           "id": "q2_a",
           "text": "Disconnect it from the internet and restart it, then contact his bank.",
           "correct": true,
-          "feedback": "Correct. Own Your Online says disconnecting and restarting stops further remote access. Contact the bank, then report it to the NCSC."
+          "feedback": "Correct. Own Your Online says disconnecting and restarting stops further remote access. Keep it offline until the remote-access app is removed; the NCSC can help with that when he reports it. Then contact his bank."
         },
         {
           "id": "q2_b",
@@ -52,7 +52,7 @@
           "feedback": "Never use a number a caller gives you. If you are worried a call was real, contact the organisation through its official public number."
         }
       ],
-      "feedback": "If someone may have remote access, disconnect the device from the internet and restart it. Then contact your bank and report the incident to the NCSC. Real organisations do not ask for remote access out of the blue."
+      "feedback": "If someone may have remote access, disconnect the device from the internet and restart it. Then contact your bank and report the incident to the NCSC. Real organisations do not ask for remote access out of the blue. Keep it offline until the remote-access app is removed. The NCSC can help."
     },
     {
       "id": "q3",

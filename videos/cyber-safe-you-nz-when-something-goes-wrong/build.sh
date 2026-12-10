@@ -30,4 +30,5 @@ POSTER_AT=$(python3 -c 'import json;print(json.load(open("vo/script.json")).get(
 $H ffmpeg -y -v error -ss "$POSTER_AT" -i "out/$NAME.mp4" -frames:v 1 -q:v 3 "out/$NAME-poster.jpg"
 ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$NAME.mp4" | xargs printf "out/$NAME.mp4 %ss\n"
 MOD="../../modules/$NAME/assets"
-if [ -d "$MOD" ]; then cp "out/$NAME.mp4" "out/$NAME.vtt" "out/$NAME-poster.jpg" "$MOD/"; echo "copied to $MOD"; fi
+if [ -d "$MOD" ] && [ "${NOCOPY:-0}" != 1 ]; then  # NOCOPY=1: leave the lesson module assets alone (integrator copies)
+  cp "out/$NAME.mp4" "out/$NAME.vtt" "out/$NAME-poster.jpg" "$MOD/"; echo "copied to $MOD"; fi

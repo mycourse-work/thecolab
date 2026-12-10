@@ -46,7 +46,7 @@ For some old routers the advice is to stop using them altogether. For example, C
 ### Windows computers
 
 - Microsoft ended support for Windows 10 on 14 October 2025. Microsoft says that after that date "your computer running Windows 10 will no longer receive security updates" (unless it is enrolled in the extended programme below).
-- Microsoft's consumer Extended Security Updates (ESU) programme gives Windows 10 computers critical and important security updates until **12 October 2027**. It does not include new features or technical support.
+- Microsoft's consumer Extended Security Updates (ESU) programme gives Windows 10 computers critical and important security updates until **12 October 2027**. It is not automatic: you need to enrol, and the computer needs to be running Windows 10, version 22H2. It does not include new features or technical support.
 - Microsoft recommends upgrading to Windows 11 where the computer meets the requirements. The upgrade from Windows 10 version 22H2 is free. If your computer cannot run Windows 11, Microsoft recommends enrolling in ESU or replacing the device.
 - Windows 11 needs to stay current too. Each yearly Windows 11 version gets 24 months of updates on Home and Pro editions. Version 24H2 on Home and Pro stopped getting updates in October 2026, so a computer still on 24H2 should install the newer version offered in Windows Update.
 
@@ -54,7 +54,7 @@ To check: open **Settings**, then **Windows Update** (on Windows 10: **Settings 
 
 ## Turn on automatic updates
 
-Own Your Online's first quick step is to "Set your device and apps to update automatically. The easiest way to do this is by going to settings and turning on automatic updates."
+One of Own Your Online's five quick steps is to "Set your device and apps to update automatically. The easiest way to do this is by going to settings and turning on automatic updates."
 
 - **Phone or tablet:** in Settings, find software updates and turn on automatic updates. Install updates as soon as you are told about them.
 - **Apps:** set your app store to update apps automatically, and delete apps you no longer use, so there is less to keep updated.

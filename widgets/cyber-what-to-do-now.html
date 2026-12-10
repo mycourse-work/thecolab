@@ -87,6 +87,7 @@
     <textarea class="fallback" id="fallback" readonly aria-label="Steps to copy"></textarea>
     <ol class="steps" id="steps" aria-live="polite"></ol>
   </div>
+  <p class="note">Online harm such as harassment or bullying: Netsafe’s helpline is 0508 638 723; its website, netsafe.org.nz, has scam guidance and an online report form.</p>
   <p class="note">General information, not professional advice. Based on NCSC, Own Your Online, Netsafe, DIA, IDCARE, Police and Privacy Commissioner guidance, checked 10 December 2026. Check numbers on the official sites.</p>
 </div>
 <script>
@@ -94,9 +95,10 @@
   // Every step comes from the lesson "What to do, and who to contact in New Zealand" (sources listed there).
   var STEPS = [
     { id: 'danger', when: ['danger'], cls: 'urgent', who: 'Police: call 111', text: 'If someone is in danger or a crime is happening now, call 111 first.' },
-    { id: 'stop', when: ['money', 'card', 'remote', 'account', 'text', 'identity'], who: 'Stop all contact', text: 'Do not reply, click links or pay any more money. Block the sender and mark the message as junk.' },
-    { id: 'remote', when: ['remote'], cls: 'urgent', who: 'Your device', text: 'Disconnect the device from the internet and restart it. This stops further remote access.' },
-    { id: 'bank', when: ['money', 'card', 'remote'], cls: 'urgent', who: 'Your bank, now', text: 'Contact your bank as soon as you can, on its official number or app. It can try to reverse a payment. Ask it to cancel or block a card (you can often block a card in the app, even after hours).' },
+    { id: 'stop', when: ['money', 'card', 'remote', 'account', 'text'], who: 'Stop all contact', text: 'Do not reply, click links or pay any more money. Block the sender and mark the message as junk.' },
+    { id: 'stop-id', when: ['identity'], who: 'Stop all contact', text: 'Do not reply, click links or pay any more money.' },
+    { id: 'remote', when: ['remote'], cls: 'urgent', who: 'Your device', text: 'Disconnect the device from the internet and restart it. This stops further remote access. Keep it offline until the remote-access app is removed. The NCSC can help.' },
+    { id: 'bank', when: ['money', 'card', 'remote'], cls: 'urgent', who: 'Your bank, now', text: 'Contact your bank as soon as you can, on the number on your card or the bank’s own website, or in its app. It can try to reverse a payment. Ask it to cancel or block a card (you can often block a card in the app, even after hours).' },
     { id: 'account', when: ['account'], who: 'Your account', text: 'If you can still log in, change the password now, then turn on two-factor authentication and disconnect devices that are not yours. If you are locked out, use the platform’s official recovery steps.' },
     { id: 'reuse', when: ['account', 'breach', 'identity'], who: 'Other accounts', text: 'Change the password on any other account that used the same password.' },
     { id: 'issuer', when: ['identity'], who: 'The issuing agency', text: 'If your passport or driver licence was used without permission, report it straight away to the agency that issued it. Check your bank statements for transactions you did not make.' },
@@ -106,7 +108,6 @@
     { id: 'evidence', when: ['money', 'card', 'remote', 'account', 'identity'], who: 'Keep evidence', text: 'Take screenshots of the messages, emails and payment details (but never of objectionable or illegal content).' },
     { id: 'ncsc', when: ['money', 'card', 'remote', 'account', 'identity', 'breach'], who: 'NCSC: ncsc.govt.nz/report', text: 'Report it online at ncsc.govt.nz/report or call 0800 114 115.' },
     { id: 'police', when: ['money', 'card', 'remote', 'identity'], who: 'Police: 105', text: 'You can also report a scam or fraud to Police online at 105.police.govt.nz or by calling 105.' },
-    { id: 'netsafe', when: ['money', 'card', 'remote', 'account', 'text'], who: 'Netsafe: 0508 638 723', text: 'For free, confidential advice on online scams and harm: call 0508 638 723, text “Netsafe” to 4282, or email help@netsafe.org.nz.' },
     { id: 'recovery', when: ['money'], cls: 'warn', who: 'Watch out', text: 'Be very suspicious of anyone other than your bank who offers to recover your money. Never pay a “recovery” fee.' }
   ];
   var picked = {};

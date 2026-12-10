@@ -10,6 +10,8 @@ Allow about 3 minutes for the video. A text summary follows it.
 
 ## Text summary
 
+This is Protect yourself online, from The Colab. Lesson two: lock your accounts.
+
 If someone gets into your email, they can press "forgot password" on your other accounts and lock you out. This lesson locks those doors, in four steps. Attackers often don't need to guess: they try email addresses and passwords leaked in data breaches, or bought in lists online. So one reused password can open every account that shares it.
 
 **Step 1: give every account its own password.** Not the old one with a new number on the end. Make it long: Own Your Online suggests a passphrase of four or more random words, which is easier to remember and stronger than a mix of numbers, letters and symbols. Leave out names, birthdays and addresses.

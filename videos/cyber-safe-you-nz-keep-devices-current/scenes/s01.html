@@ -2,6 +2,7 @@
 <script type="module">
 // s01 hook: a real-looking NZ living room; each device lights up as it is named, then the line
 // "Updates are how the fixes reach you" lands as the one focal caption.
+// Polish round: the hook now follows the title card, so it fades up from cream over its first 0.3 s.
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
 import * as K from '../lib/cyber.js';
@@ -46,6 +47,7 @@ window.renderAt = (t) => {
 		S.text('Updates are how', 960, 470 + (1 - a3) * 20, { kind: 'display', size: 120, color: S.C.ink, align: 'center', alpha: a3 });
 		S.text('the fixes reach you.', 960, 610 + (1 - a3) * 20, { kind: 'display', size: 120, color: S.C.accent, align: 'center', alpha: a3 });
 	}
+	K.creamFade(t, D, 0.3, 0); // fades up from the cream dip at the end of the title card (no hard cut)
 };
 window.__ready = true;
 </script></body></html>

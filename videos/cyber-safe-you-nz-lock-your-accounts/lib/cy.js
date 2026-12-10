@@ -213,6 +213,14 @@ export function glyph(name, cx, cy, s, col = C.accent, o = {}) {
 			});
 			ctx.beginPath(); ctx.moveTo(0, -r * 0.02); ctx.lineTo(0, r * 0.3); ctx.stroke();
 			break;
+		case 'face': // face scan: four corner brackets, eyes, nose, mouth (paired with the "face" option, never with fingerprint)
+			[[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy]) => {
+				ctx.beginPath(); ctx.moveTo(sx * r * 0.85, sy * r * 0.45); ctx.lineTo(sx * r * 0.85, sy * r * 0.85); ctx.lineTo(sx * r * 0.45, sy * r * 0.85); ctx.stroke();
+			});
+			ctx.beginPath(); ctx.moveTo(-r * 0.3, -r * 0.32); ctx.lineTo(-r * 0.3, -r * 0.14); ctx.moveTo(r * 0.3, -r * 0.32); ctx.lineTo(r * 0.3, -r * 0.14); ctx.stroke();
+			ctx.beginPath(); ctx.moveTo(r * 0.02, -r * 0.3); ctx.lineTo(r * 0.02, r * 0.06); ctx.lineTo(-r * 0.1, r * 0.06); ctx.stroke();
+			ctx.beginPath(); ctx.arc(0, r * 0.06, r * 0.34, Math.PI * 0.2, Math.PI * 0.8); ctx.stroke();
+			break;
 		case 'device': // phone with a circular update arrow
 			ctx.beginPath(); ctx.roundRect(-r * 0.5, -r * 0.9, r * 1.0, r * 1.8, r * 0.16); ctx.stroke();
 			ctx.beginPath(); ctx.moveTo(-r * 0.12, r * 0.72); ctx.lineTo(r * 0.12, r * 0.72); ctx.stroke();

@@ -10,6 +10,7 @@ S = json.loads((J / 'vo/script.json').read_text())
 KEEP = S.get('keep', []) + ['New Zealand']
 lines = json.loads((J / 'vo/lines.json').read_text())
 MAXL = 42
+MAXDUR = 7.0
 
 
 def splits_keep(words, k):
@@ -43,10 +44,16 @@ for sc in lines:
             k = fit
             if fit < len(ws):
                 # prefer a break after punctuation, if it leaves a reasonable cue
-                for b in range(fit, i, -1):
-                    if ws[b - 1]['word'][-1] in ',;:.?!' and b - i >= 3 and not splits_keep([w['word'] for w in ws], b):
-                        k = b; break
+                # sentence ends first (polish: "...from The Colab." / "Lesson 3: ..."), then commas and colons
+                for marks in ('.?!', ',;:'):
+                    hit = next((b for b in range(fit, i, -1) if ws[b - 1]['word'][-1] in marks and b - i >= 3 and not splits_keep([w['word'] for w in ws], b)), None)
+                    if hit: k = hit; break
                 while k > i + 1 and splits_keep([w['word'] for w in ws], k): k -= 1
+            # SPEC-POLISH D8: no cue longer than 7.0 s; split on a word boundary, after punctuation where possible
+            if ws[k - 1]['e'] - ws[i]['s'] > MAXDUR:
+                ok = [b for b in range(i + 1, k) if ws[b - 1]['e'] - ws[i]['s'] <= MAXDUR and not splits_keep([w['word'] for w in ws], b)]
+                punct = [b for b in ok if ws[b - 1]['word'][-1] in ',;:.?!']
+                if punct or ok: k = (punct or ok)[-1]
             chunk = ws[i:k]
             cues.append({'s': chunk[0]['s'], 'e': chunk[-1]['e'], 'w': [w['word'] for w in chunk], 'clip': c['id'], 'last': k == len(ws), 'cap': end_scene - 0.05})
             i = k
@@ -66,4 +73,6 @@ pathlib.Path(sys.argv[1]).write_text('\n'.join(out))
 allw = [w['word'] for sc in lines for c in sc['clips'] for w in c['words']]
 assert [w for q in cues for w in q['w']] == allw
 short = [q for q in cues if q['e'] - q['s'] < 1.0]
+long_ = [q for q in cues if q['e'] - q['s'] > MAXDUR]
+print(f"longest cue {max(q['e'] - q['s'] for q in cues):.2f} s; cues over {MAXDUR} s: {len(long_)}")
 print(f"{sys.argv[1]}: {len(cues)} cues, {len(allw)} words; cues under 1.0 s: {len(short)} {[' '.join(q['w']) for q in short]}")

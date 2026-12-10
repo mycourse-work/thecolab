@@ -35,3 +35,19 @@ s12 Card: "Your bank will never ask for your password by text or phone." Then ca
 s13 "Do this week": 1 "Agree a check-back rule with family" 2 "Log in through apps or bookmarks" 3 "Forward scam texts, free, to 7726" (item 1 on "This week"). Then card "Next lesson / Lock your accounts" + padlock. "General information, not professional security advice." (30 px #3D4651). Progress dots all done. Logo.
   Disclaimer baseline 690; logo bottom 700.
   Source: CERT NZ and NCSC alerts · Own Your Online · DIA 7726 · checked 10 Dec 2026
+
+## Polish round (10 Dec 2026) — supersedes the lines above where they differ
+Order: s02 (title card) FIRST, then s01 (hook + "open the door"), s03 ... s13. Eyebrows are topic labels (D3), no CHAPTER/DOOR words.
+s02 Title card from frame 0 (D1): door illustration (open, gentle sway + glow) centred x 470; kicker "PROTECT YOURSELF ONLINE · LESSON 1 OF 4" (34 px, baseline 318); title "How attacks / actually reach you" (Playfair 96, baselines 446/556); subtitle "The everyday doors scams come through" (40 px #3D4651, baseline 640); logo right 1800 bottom 700. No eyebrow, dots, pills or source. VO s02b "This is Protect yourself online, from The Colab. Lesson one: how attacks actually reach you." Dips to cream over its last 0.3 s.
+s01 Eyebrow "SCAMS IN NEW ZEALAND". Photo + phone A (40 px "Unknown number", bubble, "Example" chip), phone B ("Incoming call", "Police National Headquarters", "04 474 9499", "Real Police number," / "faked by scammers"). Stamps "Scam text" (between the bubble and the Example chip) and "Scam call" (where the call buttons were) on "Both". No alert pills on the phones. On "Scams like these" (s02a) the photo gives way to the lesson's door, which opens on "They ask you to open the door".
+  Source: CERT NZ, “Mum I dropped my phone”, published 8 Aug 2023 · NCSC, 17 Jul 2026
+s03 Report card "NCSC quarterly report / 1 July to 30 September 2026" from frame 1; "1,694" fades/scales in at its true value on its words (no count-up), "incident reports to the NCSC", pill "Busiest quarter in two years". List headline "Phishing: 511 incidents, the most reported"; rows "1 Phishing", "2 Scams and fraud" (no numbers). Losses card as before (label 40 px).
+  Source (from frame 1): NCSC · Cyber Security Insights, Q3 2026 · published 25 Nov 2026
+s04 Eyebrow "HOW SCAMS REACH YOU". Closed doors drawn in blue; all labels 40 px ("Messaging / apps" on two lines).
+s05 Eyebrow "TEXTS AND EMAILS". Links parcel-help.example / toll-pay.example / account-check.example; all text 40 px.
+s06 Eyebrow "PHONE CALLS". "Claims to be:" arrives with "Tech company".  Source: Own Your Online, checked 10 Dec 2026 · NCSC alerts, published 17 and 29 Jul 2026
+s07 Eyebrow "MESSAGING APPS". Green card: "Off by default." centred; moves up as "Leave it off." comes in.  Source: ... · published 18 Aug 2025
+s08 Eyebrow "WEB PAGES". VO s08a starts "A hacked website..." (no "And").  Source: ... · published 2 Sep 2026
+s09/s10 Eyebrow "SPOTTING THE TELLS". s09 chips aligned to the message card's left edge; "Example" chip at the card's right.  s10 source: Own Your Online, Phishing, checked 10 Dec 2026 · NCSC, published 17 Jul 2026
+s11/s12 Eyebrow "WHAT TO DO". s11 source: Own Your Online, Quick steps, checked 10 Dec 2026 · NCSC, published 17 Jul 2026. s12 source: Own Your Online, checked 10 Dec 2026 · CERT NZ alert, published 8 Aug 2023
+s13 D4 closing: eyebrow "THIS WEEK", heading "Three things to do this week"; cards x 120 w 1160 at y 230/358/486 (h 112); "Next lesson / Lock your accounts" + padlock card x 1360 w 440 y 230-598 on "Next,"; disclaimer 40 px #2B333D baseline 700; logo right 1800 bottom 700.

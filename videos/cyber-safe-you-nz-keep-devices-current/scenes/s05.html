@@ -22,12 +22,13 @@ window.renderAt = (t) => {
 	K.photo(img, 120, 250, 820, 460, t, D, { r: 24, from: 1.0, to: 1.06, fx: 0.42, fy: 0.55, alpha: K.edge(t, D) });
 	// right column, first: the best-before card. r4 (STEER S2): the dark tab and its white "End of support" body arrive
 	// together on "the end of support" (no header without its card); before that only the photo
-	const aB = S.appear(t, tEnd - 0.15, 0.45) * (1 - S.appear(t, tAfter - 0.35, 0.35));
+	// polish: the card arrives on "best-before" (its own heading words), so the right half is not empty for ~4 s
+	const aB = S.appear(t, tBB - 0.15, 0.45) * (1 - S.appear(t, tAfter - 0.35, 0.35));
 	if (aB > 0.02) {
 		const dy = (1 - aB) * 12;
 		S.card(1010, 300 + dy, 790, 300, { r: 24, alpha: aB });
 		ctx.save(); ctx.globalAlpha = aB; ctx.fillStyle = S.C.dark; S.rrect(1010, 300 + dy, 790, 96, [24, 24, 0, 0]); ctx.fill(); ctx.restore();
-		S.text('BEST-BEFORE DATE', 1060, 362 + dy, { size: 38, color: '#FFFFFF', alpha: aB, bg: S.C.dark });
+		S.text('BEST-BEFORE DATE', 1060, 362 + dy, { size: 40, color: '#FFFFFF', alpha: aB, bg: S.C.dark });
 		S.text('End of support', 1060, 520 + dy, { kind: 'display', size: 80, color: S.C.ink, alpha: aB, bg: S.C.surface });
 	}
 	// right column: Own Your Online line, then the CISA quote
@@ -36,22 +37,24 @@ window.renderAt = (t) => {
 		S.text('After that date, new', 1010, 380, { kind: 'display', size: 60, color: S.C.ink, alpha: aA });
 		S.text('security problems', 1010, 452, { kind: 'display', size: 60, color: S.C.ink, alpha: aA });
 		S.text('are not fixed.', 1010, 524, { kind: 'display', size: 60, color: S.C.ink, alpha: aA });
-		S.text('Own Your Online (NCSC)', 1010, 600, { size: 36, color: S.C.accent, alpha: aA });
+		S.text('Own Your Online (NCSC)', 1010, 600, { size: 40, color: S.C.accent, alpha: aA });
 	}
 	const aS = S.appear(t, tSev - 0.1, 0.5);
 	if (aS > 0.02) {
-		S.text('For several old home router', 1010, 300, { size: 40, color: S.C.ink2, alpha: aS });
-		S.text('models in the list, CISA says:', 1010, 350, { size: 40, color: S.C.ink2, alpha: aS });
+		// polish: FACTS L3-13 is ONE catalogue entry (CVE-2023-33538) that covers several router models; say so
+		S.text('One listed flaw: several old', 1010, 300, { size: 40, color: S.C.ink2, alpha: aS });
+		S.text('home router models. CISA says:', 1010, 350, { size: 40, color: S.C.ink2, alpha: aS });
 	}
-	K.quote(['“Users should discontinue', 'product utilization.”'], 1010, 376, 790, t, tBlunt - 0.2,
+	// polish D6: the quote arrives with its lead-in on "several" (was on "blunt", leaving the lead-in alone ~5.7 s)
+	K.quote(['“Users should discontinue', 'product utilization.”'], 1010, 376, 790, t, tSev - 0.1,
 		{ size: 54 });
-	const aX = S.appear(t, cueEnd(ID, 'blunt') - 0.3, 0.4); // r4: on the end of "blunt:" (the plain-words reading of the quote), so it holds ~2.6 s
+	const aX = S.appear(t, cueEnd(ID, 'blunt') - 0.4, 0.4); // polish: 0.1 s earlier + 0.35 s more tail, so the action holds >= 3 s // r4: on the end of "blunt:" (the plain-words reading of the quote), so it holds ~2.6 s
 	if (aX > 0.02) {
 		ctx.save(); ctx.globalAlpha = aX; S.rrect(1010, 630, 600, 76, 38); ctx.fillStyle = K.RED; ctx.fill(); ctx.restore();
 		S.text('In plain words: stop using it', 1040, 670, { size: 40, color: '#FFFFFF', baseline: 'middle', alpha: aX, bg: K.RED });
 	}
 	if (t < tSev - 0.3) K.source('Own Your Online · Manage the risks of an older device · checked 10 Dec 2026', t, 0.3);
-	else K.source('CISA · KEV entry CVE-2023-33538, added 16 Jun 2025 · checked 10 Dec 2026', t, tSev - 0.3);
+	else K.source('CISA · KEV entry CVE-2023-33538, added 16 Jun 2025 · as at 9 Dec 2026', t, tSev - 0.3);
 	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)
 };
 window.__ready = true;
