@@ -1,0 +1,114 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s05: a remote-support tool is a door. Provider -> tool -> computers, with traffic flowing along
+// the lines. At "flaw" the tool gets a bug and the lines turn red (NCSC alert card); at "fix" an
+// update turns it green and the lines go back to blue.
+import * as B from '../lib/biz.js';
+import { TIMING, at } from './timing.js';
+const { S, C, ease, seg, lerp, clamp } = B;
+await B.setup();
+const ID = 's05', D = TIMING[ID].dur;
+window.SCENE = { duration: D };
+
+const hex = (h) => h.match(/\w\w/g).map((v) => parseInt(v, 16));
+const mix = (a, b, p) => { const A = hex(a), Bc = hex(b); return '#' + A.map((v, i) => Math.round(lerp(v, Bc[i], p)).toString(16).padStart(2, '0')).join(''); };
+
+// layout
+const PV = { x: 120, y: 290, w: 440, h: 200 };          // provider card
+const TL = { x: 900, y: 390, d: 160 };                    // the remote-support tool (a door)
+const LX = 1360, LYS = [290, 363, 436, 509];              // four laptops
+const tTool = 0, tProv = at(ID, 'IT provider') - 0.2, tFan = at(ID, 'look after') - 0.15;
+const tFlaw = at(ID, 'flaw') - 0.15, tFixCard = at(ID, 'The fix') - 0.2, tFix = at(ID, 'fix') - 0.1;
+
+function line(x1, y1, x2, y2, p, col, w = 5) {
+	if (p <= 0) return;
+	const c = B.ctx();
+	c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+	c.beginPath(); c.moveTo(x1, y1); c.lineTo(lerp(x1, x2, p), lerp(y1, y2, p)); c.stroke(); c.restore();
+}
+function packet(x1, y1, x2, y2, f, col, a) {
+	if (a <= 0.01) return;
+	const c = B.ctx();
+	c.save(); c.globalAlpha = a * Math.sin(Math.PI * f); c.fillStyle = col;
+	c.beginPath(); c.arc(lerp(x1, x2, f), lerp(y1, y2, f), 8, 0, Math.PI * 2); c.fill(); c.restore();
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	B.header(t, 'Protect your business · Lesson 1', 'Remote-support tools are doors too', ['Source: NCSC NZ alert, ScreenConnect', '21 Feb 2024']);
+	// state: 0 = normal (blue), 1 = flaw (red); after the fix back to 0
+	const bad = ease.inOut(seg(t, tFlaw, tFlaw + 0.4)) * (1 - ease.inOut(seg(t, tFix, tFix + 0.5)));
+	const fixed = ease.inOut(seg(t, tFix, tFix + 0.5));
+	const lineCol = mix(B.BLUE.bd, B.RED.solid, bad), pktCol = mix(B.BLUE.solid, B.RED.solid, bad);
+
+	// faint dashed links from frame 0 (scaffolding), drawn solid at their words
+	const c0 = B.ctx(); c0.save(); c0.globalAlpha = 0.45; c0.setLineDash([6, 12]); c0.strokeStyle = C.lineStrong; c0.lineWidth = 3; c0.lineCap = 'round';
+	c0.beginPath(); c0.moveTo(PV.x + PV.w, TL.y); c0.lineTo(TL.x - TL.d / 2, TL.y);
+	LYS.forEach((y) => { c0.moveTo(TL.x + TL.d / 2, TL.y); c0.lineTo(LX - 70, y); });
+	c0.stroke(); c0.restore();
+	// lines (drawn first, under the nodes)
+	const pl = ease.inOut(seg(t, tProv + 0.2, tProv + 0.8));
+	line(PV.x + PV.w, TL.y, TL.x - TL.d / 2, TL.y, pl, lineCol);
+	const fan = ease.inOut(seg(t, tFan, tFan + 0.6));
+	LYS.forEach((y) => line(TL.x + TL.d / 2, TL.y, LX - 70, y, fan, lineCol));
+	// traffic: constant flow once the whole path exists (linear motion is right for a stream)
+	const flow = B.enter(t, tFan + 0.6, 0.4);
+	for (let k = 0; k < 2; k++) {
+		const f = ((t * 0.55 + k * 0.5) % 1);
+		packet(PV.x + PV.w, TL.y, TL.x - TL.d / 2, TL.y, f, pktCol, flow);
+		LYS.forEach((y, j) => packet(TL.x + TL.d / 2, TL.y, LX - 70, y, (f + j * 0.13) % 1, pktCol, flow));
+	}
+
+	// the tool: a door, there from frame 0 (named in the first words)
+	const p0 = 0.75 + 0.25 * ease.out(seg(t, tTool, tTool + 0.5));
+	const toolSt = { bg: mix(B.BLUE.bg, B.RED.bg, bad), bd: mix(B.BLUE.solid, B.RED.solid, bad), solid: mix(B.BLUE.solid, B.RED.solid, bad) };
+	B.iconDisc('doorOpen', TL.x, TL.y, TL.d, toolSt, p0);
+	const c = B.ctx();
+	c.save(); c.globalAlpha = p0; c.beginPath(); c.arc(TL.x, TL.y, TL.d / 2, 0, Math.PI * 2); c.lineWidth = 4; c.strokeStyle = toolSt.bd; c.stroke(); c.restore();
+	S.text('Remote-support tool', TL.x, TL.y + TL.d / 2 + 52, { size: 36, color: C.ink, align: 'center', alpha: p0, tag: 'tool' });
+	// bug on the tool at "flaw"; refresh (update) replaces it at "fix"
+	const bug = B.enter(t, tFlaw, 0.35) * (1 - fixed);
+	if (bug > 0.01) B.iconDisc('bug', TL.x + 62, TL.y - 62, 80 * (0.85 + 0.15 * bug), B.RED, bug);
+	if (fixed > 0.01) B.iconDisc('refresh', TL.x + 62, TL.y - 62, 80 * (0.85 + 0.15 * fixed), B.GREEN, fixed);
+
+	// provider card: faint from frame 0, full at its words
+	const pv = 0.35 + 0.65 * B.enter(t, tProv, 0.5);
+	{
+		const y = PV.y;
+		B.card(PV.x, y, PV.w, PV.h, { alpha: pv });
+		B.iconDisc('headset', PV.x + 90, y + PV.h / 2, 110, B.BLUE, pv);
+		S.text('Your IT', PV.x + 170, y + 88, { size: 44, color: C.ink, alpha: pv, bg: C.surface, tag: 'prov' });
+		S.text('provider', PV.x + 170, y + 142, { size: 44, color: C.ink, alpha: pv, bg: C.surface, tag: 'prov' });
+	}
+	// laptops + label
+	LYS.forEach((y, j) => {
+		const a = 0.3 + 0.7 * B.enter(t, tFan + 0.25 + j * 0.08, 0.45);
+		c.save(); c.globalAlpha = a; B.icon('laptop', LX, y, 92, C.ink); c.restore();
+	});
+	const lb = 0.35 + 0.65 * B.enter(t, tFan + 0.3, 0.5);
+	S.text('Your computers', LX + 80, 414, { size: 40, color: C.ink, alpha: lb, tag: 'pcs' });
+
+	// alert card at "flaw"
+	const al = B.enter(t, tFlaw - 0.05, 0.5);
+	if (al > 0.01) {
+		const y = 590 + (1 - al) * 16;
+		B.card(120, y, 1000, 195, { fill: B.RED.bg, stroke: B.RED.bd, alpha: al });
+		B.iconDisc('bell', 205, y + 97, 100, B.RED, al);
+		S.text('NCSC alert, Feb 2024:', 290, y + 62, { size: 44, color: B.RED.fg, alpha: al, bg: B.RED.bg, tag: 'alert' });
+		S.text('a flaw in ScreenConnect let attackers', 290, y + 118, { kind: 'bodyReg', size: 40, color: C.ink, alpha: al, bg: B.RED.bg, tag: 'alert' });
+		S.text('in without logging in', 290, y + 168, { kind: 'bodyReg', size: 40, color: C.ink, alpha: al, bg: B.RED.bg, tag: 'alert' });
+	}
+	// fix card at "The fix"
+	const fx = B.enter(t, tFixCard, 0.5);
+	if (fx > 0.01) {
+		const y = 590 + (1 - fx) * 16;
+		B.card(1160, y, 640, 195, { fill: B.GREEN.bg, stroke: B.GREEN.bd, alpha: fx });
+		B.iconDisc('check', 1235, y + 97, 86, B.GREEN, fx);
+		S.text('Fix: update to version', 1300, y + 82, { size: 40, color: B.GREEN.fg, alpha: fx, bg: B.GREEN.bg, tag: 'fix' });
+		S.text('23.9.8 or later', 1300, y + 146, { size: 44, color: C.ink, alpha: fx, bg: B.GREEN.bg, tag: 'fix' });
+	}
+	B.grain(t, 0.04);
+	B.finish(t);
+};
+window.__ready = true;
+</script></body></html>

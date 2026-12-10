@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-NZ" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patch questions for your IT provider</title>
+<style>
+*{box-sizing:border-box}
+:root{--widget-primary:#036da0;--widget-font:system-ui,sans-serif;--widget-bg:#fff;--widget-bg-secondary:#f3f5f6;--widget-text:#18242d;--widget-border:#cad3db;--muted:#4a5a68}
+[data-theme="dark"]{--widget-bg:#17232c;--widget-bg-secondary:#253440;--widget-text:#f1f5f9;--widget-border:#53616d;--muted:#c3ced8}
+body{margin:0;padding:10px;font:15px/1.35 var(--widget-font);background:var(--widget-bg);color:var(--widget-text)}
+h2{font-size:1.1rem;margin:0 0 4px}
+p{margin:0 0 8px}
+.hint{color:var(--muted);font-size:.9rem}
+fieldset{margin:0 0 8px;padding:0;border:0}
+legend{font-weight:650;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+label{display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid var(--widget-border);padding:4px 2px;cursor:pointer}
+input{width:20px;height:20px;flex:none;accent-color:var(--widget-primary)}
+#out{font-family:inherit;white-space:pre-wrap;background:var(--widget-bg-secondary);border:1px solid var(--widget-border);border-radius:8px;padding:8px;font-size:.88rem;max-height:300px;overflow:auto;margin:0 0 8px}
+.buttons{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-weight:650;min-height:44px;border-radius:7px;padding:8px 14px;cursor:pointer;border:1px solid var(--widget-border);background:var(--widget-bg-secondary);color:var(--widget-text)}
+#copy{background:var(--widget-primary);color:#fff;border-color:transparent}
+:focus-visible{outline:3px solid var(--widget-primary);outline-offset:2px}
+#status{min-height:1.3em;margin-top:6px;font-size:.9rem}
+small{display:block;margin-top:6px;color:var(--muted)}
+@media (max-width:330px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h2>Patch questions for your IT provider</h2>
+<p class="hint">Tick what your business runs. The questions below update as you tick.</p>
+<fieldset>
+<legend>We have:</legend>
+<div class="grid" id="items"></div>
+</fieldset>
+<pre id="out" aria-live="polite" tabindex="0" aria-label="Your questions"></pre>
+<div class="buttons"><button type="button" id="copy">Copy questions</button><button type="button" id="clear">Clear ticks</button><button type="button" id="done" hidden>Done</button></div>
+<div id="status" role="status" aria-live="polite"></div>
+<small>General information, not professional security advice. Based on public NCSC, Own Your Online and CISA guidance.</small>
+</main>
+<script>
+const params=new URLSearchParams(location.search);
+if(params.get('theme')==='dark')document.documentElement.dataset.theme='dark';
+const primary=params.get('primary');
+if(primary&&/^#?[0-9a-f]{6}$/i.test(primary))document.documentElement.style.setProperty('--widget-primary',primary.startsWith('#')?primary:'#'+primary);
+if(params.get('font'))document.documentElement.style.setProperty('--widget-font',params.get('font'));
+
+const ITEMS=[
+ ['pcs','Windows PCs','Are automatic updates on for every Windows computer, and is any still on Windows 10 (end of support October 2025)?'],
+ ['macs','Macs','Are our Macs on a macOS version that still gets security updates, with updates set to install automatically?'],
+ ['phones','Work phones','Do our work phones still get security updates from the maker, and are updates automatic?'],
+ ['firewall','Firewall or router','Is our firewall or router on the latest supported firmware, and is it still supported by its maker?'],
+ ['vpn','VPN or remote access','Does our VPN or remote-access gateway appear in any recent NCSC alert, and is it patched?'],
+ ['rst','IT remote-support tool','Which remote-support tool do you use on our computers, who patches it, and how fast?'],
+ ['server','Office server','What does our office server run, and when does its support end (Windows Server 2016 ends January 2027)?'],
+ ['mail','Own email server','Do we still run our own email server? Exchange Server 2016 and 2019 reached end of support in October 2025.'],
+ ['web','Website or portal','Who updates our website and its plugins, and how quickly are security updates applied?'],
+ ['iot','Cameras or storage box','Are our cameras, network storage and printers updated, and can any be reached from the internet?']
+];
+const BASE=[
+ 'Is our software patching up to date, and known vulnerabilities addressed? (NCSC Cyber Threat Report 2026)',
+ 'Do we run anything on CISA\'s Known Exploited Vulnerabilities list or in a recent NCSC alert? What did you do, and when?',
+ 'How quickly do you apply critical security fixes (NCSC: ideally within 24 to 48 hours) and routine ones?'
+];
+const END=[
+ 'What do we run that is past, or within a year of, its end-of-support date, and what is the plan?',
+ 'After an urgent patch, how do you check nobody got in first?'
+];
+const box=document.getElementById('items'),out=document.getElementById('out'),status=document.getElementById('status');
+ITEMS.forEach(([id,label])=>{const l=document.createElement('label');l.innerHTML='<input type="checkbox" value="'+id+'"> <span></span>';l.querySelector('span').textContent=label;box.appendChild(l)});
+function build(){
+ const picked=[...box.querySelectorAll('input:checked')].map(i=>i.value);
+ const qs=[...BASE,...ITEMS.filter(i=>picked.includes(i[0])).map(i=>i[2]),...END];
+ out.textContent='Questions about our patching\n\n'+qs.map((q,i)=>(i+1)+'. '+q).join('\n')+(picked.length?'':'\n\n(Tick what you run above to add questions about each item.)');
+ status.textContent='';resize();
+}
+box.addEventListener('change',build);
+document.getElementById('clear').addEventListener('click',()=>{box.querySelectorAll('input').forEach(i=>i.checked=false);build()});
+document.getElementById('copy').addEventListener('click',async()=>{
+ const t=out.textContent.replace(/\n\n\(Tick what you run[^)]*\)$/,'');
+ let ok=false;
+ try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
+ if(!ok){try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){ok=false}}
+ if(ok){status.textContent='Copied. Paste it into an email to your IT provider.'}
+ else{status.textContent='Copy is blocked here. Select the questions above and copy them by hand.';const r=document.createRange();r.selectNodeContents(out);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+ resize();
+});
+function post(type,extra={}){parent.postMessage({type,...extra},'*')}
+function resize(){post('widget-resize',{height:document.body.scrollHeight})}
+window.addEventListener('load',()=>{build();post('widget-ready',{title:'Patch questions for your IT provider'});resize()});
+const done=document.getElementById('done');
+window.addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='widget-mode')return;done.hidden=e.data.mode!=='focus';resize()});
+done.addEventListener('click',()=>post('widget-focus-exit'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')post('widget-focus-exit')});
+new ResizeObserver(resize).observe(document.body);
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s07 case study: one stolen password, then a weakness, then 99,000+ patients' data. A red path joins the steps.
+import * as B from '../lib/biz.js';
+import { TIMING, at } from './timing.js';
+const { S, C, ease, seg, lerp } = B;
+await B.setup();
+const ID = 's07', D = TIMING[ID].dur;
+window.SCENE = { duration: D };
+
+const tLogin = at(ID, 'stolen password');
+const tPortal = at(ID, 'New Zealand patient portal') - 0.15;
+const tIn = at(ID, 'logged in');
+const tWeak = at(ID, 'weakness') - 0.2;
+const t2fa = at(ID, 'Two-factor') - 0.15;
+const tNot = at(ID, 'not required');
+const tCount = at(ID, '99,000') - 0.1;
+const tMove = tWeak - 0.55;
+const USER = 'reception@example.co.nz', tType = 0.05;
+const ly = 330;
+
+// layout: left column = the portal login; right column = what happened next
+const L = { x: 120, w: 800 };
+const R = { x: 1000, w: 800 };
+
+window.renderAt = (t) => {
+	S.begin();
+	const c = B.ctx();
+	B.header(t, 'Protect your business · Lesson 1', 'A stolen password opens a door too',
+		['Source: NCSC NZ, Cyber Threat Report 2026', 'case study (late 2025)']);
+
+	// --- the login card: centred and larger at first, slides left (to its column) as the weakness chip arrives
+	const mv = ease.inOut(seg(t, tMove, tMove + 0.7));
+	const k = lerp(1.35, 1, mv);
+	const lx = lerp(960 - L.w * 1.35 / 2, L.x, mv);
+
+	// label above the login: which door this was (moves with the card)
+	const aP = B.enter(t, tPortal, 0.5);
+	if (aP > 0.02) B.E.badge('A New Zealand patient portal, late 2025', lx, 240 + (1 - aP) * 12, 'info', { size: 32, alpha: aP });
+
+	// the sign-in form is neutral scaffolding from frame 0 (good thumbnail); the stolen login types in at its words
+	B.card(lx, ly, L.w * k, 290 * k, { fill: C.surface, stroke: C.line });
+	const aL = 0.9 + 0.1 * ease.out(seg(t, 0, 0.35));
+	const X = (v) => lx + v * k, Y = (v) => ly + v * k;
+	const red = B.enter(t, tIn - 0.1, 0.4); // the key turns red once the criminal is in
+	B.iconDisc('key', X(80), Y(78), 92 * k, red > 0.5 ? B.RED : B.BLUE, aL);
+	S.text('Sign in', X(150), Y(92), { size: Math.round(44 * k), color: C.ink, alpha: aL, bg: C.surface });
+	const field = (y, label) => {
+		c.save(); c.globalAlpha *= aL;
+		S.rrect(X(190), Y(y), 570 * k, 64 * k, 12 * k); c.fillStyle = C.surface2; c.fill();
+		c.lineWidth = 2; c.strokeStyle = C.lineStrong; c.stroke(); c.restore();
+		S.text(label, X(40), Y(y + 44), { size: Math.round(30 * k), color: C.ink2, alpha: aL, bg: C.surface });
+	};
+	field(140, 'User');
+	field(214, 'Password');
+	// example user name types in, then the password dots (0.08 s each)
+	const nU = Math.floor(seg(t, tType, tType + USER.length * 0.025) * USER.length + 1e-6);
+	if (nU > 0) S.text(USER.slice(0, nU), X(212), Y(140 + 43), { kind: 'bodyReg', size: Math.round(32 * k), color: C.ink, alpha: aL, bg: C.surface2, tag: 'user' });
+	const nDots = Math.floor(seg(t, tLogin, tLogin + 10 * 0.08) * 10 + 1e-6);
+	c.save(); c.globalAlpha *= aL; c.fillStyle = C.ink;
+	for (let i = 0; i < nDots; i++) { c.beginPath(); c.arc(X(226 + i * 30), Y(214 + 32), 9 * k, 0, Math.PI * 2); c.fill(); }
+	c.restore();
+
+	// --- two-factor setting row (amber) under the login
+	const a2 = B.enter(t, t2fa, 0.5);
+	if (a2 > 0.02) {
+		const y = 650 + (1 - a2) * 14;
+		B.card(L.x, y, L.w, 120, { fill: B.AMBER.bg, stroke: B.AMBER.bd, alpha: a2, r: 20 });
+		B.iconDisc('shield', L.x + 64, y + 60, 76, B.AMBER, a2);
+		S.text('Two-factor sign-in: optional', L.x + 124, y + 73, { size: 40, color: B.AMBER.fg, alpha: a2, bg: B.AMBER.bg });
+		// switch drawn in the off position; a short amber pulse at "not required"
+		const sx = L.x + L.w - 112, sy = y + 40;
+		const pulse = Math.sin(Math.PI * seg(t, tNot, tNot + 0.8));
+		c.save(); c.globalAlpha *= a2;
+		S.rrect(sx - pulse * 6, sy - pulse * 6, 80 + pulse * 12, 40 + pulse * 12, 20 + pulse * 6); c.fillStyle = '#FFFFFF'; c.fill();
+		c.lineWidth = 3; c.strokeStyle = B.AMBER.solid; c.stroke();
+		c.beginPath(); c.arc(sx + 20, sy + 20, 13, 0, Math.PI * 2); c.fillStyle = B.AMBER.solid; c.fill();
+		c.restore();
+	}
+
+	// --- red path: login -> weakness -> data taken (draws as each step is spoken)
+	const pIn = ease.inOut(seg(t, tWeak + 0.1, tWeak + 0.7));
+	if (pIn > 0) S.trace([[L.x + L.w + 6, ly + 80], [R.x - 40, ly + 80], [R.x - 40, 300], [R.x - 6, 300]], pIn, { color: B.RED.solid, width: 5, dash: [12, 10] });
+	const pOut = ease.inOut(seg(t, tCount - 0.4, tCount + 0.2));
+	if (pOut > 0) S.trace([[R.x + 60, 352], [R.x + 60, 430]], pOut, { color: B.RED.solid, width: 5, dash: [12, 10] });
+
+	// --- weakness chip
+	const aW = B.enter(t, tWeak, 0.5);
+	if (aW > 0.02) {
+		const y = 248 + (1 - aW) * 12;
+		B.card(R.x, y, R.w, 104, { fill: B.RED.bg, stroke: B.RED.bd, alpha: aW, r: 52 });
+		B.iconDisc('bug', R.x + 60, y + 52, 76, B.RED, aW);
+		S.text('then a weakness in the portal', R.x + 118, y + 66, { size: 40, color: B.RED.fg, alpha: aW, bg: B.RED.bg });
+	}
+
+	// --- the count: 99,000+ patients' data taken
+	const aC = B.enter(t, tCount, 0.5);
+	if (aC > 0.02) {
+		const y = 440 + (1 - aC) * 14;
+		B.card(R.x, y, R.w, 330, { fill: C.surface, stroke: B.RED.bd, alpha: aC });
+		// count without the "+"; the "+" lands with the final figure (number right-aligned so it never shifts)
+		const n = B.count(t, tCount, tCount + 1.3, 99000);
+		c.save(); c.font = S.font('display', 156); const wN = c.measureText('99,000').width, wP = c.measureText('+').width; c.restore();
+		const ax = R.x + R.w / 2 - (wN + wP) / 2 + wN, plus = B.enter(t, tCount + 1.3, 0.3);
+		S.text(n, ax, y + 186, { kind: 'display', size: 156, color: B.RED.solid, align: 'right', alpha: aC, bg: C.surface, tag: 'stat' });
+		if (plus > 0.01) S.text('+', ax, y + 186, { kind: 'display', size: 156, color: B.RED.solid, alpha: aC * plus, bg: C.surface, tag: 'stat' });
+		S.text('patients’ data taken', R.x + R.w / 2, y + 274, { size: 44, color: C.ink, align: 'center', alpha: aC, bg: C.surface });
+	}
+
+	B.grain(t, 0.04);
+	B.finish(t);
+};
+window.__ready = true;
+</script></body></html>
