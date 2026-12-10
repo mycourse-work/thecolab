@@ -2,7 +2,7 @@
 
 People talk about a "coming wave" of AI-powered cyber attacks. This page sets out what public reports actually show, where the evidence is still thin, and the few changes that matter most for a household or a small team.
 
-![A man on a couch in a New Zealand living room at dusk watches a software update progress bar on his laptop, while his phone on the side table shows a loading circle.](./assets/updates-at-home.png)
+![A man on a couch in a New Zealand living room at dusk watches a software update progress bar on his laptop, while his phone on the side table shows a loading circle.](./assets/updates-at-home.jpg)
 
 ## 1. Flaws are being used faster
 
@@ -47,6 +47,8 @@ What it does tell you: the number of known holes that attackers are already usin
 ## 3. What public reports say about attackers using AI
 
 These are the main public sources this lesson relies on. Each is a government agency or a security company reporting on what it has seen in its own work.
+
+![A woman at an office desk by a window overlooking green hills and houses reads a printed report with bar charts, holding a yellow highlighter, with a mug of tea beside her.](./assets/reading-the-reports.jpg)
 
 **New Zealand's NCSC, Cyber Threat Report 2026 (September 2026).** "AI capabilities are already in the hands of malicious actors and are being used to enhance the speed and scale of cyber attacks, create deep-fakes, execute targeted phishing attacks, and undertake reconnaissance at scale." The NCSC also says that "by early 2027, malicious actors may have access to advanced AI capabilities currently available only through leading frontier AI models."
 

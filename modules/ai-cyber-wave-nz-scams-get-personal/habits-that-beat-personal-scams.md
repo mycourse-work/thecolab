@@ -2,7 +2,7 @@
 
 New Zealand's NCSC says AI "doesn't reinvent cybercrime, but it supercharges methods and scale." For scams, that mostly means the old tricks get more convincing: better writing, a familiar voice, a face on a video call. The good news is that the habits that beat them do not depend on spotting the fake. They depend on slowing down and checking another way.
 
-![An older man in a New Zealand kitchen holds his phone, which shows a voice message waveform, and frowns with one hand on his head.](./assets/voice-message-worry.png)
+![An older man in a New Zealand kitchen holds his phone, which shows a voice message waveform, and frowns with one hand on his head.](./assets/voice-message-worry.jpg)
 
 ## 1. What has changed
 
@@ -18,7 +18,7 @@ New Zealand's NCSC says AI "doesn't reinvent cybercrime, but it supercharges met
 
 The NCSC describes the usual tactics: "the impersonation of a trusted person or organisation, the use of emotional language or messages, and pressuring victims to take actions in a short time frame." AI can improve the first two. It cannot remove the need to make you act before you check. Each habit below adds the check.
 
-![A mother and her teenage son lean on a kitchen bench in the evening, talking and smiling.](./assets/family-word.png)
+![A mother and her teenage son lean on a kitchen bench in the evening, talking and smiling.](./assets/family-word.jpg)
 
 ### Habit 1: a secret family word or phrase
 
@@ -46,11 +46,17 @@ A simple rule your team can agree today:
 - Any new payee, change of bank details or urgent payment request is checked by phone on a number already on file, before money moves.
 - No one is in trouble for slowing a payment down to check.
 
-![A woman at the counter of a small New Zealand garden shop holds a desk phone to her ear while checking a printed invoice with a pen.](./assets/callback-check.png)
+![A woman at the counter of a small New Zealand garden shop holds a desk phone to her ear while checking a printed invoice with a pen.](./assets/callback-check.jpg)
 
 ### Habit 4: give scammers less to copy
 
 The FBI suggests you "limit online content of your image or voice, make social media accounts private, and limit followers to people you know." Own Your Online's advice is to switch your privacy settings to "Private" or "Friends only".
+
+### Try it: stop and check
+
+Pick what fits a message or call that asks for money, and get the checking steps. Copy them for yourself or for someone you help.
+
+:::widget wave-stop-and-check
 
 ## 3. Worked example (illustrative)
 
@@ -71,6 +77,8 @@ She did not need to tell whether the voice was fake. The habits did the work.
 4. **Someone in immediate danger, or a crime happening now?** Call 111.
 
 ## Do this week
+
+![An older woman on a couch in a sunny New Zealand living room smiles at her phone while her adult son points at the screen.](./assets/saving-numbers.jpg)
 
 1. **Choose your family word or phrase** together, in person.
 2. **Save the real numbers** of the people you would help in a crisis, so you can call them back.
