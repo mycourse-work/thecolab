@@ -36,7 +36,7 @@ If someone asked for, or got, remote access to your device, Own Your Online says
 
 - If someone got into an account but you can still log in, change the password straight away, then turn on two-factor authentication (an extra check when you log in).
 - Where the account allows it, go into settings and disconnect devices that are not yours.
-- If you are locked out, use the platform's official account recovery steps (most social media and email providers have a "hacked account" or recovery page).
+- If you are locked out, use the platform's official account recovery steps (Own Your Online notes that most social media platforms have a section to help you recover your account).
 - Change the password on any other account that used the same password. If your device may have had malware on it, Own Your Online also suggests logging out of all devices and checking your email settings for unknown or suspicious changes.
 
 ### 4. Keep evidence
@@ -47,9 +47,9 @@ Take screenshots and keep copies of the emails, texts or social media messages. 
 
 Report it to the National Cyber Security Centre (NCSC). Its online reporting tool for individuals and small businesses "will help you identify what's happening and let you know what the next steps are to resolve it." If you would like help using the tool, call **0800 114 115** (free within New Zealand, 7am to 7pm, Monday to Friday, closed on public holidays).
 
-> **Note:** The old "0800 CERT NZ" number has been retired, and Own Your Online has warned that scammers have made calls appearing to come from it. The NCSC will never make unsolicited calls from that number. Use 0800 114 115.
+> **Note:** The old "0800 CERT NZ" number has changed and is no longer the way to reach the NCSC, and Own Your Online has warned that scammers have made calls appearing to come from it. The NCSC will never make unsolicited calls from that number. Use 0800 114 115.
 
-Reporting helps beyond your own case. The NCSC says a single reporting platform gives it "a better understanding of the cyber threat landscape across the New Zealand economy" so it can prioritise its advice and support. Its figures for 1 July 2025 to 30 June 2026 show 4,673 reports in total, of which individuals made 3,627, and reported direct financial losses of $23.8 million.
+Reporting helps beyond your own case. The NCSC says a single reporting platform gives it "a better understanding of the cyber threat landscape across the New Zealand economy" so it can prioritise its advice and support. Its figures for 1 July 2025 to 30 June 2026 show 4,673 reports in total, of which individuals made 3,627. Total reported direct financial loss across all reports was $23.8 million.
 
 ## Who else can help
 

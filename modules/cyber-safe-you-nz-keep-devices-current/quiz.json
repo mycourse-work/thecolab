@@ -49,7 +49,7 @@
           "id": "q2_c",
           "text": "The maker has stopped supporting it, so new security problems will not be fixed.",
           "correct": true,
-          "feedback": "Correct. Own Your Online calls the support period a best-before date. After it, new security issues are not fixed."
+          "feedback": "Correct. Own Your Online compares a phone's support period to a best-before date. After a device's support ends, new security issues are not fixed."
         }
       ],
       "feedback": "Makers support a device for a set time, a kind of best-before date. After that, new security issues are not fixed and the device is at higher risk. Plan to replace it before it reaches end-of-life."
@@ -121,7 +121,7 @@
           "id": "q5_b",
           "text": "Attackers use real flaws in routers, storage boxes and cameras, so updates and replacing old kit matter.",
           "correct": true,
-          "feedback": "Correct. For some old home router models, CISA's advice is to stop using them because they will not be fixed."
+          "feedback": "Correct. For some old home router models, CISA's advice is to stop using them because they may no longer get fixes."
         },
         {
           "id": "q5_c",

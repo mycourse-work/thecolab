@@ -2,7 +2,7 @@
 
 Allow 12 minutes. Have your phone nearby: you can do most of the checks as you read.
 
-Every phone, laptop, tablet, router and smart gadget in your home runs software, and all software has flaws. When a maker finds a weakness, they fix the code and send it to you as an update. Until the update is installed, the weakness stays open on your device. This lesson shows you how to keep the fixes coming, how to spot a device that no longer gets them, and what to do about your router.
+Every phone, laptop, tablet, router and smart gadget in your home runs software, and software can have flaws. When a maker finds a weakness, they fix the code and send it to you as an update. Until the update is installed, the weakness stays open on your device. This lesson shows you how to keep the fixes coming, how to spot a device that no longer gets them, and what to do about your router.
 
 ![A cosy New Zealand villa living room at dusk: a laptop and a smartphone on a wooden coffee table, a television on a low cabinet, and a bookshelf holding a small black wifi router with green lights and a small black two-bay storage box.](./assets/living-room-devices.png)
 
@@ -16,19 +16,21 @@ Timing matters. In Own Your Online's words: "the sooner your system is updated, 
 
 The United States Cybersecurity and Infrastructure Security Agency (CISA) keeps a public catalogue of flaws it knows attackers have used, called the Known Exploited Vulnerabilities catalog. As at 9 December 2026 (catalog version 2026.12.09) it held **1,821 entries**.
 
-The Colab's Cyber Defence Commons, an experimental project that compiles public advisory data such as this catalogue into a draft reference for defenders, pointed out how often ordinary home and small-office kit turns up in it. We re-counted directly from CISA's catalogue. At least this many entries mention each kind of device in the product name or title:
+This count started from a lead in The Colab's Cyber Defence Commons, a draft reference compiled from public advisory data such as this catalogue. We re-counted directly from CISA's catalogue. At least this many entries mention each kind of device in the product name or title:
 
-| Kind of device | Entries that mention it (at least) | Of those, entries that say the product may be end-of-life or should be discontinued |
+| Kind of device | Entries that mention it (at least) | Of those, entries that say the product is or may be end-of-life or end-of-service |
 |---|---|---|
-| Routers | 48 | 27 |
+| Routers | 48 | 15 |
 | Network storage boxes (NAS) | 11 | 3 |
-| Cameras | 9 | 7 |
+| Cameras | 9 | 3 |
 
 These are keyword counts from CISA's catalogue as at 9 December 2026, so treat them as a floor, not a total. The point is simple: the box on your shelf is the kind of device attackers go after.
 
 > **Note:** A storage box (often called a NAS, for "network attached storage") is a small box that keeps shared files or photo backups on your home network. If you have one, it needs updates just like a computer does.
 
 ## End-of-life devices: the best-before date
+
+![An old, dusty wifi router with yellowed plastic and two antennas sits on top of a white modem on a wooden hallway shelf, with tangled cables and a potted plant beside it.](./assets/old-router.png)
 
 Makers only support a device for a set time. Own Your Online describes this as "like a best-before date for your phone or tablet. After that date, they are known as end-of-life devices and any new security issues will not be fixed – leaving you at higher risk of cyber attack."
 
@@ -69,7 +71,7 @@ Your router is the box that connects every other device to the internet. Own You
 4. **Change the default login.** Many routers of the same model share a default username and password, which "can be guessed easily". Replace it with a long, unique password.
 5. **Make sure the router's settings page cannot be reached from the internet.** Own Your Online says it should only be reachable from inside your home network. The NCSC suggests turning off "remote management" unless you really need it.
 
-Why it matters: the NCSC notes that end-of-life and un-updated devices, including routers, are "particularly vulnerable", and that a compromised router can let attackers reach the devices connected to it. Own Your Online adds that a poorly protected device could be used to attack others "and it's unlikely that you'd even know about it."
+Why it matters: the NCSC notes that end-of-life and un-updated devices, including routers, are "particularly vulnerable", and that a compromised router can let attackers reach the devices connected to it. Own Your Online adds that a poorly protected device could be used to attack others, and "it's unlikely that you'd even know about it."
 
 ## Before you sell, swap or hand down a device
 

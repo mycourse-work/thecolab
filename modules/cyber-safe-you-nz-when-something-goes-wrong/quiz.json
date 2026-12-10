@@ -69,7 +69,7 @@
           "id": "q3_b",
           "text": "Forward it free to 7726, the DIA's scam text short code.",
           "correct": true,
-          "feedback": "Correct. Forward scam and spam texts free to 7726. If Sam clicked or paid, Sam should also contact her bank and report to the NCSC."
+          "feedback": "Correct. Forward scam and spam texts free to 7726. If Sam clicked or paid, Sam should also contact the bank and report to the NCSC."
         },
         {
           "id": "q3_c",
@@ -115,13 +115,13 @@
           "id": "q5_a",
           "text": "0800 114 115, free within New Zealand on weekdays.",
           "correct": true,
-          "feedback": "Correct. The NCSC's line is 0800 114 115, 7am to 7pm, Monday to Friday. The old 0800 CERT NZ number has been retired."
+          "feedback": "Correct. The NCSC's line is 0800 114 115, 7am to 7pm, Monday to Friday. The old 0800 CERT NZ number has changed."
         },
         {
           "id": "q5_b",
           "text": "0800 CERT NZ, the number scammers also use in calls.",
           "correct": false,
-          "feedback": "The 0800 CERT NZ number has been retired, and scammers have made calls appearing to come from it. Use 0800 114 115."
+          "feedback": "The 0800 CERT NZ number has changed, and scammers have made calls appearing to come from it. Use 0800 114 115."
         },
         {
           "id": "q5_c",
@@ -130,7 +130,7 @@
           "feedback": "Never use contact details from a suspicious message. Use the NCSC's published number, 0800 114 115."
         }
       ],
-      "feedback": "Report online through the NCSC's reporting tool, or call 0800 114 115 for help with it (free, 7am to 7pm, Monday to Friday). The old 0800 CERT NZ number has been retired."
+      "feedback": "Report online through the NCSC's reporting tool, or call 0800 114 115 for help with it (free, 7am to 7pm, Monday to Friday). The old 0800 CERT NZ number has changed."
     }
   ]
 }
