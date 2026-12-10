@@ -1,0 +1,27 @@
+{
+  "id": "ai-cyber-wave-nz-scams-get-personal",
+  "title": "Scams get personal",
+  "description": "Learn how AI makes scam messages, fake voices and fake video calls more convincing, and build the simple habits that beat them: a family code word, calling back on a number you already have, and checking payments another way.",
+  "estimatedDuration": "20 minutes",
+  "tags": ["ai", "scams", "deepfakes", "voice-cloning", "nz"],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Scams get personal video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "habits-that-beat-personal-scams",
+      "title": "Habits that beat personal scams",
+      "type": "content",
+      "markdownPath": "habits-that-beat-personal-scams.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Scams get personal quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

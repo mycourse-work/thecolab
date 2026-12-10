@@ -1,0 +1,5 @@
+/out/
+/vo/vo.wav
+/vo/clips/*.wav
+*.log
+__pycache__/

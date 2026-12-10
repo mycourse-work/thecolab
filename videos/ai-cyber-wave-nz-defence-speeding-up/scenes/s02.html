@@ -1,0 +1,30 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s02');
+await W.setup();
+window.SCENE = { duration: T.dur };
+window.renderAt = (t) => {
+	S.begin(); W.header('The AI wave · Lesson 3', 1);
+	W.title('What New Zealand’s NCSC is seeing', t, 0); W.shift();
+	// quote card + first quote line from the first spoken words (no empty card); the narration reads the
+	// first sentence only up to "sophisticated", so the screen quote stops there with an ellipsis.
+	const cA = 1;  // r5: card and its first quote line on screen from frame 0 (complete frame on both sides of the cross-fade)
+	const q2 = appear(t, T.at('s02b', 0) - 0.1, 0.5);
+	W.card(120, 240, 1680, 190 + 100 * ease.out(q2), { alpha: cA });  // int r4: card grows with line 2 (never half empty)
+	if (cA > 0.02) {
+		// r6: opening mark inline on the first line's baseline, same size as the closing mark (hanging punctuation)
+		S.text('“', 250 - W.measure('“', 'display', 52), 360, { kind: 'display', size: 52, color: C.ink, bg: C.surface, alpha: cA, tag: 'quote-icon' });
+		S.text('...AI-enabled attacks are not necessarily more sophisticated ...', 250, 360, { kind: 'display', size: 52, color: C.ink, bg: C.surface, alpha: cA });
+		W.rich([['What makes them significant is their ', C.ink], ['speed and scale.”', C.accent]], 250, 450 + (1 - q2) * 12, { size: 52, alpha: q2, bg: C.surface });
+		const u = ease.out(seg(t, T.w('s02b', 'speed'), T.w('s02b', 'speed') + 0.8));
+		if (u > 0) { const ctx = S.getCtx(); const x0 = 250 + W.measure('What makes them significant is their ', 'display', 52); ctx.save(); ctx.fillStyle = C.accent; ctx.fillRect(x0, 465, (W.measure('speed and scale.', 'display', 52)) * u, 6); ctx.restore(); }
+	}
+	// advice: paraphrase as spoken (no quote marks), well clear of the source line
+	const pA = appear(t, T.at('s02c', 0) - 0.1, 0.5);
+	if (pA > 0.02) W.pill('Its advice: use AI to fix problems faster', 120, 580, { size: 40, alpha: pA, fill: C.accent, color: '#FFFFFF' });
+	W.source("NCSC NZ · Defending against AI-assisted cyber attacks · published 27 Nov 2026", t);
+};
+window.__ready = true;
+</script></body></html>

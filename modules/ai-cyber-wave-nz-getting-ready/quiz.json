@@ -1,0 +1,136 @@
+{
+  "title": "Getting ready quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your cousin messages from a new number: \"Lost my phone, can you transfer $400 for a new one today?\" What does Own Your Online advise?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Reply to the message with a security question only the real cousin would know.",
+          "correct": false,
+          "feedback": "A reply goes back to the same unknown sender. Own Your Online says to use another means of communication."
+        },
+        {
+          "id": "q1_b",
+          "text": "Contact your cousin another way, such as calling their usual number, to check it is really them.",
+          "correct": true,
+          "feedback": "Correct. Own Your Online: if someone you know asks for money or help, contact them through another means of communication to verify it's them."
+        },
+        {
+          "id": "q1_c",
+          "text": "Send a smaller amount first, to test whether the request is genuine before sending the rest.",
+          "correct": false,
+          "feedback": "Sending any money before checking is what the scam relies on. Check first, another way."
+        }
+      ],
+      "feedback": "Own Your Online: \"If you receive a message online from someone you know asking for money or help, contact them through another means of communication to verify it's them.\" A family code word helps too."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "You get a text that looks like a toll road payment demand with a link. Where can you forward it for free in New Zealand?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Back to the number it came from, replying STOP.",
+          "correct": false,
+          "feedback": "Replying to a scam message does not report it. Forward it free to 7726 instead."
+        },
+        {
+          "id": "q2_b",
+          "text": "To 111, because every scam is a crime.",
+          "correct": false,
+          "feedback": "111 is for emergencies: someone in danger or a crime being committed right now."
+        },
+        {
+          "id": "q2_c",
+          "text": "To 7726, the Department of Internal Affairs scam-text short code.",
+          "correct": true,
+          "feedback": "Correct. The Department of Internal Affairs says: forward the spam or scam message from your phone free of charge to 7726."
+        }
+      ],
+      "feedback": "Forward scam texts free to 7726 (Department of Internal Affairs). For cyber incidents, contact the NCSC: report online at ncsc.govt.nz/report or call 0800 114 115. For online crime that is not an emergency, call Police on 105."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "According to the NCSC's November 2026 advice, why should a small business put multi-factor authentication (MFA) first?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Many AI-enabled attack tools get their first access through stolen usernames and passwords.",
+          "correct": true,
+          "feedback": "Correct. The NCSC: \"Many AI-enabled attack tools obtain initial access through compromised credentials.\" MFA adds a step a stolen password alone cannot pass."
+        },
+        {
+          "id": "q3_b",
+          "text": "MFA is a legal requirement for every business operating in New Zealand.",
+          "correct": false,
+          "feedback": "The NCSC recommends MFA; this lesson makes no claim that it is a legal requirement for every business."
+        },
+        {
+          "id": "q3_c",
+          "text": "MFA removes the need for software updates and backups in a small business.",
+          "correct": false,
+          "feedback": "MFA is one layer. The NCSC lists seven protections, including updates, logs and incident response."
+        }
+      ],
+      "feedback": "The NCSC lists MFA first among seven practical protections against AI-enabled attacks, because stolen logins are a common way in."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A business owner asks how fast critical security patches should go on. What does the NCSC's Quarter Three Cyber Security Insights 2026 say?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Within the next quarterly maintenance window.",
+          "correct": false,
+          "feedback": "Months is far too slow. AI is shrinking the time between a patch and attacks on it."
+        },
+        {
+          "id": "q4_b",
+          "text": "Ideally within 24 to 48 hours, to limit the exposure window.",
+          "correct": true,
+          "feedback": "Correct. The NCSC: \"Install critical software patches ideally within 24 to 48 hours to restrict the exposure window.\""
+        },
+        {
+          "id": "q4_c",
+          "text": "Only after another business has tested them for a month.",
+          "correct": false,
+          "feedback": "Waiting a month leaves the weakness open. The NCSC's guide is ideally within 24 to 48 hours."
+        }
+      ],
+      "feedback": "The NCSC says frontier AI can find vulnerabilities in minutes rather than weeks, shrinking the patch-to-exploitation window, so critical patches should ideally go on within 24 to 48 hours."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which step matches the NCSC's advice on incident response plans?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Keep the plan only in a shared online folder, so it is always the latest version.",
+          "correct": false,
+          "feedback": "If your systems are down, an online-only plan may be out of reach. The NCSC advises a printed copy."
+        },
+        {
+          "id": "q5_b",
+          "text": "Write the plan once and keep it confidential, even from the staff who would use it.",
+          "correct": false,
+          "feedback": "Plans work when people know them. The NCSC recommends table-top exercises so staff are familiar with their roles."
+        },
+        {
+          "id": "q5_c",
+          "text": "Print a copy, include out-of-hours phone numbers, and practise it with a table-top exercise.",
+          "correct": true,
+          "feedback": "Correct. The NCSC recommends out-of-hours contacts, a securely kept printed copy, and table-top exercises to check the plan works."
+        }
+      ],
+      "feedback": "NCSC (27 November 2026): include contact details with out-of-hours numbers, keep a printed physical copy, and run table-top exercises so everyone knows their role."
+    }
+  ]
+}

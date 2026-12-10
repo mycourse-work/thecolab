@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asked for money? Stop and check</title>
+<meta name="description" content="Pick who seems to be asking and what the message wants, and get the checking steps to take before any money moves.">
+<style>
+  :root {
+    --bg: #F4F1EA; --surface: #FFFFFF; --soft: #FAF8F3; --ink: #263341; --ink2: #465565; --line: #DCD6C8;
+    --accent: #036DA0; --accent-soft: #E4F4FD;
+    --safe-bg: #E7F3EB; --safe-fg: #1F5130; --safe-bd: #8BC49E;
+    --warn-bg: #FEF4E2; --warn-fg: #7C3E06; --warn-bd: #E6B15C;
+    --stop-bg: #FDECEC; --stop-fg: #8E1B1B; --stop-bd: #E59898;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.4; padding: 10px; }
+  .wrap { max-width: 520px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  h2 { font-size: 1.12rem; margin-bottom: 2px; }
+  .sub { font-size: 0.86rem; color: var(--ink2); margin-bottom: 10px; }
+  fieldset { border: 0; margin-bottom: 8px; }
+  legend { font-weight: 600; font-size: 0.92rem; margin-bottom: 5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font: inherit; font-size: 0.88rem; border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 999px; padding: 6px 11px; cursor: pointer; min-height: 34px; }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .chip:focus-visible, button:focus-visible { outline: 3px solid #05A5F1; outline-offset: 2px; }
+  .verdict { border-radius: 12px; border: 1px solid; padding: 12px; margin-top: 4px; }
+  .verdict.stop { background: var(--stop-bg); border-color: var(--stop-bd); color: var(--stop-fg); }
+  .verdict.warn { background: var(--warn-bg); border-color: var(--warn-bd); color: var(--warn-fg); }
+  .verdict.safe { background: var(--safe-bg); border-color: var(--safe-bd); color: var(--safe-fg); }
+  .verdict.none { background: var(--soft); border-color: var(--line); color: var(--ink2); }
+  .verdict h3 { font-size: 1rem; margin-bottom: 6px; }
+  .verdict ol { padding-left: 20px; font-size: 0.88rem; color: var(--ink); }
+  .verdict li { margin-bottom: 4px; }
+  .help { margin-top: 8px; font-size: 0.84rem; color: var(--ink2); background: var(--soft); border-radius: 10px; padding: 8px 10px; }
+  .row { display: flex; gap: 8px; margin-top: 8px; }
+  .btn { font: inherit; font-size: 0.9rem; border-radius: 10px; padding: 9px 14px; border: 1px solid var(--accent); cursor: pointer; min-height: 40px; }
+  .primary { background: var(--accent); color: #fff; }
+  .ghost { background: #fff; color: var(--accent); }
+  .status { font-size: 0.82rem; color: var(--ink2); min-height: 0; margin-top: 4px; }
+  .foot { font-size: 0.75rem; color: var(--ink2); margin-top: 8px; }
+  body.focus-mode { padding: 4px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .done-btn { display: none; flex-shrink: 0; border: 1px solid var(--accent); background: var(--accent); color: #fff; font: inherit; font-size: 0.82rem; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  body.focus-mode .done-btn { display: inline-block; }
+</style>
+</head>
+<body>
+<div class="wrap" role="region" aria-labelledby="t">
+  <div class="head"><h2 id="t">Asked for money? Stop and check</h2><button type="button" class="done-btn" id="done">Done</button></div>
+  <p class="sub">Pick what fits the message or call you got. You don't need to tell whether a voice or face is fake.</p>
+
+  <fieldset>
+    <legend>Who does it seem to be from?</legend>
+    <div class="chips" data-group="who">
+      <button type="button" class="chip" data-v="family" aria-pressed="false">Family or friend</button>
+      <button type="button" class="chip" data-v="work" aria-pressed="false">Boss or supplier</button>
+      <button type="button" class="chip" data-v="org" aria-pressed="false">Bank or organisation</button>
+      <button type="button" class="chip" data-v="new" aria-pressed="false">Someone new</button>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>What does it ask or say? (tick all that fit)</legend>
+    <div class="chips" data-group="flags" data-multi="1">
+      <button type="button" class="chip" data-v="money" aria-pressed="false">Send money or pay</button>
+      <button type="button" class="chip" data-v="details" aria-pressed="false">Share codes or details</button>
+      <button type="button" class="chip" data-v="urgent" aria-pressed="false">Urgent or secret</button>
+      <button type="button" class="chip" data-v="newnum" aria-pressed="false">New number or account</button>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Have you checked another way?</legend>
+    <div class="chips" data-group="check">
+      <button type="button" class="chip" data-v="no" aria-pressed="false">Not yet</button>
+      <button type="button" class="chip" data-v="yes" aria-pressed="false">Yes, on a number I already had</button>
+    </div>
+  </fieldset>
+
+  <div id="verdict" class="verdict none" aria-live="polite"></div>
+
+  <div class="row">
+    <button type="button" class="btn primary" id="copy">Copy these steps</button>
+    <button type="button" class="btn ghost" id="reset">Start again</button>
+  </div>
+  <p class="status" id="status" aria-live="polite"></p>
+
+  <p class="help"><strong>Already paid?</strong> Call your bank now, then the NCSC: report online at ncsc.govt.nz/report or call 0800 114 115. Scam text? Forward it free to 7726. Someone in danger? Call 111.</p>
+  <p class="foot">General information, not professional security advice. Based on public guidance from NCSC NZ, Own Your Online, DIA and the FBI.</p>
+</div>
+
+<script>
+(() => {
+  const state = { who: null, flags: new Set(), check: null };
+  const v = document.getElementById('verdict');
+  const status = document.getElementById('status');
+  let steps = [], title = '';
+
+  document.querySelectorAll('.chips').forEach((g) => {
+    const group = g.dataset.group, multi = !!g.dataset.multi;
+    g.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => {
+      const val = b.dataset.v;
+      if (multi) { state[group].has(val) ? state[group].delete(val) : state[group].add(val); }
+      else { state[group] = state[group] === val ? null : val; }
+      sync(); render();
+    }));
+  });
+
+  function sync() {
+    document.querySelectorAll('.chips').forEach((g) => {
+      const group = g.dataset.group;
+      g.querySelectorAll('.chip').forEach((b) => {
+        const on = group === 'flags' ? state.flags.has(b.dataset.v) : state[group] === b.dataset.v;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+  }
+
+  const how = {
+    family: 'Ask for your family word or phrase. Then call them back on their usual number, not the one that contacted you.',
+    work: 'Ring the person or supplier on the number already on file before any payment or bank detail change.',
+    org: 'Hang up. Find the organisation\'s number yourself (for example on their official website) and call it directly.',
+    new: 'Treat it with care. Don\'t send money, codes or details to someone you have only met online or by phone.'
+  };
+
+  function render() {
+    status.textContent = '';
+    const risky = state.flags.has('money') || state.flags.has('details');
+    if (!state.who && !state.flags.size) {
+      v.className = 'verdict none'; title = '';
+      v.innerHTML = '<h3>Pick who it seems to be from and what it asks.</h3>';
+      steps = []; return;
+    }
+    const who = state.who || 'new';
+    if (risky && state.check !== 'yes') {
+      v.className = 'verdict stop'; title = 'Stop. Check before anything moves.';
+      steps = [
+        'Don\'t pay, don\'t share codes, don\'t click links in the message yet.',
+        how[who]
+      ];
+      const signs = [];
+      if (state.flags.has('urgent')) signs.push('pressure to hurry or keep it secret');
+      if (state.flags.has('newnum')) signs.push('a new number or account');
+      if (signs.length) steps.push('Warning sign: ' + signs.join(' and ') + '. A real person can wait while you check.');
+    } else if (risky && state.check === 'yes') {
+      v.className = 'verdict safe'; title = 'You checked. Good habit.';
+      steps = [
+        'Go ahead only if the person you called confirmed the request themselves.',
+        'If anything still feels off, wait. Real requests survive a short delay.'
+      ];
+    } else {
+      v.className = 'verdict warn'; title = 'No money asked for yet. Stay alert.';
+      steps = [
+        'Be wary of links and attachments in messages.',
+        'If a money or details request follows, stop and check on a number you already have.'
+      ];
+      if (state.flags.has('newnum')) steps.push('Before saving a "new number" for someone you know, check it with them on their old number.');
+    }
+    v.innerHTML = '<h3>' + title + '</h3><ol>' + steps.map((s) => '<li>' + s.replace(/</g, '&lt;') + '</li>').join('') + '</ol>';
+  }
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    if (!steps.length) { status.textContent = 'Pick an option first, then copy.'; return; }
+    const txt = title + '\n' + steps.map((s, i) => (i + 1) + '. ' + s).join('\n') + '\nAlready paid? Call your bank straight away, then the NCSC: report online at ncsc.govt.nz/report or call 0800 114 115.';
+    try { await navigator.clipboard.writeText(txt); status.textContent = 'Copied. Paste it into a note or send it to someone you help.'; }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+      ta.remove();
+      status.textContent = ok ? 'Copied. Paste it into a note or send it to someone you help.' : 'Copy is blocked here. Select the steps above and copy them by hand.';
+    }
+  });
+  document.getElementById('done').addEventListener('click', () => { window.parent.postMessage({ type: 'widget-focus-exit' }, '*'); });
+  document.getElementById('reset').addEventListener('click', () => { state.who = null; state.flags.clear(); state.check = null; sync(); render(); });
+
+  window.addEventListener('message', (event) => {
+    const msg = event && event.data;
+    if (!msg || msg.type !== 'widget-mode') return;
+    document.body.classList.toggle('focus-mode', msg.mode === 'focus');
+    sendResize();
+  });
+  function sendResize() { window.parent.postMessage({ type: 'widget-resize', height: document.documentElement.scrollHeight }, '*'); }
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sendResize).observe(document.body);
+  render();
+  window.parent.postMessage({ type: 'widget-ready', title: 'Asked for money? Stop and check' }, '*');
+  setTimeout(sendResize, 60);
+})();
+</script>
+</body>
+</html>

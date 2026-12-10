@@ -1,0 +1,27 @@
+{
+  "id": "ai-cyber-wave-nz-what-is-changing",
+  "title": "What is changing",
+  "description": "See what public reporting actually says about AI and cyber attacks: flaws are being exploited faster, the list of exploited flaws is growing, and attackers are using AI to speed up methods that already worked.",
+  "estimatedDuration": "20 minutes",
+  "tags": ["ai", "cyber-security", "vulnerabilities", "nz"],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "What is changing video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "what-the-evidence-says",
+      "title": "What the evidence says, and what to do about it",
+      "type": "content",
+      "markdownPath": "what-the-evidence-says.md"
+    },
+    {
+      "id": "quiz",
+      "title": "What is changing quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s12');
+await W.setup();
+window.SCENE = { duration: T.dur };
+// r5: list phase = lesson 3 s14 code (SPEC-r5 2 + 8.6): headline "This week, do three things", step cards x 120,
+// w 1680, page y 290 + i*158, h 140, title 44 px + sub 40 px (every card has a sub), card 1 from frame 0, 2-3 on
+// their words; source = the main page, named. Then the END OF THE COURSE card (lesson 3 s15 code: closeCard,
+// disclaimer 40 px) via a 0.4 s cross-fade (same length as the joins) 1.2 s after the last word; the card holds
+// to the end. Lesson 4 has no end-card narration, so the card lives in this scene's tail (vo/extra_hold.json).
+const e2 = T.end('s12c2'), xT = e2 + 1.2;
+window.renderAt = (t) => {
+	S.begin();
+	// r6b: no two text layers: the rows fade fully out (0.2 s), then the end card fades in (0.2 s)
+	const xo = ease.inOut(seg(t, xT, xT + 0.2)), x = ease.inOut(seg(t, xT + 0.2, xT + 0.4));
+	const ctx = S.getCtx();
+	if (xo < 0.999) {
+		ctx.save(); ctx.globalAlpha = 1 - xo;
+		W.header('The AI wave · Lesson 4', 3);
+		W.title('This week, do three things', t, 0); W.shift();
+		const rows = [
+			['Two-factor or a passkey', 'On your email', T.at('s12a', 0)],
+			['Check one backup restores', 'Open a file from it', T.at('s12b', 0)],
+			['Subscribe at ncsc.govt.nz', 'Then share one alert with someone you look out for', T.at('s12c1', 0)],
+		];
+		rows.forEach(([a, b, t0], i) => W.stepCard(i + 1, a, 120, 257 + i * 158, 1680, 140, i === 0 ? 1 : appear(t, t0 - 0.15, 0.5), { size: 44, sub: b, subSize: 40 }));
+		W.source('Own Your Online · from Five quick steps · checked 11 Dec 2026', t);
+		ctx.restore();
+	}
+	if (x > 0.001) {
+		ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;   // alpha passed in (logoCentre sets, not multiplies)
+		// r6: closeCard layout plus one calm closing line (on screen only, no new fact, no narration)
+		const disc2 = 'Based on public guidance from NCSC NZ, Own Your Online and Internal Affairs.';
+		if (W.measure(disc2, 'body', 40) > 1680) throw new Error('disclaimer too wide');
+		S.text('END OF THE COURSE', 120, 280, { size: 40, color: C.accent, alpha: x, tag: 'eyebrow' });
+		S.text('The AI wave', 120, 400, { kind: 'display', size: 96, color: C.ink, alpha: x, tag: 'headline' });
+		S.text('Getting ready for faster cyber threats.', 120, 490, { size: 40, color: C.ink2, alpha: x });
+		S.text('Thank you for watching. Do your three things this week.', 120, 580, { size: 44, color: C.ink, alpha: x, kind: 'bodyReg' });
+		S.text('General information, not professional security advice.', 120, 686, { size: 40, color: C.ink2, alpha: x });
+		S.text(disc2, 120, 746, { size: 40, color: C.ink2, alpha: x });
+		S.logoCentre(1580, 380, 340, x);
+	}
+};
+window.__ready = true;
+</script></body></html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting-ready plan builder</title>
+<style>
+  :root {
+    --bg: #F4F1EA; --surface: #FFFFFF; --soft: #FAF8F3; --ink: #263341; --ink-2: #465565;
+    --line: #DCD6C8; --accent: #036DA0; --accent-dark: #02537A; --accent-soft: #E4F4FD;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.4; padding: 10px; font-size: 15px; }
+  .wrap { max-width: 560px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  h1 { font-size: 17px; margin-bottom: 2px; }
+  .sub { color: var(--ink-2); font-size: 13px; margin-bottom: 8px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .tab { flex: 1; border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 999px; padding: 8px 4px; font-size: 14px; font-weight: 600; cursor: pointer; min-height: 40px; }
+  .tab[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .tab .n { font-weight: 400; font-size: 12px; }
+  fieldset { border: 0; }
+  legend { position: absolute; left: -9999px; }
+  label.item { display: flex; gap: 10px; align-items: flex-start; padding: 5px 4px; border-bottom: 1px solid #EEE9DE; cursor: pointer; }
+  label.item:last-child { border-bottom: 0; }
+  label.item input { width: 20px; height: 20px; margin-top: 1px; flex: 0 0 auto; accent-color: var(--accent); }
+  .why { display: block; color: var(--ink-2); font-size: 12px; }
+  .out { margin-top: 10px; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+  .out-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .out-head strong { font-size: 14px; }
+  textarea { width: 100%; min-height: 72px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); background: #fff; resize: vertical; }
+  .row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  button.primary, button.secondary { border-radius: 10px; padding: 10px 14px; font-size: 15px; font-weight: 600; cursor: pointer; min-height: 44px; }
+  button.primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); flex: 1; }
+  button.primary:hover { background: var(--accent-dark); }
+  button.secondary { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+  .status { min-height: 18px; font-size: 13px; color: var(--accent-dark); margin-top: 6px; }
+  .note { font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+  .done { display: none; }
+  body.focus-mode .done { display: inline-block; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #05A5F1; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Getting-ready plan builder</h1>
+  <p class="sub">Tick what you will do. Your plan updates below.</p>
+  <div class="tabs" role="tablist" aria-label="Plan">
+    <button class="tab" role="tab" id="tab-home" aria-controls="panel" aria-selected="true" data-plan="home">Home <span class="n" id="n-home"></span></button>
+    <button class="tab" role="tab" id="tab-work" aria-controls="panel" aria-selected="false" data-plan="work">Work <span class="n" id="n-work"></span></button>
+    <button class="tab" role="tab" id="tab-community" aria-controls="panel" aria-selected="false" data-plan="community">Community <span class="n" id="n-community"></span></button>
+  </div>
+  <fieldset id="panel" role="tabpanel" aria-labelledby="tab-home"><legend id="legend">Home actions</legend></fieldset>
+  <div class="out">
+    <div class="out-head"><strong>Your plan</strong><span class="note" id="count"></span></div>
+    <textarea id="plan" readonly aria-label="Your plan as text"></textarea>
+    <div class="row">
+      <button class="primary" id="copy" type="button">Copy plan</button>
+      <button class="secondary" id="select" type="button">Select text</button>
+      <button class="secondary done" id="done" type="button">Done</button>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <p class="note">Based on public NCSC, Own Your Online and Internal Affairs guidance. General information, not professional advice.</p>
+  </div>
+</div>
+<script>
+(() => {
+  const PLANS = {
+    home: { title: 'Home', items: [
+      ['Long passphrases (4+ random words) in a password manager', 'Own Your Online'],
+      ['Two-factor on banking, email and social media', 'Own Your Online'],
+      ['A passkey on accounts that offer one', 'NCSC Cyber Threat Report 2026'],
+      ['Automatic updates on phones, computers and apps', 'Own Your Online'],
+      ['Asked for money or help? Check another way first', 'Own Your Online'],
+      ['Save the routes: scam texts to 7726 (free); NCSC: report online at ncsc.govt.nz/report or call 0800 114 115', 'Internal Affairs; NCSC']
+    ]},
+    work: { title: 'Work', items: [
+      ['MFA on every account, starting with email', 'NCSC, 20 Nov 2026'],
+      ['Take off the internet what does not need to be there', 'NCSC, 20 Nov 2026'],
+      ['Critical patches ideally within 24 to 48 hours', 'NCSC Q3 Insights 2026'],
+      ['Plan to retire tech that no longer gets updates', 'NCSC, 20 Nov 2026'],
+      ['One backup offline, tested by restoring', 'Own Your Online'],
+      ['Printed incident plan with out-of-hours numbers, practised', 'NCSC, 27 Nov 2026']
+    ]},
+    community: { title: 'Community', items: [
+      ['Subscribe to NCSC email alerts', 'NCSC subscribe page'],
+      ['Share useful alerts, linking the official page', 'Course suggestion'],
+      ['Help an older relative switch on updates and two-factor', 'Course suggestion'],
+      ['Talk about scams without shame or blame', 'Course suggestion'],
+      ['Know the routes: 7726, NCSC, Police 105, 111', 'Internal Affairs; NCSC']
+    ]}
+  };
+  const chosen = { home: new Set(), work: new Set(), community: new Set() };
+  let current = 'home';
+  const panel = document.getElementById('panel');
+  const planOut = document.getElementById('plan');
+  const statusMsg = document.getElementById('status');
+
+  function renderPanel() {
+    panel.innerHTML = '';
+    const lg = document.createElement('legend'); lg.textContent = PLANS[current].title + ' actions'; panel.appendChild(lg);
+    PLANS[current].items.forEach(([label, src], i) => {
+      const l = document.createElement('label'); l.className = 'item';
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = chosen[current].has(i);
+      cb.addEventListener('change', () => { cb.checked ? chosen[current].add(i) : chosen[current].delete(i); update(); });
+      const span = document.createElement('span'); span.textContent = label;
+      const why = document.createElement('span'); why.className = 'why'; why.textContent = 'Source: ' + src;
+      span.appendChild(why); l.appendChild(cb); l.appendChild(span); panel.appendChild(l);
+    });
+    document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.plan === current)));
+    panel.setAttribute('aria-labelledby', 'tab-' + current);
+  }
+  function buildPlanText() {
+    const parts = [];
+    for (const k of ['home', 'work', 'community']) {
+      const idx = [...chosen[k]].sort((a, b) => a - b);
+      if (!idx.length) continue;
+      parts.push(PLANS[k].title.toUpperCase() + ' PLAN');
+      idx.forEach((i) => parts.push('[ ] ' + PLANS[k].items[i][0]));
+      parts.push('');
+    }
+    if (!parts.length) return '';
+    parts.push('Based on public NCSC, Own Your Online and Internal Affairs guidance. General information only.');
+    return parts.join('\n');
+  }
+  function update() {
+    for (const k of Object.keys(PLANS)) document.getElementById('n-' + k).textContent = chosen[k].size ? '(' + chosen[k].size + ')' : '';
+    const n = chosen.home.size + chosen.work.size + chosen.community.size;
+    document.getElementById('count').textContent = n ? n + (n === 1 ? ' action' : ' actions') : 'Nothing ticked yet';
+    planOut.value = buildPlanText();
+    planOut.placeholder = 'Tick actions above to build your plan.';
+    statusMsg.textContent = '';
+    sendResize();
+  }
+  document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { current = b.dataset.plan; renderPanel(); sendResize(); }));
+  document.getElementById('copy').addEventListener('click', async () => {
+    const text = buildPlanText();
+    if (!text) { statusMsg.textContent = 'Tick at least one action first.'; return; }
+    planOut.value = text;
+    let ok = false;
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (_) { ok = false; }
+    if (!ok) { try { planOut.focus(); planOut.select(); ok = document.execCommand('copy'); } catch (_) { ok = false; } }
+    if (!ok) { planOut.focus(); planOut.select(); }
+    statusMsg.textContent = ok ? 'Plan copied. Paste it into a note, email or shared document.' : 'Plan selected. Press Ctrl+C or Cmd+C to copy.';
+  });
+  document.getElementById('select').addEventListener('click', () => {
+    const text = buildPlanText();
+    if (!text) { statusMsg.textContent = 'Tick at least one action first.'; return; }
+    planOut.focus(); planOut.select(); planOut.setSelectionRange(0, text.length);
+    statusMsg.textContent = 'All text selected. Press Ctrl+C or Cmd+C to copy.';
+  });
+  document.getElementById('done').addEventListener('click', () => window.parent.postMessage({ type: 'widget-focus-exit' }, '*'));
+  window.addEventListener('message', (event) => {
+    const msg = event && event.data;
+    if (!msg || msg.type !== 'widget-mode') return;
+    document.body.classList.toggle('focus-mode', msg.mode === 'focus');
+    sendResize();
+  });
+  function sendResize() {
+    const height = Math.ceil(document.body.getBoundingClientRect().height);
+    window.parent.postMessage({ type: 'widget-resize', height }, '*');
+  }
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sendResize).observe(document.body);
+  renderPanel(); update();
+  window.parent.postMessage({ type: 'widget-ready' }, '*');
+  setTimeout(sendResize, 60);
+})();
+</script>
+</body>
+</html>

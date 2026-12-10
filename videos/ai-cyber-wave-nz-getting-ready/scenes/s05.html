@@ -1,0 +1,52 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s05');
+await W.setup();
+window.SCENE = { duration: T.dur };
+// r5 (A8, B7, SPEC-r5 8): three full-width rows, each sized to its content and arriving complete on its spoken line:
+// left column = the situation (44 px), right column = what to do (action 48-52 px, accent numbers; 40 px detail).
+// The NCSC row is the course-wide wording word for word, 48 px: "Report online at ncsc.govt.nz/report or call
+// 0800 114 115", on screen while "Report cyber incidents to the NCSC online, or call 0800 114 115" is spoken.
+// Page coordinates (no shift): rows 290-436, 456-612, 632-778.
+const X = 120, WD = 1680, RX = 560;
+function row(y, h, a, label, draw) {
+	if (a <= 0.01) return;
+	const yy = y + (1 - a) * 14;
+	W.card(X, yy, WD, h, { alpha: a });
+	S.text(label, 170, yy + h / 2 + 15, { size: 44, color: C.ink2, bg: C.surface, alpha: a });
+	draw(yy, a);
+}
+// one line of mixed body text (accent parts in bold accent); throws if it runs past the card
+function line(segs, x, y, size, a) {
+	const ctx = S.getCtx(); let cx = x;
+	for (const [str, col, kind] of segs) {
+		const k = kind || 'body';
+		S.text(str, cx, y, { size, color: col, bg: C.surface, alpha: a, kind: k });
+		cx += W.measure(str, k, size);
+	}
+	if (cx > X + WD - 40) throw new Error(`s05 row text too wide: ${segs.map((s) => s[0]).join('')}`);
+}
+window.renderAt = (t) => {
+	S.begin(); W.header('The AI wave · Lesson 4', 1);
+	W.title('Where to report', t, 0);
+	W.source('NCSC NZ · Contact us · checked 11 Dec 2026', t);  // r6: one source (report + 0800 + 111 rows); DIA stays named in its row and on the lesson page
+	const a1 = appear(t, T.at('s05a1', 0) - 0.3, 0.4);
+	const a2 = appear(t, T.at('s05b1', 0) - 0.2, 0.45);
+	const a3 = appear(t, T.at('s05c', 0) - 0.2, 0.45);
+	row(290, 146, a1, 'Scam text?', (y, a) => {
+		line([['Forward it free to ', C.ink], ['7726', C.accent]], RX, y + 66, 52, a);
+		S.text('Department of Internal Affairs', RX, y + 118, { size: 44, color: C.ink2, bg: C.surface, alpha: a, kind: 'bodyReg' });
+	});
+	row(456, 156, a2, 'Cyber incident?', (y, a) => {
+		line([['Report online at ', C.ink], ['ncsc.govt.nz/report', C.accent]], RX, y + 68, 48, a);
+		line([['or call ', C.ink], ['0800 114 115', C.accent]], RX, y + 126, 48, a);
+	});
+	row(632, 146, a3, 'Danger now?', (y, a) => {
+		line([['Call ', C.ink], ['111', C.accent]], RX, y + 66, 52, a);
+		S.text('if someone is in danger, or a crime is happening now', RX, y + 118, { size: 40, color: C.ink2, bg: C.surface, alpha: a, kind: 'bodyReg' });
+	});
+};
+window.__ready = true;
+</script></body></html>

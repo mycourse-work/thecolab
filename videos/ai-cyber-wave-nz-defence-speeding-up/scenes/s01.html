@@ -1,0 +1,61 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s01');
+const I = await W.setup({ cafe: '../assets/cafe-updates.jpg' });
+window.SCENE = { duration: T.dur };
+// r5 (SPEC-r5 1): the title card is complete at alpha 1 on frame 0 (poster); s01a "Attackers are using AI to move
+// faster." plays over it as the cold open (lead 0.4 s). Then a staged hand-over to the race graphic: title words
+// fade out while the photo stays, header + headline + source fade in, the photo goes as the first race line draws.
+// Every frame has content; the two headlines are never on screen together.
+const hOut = T.end('s01a') + 0.3;          // title card holds at full opacity 0 .. hOut (>= 2.5 s)
+const tD = T.w('s01b', 'defenders');
+// Race graphic (B8): two lines, both accelerating, no axis, no numbers, both heads end at the same x (no "longer bar").
+// Each line is a motion trail: marks at equal time steps, spacing growing as it speeds up, then an arrowhead.
+function race(y, col, label, t0, t, alpha, solid = false) {
+	const ctx = S.getCtx(), x0 = 160, x1 = 1640, D = 2.2;
+	const p = clamp((t - t0) / D);                 // time fraction of the run
+	if (p <= 0 || alpha <= 0.01) return;
+	const pos = (q) => x0 + (x1 - x0) * q * q;     // accelerating: distance ~ time^2
+	const hx = pos(p);
+	ctx.save(); ctx.globalAlpha = alpha;
+	// faint track of the run so far
+	ctx.strokeStyle = col; ctx.globalAlpha = alpha * 0.25; ctx.lineWidth = 8; ctx.lineCap = 'round';
+	ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(hx, y); ctx.stroke();
+	// motion marks at equal time steps (spacing grows = speeding up)
+	ctx.globalAlpha = alpha;
+	const N = 12;
+	for (let k = 1; k <= N; k++) {
+		const q = k / N; if (q > p) break;
+		const xa = pos(q - 1 / N * 0.55), xb = pos(q);
+		if (solid || xb - 22 <= xa + 6) continue;  // r6: no doubled dots at the start; defenders drawn as one solid trail
+		ctx.lineWidth = 20; ctx.beginPath(); ctx.moveTo(xa, y); ctx.lineTo(xb - 22, y); ctx.stroke();
+	}
+	if (solid) { ctx.globalAlpha = alpha; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(hx - 10, y); ctx.stroke(); }
+	// arrowhead
+	ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(hx + 44, y); ctx.lineTo(hx - 18, y - 38); ctx.lineTo(hx - 18, y + 38); ctx.closePath(); ctx.fill();
+	ctx.restore();
+	const la = alpha * appear(t, t0 - 0.1, 0.4);
+	S.text(label, 160, y - 64, { size: 50, color: col, alpha: la, tag: 'race-label' });
+}
+window.renderAt = (t) => {
+	S.begin();
+	// r5c: ONE 0.4 s cross-fade from the complete title card to the complete first content state (kicker, dots,
+	// headline, source and the race graphic together), like every scene join
+	// r6: fade the title card fully out (0.2 s) before the content fades in (0.2 s): never two text layers at once
+	const Xo = ease.inOut(seg(t, hOut, hOut + 0.2)), X = ease.inOut(seg(t, hOut + 0.2, hOut + 0.4));
+	if (Xo < 0.99) W.titleCard('THE AI WAVE · LESSON 3', 'Defence is', 'speeding up too', I.cafe, t, T.dur, 1 - Xo,
+		{ photoA: 1 - Xo, sub: 'How updates, passkeys and AI help defenders.', size: 112 });  // 120 px puts "too" 17 px from the photo
+	if (X <= 0.01) return;
+	const ctx = S.getCtx();
+	S.text('THE AI WAVE · LESSON 3', 120, 92, { size: 40, color: C.accent, alpha: X, tag: 'eyebrow' });
+	W.progressDots(1, 3, X);
+	W.title('Speed on both sides', t, 0, { alpha: X });
+	W.source('NCSC NZ · Defending against AI-assisted cyber attacks · published 27 Nov 2026', t, 0, { alpha: X });
+	W.shift();
+	race(400, C.heading, 'Attackers: faster with AI', hOut, t, X);
+	race(620, C.accent, 'Defenders: speeding up too', tD - 0.2, t, 1, true);
+};
+window.__ready = true;
+</script></body></html>

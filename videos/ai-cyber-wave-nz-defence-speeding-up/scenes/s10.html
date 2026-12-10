@@ -1,0 +1,41 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s10');   // clips s10c, s10b2, s11a1 (FACTS E1, E2)
+await W.setup();
+window.SCENE = { duration: T.dur };
+// r5 swarm section, part a (what it is): one plain line, a three-step flow (published advisories -> AI agents ->
+// draft pages with a counter to 5,801 on its words), two calm labels on their words. Page coordinates (no shift).
+const cT = T.w('s10c', 'thecolab'), nT = T.w('s10b2', 'never'), dT = T.w('s11a', 'drafted'), kT = T.w('s11a', '5,801');
+window.renderAt = (t) => {
+	S.begin(); W.header('The AI wave · Lesson 3', 2);
+	W.title('A public-data experiment', t, 0);
+	W.source('TheColab · Cyber Defence Commons · 11 Dec 2026', t);
+	W.body('TheColab’s experiment: AI agents that read published security advisories and draft pages for defenders', 120, 322, 1680, { size: 44, color: C.ink, bg: C.bg, kind: 'body', lineHeight: 56 });
+	const Y = 416, H = 230, BW = 500;  // r5b: all text >= 40 px
+	const box = (x, a, draw, w = BW) => { if (a <= 0.01) return; W.card(x, Y + (1 - a) * 12, w, H, { alpha: a }); draw(Y + (1 - a) * 12, a); };
+	box(120, 1, (y, a) => {
+		S.text('Published advisories', 160, y + 96, { size: 42, color: C.ink, bg: C.surface, alpha: a });
+		S.text('CISA, NCSC NZ, vendors', 160, y + 156, { size: 40, color: C.ink2, bg: C.surface, alpha: a, kind: 'bodyReg' });
+	}, 560);
+	W.arrow(692, Y + H / 2, 758, 1);
+	box(760, 1, (y, a) => {
+		S.text('AI agents', 800, y + 96, { size: 42, color: C.ink, bg: C.surface, alpha: a });
+		S.text('read and draft', 800, y + 156, { size: 40, color: C.ink2, bg: C.surface, alpha: a, kind: 'bodyReg' });
+	}, 460);
+	// r5b: no count-up: the card arrives with the true figure only, on the spoken "5,801" (fade + slight scale)
+	const dA = appear(t, kT - 0.2, 0.45);
+	W.arrow(1222, Y + H / 2, 1298, ease.out(seg(t, kT - 0.35, kT + 0.1)));
+	box(1300, dA, (y, a) => {
+		S.text('5,801', 1340, y + 100, { kind: 'display', size: Math.round(76 + 8 * a), color: C.accent, bg: C.surface, alpha: a, tag: 'count' });
+		S.text('draft pages', 1340, y + 154, { size: 40, color: C.ink, bg: C.surface, alpha: a });
+		S.text('by 11 Dec 2026', 1340, y + 206, { size: 40, color: C.ink2, bg: C.surface, alpha: a, kind: 'bodyReg' });
+	});
+	// two calm labels: who runs it (on "TheColab"), what it never does (on "never")
+	const nA = appear(t, nT - 0.15, 0.45), oA = appear(t, cT - 0.1, 0.45);
+	const w1 = W.calmLabel('Not an NCSC service', 120, 680, oA);
+	W.calmLabel('Never scans or tests anyone’s systems', 120 + w1 + 30, 680, nA);
+};
+window.__ready = true;
+</script></body></html>

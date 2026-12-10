@@ -1,0 +1,32 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s03');
+const I = await W.setup({ home: '../assets/household-plan.jpg' });
+window.SCENE = { duration: T.dur };
+window.renderAt = (t) => {
+	S.begin(); W.header('The AI wave · Lesson 4', 1);
+	W.title('Home: start with the basics', t, 0); W.shift();
+	W.photo(I.home, 120, 240, 700, 490, t, T.dur);
+	// r5 (SPEC-r5 8.2): the card arrives with its label and first item on "Long passphrases" and grows by one row as
+	// each later item is spoken (never pre-sized with blank space); with all three rows it ends level with the photo.
+	// Sub lines 40 px (was 36).
+	const cA = appear(t, T.at('s03b1', 0) - 0.3, 0.5);
+	const rows = [['Long passphrases', 'kept in a password manager', 's03b1'], ['Two-factor', 'banking, email, social media', 's03b2'], ['Automatic updates on', 'phones, computers, apps', 's03b3']];
+	const ps = rows.map(([, , id], i) => (i === 0 ? cA : appear(t, T.at(id, 0) - 0.3, 0.5)));
+	const grow = ps.slice(1).reduce((h, p) => h + 112 * ease.inOut(clamp(p * 1.6)), 0);
+	if (cA > 0.01) {
+		W.card(880, 240, 920, 266 + grow, { alpha: cA });
+		S.text('Own Your Online’s basics', 930, 320, { size: 40, color: C.ink2, bg: C.surface, alpha: cA, kind: 'bodyReg' });
+	}
+	rows.forEach(([a, b], i) => {
+		const y = 410 + i * 112, p = ps[i];
+		// plain bullets (no tick under an agency's heading)
+		W.bulletRow(a, 930, y, p, { size: 44 });
+		S.text(b, 974, y + 48, { size: 40, color: C.ink2, bg: C.surface, alpha: p, kind: 'bodyReg' });
+	});
+	W.source("Own Your Online · Five quick steps · checked 11 Dec 2026", t);
+};
+window.__ready = true;
+</script></body></html>

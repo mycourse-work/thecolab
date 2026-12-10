@@ -1,0 +1,18 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s15');
+await W.setup();
+window.SCENE = { duration: T.dur };
+// end card: next lesson, disclaimer (fixed, on from frame 0), the only logo in the video (fully above y=800)
+window.renderAt = (t) => {
+	S.begin();
+	// r4: lesson 1 s14 closing card: kicker, title, one-line subtitle, logo right, two-line disclaimer; no course
+	// kicker or dots. Main parts on from frame 0 (no cream frame at the join).
+	const a = 0.85 + 0.15 * appear(t, 0, 0.4);
+	W.closeCard('NEXT LESSON', 'Getting ready', 'Three plans: home, work and community.',
+		'Based on public guidance from NCSC NZ, Own Your Online, FIDO,\nGoogle, DARPA and Microsoft.', a, appear(t, 0.4, 0.5), appear(t, 0.7, 0.5));
+};
+window.__ready = true;
+</script></body></html>

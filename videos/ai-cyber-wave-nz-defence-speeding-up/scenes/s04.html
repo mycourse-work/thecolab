@@ -1,0 +1,43 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s04');
+await W.setup();
+window.SCENE = { duration: T.dur };
+window.renderAt = (t) => {
+	S.begin(); W.header('The AI wave · Lesson 3', 1);
+	W.title('At work: critical patches, fast', t, 0); W.shift(90);  // r6: content block centred in the stage
+	// r5: axis, release marker and hour labels complete from the cut; on "ideally within 24 to 48 hours" the 24-48 h
+	// window fills and ONE label "Ideally within 24 to 48 hours of release" arrives with it (highlight = label).
+	const x0 = 200, x1 = 1720, hx = (h) => x0 + (x1 - x0) * h / 72, y = 560;
+	const ctx = S.getCtx();
+	ctx.save(); ctx.strokeStyle = C.ink2; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+	for (const h of [0, 12, 24, 36, 48, 60, 72]) { ctx.beginPath(); ctx.moveTo(hx(h), y - 14); ctx.lineTo(hx(h), y + 14); ctx.stroke(); }
+	ctx.restore();
+	for (const h of [0, 24, 48, 72]) S.text(h + ' h', hx(h), y + 66, { size: 40, color: C.ink2, align: 'center' });
+	// release marker at 0 h
+	ctx.save(); ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(hx(0), y, 16, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+	E.badge('CRITICAL PATCH RELEASED', hx(0) - 20, 250, 'info', { size: 40, alpha: 1 });
+	ctx.save(); ctx.strokeStyle = C.accentLine; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(hx(0), 322); ctx.lineTo(hx(0), y - 18); ctx.stroke(); ctx.restore();
+	// r6 (blocker): the ideal window starts at release (0 h): solid to 24 h, then fading towards a marker at 48 h,
+	// so the first day reads as inside the ideal. The label keeps the source's words. Deepens on "ideally".
+	const iT = T.w('s04a', 'ideally'), f = ease.inOut(seg(t, iT - 0.15, iT + 0.6));
+	{
+		const xa = hx(0), xb = hx(24), xc = hx(48), al = 0.12 + 0.18 * f;
+		const g = ctx.createLinearGradient(xa, 0, xc, 0);
+		g.addColorStop(0, `rgba(3,109,160,${al.toFixed(3)})`); g.addColorStop((xb - xa) / (xc - xa), `rgba(3,109,160,${al.toFixed(3)})`);
+		g.addColorStop(1, "rgba(3,109,160,0.03)");
+		ctx.save(); ctx.fillStyle = g; ctx.fillRect(xa, 420, xc - xa, 140);
+		const gb = ctx.createLinearGradient(xa, 0, xc, 0); const ab = 0.3 + 0.7 * f;
+		gb.addColorStop(0, `rgba(3,109,160,${ab.toFixed(3)})`); gb.addColorStop((xb - xa) / (xc - xa), `rgba(3,109,160,${ab.toFixed(3)})`); gb.addColorStop(1, `rgba(3,109,160,${(ab * 0.25).toFixed(3)})`);
+		ctx.fillStyle = gb; ctx.fillRect(xa, y - 8, xc - xa, 16);
+		// marker at 48 h: the outer edge of the ideal window
+		ctx.strokeStyle = C.accent; ctx.lineWidth = 4; ctx.setLineDash([12, 10]); ctx.beginPath(); ctx.moveTo(xc, 412); ctx.lineTo(xc, y + 18); ctx.stroke();
+		ctx.restore();
+		S.text('Ideally within 24 to 48 hours of release', hx(0) + 40, 392, { kind: 'display', size: 54, color: C.ink, tag: 'window-label' });
+	}
+	W.source("NCSC NZ · Cyber Security Insights · published Q3 2026", t);
+};
+window.__ready = true;
+</script></body></html>
