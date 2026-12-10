@@ -1,0 +1,136 @@
+{
+  "title": "Keep your devices current quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your phone shows a security update while you are busy. According to Own Your Online, what is the safest habit?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Wait until the next major version, because small updates mostly add features.",
+          "correct": false,
+          "feedback": "Updates are not just about features. Own Your Online says they also fix weaknesses that attackers could use."
+        },
+        {
+          "id": "q1_b",
+          "text": "Install it as soon as you can, and turn on automatic updates so it happens for you.",
+          "correct": true,
+          "feedback": "Correct. The sooner your system is updated, the less time an attacker has to find and use the weakness. Automatic updates take the effort out of it."
+        },
+        {
+          "id": "q1_c",
+          "text": "Tap 'remind me later' until you have checked online that the update is safe.",
+          "correct": false,
+          "feedback": "Own Your Online's advice is the opposite: install updates you are alerted to as soon as possible, and better still turn on auto-update."
+        }
+      ],
+      "feedback": "Own Your Online: install updates as soon as possible, and turn on automatic updates in your device settings. Updates fix weaknesses, not just add features."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does it mean when a phone or router is 'end-of-life'?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "The battery or hardware is about to fail and the device should be recycled.",
+          "correct": false,
+          "feedback": "End-of-life is about software support, not hardware wear. The device may work fine but stop getting fixes."
+        },
+        {
+          "id": "q2_b",
+          "text": "It still gets security fixes, but no longer gets new features.",
+          "correct": false,
+          "feedback": "That describes some devices near the end of support, but end-of-life means new security issues are no longer fixed."
+        },
+        {
+          "id": "q2_c",
+          "text": "The maker has stopped supporting it, so new security problems will not be fixed.",
+          "correct": true,
+          "feedback": "Correct. Own Your Online compares a phone's support period to a best-before date. After a device's support ends, new security issues are not fixed."
+        }
+      ],
+      "feedback": "Makers support a device for a set time, a kind of best-before date. After that, new security issues are not fixed and the device is at higher risk. Plan to replace it before it reaches end-of-life."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A relative's home computer runs Windows 10. It is December 2026. What is accurate?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Regular support ended in October 2025; it now gets security updates only through Microsoft's ESU, to 12 October 2027.",
+          "correct": true,
+          "feedback": "Correct. Microsoft recommends moving to Windows 11 where the computer can, and otherwise enrolling in ESU or replacing the device."
+        },
+        {
+          "id": "q3_b",
+          "text": "Windows 10 keeps getting monthly security updates for every computer until October 2027, with nothing to do.",
+          "correct": false,
+          "feedback": "Not quite. After 14 October 2025, a Windows 10 computer only gets security updates if it is enrolled in the consumer Extended Security Updates programme."
+        },
+        {
+          "id": "q3_c",
+          "text": "The computer will stop working at the end of support, so every file on it should be copied off straight away.",
+          "correct": false,
+          "feedback": "Microsoft says Windows 10 will keep working. The risk is that, without updates, new security problems are not fixed."
+        }
+      ],
+      "feedback": "Windows 10 support ended on 14 October 2025. Microsoft's consumer ESU programme provides security updates until 12 October 2027. Microsoft recommends upgrading to Windows 11 if the computer meets the requirements, or else enrolling in ESU or replacing it."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your wifi router was supplied by your internet provider years ago. What should you do first?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Nothing. Routers supplied by a provider are always updated automatically by law.",
+          "correct": false,
+          "feedback": "There is no such rule. Some providers manage routers remotely, but you need to ask yours what they do."
+        },
+        {
+          "id": "q4_b",
+          "text": "Turn on remote management so the provider can reach it from anywhere.",
+          "correct": false,
+          "feedback": "The NCSC suggests turning remote management off unless you really need it, because it makes the router more exposed."
+        },
+        {
+          "id": "q4_c",
+          "text": "Ask the provider how they keep it secure, and whether it still gets updates.",
+          "correct": true,
+          "feedback": "Correct. Own Your Online suggests asking your provider what they do to keep it secure. If it is old and no longer updated, consider a newer model."
+        }
+      ],
+      "feedback": "For a provider-supplied router, ask the provider how they keep it secure. For any router: keep it updated, change the default password, keep its settings page off the internet, and replace it if it no longer gets updates."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "CISA's Known Exploited Vulnerabilities catalog held 1,821 entries as at 9 December 2026. What does this list tell a household?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Only big company servers are attacked, so home devices like routers can safely wait.",
+          "correct": false,
+          "feedback": "The catalogue includes everyday kit: at least 48 entries mention routers, 11 mention storage boxes and 9 mention cameras."
+        },
+        {
+          "id": "q5_b",
+          "text": "Attackers use real flaws in routers, storage boxes and cameras, so updates and replacing old kit matter.",
+          "correct": true,
+          "feedback": "Correct. For some old home router models, CISA's advice is to stop using them because they may no longer get fixes."
+        },
+        {
+          "id": "q5_c",
+          "text": "Every device on the list stays unsafe forever, whatever its owner does about it.",
+          "correct": false,
+          "feedback": "Many entries can be fixed by installing the maker's update. The problem is devices that miss updates or no longer get them."
+        }
+      ],
+      "feedback": "The catalogue lists flaws CISA knows attackers have used. It includes routers, storage boxes and cameras, so keep these devices updated and replace ones that no longer get fixes."
+    }
+  ]
+}

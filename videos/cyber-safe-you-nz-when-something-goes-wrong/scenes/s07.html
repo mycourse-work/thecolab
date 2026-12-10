@@ -1,0 +1,49 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s07 no shame (polish item 4): the course template again (header eyebrow + Playfair title + progress dots, 120 px margins).
+// A daughter helping her father fills the stage, then makes room on the right for the NCSC figure (on its words, shown only
+// at its true value, with its dated source line) and Netsafe's advice as a complete quoted sentence with its dated source.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const img = await E.loadImage('../assets/family-help.png');
+const ID = 's07', D = dur(ID);
+window.SCENE = { duration: D };
+const tInd = cue(ID, 'individuals'), tNet = cue(ID, 'Netsafe’s');
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	K.header('Asking for help', 'Scams can happen to anyone', t, 4);
+	// photo card: full stage while "Scams can happen to anyone" is said, then narrows to the left column for the figure
+	const pw = S.lerp(1680, 640, S.ease.inOut(S.seg(t, tInd - 1.0, tInd - 0.3)));
+	K.photo(img, 120, 230, pw, 480, t, D, { r: 24, from: 1.0, to: 1.05, fx: 0.55, fy: 0.42 });
+	// NCSC figure (D2: no count-up; it fades in at its true value together with its source line)
+	const aY = S.appear(t, tInd - 0.3, 0.5);
+	if (aY > 0.02) {
+		const y = 230 + (1 - aY) * 12;
+		ctx.save(); ctx.globalAlpha = aY; S.rrect(800, y, 1000, 190, 24); ctx.fillStyle = S.C.dark; ctx.fill(); ctx.restore();
+		S.text('3,627', 840, y + 120, { kind: 'display', size: 104, color: '#FFFFFF', alpha: aY, bg: S.C.dark, tag: 'counter' });
+		S.text('reports to the NCSC', 1150, y + 66, { size: 40, color: '#FFFFFF', alpha: aY, bg: S.C.dark });
+		S.text('from individuals', 1150, y + 114, { size: 40, color: '#FFFFFF', alpha: aY, bg: S.C.dark });
+		S.text('1 Jul 2025 – 30 Jun 2026', 1150, y + 162, { kind: 'bodyReg', size: 40, color: '#F2C76B', alpha: aY, bg: S.C.dark });
+	}
+	// Netsafe's advice: one complete quoted sentence, attributed to its dated source; arrives on "Netsafe's advice"
+	const aQ = S.appear(t, tNet - 0.1, 0.5);
+	if (aQ > 0.02) {
+		const y = 450 + (1 - aQ) * 12;
+		S.card(800, y, 1000, 260, { r: 24, alpha: aQ });
+		ctx.save(); ctx.globalAlpha = aQ; ctx.fillStyle = S.C.accent; ctx.fillRect(800, y + 24, 10, 212); ctx.restore();
+		S.text('“Don’t be ashamed or embarrassed', 850, y + 84, { kind: 'display', size: 52, color: S.C.ink, alpha: aQ, bg: S.C.surface, tag: 'quote' });
+		S.text('to seek help.”', 850, y + 150, { kind: 'display', size: 52, color: S.C.ink, alpha: aQ, bg: S.C.surface, tag: 'quote' });
+		S.text('Netsafe, Scam SOS fact sheet (May 2025)', 850, y + 218, { kind: 'bodyReg', size: 40, color: S.C.accent, alpha: aQ, bg: S.C.surface, tag: 'attr' });
+	}
+	// one dated line in the band for both facts; in with the figure, the first sourced fact
+	K.source('NCSC Cyber Threat Report 2026, checked 10 Dec 2026 · Netsafe, May 2025', t, tInd - 0.3); // QA r4: each source dated (ends x ~1733)
+	K.creamFade(t, D, 0.35, 0.4); // dip through cream at both boundaries (no hard cuts)
+};
+window.__ready = true;
+</script></body></html>

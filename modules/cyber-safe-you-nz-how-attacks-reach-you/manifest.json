@@ -1,0 +1,32 @@
+{
+  "id": "cyber-safe-you-nz-how-attacks-reach-you",
+  "title": "How attacks actually reach you",
+  "description": "See how scams, phishing and account takeovers reach New Zealanders by text, email, phone, messaging apps and web pages, the tells they share, and the one habit that stops many of them.",
+  "estimatedDuration": "20 minutes",
+  "tags": [
+    "scams",
+    "phishing",
+    "personal-security",
+    "nz"
+  ],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "How attacks actually reach you video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "how-attacks-reach-you",
+      "title": "How scams and attacks reach you, and how to stop them",
+      "type": "content",
+      "markdownPath": "how-attacks-reach-you.md"
+    },
+    {
+      "id": "quiz",
+      "title": "How attacks actually reach you quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

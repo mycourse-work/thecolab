@@ -1,0 +1,71 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s02 the update cycle: four steps grow left to right; the gap between "update sent" and
+// "you install it" is the attacker's window; the quote says why to keep it short.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const ID = 's02', D = dur(ID);
+window.SCENE = { duration: D };
+const tFind = cue(ID, 'finds'), tMaker = cue(ID, 'maker'), tCode = cue(ID, 'change the code'), tSend = cue(ID, 'send it'),
+	tUpd = cue(ID, 'update', 0), tOYO = cue(ID, 'Own Your Online'), tSooner = cue(ID, 'the sooner'), tLess = cue(ID, 'less time'), tPuts = cue(ID, 'puts it simply');
+
+const STEPS = [
+	{ label: 'Weakness found', t: () => tMaker },
+	{ label: 'Code fixed', t: () => tCode },
+	{ label: 'Update sent', t: () => tSend },
+	{ label: 'You install it', t: () => tUpd + 0.2 },
+];
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	K.header('How updates work', 'A fix only helps once it is installed', t, 1);
+	// step track
+	const x0 = 330, x1 = 1590, y = 400; // polish: 20 px lower, room for the 42 px window pill
+	// QA r4 fix: the track grows one segment at a time; segment n -> n+1 grows over 0.3 s and ends on node n+1
+	// as that node pops in on its word, so the line never runs past the last node shown
+	ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = S.C.lineStrong;
+	for (let i = 1; i < STEPS.length; i++) {
+		const tn = STEPS[i].t(), p = S.ease.inOut(S.seg(t, tn - 0.35, tn - 0.05));
+		if (p <= 0) continue;
+		const ax = x0 + ((x1 - x0) * (i - 1)) / 3, bx = x0 + ((x1 - x0) * i) / 3;
+		ctx.beginPath(); ctx.moveTo(ax, y); ctx.lineTo(ax + (bx - ax) * p, y); ctx.stroke();
+	}
+	ctx.restore();
+	STEPS.forEach((st, i) => {
+		const px = x0 + ((x1 - x0) * i) / 3, a = S.appear(t, st.t() - 0.1, 0.5);
+		if (a < 0.02) return;
+		const last = i === 3;
+		ctx.save(); ctx.globalAlpha = a;
+		ctx.beginPath(); ctx.arc(px, y, 46, 0, Math.PI * 2); ctx.fillStyle = last ? K.GREEN : S.C.accent; ctx.fill(); ctx.restore();
+		S.text(String(i + 1), px, y + 3, { kind: 'display', size: 56, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: last ? K.GREEN : S.C.accent });
+		S.text(st.label, px, y + 112 + (1 - a) * 12, { size: 42, color: S.C.ink, align: 'center', alpha: a });
+	});
+	// the window between "update sent" (step 3) and "you install it" (step 4), with a bracket over that span;
+	// it lands on "the sooner" together with the quote that explains it. Polish D5: solid red pill, white 42 px text
+	const wA = S.appear(t, tSooner - 0.15, 0.5);
+	if (wA > 0.02) {
+		const sx = x0 + ((x1 - x0) * 2) / 3, ex = x1;
+		const w = ex - sx;
+		ctx.save(); ctx.globalAlpha = wA;
+		S.rrect(sx, y - 176, w, 72, 36); ctx.fillStyle = K.RED; ctx.fill();
+		// bracket: step 3 to step 4
+		ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = K.RED;
+		ctx.beginPath(); ctx.moveTo(sx, y - 62); ctx.lineTo(sx, y - 82); ctx.lineTo(ex, y - 82); ctx.lineTo(ex, y - 62); ctx.stroke();
+		ctx.beginPath(); ctx.moveTo((sx + ex) / 2, y - 82); ctx.lineTo((sx + ex) / 2, y - 102); ctx.stroke();
+		ctx.restore();
+		S.text('Attacker’s window', (sx + ex) / 2, y - 138, { size: 42, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: wA, bg: K.RED, tag: 'window' });
+	}
+	// quote (Own Your Online, "Keep up with your updates"), truncated with an ellipsis (FACTS L3-03);
+	// polish D6: it lands on "the sooner", the words it quotes (was "puts it simply", ~2.2 s early)
+	K.quote(['“The sooner your system is updated, the less time an attacker has…”'],
+		120, 546, 1680, t, tSooner - 0.15, { size: 48, rule: S.C.accent });
+	K.source('Own Your Online · Keep up with your updates · checked 10 Dec 2026', t, tOYO);
+	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)
+};
+window.__ready = true;
+</script></body></html>

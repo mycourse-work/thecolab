@@ -1,0 +1,4 @@
+out/
+music.wav
+*.wav
+__pycache__/

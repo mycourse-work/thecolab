@@ -1,0 +1,47 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s01t title card, FIRST scene (SPEC-POLISH D1, one layout in all four lessons): frame 0 is the complete card
+// (no fade-up, no header eyebrow, no progress dots, no pill). Left: the phone-update illustration centred on
+// x 470 inside y 130-700; kicker 34 px at baseline 318, Playfair 96 title at 446/556, subtitle 40 px at 640,
+// logo right edge 1800 / bottom 700. Only gentle motion (arrows turn slowly, glow breathes); dips to cream at the end.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { dur } from '../lib/cue.js';
+
+await E.setup();
+const ID = 's01t', D = dur(ID);
+window.SCENE = { duration: D };
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	// illustration: a phone taking an update (arrows turn slowly), progress full, green tick = current
+	const pulse = 0.85 + 0.15 * Math.sin(t * 1.4);
+	const glow = ctx.createRadialGradient(470, 420, 40, 470, 420, 360); glow.addColorStop(0, 'rgba(228,244,253,0.95)'); glow.addColorStop(1, 'rgba(244,241,234,0)');
+	ctx.save(); ctx.globalAlpha = pulse; ctx.fillStyle = glow; ctx.fillRect(100, 130, 740, 570); ctx.restore();
+	const spin = t * 0.09; // gentle, about one turn in 11 s
+	S.phone(340, 170, 260, 500, (c, x, y, w, h) => { // phone 170-670 (its soft shadow stays out of the source band)
+		const cx = x + w / 2, cy = y + h * 0.46, r = 70;
+		c.save(); c.translate(cx, cy); c.rotate(spin * Math.PI * 2);
+		c.lineWidth = 16; c.lineCap = 'round'; c.strokeStyle = S.C.accent;
+		for (const a of [0, Math.PI]) {
+			c.beginPath(); c.arc(0, 0, r, a + 0.35, a + Math.PI - 0.35); c.stroke();
+			const ex = Math.cos(a + Math.PI - 0.35) * r, ey = Math.sin(a + Math.PI - 0.35) * r;
+			c.save(); c.translate(ex, ey); c.rotate(a + Math.PI - 0.35 + Math.PI / 2);
+			c.beginPath(); c.moveTo(-6, -22); c.lineTo(22, 0); c.lineTo(-6, 22); c.closePath(); c.fillStyle = S.C.accent; c.fill(); c.restore();
+		}
+		c.restore();
+		c.fillStyle = K.GREEN; S.rrect(x + 40, y + h * 0.7, w - 80, 14, 7); c.fill();
+	});
+	K.tickCircle(580, 210, 44, t, -1, K.GREEN); // already drawn at frame 0
+	// title block (all present from frame 0)
+	S.text('PROTECT YOURSELF ONLINE · LESSON 3 OF 4', 760, 318, { size: 34, color: S.C.accent, tag: 'kicker' });
+	S.text('Keep your devices', 760, 446, { kind: 'display', size: 96, color: S.C.ink, tag: 'headline' });
+	S.text('current', 760, 556, { kind: 'display', size: 96, color: S.C.ink, tag: 'headline' });
+	S.text('Updates, end dates and your router', 760, 640, { kind: 'bodyReg', size: 40, color: '#3D4651', tag: 'subtitle' });
+	K.logo(1630, 700 - 170 * 203 / 600, 170, 1); // right edge 1800, bottom 700
+	K.creamFade(t, D, 0, 0.3); // no fade-up (frame 0 is the card); dips to cream into the hook
+};
+window.__ready = true;
+</script></body></html>

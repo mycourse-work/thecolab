@@ -1,0 +1,70 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s06 who else to contact: a routing board. Each row (situation -> who -> number) lights up as it is said;
+// earlier rows stay at full strength, so the board builds into a reference card.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, cueEnd, dur } from '../lib/cue.js';
+
+await E.setup();
+const ID = 's06', D = dur(ID);
+window.SCENE = { duration: D };
+// Every row arrives complete (situation, where and number together) on the first words of its sentence (polish item 5/8).
+// Polish (Netsafe, 1 Jul 2026): Netsafe's phone line is for online harm only, never a scam line; "Who" -> "Where";
+// Police online carries its web address (FACTS L4-25: 105.police.govt.nz).
+const ROWS = [
+	{ sit: 'Scam text', who: 'Forward free to', num: '7726', t: cue(ID, 'Scam texts') - 0.3 },
+	{ sit: 'Online harm, like harassment or bullying', who: 'Netsafe', num: '0508 638 723', t: cue(ID, 'Online harm') - 0.3 },
+	{ sit: 'Identity details stolen', who: 'IDCARE', num: '0800 121 068', t: cue(ID, 'Identity') - 0.3 },
+	{ sit: 'Danger, or crime now', who: 'Police', num: '111', t: cue(ID, 'Someone in danger') - 0.3, red: true },
+	{ sit: 'Report a scam or fraud', who: 'Police online: 105.police.govt.nz', num: '105', t: cue(ID, 'To report') - 0.3 },
+];
+const CX = [148, 990], NX = 1772; // column x: what happened, where; number right-aligned at NX
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	K.header('Who else can help', 'It depends on what happened', t, 4);
+	// column labels come in on "what happened" (their own words), ~1.5 s before row 1 (r2: labels alone were 3.4 s, skeleton-like);
+	// each row then enters with its words (no empty shells)
+	// r3 (STEER S3): a signpost (no text) anchors the stage within 0.5 s, while "Other help depends on what happened" is said;
+	// it steps aside as row 1 arrives
+	const aSg = S.appear(t, 0.2, 0.5) * (1 - S.appear(t, ROWS[0].t - 0.45, 0.4)); // r4: overlaps row 1's fade-in (no blank beat)
+	if (aSg > 0.02) {
+		ctx.save(); ctx.globalAlpha = aSg;
+		ctx.fillStyle = '#8A7F6E'; S.rrect(950, 300, 20, 400, 8); ctx.fill();
+		[[S.C.accent, 1, 330], [K.AMBER, -1, 450], [K.RED, 1, 570]].forEach(([col, dir, y]) => {
+			const x0 = dir > 0 ? 960 : 960 - 300, x1 = x0 + 300;
+			ctx.beginPath();
+			if (dir > 0) { ctx.moveTo(x0, y); ctx.lineTo(x1 - 40, y); ctx.lineTo(x1, y + 40); ctx.lineTo(x1 - 40, y + 80); ctx.lineTo(x0, y + 80); }
+			else { ctx.moveTo(x1, y); ctx.lineTo(x0 + 40, y); ctx.lineTo(x0, y + 40); ctx.lineTo(x0 + 40, y + 80); ctx.lineTo(x1, y + 80); }
+			ctx.closePath(); ctx.fillStyle = col; ctx.shadowColor = 'rgba(38,51,65,0.15)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6; ctx.fill(); ctx.shadowColor = 'transparent';
+		});
+		ctx.restore();
+	}
+	const aL = S.appear(t, ROWS[0].t - 0.2, 0.45); // column labels arrive with row 1
+	// polish D5: column heads 40 px
+	S.text('What happened', CX[0], 240, { size: 40, color: S.C.ink2, alpha: aL, tag: 'col' });
+	S.text('Where', CX[1], 240, { size: 40, color: S.C.ink2, alpha: aL, tag: 'col' });
+	S.text('Number', NX, 240, { size: 40, color: S.C.ink2, align: 'right', alpha: aL, tag: 'col' });
+	ROWS.forEach((r, i) => {
+		const y0 = 264 + i * 88;
+		const a = S.appear(t, r.t - 0.2, 0.45);
+		if (a < 0.02) return;
+		const y = y0 + (1 - a) * 12;
+		const fill = r.red ? '#FDECEC' : S.C.surface;
+		S.card(120, y, 1680, 80, { r: 18, alpha: a, fill, stroke: r.red ? '#DC8585' : S.C.line });
+		// the row being spoken carries an accent bar on its left edge
+		const next = ROWS[i + 1];
+		const cur = a * (next ? 1 - S.appear(t, next.t - 0.2, 0.3) : 1);
+		if (cur > 0.02) { ctx.save(); ctx.globalAlpha = cur; S.rrect(120, y + 10, 8, 60, 4); ctx.fillStyle = r.red ? K.RED : S.C.accent; ctx.fill(); ctx.restore(); }
+		S.text(r.sit, CX[0], y + 53, { size: 40, color: S.C.ink, alpha: a, bg: fill, maxW: 800 });
+		S.text(r.who, CX[1], y + 53, { size: 40, color: S.C.ink2, alpha: a, bg: fill });
+		S.text(r.num, NX, y + 59, { kind: 'display', size: 56, color: r.red ? '#8E1B1B' : S.C.accent, align: 'right', alpha: a, bg: fill });
+	});
+	K.source('DIA, Netsafe, IDCARE and NZ Police contact pages · checked 10 Dec 2026', t, 0.6);
+	K.creamFade(t, D, 0.35, 0.4); // STEER S6: dip through cream at the scene boundary (no hard cut between same-background scenes)
+};
+window.__ready = true;
+</script></body></html>

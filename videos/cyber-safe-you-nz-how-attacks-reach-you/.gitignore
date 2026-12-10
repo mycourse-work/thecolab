@@ -1,0 +1,5 @@
+/out/
+/music.wav
+/vo/scene-wavs/
+/vo/clips/*.wav
+/vo/clips/clips_meta.json

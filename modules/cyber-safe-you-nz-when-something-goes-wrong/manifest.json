@@ -1,0 +1,27 @@
+{
+  "id": "cyber-safe-you-nz-when-something-goes-wrong",
+  "title": "When something goes wrong",
+  "description": "Spot the signs, take the first steps in the right order, and know who to contact in New Zealand: your bank, the NCSC, Netsafe, DIA's 7726, IDCARE and Police.",
+  "estimatedDuration": "20 minutes",
+  "tags": ["incident-response", "scams", "reporting", "ncsc", "nz"],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "When something goes wrong video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "what-to-do-and-who-to-call",
+      "title": "What to do, and who to contact in New Zealand",
+      "type": "content",
+      "markdownPath": "what-to-do-and-who-to-call.md"
+    },
+    {
+      "id": "quiz",
+      "title": "When something goes wrong quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

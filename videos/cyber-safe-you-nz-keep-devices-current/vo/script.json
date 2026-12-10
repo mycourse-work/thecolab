@@ -1,0 +1,275 @@
+{
+ "name": "cyber-safe-you-nz-keep-devices-current",
+ "poster_at": 0.5,
+ "lead": 0.5,
+ "gap": 1.5,
+ "tail": 1.0,
+ "spoken": {
+  "ncsc's": "N C S C's",
+  "ncsc": "N C S C",
+  "esu": "E S U",
+  "9": "the ninth of",
+  "2026": "twenty twenty-six",
+  "2025": "twenty twenty-five",
+  "2027": "twenty twenty-seven",
+  "1,821": "one thousand, eight hundred and twenty-one",
+  "48": "forty-eight",
+  "11": "eleven",
+  "10": "ten",
+  "wi-fi": "wifi",
+  "us": "U S",
+  "3": "three"
+ },
+ "keep": [
+  "Own Your Online",
+  "United States",
+  "October 2025",
+  "October 2027",
+  "9 December 2026",
+  "Windows 10",
+  "Windows 11",
+  "best-before date",
+  "end of life",
+  "The Colab",
+  "US cyber security agency",
+  "device settings"
+ ],
+ "scenes": [
+  {
+   "id": "s01t",
+   "clips": [
+    {
+     "id": "s01ta",
+     "caption": "This is Protect yourself online, from The Colab. Lesson 3: keep your devices current.",
+     "tts": "This is Protect yourself online, from The Colab. Lesson three: keep your devices current.",
+     "comma_pause": 0.4,
+     "stop_pause": 0.6
+    }
+   ],
+   "lead": 0.8
+  },
+  {
+   "id": "s01",
+   "clips": [
+    {
+     "id": "s01a",
+     "caption": "Your phone, your laptop, the Wi-Fi router and the storage box.",
+     "tts": "Your phone, your laptop, the wifi router and the storage box."
+    },
+    {
+     "id": "s01b",
+     "caption": "Every one runs software, and software has flaws.",
+     "tts": "Every one runs software, and software has flaws."
+    },
+    {
+     "id": "s01c",
+     "caption": "Updates are how the fixes reach you.",
+     "tts": "Updates are how the fixes reach you."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "clips": [
+    {
+     "id": "s02a",
+     "caption": "When a maker finds a weakness, they change the code and send it as an update.",
+     "tts": "When a maker finds a weakness, they change the code and send it as an update."
+    },
+    {
+     "id": "s02b",
+     "caption": "Own Your Online, the NCSC’s public site, puts it simply:",
+     "tts": "Own Your Online, the N C S C's public site, puts it simply:"
+    },
+    {
+     "id": "s02c",
+     "caption": "the sooner you update, the less time an attacker has.",
+     "tts": "the sooner you update, the less time an attacker has."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "clips": [
+    {
+     "id": "s03a",
+     "caption": "Attackers are quick to find devices that missed an update.",
+     "tts": "Attackers are quick to find devices that missed an update."
+    },
+    {
+     "id": "s03b",
+     "caption": "The US cyber security agency keeps a list of flaws attackers have used.",
+     "tts": "The U S cyber security agency keeps a list of flaws attackers have used."
+    },
+    {
+     "id": "s03c",
+     "caption": "As at 9 December 2026, it held 1,821 entries.",
+     "tts": "As at the ninth of December, twenty twenty-six, it held one thousand, eight hundred and twenty-one entries."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "clips": [
+    {
+     "id": "s04a",
+     "caption": "It includes everyday kit.",
+     "tts": "It includes everyday kit."
+    },
+    {
+     "id": "s04b",
+     "caption": "At least 48 entries mention routers, 11 mention storage boxes, and 9 mention cameras.",
+     "tts": "At least forty-eight entries mention routers, eleven mention storage boxes, and nine mention cameras."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "clips": [
+    {
+     "id": "s05a",
+     "caption": "Every device has a best-before date: the end of support.",
+     "tts": "Every device has a best-before date: the end of support."
+    },
+    {
+     "id": "s05b",
+     "caption": "After it, Own Your Online says, new security problems are not fixed.",
+     "tts": "After it, Own Your Online says, new security problems are not fixed."
+    },
+    {
+     "id": "s05c",
+     "caption": "For several old home routers in the list, the US cyber security agency’s advice is blunt: stop using them.",
+     "tts": "For several old home routers in the list, the U S cyber security agency's advice is blunt: stop using them."
+    }
+   ],
+   "tail": 1.35
+  },
+  {
+   "id": "s06",
+   "clips": [
+    {
+     "id": "s06a",
+     "caption": "Computers have end dates too.",
+     "tts": "Computers have end dates too."
+    },
+    {
+     "id": "s06b",
+     "caption": "Windows 10 support ended in October 2025.",
+     "tts": "Windows ten support ended in October, twenty twenty-five."
+    },
+    {
+     "id": "s06c",
+     "caption": "Its extra security updates scheme, called ESU, runs only until October 2027.",
+     "tts": "Its extra security updates scheme, called E S U, runs only until October, twenty twenty-seven."
+    },
+    {
+     "id": "s06d",
+     "caption": "Microsoft recommends moving to Windows 11. If your computer can’t, enrol in ESU or replace it.",
+     "tts": "Microsoft recommends moving to Windows eleven. If your computer can't, enrol in E S U or replace it."
+    }
+   ],
+   "lead": 0.15,
+   "tail": 1.35
+  },
+  {
+   "id": "s07",
+   "clips": [
+    {
+     "id": "s07a",
+     "caption": "For phones and tablets, the maker sets that date.",
+     "tts": "For phones and tablets, the maker sets that date."
+    },
+    {
+     "id": "s07b",
+     "caption": "Know how long yours will be supported, and plan to replace it before updates stop.",
+     "tts": "Know how long yours will be supported, and plan to replace it before updates stop."
+    },
+    {
+     "id": "s07c",
+     "caption": "Not sure? Search your model and “end of life”, or ask the maker.",
+     "tts": "Not sure? Search your model and end of life, or ask the maker."
+    }
+   ],
+   "lead": 0.15,
+   "tail": 1.35
+  },
+  {
+   "id": "s08",
+   "clips": [
+    {
+     "id": "s08a",
+     "caption": "An easy win is automatic updates.",
+     "tts": "An easy win is automatic updates."
+    },
+    {
+     "id": "s08b",
+     "caption": "Turn them on for your phone, your computer and your apps.",
+     "tts": "Turn them on for your phone, your computer and your apps."
+    },
+    {
+     "id": "s08c",
+     "caption": "You’ll find the option in your device settings.",
+     "tts": "You'll find the option in your device settings."
+    }
+   ],
+   "lead": 0.15
+  },
+  {
+   "id": "s09",
+   "clips": [
+    {
+     "id": "s09a",
+     "caption": "Then check your router.",
+     "tts": "Then check your router."
+    },
+    {
+     "id": "s09b",
+     "caption": "If your internet provider supplied it, ask how they keep it secure.",
+     "tts": "If your internet provider supplied it, ask how they keep it secure."
+    },
+    {
+     "id": "s09c",
+     "caption": "If it’s old and no longer gets updates, consider a newer model.",
+     "tts": "If it's old and no longer gets updates, consider a newer model."
+    },
+    {
+     "id": "s09d",
+     "caption": "And change its default password.",
+     "tts": "And change its default password."
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "clips": [
+    {
+     "id": "s10a",
+     "caption": "This week: turn on automatic updates.",
+     "tts": "This week: turn on automatic updates.",
+     "comma_pause": 0.3
+    },
+    {
+     "id": "s10c",
+     "caption": "Check your phone and computer still get security updates.",
+     "tts": "Check your phone and computer still get security updates."
+    },
+    {
+     "id": "s10d",
+     "caption": "And ask who keeps your router up to date.",
+     "tts": "And ask who keeps your router up to date."
+    },
+    {
+     "id": "s10e",
+     "caption": "Next we look at what to do when something goes wrong.",
+     "tts": "Next we look at what to do when something goes wrong."
+    }
+   ],
+   "tail": 2.6
+  }
+ ],
+ "spoken_alt": {
+  "9": "nine"
+ },
+ "comma_pause": 0.9,
+ "stop_pause": 1.2
+}

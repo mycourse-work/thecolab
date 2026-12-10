@@ -1,0 +1,90 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s06 Windows 10: opens on a large Windows 10 laptop (the anchor while "Computers have end dates too" is said);
+// a timeline grows from 14 Oct 2025 (support ended) past "when we checked" to 12 Oct 2027 (ESU ends); the ESU
+// band is labelled "Extended Security Updates (home): to 12 Oct 2027, enrolment needed" (FACTS L3-21/23/24);
+// then Microsoft's three options land as chips, each on its words.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const ID = 's06', D = dur(ID);
+window.SCENE = { duration: D };
+const tW10 = cue(ID, 'Windows 10'), tExtra = cue(ID, 'Its extra'), tEsu = cue(ID, 'ESU', 0), tRuns = cue(ID, 'runs only until'), tUntil = cue(ID, 'until'),
+	tMove = cue(ID, 'moving'), tEnrol = cue(ID, 'enrol'), tRep = cue(ID, 'ESU', 1) - 0.1;
+// QA r4 fix: node 1 (14 Oct 2025 + its label) is up from the start with the laptop and the source line; the 12 Oct 2027
+// node, the ESU band and the ESU label arrive together on "ESU"; the axis grows only to the newest node shown
+const tN1 = 0.1, tN2 = tExtra - 0.1, tN3 = tEsu - 0.1;
+
+// laptop drawing, screen w x h at (x, y), "Windows 10" on the screen
+function laptop(x, y, w, h, size, a) {
+	if (a < 0.02) return;
+	const ctx = S.getCtx();
+	ctx.save(); ctx.globalAlpha = a;
+	S.rrect(x, y, w, h, 14); ctx.fillStyle = S.C.surface; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = S.C.ink2; ctx.stroke();
+	const by = y + h + 10;
+	ctx.beginPath(); ctx.moveTo(x - 40, by); ctx.lineTo(x + w + 40, by); ctx.lineTo(x + w + 22, by + 20); ctx.lineTo(x - 22, by + 20); ctx.closePath(); ctx.fillStyle = S.C.ink2; ctx.fill();
+	ctx.restore();
+	S.text('Windows 10', x + w / 2, y + h / 2 + size * 0.36, { size, color: S.C.ink, align: 'center', alpha: a, bg: S.C.surface, tag: 'laptop' });
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	K.header('Computers', 'Windows 10 has an end date', t, 2);
+	// polish D6: the opening anchor is a large laptop (not a small one in the corner); it gives way to the ESU label
+	const aL = S.appear(t, 0.1, 0.5) * (1 - S.appear(t, tN3 - 0.5, 0.4));
+	// centred while "Computers have end dates too" is said; slides right (clear of "When we checked", x <= 1235) as the line starts
+	const lx = S.lerp(760, 1240, S.ease.inOut(S.seg(t, tW10 - 0.4, tW10 + 0.3)));
+	laptop(lx, 452, 400, 200, 56, aL);
+	// timeline to scale: Oct 2025 -> Dec 2026 is 14 months, Dec 2026 -> Oct 2027 is 10 months (x 0.08 / 0.57 / 0.92)
+	const X = (f) => 120 + 1680 * f, Y = 340;
+	// ESU band (behind the line), end of support to 12 Oct 2027: fades in complete with the 12 Oct 2027 node and its label
+	const aB = S.appear(t, tN3, 0.5);
+	if (aB > 0.02) {
+		const x1 = X(0.08), x2 = X(0.92), w = x2 - x1;
+		ctx.save(); ctx.globalAlpha = aB; S.rrect(x1, Y - 18, w, 36, 18); ctx.fillStyle = '#FEF4E2'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#E2AC55'; ctx.stroke(); ctx.restore();
+	}
+	// axis: segment n -> n+1 grows over 0.3 s and ends on node n+1 as it pops in (never past the newest node)
+	ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = S.C.lineStrong;
+	[[0.08, 0.57, tN2], [0.57, 0.92, tN3]].forEach(([fa, fb, tn]) => {
+		const p = S.ease.inOut(S.seg(t, tn - 0.25, tn + 0.05));
+		if (p > 0) { ctx.beginPath(); ctx.moveTo(X(fa), Y); ctx.lineTo(X(fa) + (X(fb) - X(fa)) * p, Y); ctx.stroke(); }
+	});
+	ctx.restore();
+	K.timeline([
+		{ x: 0.08, date: '14 Oct 2025', label: ['Windows 10', 'support ended'], t0: tN1, color: K.RED, align: 'left' },
+		{ x: 0.57, date: 'Dec 2026', label: ['When we checked'], t0: tN2, color: S.C.ink2 },
+		{ x: 0.92, date: '12 Oct 2027', label: [], t0: tN3, color: K.AMBER, align: 'right' },
+	], 120, Y, 1680, t, 0, 1, { line: false });
+	// the ESU label (task item 5; Microsoft NZ ESU page: enrol any time until the programme ends on 12 October 2027);
+	// it is the 12 Oct 2027 node's label, so it arrives with that node
+	const aE = S.appear(t, tN3, 0.5);
+	if (aE > 0.02) {
+		const str = 'Extended Security Updates (home): to 12 Oct 2027, enrolment needed';
+		ctx.save(); ctx.font = S.font('body', 40); const tw = ctx.measureText(str).width; ctx.restore();
+		const bx = X(0.08), by = 500 + (1 - aE) * 10;
+		ctx.save(); ctx.globalAlpha = aE; S.rrect(bx, by, tw + 56, 76, 38); ctx.fillStyle = '#FEF4E2'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#E2AC55'; ctx.stroke(); ctx.restore();
+		S.text(str, bx + 28, by + 52, { size: 40, color: '#7C3E06', alpha: aE, bg: '#FEF4E2', tag: 'esu' });
+	}
+	// Microsoft's advice: the label arrives with its first chip, each chip on its words
+	const aR = S.appear(t, tMove - 0.15, 0.45);
+	if (aR > 0.02) S.text('Microsoft’s advice:', 120, 667, { size: 40, color: S.C.ink2, alpha: aR });
+	ctx.save(); ctx.font = S.font('body', 40); let x = 120 + ctx.measureText('Microsoft’s advice:').width + 28; ctx.restore();
+	const OPTS = [['Move to Windows 11', tMove, S.C.accent], ['Or enrol in ESU', tEnrol, K.AMBER], ['Or replace it', tRep, S.C.dark]];
+	OPTS.forEach(([str, t0, col]) => {
+		const a = S.appear(t, t0 - 0.15, 0.45);
+		const c = S.getCtx(); c.save(); c.font = S.font('body', 40); const w = c.measureText(str).width + 60; c.restore();
+		if (a > 0.02) {
+			c.save(); c.globalAlpha = a; S.rrect(x, 614 + (1 - a) * 10, w, 80, 40); c.fillStyle = col; c.fill(); c.restore();
+			S.text(str, x + 30, 656 + (1 - a) * 10, { size: 40, color: '#FFFFFF', baseline: 'middle', alpha: a, bg: col });
+		}
+		x += w + 20;
+	});
+	K.source('Microsoft · Windows 10 support and ESU pages · checked 10 Dec 2026', t, 0);
+	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)
+};
+window.__ready = true;
+</script></body></html>

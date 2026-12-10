@@ -1,0 +1,241 @@
+{
+ "name": "cyber-safe-you-nz-when-something-goes-wrong",
+ "poster_at": 0.5,
+ "lead": 0.5,
+ "gap": 1.45,
+ "tail": 1.0,
+ "spoken": {
+  "ncsc": "N C S C",
+  "0800": "oh eight hundred,",
+  "114": "one one four,",
+  "115": "one one five,",
+  "7726": "seven seven two six",
+  "7726.": "seven seven two six",
+  "0508": "oh five oh eight,",
+  "638": "six three eight,",
+  "723": "seven two three",
+  "idcare": "I D Care",
+  "121": "one two one,",
+  "068": "oh six eight",
+  "111": "one one one",
+  "105": "one oh five",
+  "105.": "one oh five",
+  "2026": "twenty twenty-six",
+  "2026,": "twenty twenty-six,",
+  "3,627": "three thousand, six hundred and twenty-seven",
+  "ncsc.govt.nz/report": "N C S C dot G O V T dot N Z slash report,",
+  "115.": "one one five."
+ },
+ "keep": [
+  "0800 114 115",
+  "0508 638 723",
+  "0800 121 068",
+  "New Zealand",
+  "two-factor authentication",
+  "call 111"
+ ],
+ "scenes": [
+  {
+   "id": "s01t",
+   "clips": [
+    {
+     "id": "s01ta",
+     "caption": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong.",
+     "tts": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong.",
+     "stop_pause": 0.5,
+     "comma_pause": 0.6
+    }
+   ],
+   "lead": 0.8,
+   "tail": 1.0
+  },
+  {
+   "id": "s01",
+   "clips": [
+    {
+     "id": "s01a",
+     "caption": "A payment you didn’t make. A call that felt wrong. An email account that won’t let you in.",
+     "tts": "A payment you didn't make. A call that felt wrong. An email account that won't let you in."
+    },
+    {
+     "id": "s01c",
+     "caption": "Here’s what to do, and who to contact in New Zealand.",
+     "tts": "Here's what to do, and who to contact in New Zealand."
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "clips": [
+    {
+     "id": "s02a",
+     "caption": "First, stop all contact.",
+     "tts": "First, stop all contact."
+    },
+    {
+     "id": "s02b",
+     "caption": "Don’t reply, click links or pay any more money.",
+     "tts": "Don't reply, click links or pay any more money."
+    },
+    {
+     "id": "s02c",
+     "caption": "If someone has remote access to your device, disconnect it from the internet and restart it.",
+     "tts": "If someone has remote access to your device, disconnect it from the internet and restart it."
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "clips": [
+    {
+     "id": "s03a",
+     "caption": "If money or bank details are involved, contact your bank straight away.",
+     "tts": "If money or bank details are involved, contact your bank straight away."
+    },
+    {
+     "id": "s03b",
+     "caption": "Your bank can try to reverse a payment, and you can block a card in its app, even after hours.",
+     "tts": "Your bank can try to reverse a payment, and you can block a card in its app, even after hours."
+    },
+    {
+     "id": "s03c",
+     "caption": "Use the bank’s official number, not one a caller or message gives you.",
+     "tts": "Use the bank's official number, not one a caller or message gives you."
+    },
+    {
+     "id": "s03d",
+     "caption": "And be very suspicious of anyone, other than your bank, who offers to recover lost money.",
+     "tts": "And be very suspicious of anyone, other than your bank, who offers to recover lost money."
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "clips": [
+    {
+     "id": "s04a",
+     "caption": "If someone got into an account, change the password now, then turn on two-factor authentication.",
+     "tts": "If someone got into an account, change the password now, then turn on two-factor authentication."
+    },
+    {
+     "id": "s04b",
+     "caption": "Locked out? Use the platform’s official recovery steps.",
+     "tts": "Locked out? Use the platform's official recovery steps."
+    },
+    {
+     "id": "s04c",
+     "caption": "And change any other account that used the same password.",
+     "tts": "And change any other account that used the same password."
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "clips": [
+    {
+     "id": "s05a",
+     "caption": "Keep screenshots of the messages as evidence.",
+     "tts": "Keep screenshots of the messages as evidence."
+    },
+    {
+     "id": "s05b",
+     "caption": "Then report it to the NCSC.",
+     "tts": "Then report it to the N C S C."
+    },
+    {
+     "id": "s05c",
+     "caption": "Report online at ncsc.govt.nz/report or call 0800 114 115.",
+     "tts": "Report online at N C S C dot G O V T dot N Z slash report, or call oh eight hundred, one one four, one one five."
+    },
+    {
+     "id": "s05d",
+     "caption": "Reports give the NCSC a better picture of threats across New Zealand.",
+     "tts": "Reports give the N C S C a better picture of threats across New Zealand."
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "clips": [
+    {
+     "id": "s06a",
+     "caption": "Other help depends on what happened.",
+     "tts": "Other help depends on what happened."
+    },
+    {
+     "id": "s06b",
+     "caption": "Scam texts: forward them free to 7726.",
+     "tts": "Scam texts: forward them free to seven seven two six."
+    },
+    {
+     "id": "s06c",
+     "caption": "Online harm, like harassment or bullying: Netsafe, on 0508 638 723.",
+     "tts": "Online harm, like harassment or bullying: Netsafe, on oh five oh eight, six three eight, seven two three."
+    },
+    {
+     "id": "s06d",
+     "caption": "Identity details stolen: IDCARE, on 0800 121 068.",
+     "tts": "Identity details stolen: I D Care, on oh eight hundred, one two one, oh six eight."
+    },
+    {
+     "id": "s06e",
+     "caption": "Someone in danger, or a crime happening now: call 111.",
+     "tts": "Someone in danger, or a crime happening now: call one one one."
+    },
+    {
+     "id": "s06f",
+     "caption": "To report scams and fraud to Police, go online or call 105.",
+     "tts": "To report scams and fraud to Police, go online or call one oh five."
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "clips": [
+    {
+     "id": "s07a",
+     "caption": "Scams can happen to anyone.",
+     "tts": "Scams can happen to anyone."
+    },
+    {
+     "id": "s07b",
+     "caption": "In the year to June 2026, individuals made 3,627 reports of online security issues to the NCSC.",
+     "tts": "In the year to June, twenty twenty-six, individuals made three thousand, six hundred and twenty-seven reports of online security issues to the N C S C."
+    },
+    {
+     "id": "s07c",
+     "caption": "Netsafe’s advice: don’t be ashamed or embarrassed to seek help, for yourself or for someone you care about.",
+     "tts": "Netsafe's advice: don't be ashamed or embarrassed to seek help, for yourself or for someone you care about."
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "clips": [
+    {
+     "id": "s08b",
+     "caption": "This week: save your bank’s official fraud or contact number in your phone.",
+     "tts": "This week: save your bank's official fraud or contact number in your phone."
+    },
+    {
+     "id": "s08c",
+     "caption": "Save the NCSC number next to it.",
+     "tts": "Save the N C S C number next to it."
+    },
+    {
+     "id": "s08d",
+     "caption": "And tell one family member where to find them.",
+     "tts": "And tell one family member where to find them."
+    },
+    {
+     "id": "s08e",
+     "caption": "That is the end of Protect yourself online.",
+     "tts": "That is the end of Protect yourself online."
+    }
+   ],
+   "tail": 2.6
+  }
+ ],
+ "comma_pause": 0.7,
+ "stop_pause": 0.9
+}

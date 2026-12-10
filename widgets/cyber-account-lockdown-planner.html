@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account lock-down planner</title>
+<style>
+:root{color-scheme:light;--ink:#263341;--ink2:#465565;--blue:#036da0;--paper:#f4f1ea;--line:#cec8ba;--soft:#e4f4fd;--green:#1f5130;--greenbg:#e7f3eb}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.35 system-ui,sans-serif;color:var(--ink)}
+[hidden]{display:none!important}
+main{max-width:600px;margin:auto;padding:10px}h1{font-size:21px;line-height:1.15;margin:0 0 4px}p{margin:0 0 8px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hint{font-size:13px;color:var(--ink2)}
+table{width:100%;border-collapse:separate;border-spacing:0;background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 6px}
+th,td{padding:0;text-align:center;font-size:12px}th{font-weight:700;color:var(--blue);border-bottom:1px solid var(--line);padding:5px 2px;line-height:1.15;min-width:44px}
+td.name{text-align:left;font-weight:600;font-size:14px;line-height:1.2;padding:3px 4px 3px 6px}tr+tr td{border-top:1px solid #eee9df}
+tr.off td.name{color:#8a8f96;text-decoration:line-through}tr.off td:not(:first-child):not(.name){opacity:.35}
+label.tap{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--blue);cursor:pointer}
+input:focus-visible,button:focus-visible,textarea:focus-visible,h2:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{font:inherit;font-weight:600;border-radius:8px;padding:8px 14px;border:1px solid var(--blue);cursor:pointer;min-height:44px}
+#show,#copy{background:var(--blue);color:white}#show{width:100%;margin:2px 0 8px}
+#done{background:white;color:var(--blue);flex-shrink:0}
+body:not(.focus-mode) #done{display:none}
+.summary{display:flex;justify-content:space-between;align-items:center;gap:8px;background:white;border:1px solid var(--line);border-radius:10px;padding:0 0 0 10px;margin:4px 0 0;font-size:14px}
+.summary b{font-weight:700}
+.link-btn{border:0;background:none;color:var(--blue);text-decoration:underline;min-width:44px;padding:8px 12px;flex-shrink:0}
+.plan{background:white;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0}
+.plan h2{font-size:15px;margin:0 0 4px;color:var(--blue)}.plan ol{margin:0 0 4px;padding-left:20px;font-size:14px}.plan li{margin:2px 0}
+.plan .done{color:var(--green);font-size:14px;margin:0 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+#status{font-size:13px;min-height:18px;margin:4px 0 0;color:var(--green)}
+textarea{width:100%;min-height:120px;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px}
+.tablewrap{overflow-x:auto;margin:0 0 6px}.tablewrap table{margin:0}
+/* 125-150% zoom on a 320 px phone: narrower columns, then the table scrolls inside .tablewrap */
+@media(max-width:300px){main{padding:8px}th{font-size:11px;min-width:34px}td.name{font-size:12px;padding-left:5px}label.tap{min-width:34px}}
+@media(max-width:240px){main{padding:6px}th{min-width:30px;padding:4px 1px}td.name{font-size:11px;padding-left:4px}label.tap{min-width:30px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>Account lock-down planner</h1><button id="done" type="button">Done</button></div>
+<div id="ask">
+<p class="hint">Untick accounts you don't have. Tick what's already done. Your next steps appear below, email first.</p>
+<div class="tablewrap"><table aria-describedby="key">
+<thead><tr><th scope="col">Have</th><th scope="col" style="text-align:left;padding-left:6px">Account</th><th scope="col">Unique pass&shy;phrase</th><th scope="col">Two-factor on</th><th scope="col">Pass&shy;key</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<p id="key" class="hint">Passphrase: 4+ random words, used once. Two-factor: an app or security key if offered.</p>
+<button id="show" type="button">Show my next steps</button>
+</div>
+<div id="summary" class="summary" hidden><span id="sumtext"></span><button id="change" class="link-btn" type="button" aria-label="Change your accounts and ticks">Change</button></div>
+<section id="result" class="plan" aria-labelledby="plan-h" hidden>
+<h2 id="plan-h" tabindex="-1">Your next steps</h2>
+<div id="plan" aria-live="polite"></div>
+<div class="row"><button id="copy" type="button">Copy my plan</button></div>
+<p id="status" role="status"></p>
+<textarea id="manual" hidden aria-label="Your plan as text"></textarea>
+</section>
+<p class="hint">Saved nowhere: this planner runs in your browser only. General information, not professional security advice.</p>
+</main>
+<script>
+const ACCOUNTS=[
+ ['email','Email','It can reset your other accounts'],
+ ['bank','Internet banking',''],
+ ['social','Social media',''],
+ ['ird','Inland Revenue (myIR)',''],
+ ['invest','Investment or KiwiSaver',''],
+ ['shop','Online shopping','']
+];
+const LABELS={unique:'unique passphrase done',tfa:'two-factor on',passkey:'passkey set up'};
+const rows=document.getElementById('rows');
+ACCOUNTS.forEach(([id,name])=>{
+  const tr=document.createElement('tr');tr.id='r-'+id;
+  tr.innerHTML=`<td><label class="tap"><input type="checkbox" checked data-k="have" aria-label="I have ${name}"></label></td><td class="name">${name}</td>`+
+   ['unique','tfa','passkey'].map(k=>`<td><label class="tap"><input type="checkbox" data-k="${k}" aria-label="${name}: ${LABELS[k]}"></label></td>`).join('');
+  rows.appendChild(tr);
+});
+const $=id=>document.getElementById(id);
+const plan=$('plan'),status=$('status'),manual=$('manual'),ask=$('ask'),summary=$('summary'),result=$('result');
+let text='',shown=false;
+function state(id){const r=$('r-'+id);const g=k=>r.querySelector(`[data-k="${k}"]`).checked;return{have:g('have'),unique:g('unique'),tfa:g('tfa'),passkey:g('passkey'),row:r};}
+function update(){
+  const steps=[];
+  ACCOUNTS.forEach(([id,name])=>{
+    const s=state(id);s.row.classList.toggle('off',!s.have);
+    s.row.querySelectorAll('[data-k]:not([data-k="have"])').forEach(i=>i.disabled=!s.have);
+    if(!s.have)return;
+    if(!s.unique&&!s.tfa)steps.push(`${name}: new unique passphrase, then turn on two-factor.`);
+    else if(!s.unique)steps.push(`${name}: new unique passphrase.`);
+    else if(!s.tfa)steps.push(`${name}: turn on two-factor (app or security key if offered).`);
+    else if(!s.passkey)steps.push(`${name}: add a passkey if it's offered.`);
+  });
+  const have=ACCOUNTS.filter(([id])=>state(id).have).length;
+  if(!have){plan.innerHTML='<p class="done">Tick at least one account you have.</p>';text='';}
+  else if(!steps.length){plan.innerHTML='<p class="done">All done for these accounts. Make up recovery answers, and change any password if a login code arrives that you didn\'t ask for.</p>';text='My accounts: all have a unique passphrase, two-factor and (where offered) a passkey.';}
+  else{
+    const ol=document.createElement('ol');steps.slice(0,4).forEach(s=>{const li=document.createElement('li');li.textContent=s;ol.appendChild(li);});
+    plan.replaceChildren(ol);
+    if(steps.length>4){const p=document.createElement('p');p.className='hint';p.textContent=`+ ${steps.length-4} more in your copied plan.`;plan.appendChild(p);}
+    text='My account lock-down plan (email first):\n'+steps.map((s,i)=>`${i+1}. ${s}`).join('\n')+'\nPassphrase: 4 or more random words, used nowhere else, saved in a password manager.\nTwo-factor: choose an authenticator app or security key over text codes if offered.\nAlso: make up recovery answers, and change a password if a login code arrives that you didn\'t ask for.';
+  }
+  $('sumtext').innerHTML='';
+  const b=document.createElement('b');b.textContent=have?`${have} account${have===1?'':'s'}`:'No accounts';
+  $('sumtext').append('Plan for: ',b,` · ${steps.length} step${steps.length===1?'':'s'} to do`);
+  manual.hidden=true;status.textContent='';sendResize();
+}
+function layout(){ask.hidden=shown;summary.hidden=!shown;result.hidden=!shown;sendResize();}
+// Bring the result into the learner's screen. Inside the lesson the frame is as tall as the
+// widget, so scrollIntoView moves the lesson page. Only scroll when the plan is not fully on screen.
+function reveal(){
+  const opts={block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'};
+  const go=()=>summary.scrollIntoView(opts);
+  setTimeout(()=>{
+    if(typeof IntersectionObserver==='undefined')return go();
+    const io=new IntersectionObserver(entries=>{io.disconnect();if(entries.some(e=>e.intersectionRatio<0.98))go();},{threshold:[0,0.5,0.98,1]});
+    io.observe(summary);io.observe(result);
+  },80);
+}
+rows.addEventListener('change',update);
+$('show').addEventListener('click',()=>{shown=true;layout();update();$('plan-h').focus({preventScroll:true});reveal();});
+$('change').addEventListener('click',()=>{shown=false;layout();const first=rows.querySelector('input');first.focus();});
+$('copy').addEventListener('click',async()=>{
+  if(!text){status.textContent='Nothing to copy yet.';return;}
+  try{if(!navigator.clipboard)throw Error('no clipboard');await navigator.clipboard.writeText(text);status.textContent='Plan copied. Paste it into a note or your password manager.';}
+  catch{manual.hidden=false;manual.value=text;manual.focus();manual.select();status.textContent='Copy the selected text manually.';sendResize();}
+});
+function sendResize(){window.parent.postMessage({type:'widget-resize',height:Math.ceil(document.querySelector('main').getBoundingClientRect().height)},'*');}
+$('done').addEventListener('click',()=>window.parent.postMessage({type:'widget-focus-exit'},'*'));
+window.addEventListener('message',event=>{
+  if(event.source!==window.parent||!event.data)return;
+  if(event.data.type==='widget-init')window.parent.postMessage({type:'widget-ready'},'*');
+  if(event.data.type==='widget-mode'){document.body.classList.toggle('focus-mode',event.data.mode==='focus');sendResize();}
+});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(sendResize).observe(document.querySelector('main'));
+update();layout();window.parent.postMessage({type:'widget-ready'},'*');
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "id": "cyber-safe-you-nz-lock-your-accounts",
+  "title": "Lock your accounts",
+  "description": "Protect your email, bank and social media accounts with unique passphrases, a password manager, two-factor authentication and passkeys.",
+  "estimatedDuration": "25 minutes",
+  "tags": [
+    "passwords",
+    "two-factor-authentication",
+    "passkeys",
+    "personal-security",
+    "nz"
+  ],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Lock your accounts video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "lock-your-accounts",
+      "title": "Lock your accounts in four steps",
+      "type": "content",
+      "markdownPath": "lock-your-accounts.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Lock your accounts quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

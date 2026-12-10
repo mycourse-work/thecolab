@@ -1,0 +1,60 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s03 the exploited list. Opens on the NCSC line the narration paraphrases (anchor from 0.2 s); on "US" the
+// left column becomes CISA; on "list" a readable catalogue card arrives on the right. The card shows only
+// facts in FACTS.md (L3-10, L3-11): its name, version, date and entry count. No sample entries.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const ID = 's03', D = dur(ID);
+window.SCENE = { duration: D };
+const tUS = cue(ID, 'US'), tList = cue(ID, 'list'), tAsAt = cue(ID, 'As at'), tNum = cue(ID, '1,821');
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	K.header('The exploited list', 'Attackers are quick to find missed updates', t, 1);
+	// left, first: the NCSC line (FACTS L3-08)
+	const aQ = 1 - S.appear(t, tUS - 0.35, 0.35);
+	if (aQ > 0.02) {
+		ctx.save(); ctx.globalAlpha = aQ;
+		K.quote(['“Attackers are quick to', 'find and exploit', 'unpatched devices.”'], 120, 290, 840, t, 0.15,
+			{ size: 52, rule: S.C.accent, attr: 'National Cyber Security Centre (NCSC)' });
+		ctx.restore();
+	}
+	// left, then: who keeps the list
+	const aC = S.appear(t, tUS - 0.05, 0.5);
+	if (aC > 0.02) {
+		S.text('CISA', 120, 370 + (1 - aC) * 12, { kind: 'display', size: 84, color: S.C.ink, alpha: aC });
+		S.text('the US cyber security agency', 120, 436 + (1 - aC) * 12, { size: 40, color: S.C.accent, alpha: aC });
+		const aL = S.appear(t, tList - 0.15, 0.5);
+		S.text('Keeps a list of flaws', 120, 540 + (1 - aL) * 12, { kind: 'bodyReg', size: 42, color: S.C.ink, alpha: aL });
+		S.text('attackers have used', 120, 596 + (1 - aL) * 12, { kind: 'bodyReg', size: 42, color: S.C.ink, alpha: aL });
+	}
+	// right: the catalogue card
+	const aK = S.appear(t, tList - 0.15, 0.5);
+	if (aK > 0.02) {
+		const yy = 250 + (1 - aK) * 14;
+		// r3 (STEER S2): the card arrives complete (name + version) and never grows; the date and the count
+		// follow on cream below it, each on its words
+		S.card(1040, yy, 760, 240, { r: 28, alpha: aK });
+		ctx.save(); ctx.globalAlpha = aK; ctx.fillStyle = S.C.accent; S.rrect(1040, yy, 760, 16, [28, 28, 0, 0]); ctx.fill(); ctx.restore();
+		S.text('Known Exploited', 1090, yy + 82, { kind: 'display', size: 48, color: S.C.ink, alpha: aK, bg: S.C.surface });
+		S.text('Vulnerabilities catalog', 1090, yy + 140, { kind: 'display', size: 48, color: S.C.ink, alpha: aK, bg: S.C.surface });
+		S.text('Version 2026.12.09', 1090, yy + 200, { kind: 'bodyReg', size: 40, color: S.C.ink2, alpha: aK, bg: S.C.surface });
+		const aD = S.appear(t, tNum - 0.15, 0.4); // QA r4: the date arrives with the count, not alone 3.6 s before it
+		S.text('As at 9 Dec 2026', 1060, yy + 310, { size: 40, color: S.C.ink2, alpha: aD });
+		const aN = S.appear(t, tNum - 0.15, 0.4);
+		S.text('1,821', 1060, yy + 430, { kind: 'display', size: 120, color: S.C.ink, alpha: aN, tag: 'counter' });
+		ctx.save(); ctx.font = S.font('display', 120); const nw = ctx.measureText('1,821').width; ctx.restore();
+		S.text('entries', 1060 + nw + 24, yy + 430, { size: 44, color: S.C.ink2, alpha: aN });
+	}
+	if (t < tUS - 0.2) K.source('NCSC · Cyber Security Insights Q4 2024 · checked 10 Dec 2026', t, 0.3);
+	else K.source('CISA · Known Exploited Vulnerabilities · as at 9 Dec 2026', t, tUS - 0.2);
+	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)
+};
+window.__ready = true;
+</script></body></html>

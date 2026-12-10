@@ -1,0 +1,191 @@
+[
+ [
+  "s00",
+  1,
+  "s00a",
+  "This is Protect yourself online, from The Colab. Lesson two: lock your accounts.",
+  "This is Protect yourself online, from The Colab. Lesson two: lock your accounts."
+ ],
+ [
+  "s01",
+  1,
+  "s01a",
+  "If someone gets into your email, they can press “forgot password” on your other accounts, and lock you out.",
+  "If someone gets into your email, they can press, forgot password, on your other accounts, and lock you out."
+ ],
+ [
+  "s01",
+  1,
+  "s01b",
+  "This lesson locks those doors, in four steps.",
+  "This lesson locks those doors, in four steps."
+ ],
+ [
+  "s02",
+  1,
+  "s02a",
+  "Attackers often don’t need to guess. They try email addresses and passwords leaked in data breaches, or bought in lists online.",
+  "Attackers often don't need to guess. They try email addresses and passwords leaked in data breaches, or bought in lists online."
+ ],
+ [
+  "s02",
+  1,
+  "s02b",
+  "So one reused password can open every account that shares it.",
+  "So one reused password can open every account that shares it."
+ ],
+ [
+  "s03",
+  1,
+  "s03a",
+  "Step one: give every account its own password.",
+  "Step one: give every account its own password."
+ ],
+ [
+  "s03",
+  1,
+  "s03b",
+  "Not the old one with a new number on the end.",
+  "Not the old one with a new number on the end."
+ ],
+ [
+  "s04",
+  1,
+  "s04a",
+  "Make it long. Own Your Online suggests a passphrase of four or more random words.",
+  "Make it long. Own Your Online suggests a passphrase of four or more random words."
+ ],
+ [
+  "s04",
+  1,
+  "s04b",
+  "It’s easier to remember, and stronger than a mix of numbers, letters and symbols.",
+  "It's easier to remember, and stronger than a mix of numbers, letters and symbols."
+ ],
+ [
+  "s04",
+  1,
+  "s04c",
+  "Leave out names, birthdays and addresses.",
+  "Leave out names, birthdays and addresses."
+ ],
+ [
+  "s05",
+  2,
+  "s05a",
+  "Step two: let a password manager remember them.",
+  "Step two: let a password manager remember them."
+ ],
+ [
+  "s05",
+  2,
+  "s05b",
+  "It creates and stores strong passwords, so you remember one master passphrase.",
+  "It creates and stores strong passwords, so you remember one master passphrase."
+ ],
+ [
+  "s05",
+  2,
+  "s05c",
+  "There are free and paid options. Pick one you’ll actually use.",
+  "There are free and paid options. Pick one you'll actually use."
+ ],
+ [
+  "s06",
+  3,
+  "s06a",
+  "Step three: turn on two-factor authentication.",
+  "Step three: turn on two-factor authentication."
+ ],
+ [
+  "s06",
+  3,
+  "s06b",
+  "Then a stolen password alone is much less likely to get someone in.",
+  "Then a stolen password alone is much less likely to get someone in."
+ ],
+ [
+  "s07",
+  3,
+  "s07a",
+  "Start with email, then banking and social media.",
+  "Start with email, then banking and social media."
+ ],
+ [
+  "s07",
+  3,
+  "s07b",
+  "If you can, choose an authenticator app or a security key over text codes. Any two-factor is better than none.",
+  "If you can, choose an authenticator app or a security key over text codes. Any two-factor is better than none."
+ ],
+ [
+  "s08",
+  3,
+  "s08a",
+  "If a code arrives that you didn’t ask for, change that password.",
+  "If a code arrives that you didn't ask for, change that password."
+ ],
+ [
+  "s09",
+  4,
+  "s09a",
+  "Step four: use passkeys where they’re offered. You sign in with your face, fingerprint or screen lock.",
+  "Step four: use passkeys where they're offered. You sign in with your face, fingerprint or screen lock."
+ ],
+ [
+  "s09",
+  4,
+  "s09b",
+  "Inland Revenue’s myIR already offers them.",
+  "Inland Revenue's my I R already offers them."
+ ],
+ [
+  "s10",
+  4,
+  "s10a",
+  "The UK’s National Cyber Security Centre says passkeys resist phishing, because they can’t be stolen and reused like a password.",
+  "The U K's National Cyber Security Centre says passkeys resist phishing, because they can't be stolen and reused like a password."
+ ],
+ [
+  "s10",
+  4,
+  "s10b",
+  "No passkey yet? A password manager plus two-factor still holds up.",
+  "No passkey yet? A password manager plus two-factor still holds up."
+ ],
+ [
+  "s11",
+  4,
+  "s11a",
+  "One more: make up your recovery answers. Your first school can be anything you’ll remember. Store it in your password manager.",
+  "One more: make up your recovery answers. Your first school can be anything you'll remember. Store it in your password manager."
+ ],
+ [
+  "s12",
+  4,
+  "s12a",
+  "This week: turn on two-factor for your email.",
+  "This week: turn on two-factor for your email."
+ ],
+ [
+  "s12",
+  4,
+  "s12b",
+  "Give it a fresh passphrase, used nowhere else.",
+  "Give it a fresh passphrase, used nowhere else."
+ ],
+ [
+  "s12",
+  4,
+  "s12c",
+  "Then set up a password manager, starting with your most important accounts.",
+  "Then set up a password manager, starting with your most important accounts."
+ ],
+ [
+  "s12",
+  4,
+  "s12d",
+  "Next: keeping your devices current.",
+  "Next: keeping your devices current."
+ ]
+]

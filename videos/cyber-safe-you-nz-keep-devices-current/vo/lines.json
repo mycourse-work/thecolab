@@ -1,0 +1,2541 @@
+[
+ {
+  "id": "s01t",
+  "start": 0.0,
+  "dur": 9.6333,
+  "clips": [
+   {
+    "id": "s01ta",
+    "caption": "This is Protect yourself online, from The Colab. Lesson 3: keep your devices current.",
+    "onset": 0.8,
+    "offset": 8.62,
+    "mp3_at": 0.76,
+    "segments": [
+     [
+      0.0,
+      2.28,
+      0.0
+     ],
+     [
+      2.28,
+      3.36,
+      0.4
+     ],
+     [
+      3.36,
+      4.92,
+      1.0
+     ],
+     [
+      4.92,
+      null,
+      1.4
+     ]
+    ],
+    "words": [
+     {
+      "word": "This",
+      "s": 0.78,
+      "e": 1.0
+     },
+     {
+      "word": "is",
+      "s": 1.08,
+      "e": 1.16
+     },
+     {
+      "word": "Protect",
+      "s": 1.24,
+      "e": 1.64
+     },
+     {
+      "word": "yourself",
+      "s": 1.72,
+      "e": 2.04
+     },
+     {
+      "word": "online,",
+      "s": 2.2,
+      "e": 3.0
+     },
+     {
+      "word": "from",
+      "s": 3.48,
+      "e": 3.56
+     },
+     {
+      "word": "The",
+      "s": 3.64,
+      "e": 3.68
+     },
+     {
+      "word": "Colab.",
+      "s": 3.72,
+      "e": 4.28
+     },
+     {
+      "word": "Lesson",
+      "s": 5.36,
+      "e": 5.6
+     },
+     {
+      "word": "3:",
+      "s": 5.76,
+      "e": 6.64
+     },
+     {
+      "word": "keep",
+      "s": 7.12,
+      "e": 7.28
+     },
+     {
+      "word": "your",
+      "s": 7.36,
+      "e": 7.44
+     },
+     {
+      "word": "devices",
+      "s": 7.72,
+      "e": 8.0
+     },
+     {
+      "word": "current.",
+      "s": 8.16,
+      "e": 8.7
+     }
+    ],
+    "global_onset": 0.8,
+    "global_offset": 8.62,
+    "mp3_at_global": 0.76
+   }
+  ]
+ },
+ {
+  "id": "s01",
+  "start": 9.633,
+  "dur": 17.4333,
+  "clips": [
+   {
+    "id": "s01a",
+    "caption": "Your phone, your laptop, the Wi-Fi router and the storage box.",
+    "onset": 0.5,
+    "offset": 6.5,
+    "mp3_at": 0.43,
+    "segments": [
+     [
+      0.0,
+      0.92,
+      0.0
+     ],
+     [
+      0.92,
+      1.94,
+      0.9
+     ],
+     [
+      1.94,
+      null,
+      1.8
+     ]
+    ],
+    "words": [
+     {
+      "word": "Your",
+      "s": 10.113,
+      "e": 10.303
+     },
+     {
+      "word": "phone,",
+      "s": 10.383,
+      "e": 10.943
+     },
+     {
+      "word": "your",
+      "s": 11.923,
+      "e": 12.003
+     },
+     {
+      "word": "laptop,",
+      "s": 12.083,
+      "e": 12.883
+     },
+     {
+      "word": "the",
+      "s": 13.823,
+      "e": 13.863
+     },
+     {
+      "word": "Wi-Fi",
+      "s": 13.943,
+      "e": 14.343
+     },
+     {
+      "word": "router",
+      "s": 14.423,
+      "e": 14.903
+     },
+     {
+      "word": "and",
+      "s": 15.023,
+      "e": 15.143
+     },
+     {
+      "word": "the",
+      "s": 15.183,
+      "e": 15.223
+     },
+     {
+      "word": "storage",
+      "s": 15.303,
+      "e": 15.623
+     },
+     {
+      "word": "box.",
+      "s": 15.703,
+      "e": 16.213
+     }
+    ],
+    "global_onset": 10.133,
+    "global_offset": 16.133,
+    "mp3_at_global": 10.063
+   },
+   {
+    "id": "s01b",
+    "caption": "Every one runs software, and software has flaws.",
+    "onset": 8.0,
+    "offset": 12.55,
+    "mp3_at": 7.95,
+    "segments": [
+     [
+      0.0,
+      1.96,
+      0.0
+     ],
+     [
+      1.96,
+      null,
+      0.9
+     ]
+    ],
+    "words": [
+     {
+      "word": "Every",
+      "s": 17.613,
+      "e": 17.903
+     },
+     {
+      "word": "one",
+      "s": 17.983,
+      "e": 18.223
+     },
+     {
+      "word": "runs",
+      "s": 18.303,
+      "e": 18.543
+     },
+     {
+      "word": "software,",
+      "s": 18.623,
+      "e": 19.503
+     },
+     {
+      "word": "and",
+      "s": 20.483,
+      "e": 20.563
+     },
+     {
+      "word": "software",
+      "s": 20.723,
+      "e": 21.203
+     },
+     {
+      "word": "has",
+      "s": 21.283,
+      "e": 21.523
+     },
+     {
+      "word": "flaws.",
+      "s": 21.603,
+      "e": 22.263
+     }
+    ],
+    "global_onset": 17.633,
+    "global_offset": 22.183,
+    "mp3_at_global": 17.583
+   },
+   {
+    "id": "s01c",
+    "caption": "Updates are how the fixes reach you.",
+    "onset": 14.05,
+    "offset": 16.42,
+    "mp3_at": 14.02,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Updates",
+      "s": 23.663,
+      "e": 24.213
+     },
+     {
+      "word": "are",
+      "s": 24.293,
+      "e": 24.453
+     },
+     {
+      "word": "how",
+      "s": 24.533,
+      "e": 24.613
+     },
+     {
+      "word": "the",
+      "s": 24.653,
+      "e": 24.693
+     },
+     {
+      "word": "fixes",
+      "s": 24.853,
+      "e": 25.253
+     },
+     {
+      "word": "reach",
+      "s": 25.333,
+      "e": 25.573
+     },
+     {
+      "word": "you.",
+      "s": 25.653,
+      "e": 26.133
+     }
+    ],
+    "global_onset": 23.683,
+    "global_offset": 26.053,
+    "mp3_at_global": 23.653
+   }
+  ]
+ },
+ {
+  "id": "s02",
+  "start": 27.066,
+  "dur": 19.8333,
+  "clips": [
+   {
+    "id": "s02a",
+    "caption": "When a maker finds a weakness, they change the code and send it as an update.",
+    "onset": 0.5,
+    "offset": 5.83,
+    "mp3_at": 0.43,
+    "segments": [
+     [
+      0.0,
+      1.98,
+      0.0
+     ],
+     [
+      1.98,
+      null,
+      0.9
+     ]
+    ],
+    "words": [
+     {
+      "word": "When",
+      "s": 27.546,
+      "e": 27.656
+     },
+     {
+      "word": "a",
+      "s": 27.696,
+      "e": 27.736
+     },
+     {
+      "word": "maker",
+      "s": 27.816,
+      "e": 28.136
+     },
+     {
+      "word": "finds",
+      "s": 28.256,
+      "e": 28.416
+     },
+     {
+      "word": "a",
+      "s": 28.456,
+      "e": 28.536
+     },
+     {
+      "word": "weakness,",
+      "s": 28.616,
+      "e": 29.416
+     },
+     {
+      "word": "they",
+      "s": 30.436,
+      "e": 30.556
+     },
+     {
+      "word": "change",
+      "s": 30.716,
+      "e": 30.876
+     },
+     {
+      "word": "the",
+      "s": 30.956,
+      "e": 31.036
+     },
+     {
+      "word": "code",
+      "s": 31.236,
+      "e": 31.436
+     },
+     {
+      "word": "and",
+      "s": 31.556,
+      "e": 31.676
+     },
+     {
+      "word": "send",
+      "s": 31.756,
+      "e": 31.916
+     },
+     {
+      "word": "it",
+      "s": 31.996,
+      "e": 32.076
+     },
+     {
+      "word": "as",
+      "s": 32.156,
+      "e": 32.236
+     },
+     {
+      "word": "an",
+      "s": 32.276,
+      "e": 32.316
+     },
+     {
+      "word": "update.",
+      "s": 32.396,
+      "e": 32.976
+     }
+    ],
+    "global_onset": 27.566,
+    "global_offset": 32.896,
+    "mp3_at_global": 27.496
+   },
+   {
+    "id": "s02b",
+    "caption": "Own Your Online, the NCSC\u2019s public site, puts it simply:",
+    "onset": 7.33,
+    "offset": 13.27,
+    "mp3_at": 7.3,
+    "segments": [
+     [
+      0.0,
+      1.32,
+      0.0
+     ],
+     [
+      1.32,
+      3.34,
+      0.9
+     ],
+     [
+      3.34,
+      null,
+      1.8
+     ]
+    ],
+    "words": [
+     {
+      "word": "Own",
+      "s": 34.376,
+      "e": 34.606
+     },
+     {
+      "word": "Your",
+      "s": 34.686,
+      "e": 34.766
+     },
+     {
+      "word": "Online,",
+      "s": 34.846,
+      "e": 35.646
+     },
+     {
+      "word": "the",
+      "s": 36.626,
+      "e": 36.706
+     },
+     {
+      "word": "NCSC\u2019s",
+      "s": 36.786,
+      "e": 37.666
+     },
+     {
+      "word": "public",
+      "s": 37.826,
+      "e": 37.986
+     },
+     {
+      "word": "site,",
+      "s": 38.066,
+      "e": 38.546
+     },
+     {
+      "word": "puts",
+      "s": 39.566,
+      "e": 39.686
+     },
+     {
+      "word": "it",
+      "s": 39.766,
+      "e": 39.846
+     },
+     {
+      "word": "simply:",
+      "s": 39.966,
+      "e": 40.416
+     }
+    ],
+    "global_onset": 34.396,
+    "global_offset": 40.336,
+    "mp3_at_global": 34.366
+   },
+   {
+    "id": "s02c",
+    "caption": "the sooner you update, the less time an attacker has.",
+    "onset": 14.77,
+    "offset": 18.84,
+    "mp3_at": 14.71,
+    "segments": [
+     [
+      0.0,
+      1.48,
+      0.0
+     ],
+     [
+      1.48,
+      null,
+      0.9
+     ]
+    ],
+    "words": [
+     {
+      "word": "the",
+      "s": 41.816,
+      "e": 41.936
+     },
+     {
+      "word": "sooner",
+      "s": 42.016,
+      "e": 42.256
+     },
+     {
+      "word": "you",
+      "s": 42.336,
+      "e": 42.416
+     },
+     {
+      "word": "update,",
+      "s": 42.696,
+      "e": 43.216
+     },
+     {
+      "word": "the",
+      "s": 44.196,
+      "e": 44.276
+     },
+     {
+      "word": "less",
+      "s": 44.396,
+      "e": 44.516
+     },
+     {
+      "word": "time",
+      "s": 44.596,
+      "e": 44.836
+     },
+     {
+      "word": "an",
+      "s": 44.876,
+      "e": 44.916
+     },
+     {
+      "word": "attacker",
+      "s": 44.996,
+      "e": 45.396
+     },
+     {
+      "word": "has.",
+      "s": 45.476,
+      "e": 45.986
+     }
+    ],
+    "global_onset": 41.836,
+    "global_offset": 45.906,
+    "mp3_at_global": 41.776
+   }
+  ]
+ },
+ {
+  "id": "s03",
+  "start": 46.899,
+  "dur": 19.2667,
+  "clips": [
+   {
+    "id": "s03a",
+    "caption": "Attackers are quick to find devices that missed an update.",
+    "onset": 0.5,
+    "offset": 3.66,
+    "mp3_at": 0.46,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Attackers",
+      "s": 47.379,
+      "e": 47.839
+     },
+     {
+      "word": "are",
+      "s": 47.919,
+      "e": 48.079
+     },
+     {
+      "word": "quick",
+      "s": 48.159,
+      "e": 48.399
+     },
+     {
+      "word": "to",
+      "s": 48.479,
+      "e": 48.559
+     },
+     {
+      "word": "find",
+      "s": 48.639,
+      "e": 48.799
+     },
+     {
+      "word": "devices",
+      "s": 49.079,
+      "e": 49.359
+     },
+     {
+      "word": "that",
+      "s": 49.439,
+      "e": 49.519
+     },
+     {
+      "word": "missed",
+      "s": 49.679,
+      "e": 49.919
+     },
+     {
+      "word": "an",
+      "s": 49.959,
+      "e": 49.999
+     },
+     {
+      "word": "update.",
+      "s": 50.079,
+      "e": 50.639
+     }
+    ],
+    "global_onset": 47.399,
+    "global_offset": 50.559,
+    "mp3_at_global": 47.359
+   },
+   {
+    "id": "s03b",
+    "caption": "The US cyber security agency keeps a list of flaws attackers have used.",
+    "onset": 5.16,
+    "offset": 9.73,
+    "mp3_at": 5.09,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "The",
+      "s": 52.039,
+      "e": 52.149
+     },
+     {
+      "word": "US",
+      "s": 52.229,
+      "e": 52.469
+     },
+     {
+      "word": "cyber",
+      "s": 52.549,
+      "e": 52.869
+     },
+     {
+      "word": "security",
+      "s": 52.949,
+      "e": 53.349
+     },
+     {
+      "word": "agency",
+      "s": 53.429,
+      "e": 53.909
+     },
+     {
+      "word": "keeps",
+      "s": 53.989,
+      "e": 54.229
+     },
+     {
+      "word": "a",
+      "s": 54.269,
+      "e": 54.309
+     },
+     {
+      "word": "list",
+      "s": 54.389,
+      "e": 54.629
+     },
+     {
+      "word": "of",
+      "s": 54.709,
+      "e": 54.789
+     },
+     {
+      "word": "flaws",
+      "s": 54.869,
+      "e": 55.269
+     },
+     {
+      "word": "attackers",
+      "s": 55.469,
+      "e": 55.749
+     },
+     {
+      "word": "have",
+      "s": 55.829,
+      "e": 55.909
+     },
+     {
+      "word": "used.",
+      "s": 56.069,
+      "e": 56.709
+     }
+    ],
+    "global_onset": 52.059,
+    "global_offset": 56.629,
+    "mp3_at_global": 51.989
+   },
+   {
+    "id": "s03c",
+    "caption": "As at 9 December 2026, it held 1,821 entries.",
+    "onset": 11.23,
+    "offset": 18.27,
+    "mp3_at": 11.17,
+    "segments": [
+     [
+      0.0,
+      2.92,
+      0.0
+     ],
+     [
+      2.92,
+      null,
+      0.9
+     ]
+    ],
+    "words": [
+     {
+      "word": "As",
+      "s": 58.109,
+      "e": 58.309
+     },
+     {
+      "word": "at",
+      "s": 58.389,
+      "e": 58.469
+     },
+     {
+      "word": "9",
+      "s": 58.509,
+      "e": 58.989
+     },
+     {
+      "word": "December",
+      "s": 59.029,
+      "e": 59.589
+     },
+     {
+      "word": "2026,",
+      "s": 59.669,
+      "e": 60.949
+     },
+     {
+      "word": "it",
+      "s": 61.929,
+      "e": 62.009
+     },
+     {
+      "word": "held",
+      "s": 62.169,
+      "e": 62.329
+     },
+     {
+      "word": "1,821",
+      "s": 62.409,
+      "e": 64.409
+     },
+     {
+      "word": "entries.",
+      "s": 64.569,
+      "e": 65.249
+     }
+    ],
+    "global_onset": 58.129,
+    "global_offset": 65.169,
+    "mp3_at_global": 58.069
+   }
+  ]
+ },
+ {
+  "id": "s04",
+  "start": 66.166,
+  "dur": 13.2,
+  "clips": [
+   {
+    "id": "s04a",
+    "caption": "It includes everyday kit.",
+    "onset": 0.5,
+    "offset": 2.17,
+    "mp3_at": 0.4,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "It",
+      "s": 66.646,
+      "e": 66.726
+     },
+     {
+      "word": "includes",
+      "s": 66.966,
+      "e": 67.206
+     },
+     {
+      "word": "everyday",
+      "s": 67.366,
+      "e": 67.846
+     },
+     {
+      "word": "kit.",
+      "s": 67.926,
+      "e": 68.416
+     }
+    ],
+    "global_onset": 66.666,
+    "global_offset": 68.336,
+    "mp3_at_global": 66.566
+   },
+   {
+    "id": "s04b",
+    "caption": "At least 48 entries mention routers, 11 mention storage boxes, and 9 mention cameras.",
+    "onset": 3.67,
+    "offset": 12.21,
+    "mp3_at": 3.61,
+    "segments": [
+     [
+      0.0,
+      3.02,
+      0.0
+     ],
+     [
+      3.02,
+      5.16,
+      0.9
+     ],
+     [
+      5.16,
+      null,
+      1.8
+     ]
+    ],
+    "words": [
+     {
+      "word": "At",
+      "s": 69.816,
+      "e": 69.936
+     },
+     {
+      "word": "least",
+      "s": 70.096,
+      "e": 70.256
+     },
+     {
+      "word": "48",
+      "s": 70.336,
+      "e": 70.816
+     },
+     {
+      "word": "entries",
+      "s": 70.896,
+      "e": 71.296
+     },
+     {
+      "word": "mention",
+      "s": 71.496,
+      "e": 71.696
+     },
+     {
+      "word": "routers,",
+      "s": 71.776,
+      "e": 72.736
+     },
+     {
+      "word": "11",
+      "s": 73.756,
+      "e": 74.116
+     },
+     {
+      "word": "mention",
+      "s": 74.196,
+      "e": 74.516
+     },
+     {
+      "word": "storage",
+      "s": 74.596,
+      "e": 74.996
+     },
+     {
+      "word": "boxes,",
+      "s": 75.076,
+      "e": 75.796
+     },
+     {
+      "word": "and",
+      "s": 76.776,
+      "e": 76.856
+     },
+     {
+      "word": "9",
+      "s": 77.016,
+      "e": 77.336
+     },
+     {
+      "word": "mention",
+      "s": 77.416,
+      "e": 77.736
+     },
+     {
+      "word": "cameras.",
+      "s": 77.816,
+      "e": 78.456
+     }
+    ],
+    "global_onset": 69.836,
+    "global_offset": 78.376,
+    "mp3_at_global": 69.776
+   }
+  ]
+ },
+ {
+  "id": "s05",
+  "start": 79.366,
+  "dur": 25.2333,
+  "clips": [
+   {
+    "id": "s05a",
+    "caption": "Every device has a best-before date: the end of support.",
+    "onset": 0.5,
+    "offset": 5.17,
+    "mp3_at": 0.43,
+    "segments": [
+     [
+      0.0,
+      2.66,
+      0.0
+     ],
+     [
+      2.66,
+      null,
+      0.9
+     ]
+    ],
+    "words": [
+     {
+      "word": "Every",
+      "s": 79.846,
+      "e": 80.116
+     },
+     {
+      "word": "device",
+      "s": 80.356,
+      "e": 80.596
+     },
+     {
+      "word": "has",
+      "s": 80.676,
+      "e": 80.756
+     },
+     {
+      "word": "a",
+      "s": 80.796,
+      "e": 80.836
+     },
+     {
+      "word": "best-before",
+      "s": 80.996,
+      "e": 81.636
+     },
+     {
+      "word": "date:",
+      "s": 81.796,
+      "e": 82.436
+     },
+     {
+      "word": "the",
+      "s": 83.376,
+      "e": 83.416
+     },
+     {
+      "word": "end",
+      "s": 83.576,
+      "e": 83.736
+     },
+     {
+      "word": "of",
+      "s": 83.816,
+      "e": 83.896
+     },
+     {
+      "word": "support.",
+      "s": 83.976,
+      "e": 84.616
+     }
+    ],
+    "global_onset": 79.866,
+    "global_offset": 84.536,
+    "mp3_at_global": 79.796
+   },
+   {
+    "id": "s05b",
+    "caption": "After it, Own Your Online says, new security problems are not fixed.",
+    "onset": 6.67,
+    "offset": 13.4,
+    "mp3_at": 6.64,
+    "segments": [
+     [
+      0.0,
+      0.92,
+      0.0
+     ],
+     [
+      0.92,
+      2.4,
+      0.9
+     ],
+     [
+      2.4,
+      null,
+      1.8
+     ]
+    ],
+    "words": [
+     {
+      "word": "After",
+      "s": 86.016,
+      "e": 86.326
+     },
+     {
+      "word": "it,",
+      "s": 86.406,
+      "e": 86.886
+     },
+     {
+      "word": "Own",
+      "s": 87.866,
+      "e": 88.026
+     },
+     {
+      "word": "Your",
+      "s": 88.106,
+      "e": 88.186
+     },
+     {
+      "word": "Online",
+      "s": 88.386,
+      "e": 88.586
+     },
+     {
+      "word": "says,",
+      "s": 88.666,
+      "e": 89.066
+     },
+     {
+      "word": "new",
+      "s": 90.446,
+      "e": 90.606
+     },
+     {
+      "word": "security",
+      "s": 90.686,
+      "e": 91.086
+     },
+     {
+      "word": "problems",
+      "s": 91.166,
+      "e": 91.566
+     },
+     {
+      "word": "are",
+      "s": 91.646,
+      "e": 91.806
+     },
+     {
+      "word": "not",
+      "s": 91.886,
+      "e": 92.126
+     },
+     {
+      "word": "fixed.",
+      "s": 92.286,
+      "e": 92.846
+     }
+    ],
+    "global_onset": 86.036,
+    "global_offset": 92.766,
+    "mp3_at_global": 86.006
+   },
+   {
+    "id": "s05c",
+    "caption": "For several old home routers in the list, the US cyber security agency\u2019s advice is blunt: stop using them.",
+    "onset": 14.9,
+    "offset": 23.87,
+    "mp3_at": 14.84,
+    "segments": [
+     [
+      0.0,
+      2.36,
+      0.0
+     ],
+     [
+      2.36,
+      6.04,
+      0.9
+     ],
+     [
+      6.04,
+      null,
+      1.8
+     ]
+    ],
+    "words": [
+     {
+      "word": "For",
+      "s": 94.246,
+      "e": 94.366
+     },
+     {
+      "word": "several",
+      "s": 94.446,
+      "e": 94.766
+     },
+     {
+      "word": "old",
+      "s": 94.846,
+      "e": 95.086
+     },
+     {
+      "word": "home",
+      "s": 95.206,
+      "e": 95.326
+     },
+     {
+      "word": "routers",
+      "s": 95.406,
+      "e": 95.726
+     },
+     {
+      "word": "in",
+      "s": 95.766,
+      "e": 95.806
+     },
+     {
+      "word": "the",
+      "s": 95.886,
+      "e": 95.966
+     },
+     {
+      "word": "list,",
+      "s": 96.126,
+      "e": 96.526
+     },
+     {
+      "word": "the",
+      "s": 97.506,
+      "e": 97.586
+     },
+     {
+      "word": "US",
+      "s": 97.666,
+      "e": 97.906
+     },
+     {
+      "word": "cyber",
+      "s": 97.986,
+      "e": 98.226
+     },
+     {
+      "word": "security",
+      "s": 98.306,
+      "e": 98.786
+     },
+     {
+      "word": "agency\u2019s",
+      "s": 98.866,
+      "e": 99.346
+     },
+     {
+      "word": "advice",
+      "s": 99.426,
+      "e": 99.826
+     },
+     {
+      "word": "is",
+      "s": 99.906,
+      "e": 100.146
+     },
+     {
+      "word": "blunt:",
+      "s": 100.226,
+      "e": 101.106
+     },
+     {
+      "word": "stop",
+      "s": 102.086,
+      "e": 102.486
+     },
+     {
+      "word": "using",
+      "s": 102.646,
+      "e": 102.966
+     },
+     {
+      "word": "them.",
+      "s": 103.046,
+      "e": 103.316
+     }
+    ],
+    "global_onset": 94.266,
+    "global_offset": 103.236,
+    "mp3_at_global": 94.206
+   }
+  ]
+ },
+ {
+  "id": "s06",
+  "start": 104.599,
+  "dur": 28.7,
+  "clips": [
+   {
+    "id": "s06a",
+    "caption": "Computers have end dates too.",
+    "onset": 0.15,
+    "offset": 2.12,
+    "mp3_at": 0.12,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Computers",
+      "s": 104.729,
+      "e": 105.279
+     },
+     {
+      "word": "have",
+      "s": 105.359,
+      "e": 105.519
+     },
+     {
+      "word": "end",
+      "s": 105.599,
+      "e": 105.759
+     },
+     {
+      "word": "dates",
+      "s": 105.919,
+      "e": 106.079
+     },
+     {
+      "word": "too.",
+      "s": 106.159,
+      "e": 106.799
+     }
+    ],
+    "global_onset": 104.749,
+    "global_offset": 106.719,
+    "mp3_at_global": 104.719
+   },
+   {
+    "id": "s06b",
+    "caption": "Windows 10 support ended in October 2025.",
+    "onset": 3.62,
+    "offset": 7.23,
+    "mp3_at": 3.59,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Windows",
+      "s": 108.199,
+      "e": 108.589
+     },
+     {
+      "word": "10",
+      "s": 108.669,
+      "e": 108.909
+     },
+     {
+      "word": "support",
+      "s": 108.989,
+      "e": 109.389
+     },
+     {
+      "word": "ended",
+      "s": 109.469,
+      "e": 109.789
+     },
+     {
+      "word": "in",
+      "s": 109.869,
+      "e": 109.949
+     },
+     {
+      "word": "October",
+      "s": 110.229,
+      "e": 110.589
+     },
+     {
+      "word": "2025.",
+      "s": 110.669,
+      "e": 111.909
+     }
+    ],
+    "global_onset": 108.219,
+    "global_offset": 111.829,
+    "mp3_at_global": 108.189
+   },
+   {
+    "id": "s06c",
+    "caption": "Its extra security updates scheme, called ESU, runs only until October 2027.",
+    "onset": 8.73,
+    "offset": 17.11,
+    "mp3_at": 8.68,
+    "segments": [
+     [
+      0.0,
+      2.4,
+      0.0
+     ],
+     [
+      2.4,
+      4.08,
+      0.9
+     ],
+     [
+      4.08,
+      null,
+      1.8
+     ]
+    ],
+    "words": [
+     {
+      "word": "Its",
+      "s": 113.309,
+      "e": 113.519
+     },
+     {
+      "word": "extra",
+      "s": 113.599,
+      "e": 113.919
+     },
+     {
+      "word": "security",
+      "s": 113.999,
+      "e": 114.479
+     },
+     {
+      "word": "updates",
+      "s": 114.559,
+      "e": 114.959
+     },
+     {
+      "word": "scheme,",
+      "s": 115.039,
+      "e": 115.599
+     },
+     {
+      "word": "called",
+      "s": 116.659,
+      "e": 116.819
+     },
+     {
+      "word": "ESU,",
+      "s": 116.979,
+      "e": 118.179
+     },
+     {
+      "word": "runs",
+      "s": 119.239,
+      "e": 119.399
+     },
+     {
+      "word": "only",
+      "s": 119.479,
+      "e": 119.719
+     },
+     {
+      "word": "until",
+      "s": 119.799,
+      "e": 120.039
+     },
+     {
+      "word": "October",
+      "s": 120.119,
+      "e": 120.759
+     },
+     {
+      "word": "2027.",
+      "s": 120.839,
+      "e": 121.789
+     }
+    ],
+    "global_onset": 113.329,
+    "global_offset": 121.709,
+    "mp3_at_global": 113.279
+   },
+   {
+    "id": "s06d",
+    "caption": "Microsoft recommends moving to Windows 11. If your computer can\u2019t, enrol in ESU or replace it.",
+    "onset": 18.61,
+    "offset": 27.36,
+    "mp3_at": 18.54,
+    "segments": [
+     [
+      0.0,
+      3.06,
+      0.0
+     ],
+     [
+      3.06,
+      4.54,
+      1.2
+     ],
+     [
+      4.54,
+      null,
+      2.1
+     ]
+    ],
+    "words": [
+     {
+      "word": "Microsoft",
+      "s": 123.189,
+      "e": 123.779
+     },
+     {
+      "word": "recommends",
+      "s": 123.859,
+      "e": 124.259
+     },
+     {
+      "word": "moving",
+      "s": 124.419,
+      "e": 124.739
+     },
+     {
+      "word": "to",
+      "s": 124.779,
+      "e": 124.819
+     },
+     {
+      "word": "Windows",
+      "s": 124.899,
+      "e": 125.219
+     },
+     {
+      "word": "11.",
+      "s": 125.299,
+      "e": 126.179
+     },
+     {
+      "word": "If",
+      "s": 127.419,
+      "e": 127.459
+     },
+     {
+      "word": "your",
+      "s": 127.539,
+      "e": 127.619
+     },
+     {
+      "word": "computer",
+      "s": 127.819,
+      "e": 128.019
+     },
+     {
+      "word": "can\u2019t,",
+      "s": 128.099,
+      "e": 128.819
+     },
+     {
+      "word": "enrol",
+      "s": 129.839,
+      "e": 130.119
+     },
+     {
+      "word": "in",
+      "s": 130.199,
+      "e": 130.359
+     },
+     {
+      "word": "ESU",
+      "s": 130.439,
+      "e": 131.159
+     },
+     {
+      "word": "or",
+      "s": 131.239,
+      "e": 131.319
+     },
+     {
+      "word": "replace",
+      "s": 131.399,
+      "e": 131.799
+     },
+     {
+      "word": "it.",
+      "s": 131.879,
+      "e": 132.039
+     }
+    ],
+    "global_onset": 123.209,
+    "global_offset": 131.959,
+    "mp3_at_global": 123.139
+   }
+  ]
+ },
+ {
+  "id": "s07",
+  "start": 133.299,
+  "dur": 20.5,
+  "clips": [
+   {
+    "id": "s07a",
+    "caption": "For phones and tablets, the maker sets that date.",
+    "onset": 0.15,
+    "offset": 3.96,
+    "mp3_at": 0.08,
+    "segments": [
+     [
+      0.0,
+      1.54,
+      0.0
+     ],
+     [
+      1.54,
+      null,
+      0.9
+     ]
+    ],
+    "words": [
+     {
+      "word": "For",
+      "s": 133.429,
+      "e": 133.539
+     },
+     {
+      "word": "phones",
+      "s": 133.619,
+      "e": 133.939
+     },
+     {
+      "word": "and",
+      "s": 133.979,
+      "e": 134.019
+     },
+     {
+      "word": "tablets,",
+      "s": 134.099,
+      "e": 134.899
+     },
+     {
+      "word": "the",
+      "s": 135.839,
+      "e": 135.879
+     },
+     {
+      "word": "maker",
+      "s": 135.959,
+      "e": 136.279
+     },
+     {
+      "word": "sets",
+      "s": 136.359,
+      "e": 136.599
+     },
+     {
+      "word": "that",
+      "s": 136.679,
+      "e": 136.839
+     },
+     {
+      "word": "date.",
+      "s": 136.919,
+      "e": 137.339
+     }
+    ],
+    "global_onset": 133.449,
+    "global_offset": 137.259,
+    "mp3_at_global": 133.379
+   },
+   {
+    "id": "s07b",
+    "caption": "Know how long yours will be supported, and plan to replace it before updates stop.",
+    "onset": 5.46,
+    "offset": 11.16,
+    "mp3_at": 5.43,
+    "segments": [
+     [
+      0.0,
+      2.28,
+      0.0
+     ],
+     [
+      2.28,
+      null,
+      0.9
+     ]
+    ],
+    "words": [
+     {
+      "word": "Know",
+      "s": 138.739,
+      "e": 138.969
+     },
+     {
+      "word": "how",
+      "s": 139.049,
+      "e": 139.209
+     },
+     {
+      "word": "long",
+      "s": 139.289,
+      "e": 139.449
+     },
+     {
+      "word": "yours",
+      "s": 139.529,
+      "e": 139.849
+     },
+     {
+      "word": "will",
+      "s": 139.929,
+      "e": 140.009
+     },
+     {
+      "word": "be",
+      "s": 140.049,
+      "e": 140.089
+     },
+     {
+      "word": "supported,",
+      "s": 140.169,
+      "e": 140.969
+     },
+     {
+      "word": "and",
+      "s": 141.949,
+      "e": 142.029
+     },
+     {
+      "word": "plan",
+      "s": 142.189,
+      "e": 142.349
+     },
+     {
+      "word": "to",
+      "s": 142.429,
+      "e": 142.509
+     },
+     {
+      "word": "replace",
+      "s": 142.749,
+      "e": 142.989
+     },
+     {
+      "word": "it",
+      "s": 143.069,
+      "e": 143.149
+     },
+     {
+      "word": "before",
+      "s": 143.229,
+      "e": 143.549
+     },
+     {
+      "word": "updates",
+      "s": 143.789,
+      "e": 144.029
+     },
+     {
+      "word": "stop.",
+      "s": 144.109,
+      "e": 144.539
+     }
+    ],
+    "global_onset": 138.759,
+    "global_offset": 144.459,
+    "mp3_at_global": 138.729
+   },
+   {
+    "id": "s07c",
+    "caption": "Not sure? Search your model and \u201cend of life\u201d, or ask the maker.",
+    "onset": 12.66,
+    "offset": 19.16,
+    "mp3_at": 12.66,
+    "segments": [
+     [
+      0.0,
+      0.98,
+      0.0
+     ],
+     [
+      0.98,
+      3.18,
+      1.2
+     ],
+     [
+      3.18,
+      null,
+      2.1
+     ]
+    ],
+    "words": [
+     {
+      "word": "Not",
+      "s": 145.959,
+      "e": 146.119
+     },
+     {
+      "word": "sure?",
+      "s": 146.199,
+      "e": 146.799
+     },
+     {
+      "word": "Search",
+      "s": 148.279,
+      "e": 148.519
+     },
+     {
+      "word": "your",
+      "s": 148.599,
+      "e": 148.679
+     },
+     {
+      "word": "model",
+      "s": 148.759,
+      "e": 149.079
+     },
+     {
+      "word": "and",
+      "s": 149.159,
+      "e": 149.239
+     },
+     {
+      "word": "\u201cend",
+      "s": 149.319,
+      "e": 149.479
+     },
+     {
+      "word": "of",
+      "s": 149.519,
+      "e": 149.559
+     },
+     {
+      "word": "life\u201d,",
+      "s": 149.639,
+      "e": 150.279
+     },
+     {
+      "word": "or",
+      "s": 151.299,
+      "e": 151.419
+     },
+     {
+      "word": "ask",
+      "s": 151.659,
+      "e": 151.899
+     },
+     {
+      "word": "the",
+      "s": 151.939,
+      "e": 151.979
+     },
+     {
+      "word": "maker.",
+      "s": 152.059,
+      "e": 152.539
+     }
+    ],
+    "global_onset": 145.959,
+    "global_offset": 152.459,
+    "mp3_at_global": 145.959
+   }
+  ]
+ },
+ {
+  "id": "s08",
+  "start": 153.799,
+  "dur": 13.2667,
+  "clips": [
+   {
+    "id": "s08a",
+    "caption": "An easy win is automatic updates.",
+    "onset": 0.15,
+    "offset": 2.77,
+    "mp3_at": 0.07,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "An",
+      "s": 153.929,
+      "e": 154.029
+     },
+     {
+      "word": "easy",
+      "s": 154.189,
+      "e": 154.429
+     },
+     {
+      "word": "win",
+      "s": 154.509,
+      "e": 154.829
+     },
+     {
+      "word": "is",
+      "s": 154.909,
+      "e": 155.149
+     },
+     {
+      "word": "automatic",
+      "s": 155.309,
+      "e": 155.869
+     },
+     {
+      "word": "updates.",
+      "s": 155.949,
+      "e": 156.649
+     }
+    ],
+    "global_onset": 153.949,
+    "global_offset": 156.569,
+    "mp3_at_global": 153.869
+   },
+   {
+    "id": "s08b",
+    "caption": "Turn them on for your phone, your computer and your apps.",
+    "onset": 4.27,
+    "offset": 8.46,
+    "mp3_at": 4.22,
+    "segments": [
+     [
+      0.0,
+      1.54,
+      0.0
+     ],
+     [
+      1.54,
+      null,
+      0.9
+     ]
+    ],
+    "words": [
+     {
+      "word": "Turn",
+      "s": 158.049,
+      "e": 158.259
+     },
+     {
+      "word": "them",
+      "s": 158.339,
+      "e": 158.419
+     },
+     {
+      "word": "on",
+      "s": 158.499,
+      "e": 158.579
+     },
+     {
+      "word": "for",
+      "s": 158.659,
+      "e": 158.739
+     },
+     {
+      "word": "your",
+      "s": 158.819,
+      "e": 158.899
+     },
+     {
+      "word": "phone,",
+      "s": 158.979,
+      "e": 159.539
+     },
+     {
+      "word": "your",
+      "s": 160.479,
+      "e": 160.519
+     },
+     {
+      "word": "computer",
+      "s": 160.599,
+      "e": 161.159
+     },
+     {
+      "word": "and",
+      "s": 161.399,
+      "e": 161.559
+     },
+     {
+      "word": "your",
+      "s": 161.639,
+      "e": 161.719
+     },
+     {
+      "word": "apps.",
+      "s": 161.799,
+      "e": 162.339
+     }
+    ],
+    "global_onset": 158.069,
+    "global_offset": 162.259,
+    "mp3_at_global": 158.019
+   },
+   {
+    "id": "s08c",
+    "caption": "You\u2019ll find the option in your device settings.",
+    "onset": 9.96,
+    "offset": 12.25,
+    "mp3_at": 9.91,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "You\u2019ll",
+      "s": 163.739,
+      "e": 163.869
+     },
+     {
+      "word": "find",
+      "s": 163.949,
+      "e": 164.109
+     },
+     {
+      "word": "the",
+      "s": 164.189,
+      "e": 164.269
+     },
+     {
+      "word": "option",
+      "s": 164.469,
+      "e": 164.669
+     },
+     {
+      "word": "in",
+      "s": 164.749,
+      "e": 164.829
+     },
+     {
+      "word": "your",
+      "s": 164.869,
+      "e": 164.909
+     },
+     {
+      "word": "device",
+      "s": 164.989,
+      "e": 165.389
+     },
+     {
+      "word": "settings.",
+      "s": 165.469,
+      "e": 166.129
+     }
+    ],
+    "global_onset": 163.759,
+    "global_offset": 166.049,
+    "mp3_at_global": 163.709
+   }
+  ]
+ },
+ {
+  "id": "s09",
+  "start": 167.066,
+  "dur": 18.8667,
+  "clips": [
+   {
+    "id": "s09a",
+    "caption": "Then check your router.",
+    "onset": 0.5,
+    "offset": 1.82,
+    "mp3_at": 0.47,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Then",
+      "s": 167.546,
+      "e": 167.856
+     },
+     {
+      "word": "check",
+      "s": 168.016,
+      "e": 168.176
+     },
+     {
+      "word": "your",
+      "s": 168.256,
+      "e": 168.336
+     },
+     {
+      "word": "router.",
+      "s": 168.416,
+      "e": 168.966
+     }
+    ],
+    "global_onset": 167.566,
+    "global_offset": 168.886,
+    "mp3_at_global": 167.536
+   },
+   {
+    "id": "s09b",
+    "caption": "If your internet provider supplied it, ask how they keep it secure.",
+    "onset": 3.32,
+    "offset": 8.09,
+    "mp3_at": 3.27,
+    "segments": [
+     [
+      0.0,
+      2.2,
+      0.0
+     ],
+     [
+      2.2,
+      null,
+      0.9
+     ]
+    ],
+    "words": [
+     {
+      "word": "If",
+      "s": 170.366,
+      "e": 170.496
+     },
+     {
+      "word": "your",
+      "s": 170.576,
+      "e": 170.656
+     },
+     {
+      "word": "internet",
+      "s": 170.736,
+      "e": 171.056
+     },
+     {
+      "word": "provider",
+      "s": 171.136,
+      "e": 171.536
+     },
+     {
+      "word": "supplied",
+      "s": 171.616,
+      "e": 171.936
+     },
+     {
+      "word": "it,",
+      "s": 172.016,
+      "e": 172.496
+     },
+     {
+      "word": "ask",
+      "s": 173.476,
+      "e": 173.716
+     },
+     {
+      "word": "how",
+      "s": 173.796,
+      "e": 173.876
+     },
+     {
+      "word": "they",
+      "s": 173.956,
+      "e": 174.036
+     },
+     {
+      "word": "keep",
+      "s": 174.116,
+      "e": 174.196
+     },
+     {
+      "word": "it",
+      "s": 174.276,
+      "e": 174.356
+     },
+     {
+      "word": "secure.",
+      "s": 174.436,
+      "e": 175.236
+     }
+    ],
+    "global_onset": 170.386,
+    "global_offset": 175.156,
+    "mp3_at_global": 170.336
+   },
+   {
+    "id": "s09c",
+    "caption": "If it\u2019s old and no longer gets updates, consider a newer model.",
+    "onset": 9.59,
+    "offset": 14.46,
+    "mp3_at": 9.53,
+    "segments": [
+     [
+      0.0,
+      2.84,
+      0.0
+     ],
+     [
+      2.84,
+      null,
+      0.9
+     ]
+    ],
+    "words": [
+     {
+      "word": "If",
+      "s": 176.636,
+      "e": 176.756
+     },
+     {
+      "word": "it\u2019s",
+      "s": 176.796,
+      "e": 176.996
+     },
+     {
+      "word": "old",
+      "s": 177.076,
+      "e": 177.396
+     },
+     {
+      "word": "and",
+      "s": 177.476,
+      "e": 177.636
+     },
+     {
+      "word": "no",
+      "s": 177.716,
+      "e": 177.876
+     },
+     {
+      "word": "longer",
+      "s": 177.956,
+      "e": 178.116
+     },
+     {
+      "word": "gets",
+      "s": 178.196,
+      "e": 178.356
+     },
+     {
+      "word": "updates,",
+      "s": 178.436,
+      "e": 179.396
+     },
+     {
+      "word": "consider",
+      "s": 180.376,
+      "e": 180.776
+     },
+     {
+      "word": "a",
+      "s": 180.816,
+      "e": 180.856
+     },
+     {
+      "word": "newer",
+      "s": 180.936,
+      "e": 181.176
+     },
+     {
+      "word": "model.",
+      "s": 181.336,
+      "e": 181.606
+     }
+    ],
+    "global_onset": 176.656,
+    "global_offset": 181.526,
+    "mp3_at_global": 176.596
+   },
+   {
+    "id": "s09d",
+    "caption": "And change its default password.",
+    "onset": 15.96,
+    "offset": 17.88,
+    "mp3_at": 15.89,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "And",
+      "s": 183.006,
+      "e": 183.196
+     },
+     {
+      "word": "change",
+      "s": 183.276,
+      "e": 183.516
+     },
+     {
+      "word": "its",
+      "s": 183.596,
+      "e": 183.756
+     },
+     {
+      "word": "default",
+      "s": 183.836,
+      "e": 184.236
+     },
+     {
+      "word": "password.",
+      "s": 184.316,
+      "e": 185.026
+     }
+    ],
+    "global_onset": 183.026,
+    "global_offset": 184.946,
+    "mp3_at_global": 182.956
+   }
+  ]
+ },
+ {
+  "id": "s10",
+  "start": 185.933,
+  "dur": 19.6,
+  "clips": [
+   {
+    "id": "s10a",
+    "caption": "This week: turn on automatic updates.",
+    "onset": 0.5,
+    "offset": 3.86,
+    "mp3_at": 0.48,
+    "segments": [
+     [
+      0.0,
+      1.08,
+      0.0
+     ],
+     [
+      1.08,
+      null,
+      0.3
+     ]
+    ],
+    "words": [
+     {
+      "word": "This",
+      "s": 186.413,
+      "e": 186.653
+     },
+     {
+      "word": "week:",
+      "s": 186.733,
+      "e": 187.453
+     },
+     {
+      "word": "turn",
+      "s": 187.833,
+      "e": 188.073
+     },
+     {
+      "word": "on",
+      "s": 188.153,
+      "e": 188.313
+     },
+     {
+      "word": "automatic",
+      "s": 188.473,
+      "e": 189.033
+     },
+     {
+      "word": "updates.",
+      "s": 189.113,
+      "e": 189.873
+     }
+    ],
+    "global_onset": 186.433,
+    "global_offset": 189.793,
+    "mp3_at_global": 186.413
+   },
+   {
+    "id": "s10c",
+    "caption": "Check your phone and computer still get security updates.",
+    "onset": 5.36,
+    "offset": 8.67,
+    "mp3_at": 5.36,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Check",
+      "s": 191.293,
+      "e": 191.533
+     },
+     {
+      "word": "your",
+      "s": 191.613,
+      "e": 191.693
+     },
+     {
+      "word": "phone",
+      "s": 191.773,
+      "e": 192.013
+     },
+     {
+      "word": "and",
+      "s": 192.053,
+      "e": 192.093
+     },
+     {
+      "word": "computer",
+      "s": 192.173,
+      "e": 192.733
+     },
+     {
+      "word": "still",
+      "s": 192.893,
+      "e": 193.133
+     },
+     {
+      "word": "get",
+      "s": 193.213,
+      "e": 193.373
+     },
+     {
+      "word": "security",
+      "s": 193.653,
+      "e": 193.933
+     },
+     {
+      "word": "updates.",
+      "s": 194.253,
+      "e": 194.683
+     }
+    ],
+    "global_onset": 191.293,
+    "global_offset": 194.603,
+    "mp3_at_global": 191.293
+   },
+   {
+    "id": "s10d",
+    "caption": "And ask who keeps your router up to date.",
+    "onset": 10.17,
+    "offset": 12.57,
+    "mp3_at": 10.1,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "And",
+      "s": 196.083,
+      "e": 196.193
+     },
+     {
+      "word": "ask",
+      "s": 196.353,
+      "e": 196.593
+     },
+     {
+      "word": "who",
+      "s": 196.753,
+      "e": 196.913
+     },
+     {
+      "word": "keeps",
+      "s": 196.993,
+      "e": 197.233
+     },
+     {
+      "word": "your",
+      "s": 197.313,
+      "e": 197.393
+     },
+     {
+      "word": "router",
+      "s": 197.473,
+      "e": 197.793
+     },
+     {
+      "word": "up",
+      "s": 197.873,
+      "e": 197.953
+     },
+     {
+      "word": "to",
+      "s": 198.033,
+      "e": 198.113
+     },
+     {
+      "word": "date.",
+      "s": 198.273,
+      "e": 198.583
+     }
+    ],
+    "global_onset": 196.103,
+    "global_offset": 198.503,
+    "mp3_at_global": 196.033
+   },
+   {
+    "id": "s10e",
+    "caption": "Next we look at what to do when something goes wrong.",
+    "onset": 14.07,
+    "offset": 17.01,
+    "mp3_at": 14.04,
+    "segments": [
+     [
+      0.0,
+      null,
+      0.0
+     ]
+    ],
+    "words": [
+     {
+      "word": "Next",
+      "s": 199.983,
+      "e": 200.293
+     },
+     {
+      "word": "we",
+      "s": 200.373,
+      "e": 200.453
+     },
+     {
+      "word": "look",
+      "s": 200.533,
+      "e": 200.613
+     },
+     {
+      "word": "at",
+      "s": 200.693,
+      "e": 200.853
+     },
+     {
+      "word": "what",
+      "s": 201.013,
+      "e": 201.173
+     },
+     {
+      "word": "to",
+      "s": 201.253,
+      "e": 201.333
+     },
+     {
+      "word": "do",
+      "s": 201.413,
+      "e": 201.573
+     },
+     {
+      "word": "when",
+      "s": 201.653,
+      "e": 201.813
+     },
+     {
+      "word": "something",
+      "s": 201.893,
+      "e": 202.213
+     },
+     {
+      "word": "goes",
+      "s": 202.293,
+      "e": 202.533
+     },
+     {
+      "word": "wrong.",
+      "s": 202.613,
+      "e": 203.023
+     }
+    ],
+    "global_onset": 200.003,
+    "global_offset": 202.943,
+    "mp3_at_global": 199.973
+   }
+  ]
+ }
+]
