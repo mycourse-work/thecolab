@@ -2,7 +2,7 @@ const { D, at } = await B.scene('s13');
 const acts = [['turn', 'Turn on MFA for email and banking'], ['Agree', 'Agree a call-back rule for changed bank details'], ['Ask', 'Ask your IT provider when they last tested a restore']];
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Do this week', t, 4);
+	B.header('Three things to do', t, 4);
 	acts.forEach(([w, s], i) => {
 		const a = B.appear(t, at(w), 0.5), y = 235 + i * 158 + (1 - a) * 14;
 		if (a < 0.02) return;

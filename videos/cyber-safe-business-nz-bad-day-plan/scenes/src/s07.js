@@ -1,5 +1,5 @@
 const { D, at } = await B.scene('s07');
-const rows = [['times,', '8:15', 'Screens show a payment demand', 'Call IT provider'], ['actions', '8:25', 'Network cables unplugged', 'Lead: office manager'], ['decisions.', '8:40', 'Bank called about Friday payment', 'Report to the NCSC']];
+const rows = [['times,', '8:15', 'Screens show a payment demand', 'Call IT provider'], ['actions', '8:25', 'Network cables unplugged', 'Lead: office manager'], ['decisions.', '8:40', 'IT provider confirms ransomware', 'Report to the NCSC']];
 window.renderAt = (t) => {
 	B.begin();
 	B.header('Keep an incident record', t, 2, 'Source: Own Your Online, Create an incident response plan, checked 10 Dec 2026');
@@ -7,7 +7,8 @@ window.renderAt = (t) => {
 	B.card(x, y, 1680, 420, {});
 	const cols = [x + 50, x + 250, x + 1060];
 	['TIME', 'WHAT HAPPENED', 'DECISION'].forEach((h, i) => B.text(h, cols[i], y + 66, { size: 30, color: B.C.accent, bg: '#FFFFFF' }));
-	B.text('Illustrative', x + 1630, y + 66, { kind: 'bodyReg', size: 28, color: B.C.muted, align: 'right', bg: '#FFFFFF' });
+	B.card(x + 1400, y + 26, 230, 60, { fill: B.ST.warn.bg, stroke: B.ST.warn.bd, r: 30 });
+	B.text('Example', x + 1515, y + 68, { size: 36, color: B.ST.warn.fg, align: 'center', bg: B.ST.warn.bg });
 	const ctx = B.getCtx();
 	rows.forEach(([w, tm, what, dec], i) => {
 		const a = B.appear(t, at(w), 0.45), ry = y + 150 + i * 100;

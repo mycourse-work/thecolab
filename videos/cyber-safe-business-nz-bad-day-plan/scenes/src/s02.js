@@ -5,7 +5,7 @@ window.renderAt = (t) => {
 	const a = B.appear(t, at('Privacy'), 0.6), y = 240 + (1 - a) * 16;
 	if (a > 0.02) {
 		B.card(120, y, 1680, 380, { alpha: a });
-		const L = ['“Some say it’s not a matter of “if” an agency', 'will have a privacy breach but “when”.”'];
+		const L = ['“Some say it’s not a matter of ‘if’ an agency', 'will have a privacy breach but ‘when’.”'];
 		L.forEach((ln, i) => B.text(ln, 180, y + 130 + i * 90, { kind: 'display', size: 64, color: B.C.ink, alpha: a, bg: '#FFFFFF' }));
 		B.text('Office of the Privacy Commissioner', 180, y + 320, { size: 38, color: B.C.accent, alpha: a, bg: '#FFFFFF' });
 	}

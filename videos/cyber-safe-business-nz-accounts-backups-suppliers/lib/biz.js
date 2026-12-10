@@ -26,10 +26,10 @@ export async function scene(id) {
 }
 
 // header: eyebrow (chapter name), title, chapter pills, source note top-right (26 px)
-export function header(title, t, chapter, source) {
+export function header(title, t, chapter, source, eyebrow) {
 	const p = 0.88 + 0.12 * S.ease.out(S.seg(t, 0, 0.35));
-	S.text(CH[chapter - 1].toUpperCase(), 120, 80, { size: 30, color: C.accent, alpha: p, tag: 'eyebrow' });
-	S.text(title, 120, 160, { kind: 'display', size: 64, color: C.ink, alpha: p, tag: 'headline' });
+	S.text((eyebrow || CH[chapter - 1]).toUpperCase(), 120, 80, { size: 30, color: C.accent, alpha: p, tag: 'eyebrow' });
+	S.text(curly(title), 120, 160, { kind: 'display', size: 64, color: C.ink, alpha: p, tag: 'headline' });
 	const ctx = S.getCtx();
 	for (let i = 0; i < 4; i++) {
 		ctx.beginPath();
@@ -37,13 +37,14 @@ export function header(title, t, chapter, source) {
 		ctx.fillStyle = i === chapter - 1 ? C.accent : C.lineStrong;
 		ctx.fill();
 	}
-	if (source) S.text(source, 1620, 82, { kind: 'bodyReg', size: 26, color: C.muted, align: 'right', alpha: p, tag: 'source' });
+	if (source) S.text(curly(source), 1620, 82, { kind: 'bodyReg', size: 26, color: C.muted, align: 'right', alpha: p, tag: 'source' });
 }
 
 export const appear = S.appear;
 export const ease = S.ease;
 export const seg = S.seg;
-export const text = S.text;
+export const curly = (s) => String(s).replace(/'/g, '\u2019');
+export const text = (str, x, y, o) => S.text(curly(str), x, y, o);
 export const card = S.card;
 
 // numbered badge circle

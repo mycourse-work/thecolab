@@ -1,8 +1,8 @@
 const { D, at } = await B.scene('s12');
-const qs = [['Who', 'Who can log in, and is MFA on?'], ['How', 'How is your remote tool kept updated?'], ['When', 'When did you last test our backups?'], ['Will', 'Will you tell us quickly if something goes wrong?']];
+const qs = [['Who', 'Who can log in? Is MFA on?'], ['How', 'How is your remote tool kept updated?'], ['When', 'When did you last test our backups?'], ['Will', 'Will you tell us quickly if something goes wrong?']];
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Ask your IT provider', t, 3, 'Based on NCSC guidance and OPC breach guidance');
+	B.header('Ask your IT provider', t, 3, 'Based on NCSC and OPC guidance, checked 10 Dec 2026');
 	qs.forEach(([w, q], i) => {
 		const col = i % 2, row = Math.floor(i / 2), x = 120 + col * 860, y = 240 + row * 280;
 		const a = B.appear(t, at(w), 0.5);

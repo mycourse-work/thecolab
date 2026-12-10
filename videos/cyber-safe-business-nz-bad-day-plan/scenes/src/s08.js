@@ -1,7 +1,7 @@
 const { D, at } = await B.scene('s08');
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Report it to the NCSC', t, 2, 'Sources: NCSC, Report a cyber security issue; Own Your Online, Get help now');
+	B.header('Report it to the NCSC', t, 2, 'Sources: NCSC Report page and CERT NZ integration notice; Own Your Online, checked 10 Dec 2026');
 	const a = B.appear(t, at('Report'), 0.5), y = 230 + (1 - a) * 14;
 	if (a > 0.02) {
 		B.card(120, y, 1100, 330, { alpha: a });

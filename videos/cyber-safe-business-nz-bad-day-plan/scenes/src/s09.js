@@ -1,5 +1,5 @@
 const { D, at } = await B.scene('s09');
-const steps = [['privacy', 'A privacy breach', 'Personal information lost, exposed or locked by ransomware'], ['serious', 'Serious harm', 'Has caused it, or is likely to'], ['tell', 'Notify', 'The Privacy Commissioner, and usually those affected']];
+const steps = [['privacy', 'A privacy breach', 'Personal information lost, exposed or locked by ransomware'], ['serious', 'Serious harm', 'Caused, or likely to cause'], ['tell', 'Notify', 'The Privacy Commissioner, and usually those affected']];
 window.renderAt = (t) => {
 	B.begin();
 	B.header('Privacy Act 2020: when to notify', t, 2, 'Source: privacy.org.nz, privacy breaches and NotifyUs, checked 10 Dec 2026');
@@ -11,9 +11,9 @@ window.renderAt = (t) => {
 		B.card(x, y, 525, 420, { alpha: a, fill, stroke: S ? S.bd : B.C.line });
 		B.num(i + 1, x + 70, y + 75, 34, B.C.accent, a);
 		B.text(title, x + 45, y + 185, { size: 50, color: B.C.ink, alpha: a, bg: fill });
-		const L = B.wrap(body, 'bodyReg', 36, 440);
-		L.forEach((ln, k) => B.text(ln, x + 45, y + 250 + k * 48, { kind: 'bodyReg', size: 36, color: B.C.ink2, alpha: a, bg: fill }));
-		if (i < 2) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = B.C.accent; ctx.beginPath(); ctx.moveTo(x + 535, y + 180); ctx.lineTo(x + 565, y + 200); ctx.lineTo(x + 535, y + 220); ctx.fill(); ctx.restore(); }
+		const L = B.wrap(body, 'bodyReg', 38, 450);
+		L.forEach((ln, k) => B.text(ln, x + 45, y + 250 + k * 48, { kind: 'bodyReg', size: 38, color: B.C.ink, alpha: a, bg: fill }));
+		if (i > 0) { const xa = x - 575; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = B.C.accent; ctx.beginPath(); ctx.moveTo(xa + 535, y + 180); ctx.lineTo(xa + 565, y + 200); ctx.lineTo(xa + 535, y + 220); ctx.fill(); ctx.restore(); }
 	});
 	const as = B.appear(t, at('soon'), 0.5);
 	if (as > 0.02) {

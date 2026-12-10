@@ -3,7 +3,13 @@ const roles = [['investigate,', 'Investigate'], ['update', 'Update staff'], ['ta
 window.renderAt = (t) => {
 	B.begin();
 	B.header('Name who does what', t, 1, 'Source: Own Your Online, Create an incident response plan, checked 10 Dec 2026');
-	const a = B.appear(t, at('leads'), 0.5);
+	// empty role board appears on 'who', then fills as each role is named
+	const ab = B.appear(t, at('who'), 0.5);
+	if (ab > 0.02) { const ctx = B.getCtx(); ctx.save(); ctx.globalAlpha = ab; ctx.setLineDash([12, 10]); ctx.lineWidth = 3; ctx.strokeStyle = B.C.lineStrong;
+		ctx.beginPath(); ctx.roundRect(120, 235, 1680, 225, 20); ctx.stroke();
+		for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.roundRect(120 + i * 425, 490, 400, 290, 20); ctx.stroke(); }
+		ctx.restore(); B.text('Lead', 170, 365, { size: 44, color: B.C.muted, alpha: ab * (1 - B.appear(t, at('One'), 0.3)) }); }
+	const a = B.appear(t, at('One'), 0.5);
 	if (a > 0.02) {
 		const y = 235 + (1 - a) * 14;
 		B.card(120, y, 1680, 225, { alpha: a, fill: B.ST.info.bg, stroke: B.ST.info.bd });

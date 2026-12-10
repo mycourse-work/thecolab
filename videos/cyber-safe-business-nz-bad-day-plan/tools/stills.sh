@@ -2,6 +2,8 @@
 # stills for every scene at entry, middle and settled end: tools/stills.sh [s01 s02 ...]
 cd "$(dirname "$0")/.."
 H=/home/kev/kev-data/cyber-courses/build/bin/heavy
+mkdir -p out/stills
+if [ $# -gt 0 ]; then for n in "$@"; do rm -f out/stills/$n-t*.png; done; else rm -f out/stills/*.png; fi
 names=${*:-$(ls scenes/s*.html | xargs -n1 basename | sed 's/.html//')}
 for n in $names; do
   d=$(python3 -c "import re;s=open('scenes/timing.js').read();import json;print(json.loads(re.search(r'T = (\{.*\});',s).group(1))['$n']['dur'])")

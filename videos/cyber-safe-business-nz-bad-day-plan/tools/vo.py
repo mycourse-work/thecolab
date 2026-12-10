@@ -24,14 +24,13 @@ FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 PHRASES = [
     ("0800 114 115", "oh eight hundred, one one four, one one five"),
     ("9 December 2026", "the ninth of December, twenty twenty-six"),
-    ("three, two, one, one", "three, two, one, one"),
     ("NCSC's", "N C S C's"), ("NCSC", "N C S C"), ("CISA's", "C I S A's"), ("CISA", "C I S A"),
     ("MFA", "M F A"), ("IT", "I T"), ("OPC", "O P C"), ("NotifyUs", "Notify Us"),
     ("111", "one one one"), ("72", "seventy-two"), ("21", "twenty-one"), ("10", "ten"), ("9", "nine"), ("7", "seven"),
-    ("thirty-minute", "thirty-minute"),
+
 ]
 MUSIC_GAIN = 0.45  # music bed well under the voice (ducked a further 9 dB while speaking)
-LEAD, GAP, TAIL = 0.45, 1.1, 0.9
+LEAD, GAP, TAIL = 0.45, 1.33, 0.9
 
 
 def norm(w):
@@ -111,8 +110,8 @@ def align(cap, tw):
     return out
 
 
-P_SENT = float(os.environ.get("P_SENT", 1.15))   # extra silence after . ? : !
-P_COMMA = float(os.environ.get("P_COMMA", 0.7))  # extra silence after , ;
+P_SENT = float(os.environ.get("P_SENT", 1.38))   # total silence after . ? : ! (voice pause trimmed)
+P_COMMA = float(os.environ.get("P_COMMA", 1.0))  # total silence after , ;
 MAX_SIL = 1.45
 
 
@@ -156,7 +155,11 @@ def timeline():
             if k: pos += GAP
             words = align(cap, tts_words(m["alignment"]))
             segs = []
+            thr = 0.02 * max(env)
             for fa, fb, wa, wb, pause in segments(cid, words, env, s0, s1):
+                act = [i for i in range(int(fa * 100), min(int(fb * 100) + 1, len(env))) if env[i] > thr]
+                if act:   # trim the voice's own silence so `pause` is the whole gap
+                    fa, fb = max(fa, act[0] / 100 - 0.04), min(fb, (act[-1] + 1) / 100 + 0.06)
                 off = pos - fa
                 for w in words[wa:wb + 1]:
                     w["s"] = round(off + w["s"], 3); w["e"] = round(off + w["e"], 3)
@@ -177,6 +180,20 @@ def timeline():
     print(f"total {t:.2f}s, words {nw}, wpm {nw / (t / 60):.1f}, max word gap {max(gaps):.2f}s (cap {MAX_SIL}), scenes {len(scenes)}")
     for sc in scenes: print(f"  {sc['id']} start {sc['start']:7.2f} dur {sc['dur']:6.2f}")
     assert max(gaps) <= 1.6, "silence gap too long"
+
+
+def gaps():
+    """real silences between placed narration, measured from the audio (2% of clip peak), not the alignment"""
+    L = json.loads((ROOT / "vo" / "lines.json").read_text()); spans = []
+    for sc in L:
+        for c in sc["clips"]:
+            env = envelope(CLIPS / f"{c['id']}.mp3"); thr = 0.02 * max(env)
+            for sg in c["segments"]:
+                fa, fb = sg["file"]; act = [i for i in range(int(fa * 100), min(int(fb * 100) + 1, len(env))) if env[i] > thr]
+                if act: spans.append((sc["start"] + sg["at"] + act[0] / 100 - fa, sc["start"] + sg["at"] + (act[-1] + 1) / 100 - fa))
+    spans.sort(); g = sorted(((b[0] - a[1], round(a[1], 1)) for a, b in zip(spans, spans[1:])), reverse=True)
+    print("longest silences (s, at):", [(round(x, 2), t) for x, t in g[:5]])
+    return g[0][0]
 
 
 PROTECT = ["New Zealand", "Privacy Act", "Privacy Commissioner", "0800 114 115", "9 December 2026", "Own Your Online", "The Colab", "multi-factor authentication", "remote-support tools", "IT provider"]
@@ -204,13 +221,16 @@ def vtt(out):
             # greedy chunks: break at sentence/comma ends, max 2 lines of 42
             i = 0
             while i < len(ws):
-                j = i + 1; last_ok = None; last_punct = None
+                j = i + 1; last_ok = None; last_punct = None; last_sent = None
                 while j <= len(ws):
                     if wrap2([w["w"] for w in ws[i:j]]) is None: break
                     last_ok = j
                     if ws[j - 1]["w"][-1] in ".,:;?" and j - i >= 3: last_punct = j
+                    if ws[j - 1]["w"][-1] in ".:?" and j - i >= 2: last_sent = j
+                    if j < len(ws) and ws[j]["s"] - ws[j - 1]["s"] > 2.2 and j - i >= 2: break   # long pause (onset to onset): end the cue here
                     j += 1
-                k = last_ok if last_ok == len(ws) else (last_punct or last_ok)
+                k = last_ok if last_ok == len(ws) else (last_sent or last_punct or last_ok)
+                if len(ws) - k == 1 and k - i >= 3: k -= 1   # never leave one word alone in the next cue
                 cues.append({"s": ws[i]["s"], "e": ws[k - 1]["e"], "lines": wrap2([w["w"] for w in ws[i:k]])})
                 i = k
             cues[-1]["e"] += 0.25
@@ -270,5 +290,6 @@ if __name__ == "__main__":
     elif cmd == "timeline": timeline()
     elif cmd == "vtt": vtt(sys.argv[2])
     elif cmd == "mix": mix()
+    elif cmd == "gaps": gaps()
     elif cmd == "tts":
         for s, cid, cap in clips(): print(cid, "|", to_tts(cap))

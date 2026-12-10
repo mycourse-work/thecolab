@@ -7,7 +7,7 @@ const keys = [
 ];
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Three things hold the keys', t, 1);
+	B.header('Three things hold the keys', t, 1, '', 'Accounts, backups and suppliers');
 	const z = 1 + 0.04 * B.seg(t, 0, D);
 	B.photoCard(img, 1010, 215, 790, 575, { scale: z });
 	keys.forEach((k, i) => {

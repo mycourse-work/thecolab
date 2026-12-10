@@ -2,7 +2,7 @@ const { D, at } = await B.scene('s14');
 const acts = [['print', 'Print a one-page plan with roles and phone numbers'], ['Save', 'Save the NCSC number: 0800 114 115'], ['Book', 'Book a 30-minute practice run']];
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Do this week', t, 4);
+	B.header('Three things to do', t, 4);
 	acts.forEach(([w, s], i) => {
 		const a = B.appear(t, at(w), 0.5), y = 235 + i * 158 + (1 - a) * 14;
 		if (a < 0.02) return;

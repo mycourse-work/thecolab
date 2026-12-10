@@ -2,7 +2,7 @@ const { D, at } = await B.scene('s05');
 const img = await B.photo('call-back-check.jpg');
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Check changed bank details', t, 1, 'Source: NCSC MFA and verification guidance, checked 10 Dec 2026');
+	B.header('Check changed bank details', t, 1, 'Source: NCSC MFA and verification guidance, checked 10 Dec 2026', 'Log-ins and payments');
 	// illustrative invoice
 	const x = 120, y = 230;
 	B.card(x, y, 820, 560, {});
