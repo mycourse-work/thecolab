@@ -1,6 +1,6 @@
 // Shared look for the cyber-safe-business-nz videos (TheColab theme from the kit).
-// Layout contract (1920x1080): header y<=200, content y=230..790 (nothing below ~800: player
-// controls and captions sit there), side margins 120. Body text >=36 px, card titles >=44 px.
+// Layout contract (1920x1080): header y<=200, content y=230..720 in scenes with a source line (source band
+// y 736-806, DECISIONS-R4 S), else up to ~790 (nothing below ~800: player controls and captions sit there), side margins 120. Body text >=36 px, card titles >=44 px.
 import * as S from './style.js';
 import * as E from './extra.js';
 export { S, E };
@@ -15,26 +15,50 @@ export const CONTENT = { x: 120, y: 230, w: 1680, bottom: 790 };
 export async function setup() { await E.setup(); }
 export const ctx = () => S.getCtx();
 
-// Header: eyebrow (accent caps), title (Playfair), optional source line top-right (sources only).
-// Frame 0 already shows the header so the first frame is a usable thumbnail.
-export function header(t, eyebrow, title, source, o = {}) {
+// Header (DECISIONS-R4 T1, the template for all four lessons): eyebrow (accent caps, Inter 30 px, x 120, y 92,
+// steady across scenes) and title (Playfair 66 px at y 172). Sources do not sit here: they go in the source band
+// (source()). Frame 0 already shows the header so the first frame is a usable thumbnail.
+export const SRC = '#34424F';
+let _eyebrow = '';
+export function header(t, eyebrow, title, o = {}) {
 	const p = 0.9 + 0.1 * ease.out(seg(t, 0, 0.35));
 	S.text(eyebrow.toUpperCase(), 120, 92, { size: 30, color: C.accent, tag: 'eyebrow' }); // steady across scenes
-	S.text(title, 120, 172, { kind: 'display', size: o.titleSize || 66, color: C.ink, alpha: p, tag: 'headline', maxW: source ? 1180 : 1680 });
+	S.text(title, 120, 172, { kind: 'display', size: o.titleSize || 66, color: C.ink, alpha: p, tag: 'headline', maxW: o.maxW || 1680 });
 	_eyebrow = eyebrow;
-	if (source) {
-		const lines = Array.isArray(source) ? source : [source];
-		lines.forEach((ln, i) => S.text(ln, 1800, 72 + i * 40, { kind: 'bodyReg', size: SRC.size, color: SRC.color, align: 'right', alpha: p, tag: 'source' }));
-	}
 }
-// Source lines (course decision 1): >= 34 px, dark slate #34424F, source then date on two right-aligned lines.
-export const SRC = { size: 34, color: '#34424F' };
-let _eyebrow = '';
 
-// Scene-to-scene transitions (course decision 6): a fade through the cream background, split across the
-// boundary (out: last 0.18 s of the outgoing scene, in: first 0.22 s of the incoming one, 0.4 s in total).
-// mode 'full' fades everything except the eyebrow and logo (identical in every scene); 'header' fades only the
-// title + source (for scenes whose content carries straight on into the next); null = no fade.
+// Source band (DECISIONS-R4 S; same code as lesson 2): one line per fact, Inter Regular 44 px, #34424F, x 120,
+// alphabetic baseline y 786 (band y 736-806; nothing else may be drawn in y 724-810 in a scene that shows a source
+// line, so content ends at y 720 and card shadows above 724). Form "<Publisher> · <page name> · <date>".
+// versions = a string, or [[t0, line], [t1, line], ...]: the line changes with the fact (0.15 s out + 0.15 s in =
+// 0.3 s cross-fade centred on t1). A first version with t0 > 0 fades in at t0 (the fact arrives mid-scene); a null
+// line = no source line from that time (the fact has left). Throws if a line is wider than 1640 px.
+export const SOURCE = { x: 120, y: 786, size: 44, maxW: 1640, band: [724, 810] };
+export function source(t, versions) {
+	const vs = typeof versions === 'string' ? [[0, versions]] : versions;
+	const c = ctx(); c.save(); c.font = S.font('bodyReg', SOURCE.size);
+	for (const [, ln] of vs) { if (!ln) continue; const w = c.measureText(ln).width; if (w > SOURCE.maxW) throw new Error(`source line too wide (${w | 0} px): ${ln}`); }
+	c.restore();
+	window.__sourceBand = true;
+	window.__srcBoxes = []; // every drawn source line, also mid cross-fade (S.text records boxes only at alpha > 0.5)
+	vs.forEach(([t0, ln], i) => {
+		if (!ln) return;
+		const next = vs[i + 1];
+		const aIn = i === 0 && t0 <= 0 ? 1 : ease.inOut(seg(t, t0, t0 + 0.15));
+		const aOut = next ? 1 - ease.inOut(seg(t, next[0] - 0.15, next[0])) : 1;
+		const a = Math.min(aIn, aOut);
+		if (a > 0.01) {
+			const r = S.text(ln, SOURCE.x, SOURCE.y, { kind: 'bodyReg', size: SOURCE.size, color: SRC, alpha: a, tag: 'source', maxW: SOURCE.maxW });
+			window.__srcBoxes.push({ x: SOURCE.x, y: SOURCE.y - SOURCE.size * 0.8, w: r.w, h: SOURCE.size * 1.05 });
+		}
+	});
+}
+
+// Scene-to-scene transitions (DECISIONS-R4 T5, the template model): a fade through the cream background, split
+// across the boundary (out: last 0.18 s of the outgoing scene, in: first 0.22 s of the incoming one, 0.4 s in total).
+// mode 'full' fades everything except the eyebrow and logo (identical in every scene, held steady, so no frame is
+// ever blank); 'header' fades only the title (for scenes whose content and source line carry straight on into the
+// next); 'headerBand' fades the title and the source band (content carries on, the source line changes); null = no fade.
 export const FADE = { out: 0.18, in: 0.22 };
 export function transition(t, D, fin, fout, inD = FADE.in, outD = FADE.out) {
 	const aIn = fin ? 1 - ease.inOut(seg(t, 0, inD)) : 0;
@@ -44,7 +68,8 @@ export function transition(t, D, fin, fout, inD = FADE.in, outD = FADE.out) {
 	const c = ctx();
 	for (const [m, a] of parts) {
 		c.save(); c.globalAlpha = a; c.fillStyle = C.bg;
-		if (m === 'full') c.fillRect(0, 0, S.W, S.H); else c.fillRect(0, 0, S.W, 205);
+		if (m === 'full') c.fillRect(0, 0, S.W, S.H);
+		else { c.fillRect(0, 0, S.W, 205); if (m === 'headerBand') c.fillRect(0, SOURCE.band[0], S.W, SOURCE.band[1] - SOURCE.band[0]); }
 		c.restore();
 	}
 	// the eyebrow is the same in every scene: keep it steady through the fade
@@ -187,5 +212,5 @@ export function grain(t, amt = 0.05) {
 }
 
 // Standard scene end: logo bottom-right sits under the 800 line, which is fine (decorative, not content).
-// o: { D, in: 'full'|'header'|null, out: 'full'|'header'|null, inD, outD (seconds, optional) } -> scene transition fades (see transition()).
+// o: { D, in: 'full'|'header'|'headerBand'|null, out: 'full'|'header'|'headerBand'|null, inD, outD (seconds, optional) } -> scene transition fades (see transition()).
 export function finish(t, o = {}) { if (o.D) transition(t, o.D, o.in, o.out, o.inD, o.outD); S.logoCorner(0.9); }

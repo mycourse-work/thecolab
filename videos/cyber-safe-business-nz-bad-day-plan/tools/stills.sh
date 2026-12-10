@@ -8,5 +8,5 @@ names=${*:-$(ls scenes/s*.html | xargs -n1 basename | sed 's/.html//')}
 for n in $names; do
   d=$(python3 -c "import re;s=open('scenes/timing.js').read();import json;print(json.loads(re.search(r'T = (\{.*\});',s).group(1))['$n']['dur'])")
   ts=$(python3 -c "d=$d;print(','.join(f'{x:.2f}' for x in (0.5, d*0.5, d-0.4)))")
-  $H node tools/render.mjs $n --stills $ts 2>&1 | grep -v "^$"
+  $H /usr/bin/node tools/render.mjs $n --stills $ts 2>&1 | grep -v "^$"
 done

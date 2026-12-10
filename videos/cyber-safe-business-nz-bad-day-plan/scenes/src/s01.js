@@ -1,30 +1,30 @@
 const { D, at } = await B.scene('s01');
 const img = await B.photo('monday-morning.jpg');
-const DARK = '#1F2B38';
+// r4 (B6, DECISIONS-R4 T3): lesson 1/2 opening layout on cream. Eyebrow + H1 + a 3-line Playfair statement (first
+// narration sentence) on the left and the monday-morning photo in a rounded card on the right, all from frame 0
+// (usable thumbnail); no text over the photo. Then the scene builds on its words below the statement.
 window.renderAt = (t) => {
 	B.begin();
-	const ctx = B.getCtx();
-	const z = 1.0 + 0.05 * B.seg(t, 0, D);
-	ctx.save(); ctx.translate(960, 540); ctx.scale(z, z); ctx.translate(-960, -540);
-	const r = Math.max(1920 / img.width, 1080 / img.height);
-	ctx.drawImage(img, (1920 - img.width * r) / 2, (1080 - img.height * r) / 2, img.width * r, img.height * r);
-	ctx.restore();
-	// r3: darker scrim behind the text column (the text crossed the man's grey hair and collar)
-	const g = ctx.createLinearGradient(0, 0, 1240, 0);
-	g.addColorStop(0, 'rgba(31,43,56,0.95)'); g.addColorStop(0.62, 'rgba(31,43,56,0.90)'); g.addColorStop(0.8, 'rgba(31,43,56,0.62)'); g.addColorStop(1, 'rgba(31,43,56,0)');
-	ctx.fillStyle = g; ctx.fillRect(0, 0, 1240, 1080);
-	B.text('LESSON 4 · THE PLAN FOR A BAD DAY', 120, 130, { size: 30, color: '#9CD2F2', bg: DARK, tag: 'eyebrow' });
-	const a1 = B.appear(t, at('Monday'), 0.5);
-	B.text('Monday morning', 120, 260, { kind: 'display', size: 84, color: '#FFFFFF', alpha: a1, bg: DARK });
-	const items = [['Nobody', 'Files won’t open'], ['message', 'A message demands payment']];
-	items.forEach(([w, s], i) => {
-		const a = B.appear(t, at(w), 0.5);
-		B.text(s, 120, 380 + i * 72 + (1 - a) * 12, { kind: 'bodyReg', size: 48, color: '#FFFFFF', alpha: a, bg: DARK });
-	});
-	const a3 = B.appear(t, at('What'), 0.6);
-	B.text('What happens next?', 120, 610, { kind: 'display', size: 72, color: '#FFFFFF', alpha: a3, bg: DARK });
-	// r3: keyed to "depends" (was "decided") so the 7-word line holds > 3 s before the fade
-	const a4 = B.appear(t, at('depends'), 0.5);
-	B.text('depends on what you decided', 120, 690, { size: 46, color: '#9CD2F2', alpha: a4, bg: DARK });
-	B.text('before today', 120, 750, { size: 46, color: '#9CD2F2', alpha: a4, bg: DARK });
+	B.header('The plan for a bad day', t, 1);
+	B.photoCard(img, 860, 230, 940, 560, { scale: 1 + 0.05 * B.ease.inOut(B.seg(t, 0, D)) });
+	const p0 = 0.75 + 0.25 * B.ease.out(B.seg(t, 0, 0.5));
+	['It’s Monday morning.', 'Nobody can open', 'the files.'].forEach((ln, i) =>
+		B.text(ln, 120, 300 + i * 76, { kind: 'display', size: 64, color: B.C.ink, alpha: p0, tag: 'hook' }));
+	// "and a message is demanding payment" (same sentence): the warning chip arrives complete on "message"
+	const am = B.appear(t, at('message'), 0.45);
+	if (am > 0.02) {
+		const y = 520 + (1 - am) * 14, S = B.ST.stop;
+		B.card(120, y, 690, 108, { alpha: am, fill: S.bg, stroke: S.bd, r: 54 });
+		B.iconDisc('price', 178, y + 54, 76, S, am);
+		B.text('A message demands payment', 236, y + 68, { size: 38, color: S.fg, alpha: am, bg: S.bg });
+	}
+	// "What happens next depends on what you decided before today."
+	const aw = B.appear(t, at('What'), 0.5);
+	if (aw > 0.02) {
+		const y = 650 + (1 - aw) * 14, S = B.ST.info;
+		B.card(120, y, 690, 140, { alpha: aw, fill: S.bg, stroke: S.bd });
+		B.text('What happens next depends', 160, y + 60, { size: 38, color: S.fg, alpha: aw, bg: S.bg });
+		B.text('on what you decided before today', 160, y + 110, { kind: 'bodyReg', size: 36, color: B.C.ink, alpha: aw, bg: S.bg });
+	}
+	B.logo();
 };

@@ -22,6 +22,7 @@ FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 
 # caption phrase -> spoken phrase (whole words, punctuation kept outside)
 PHRASES = [
+    ("ncsc.govt.nz/report", "N C S C dot govt dot N Z slash report"),
     ("0800 114 115", "oh eight hundred, one one four, one one five"),
     ("9 December 2026", "the ninth of December, twenty twenty-six"),
     ("NCSC's", "N C S C's"), ("NCSC", "N C S C"), ("CISA's", "C I S A's"), ("CISA", "C I S A"),
@@ -142,9 +143,12 @@ def segments(cid, words, env, s0, s1):
 
 
 def timeline():
-    t = 0.0; scenes = []; extra = SB.get("holds", {})
+    t = 0.0; scenes = []; extra = SB.get("holds", {}); leads = SB.get("leads", {})
     for s in SB["scenes"]:
-        pos = LEAD; cl = []
+        # leads (r4 QA, as lesson 3): per-scene start lead (default LEAD). With a hold added to the scene before, the cut
+        # moves later in the same pause and every voice segment keeps its absolute time (s14: "This week:" plays over
+        # the end of s13, the cut sits in the pause after "week:", so closing row 1 can arrive on "print")
+        pos = leads.get(s["id"], LEAD); cl = []
         for k, cap in enumerate(s["clips"]):
             cid = f"{s['id']}{chr(97 + k)}"
             m = json.loads((CLIPS / f"{cid}.align.json").read_text())
@@ -269,7 +273,7 @@ def mix():
             a = load(CLIPS / f"{c['id']}.mp3", 1)[:, 0]
             for sg in c["segments"]:
                 fa, fb = int(sg["file"][0] * SR), min(int(sg["file"][1] * SR), len(a))
-                seg = a[fa:fb].copy(); f = min(240, len(seg) // 4)
+                seg = a[fa:fb].copy(); f = min(600, len(seg) // 4)   # r4: 12.5 ms fades at every join (DECISIONS-R4 N)
                 seg[:f] *= np.linspace(0, 1, f); seg[len(seg) - f:] *= np.linspace(1, 0, f)
                 i = int(round((sc["start"] + sg["at"]) * SR)); n = min(len(seg), N - i); vo[i:i + n] += seg[:n]
             on, off = sc["start"] + c["speech"][0], sc["start"] + c["speech"][1]

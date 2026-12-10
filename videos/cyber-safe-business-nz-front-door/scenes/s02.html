@@ -10,14 +10,16 @@ const ID = 's02', D = TIMING[ID].dur;
 window.SCENE = { duration: D };
 
 // shared geometry with s03 (keep in sync): identity strip on top, three doors under it
-const CW = (1680 - 80) / 3, CY = 316, CH = 470;
+const CW = (1680 - 80) / 3, FLOOR = 700; // doors end y 700: the source band starts at 724 (DECISIONS-R4 S)
+// (r4 QA) each door is sized to its own content and they stand on one floor line: the middle door (3 title
+// lines + subline) is the tallest, the side doors (2 title lines) are shorter, so none has a blank lower half
+const DH = [270, 400, 270], top = (i) => FLOOR - DH[i];
 const cx = (i) => 120 + i * (CW + 40);
 const DOORS = [
 	{ icon: 'key', title: ['Stolen usernames', 'and passwords'], sub: [], cue: 'Stolen' },
 	{ icon: 'globe', title: ['Weak spots in', 'systems open to', 'the internet'], sub: ['like email or', 'remote access'], cue: 'Weak' },
 	{ icon: 'mail', title: ['Malware in email', 'attachments'], sub: [], cue: 'malware' },
 ];
-const DARK = { solid: C.ink };
 
 // door-shaped outline: big top radius, small bottom radius
 function doorPath(c, x, y, w, h) { c.beginPath(); c.roundRect(x, y, w, h, [56, 56, 14, 14]); }
@@ -26,18 +28,19 @@ function doorPath(c, x, y, w, h) { c.beginPath(); c.roundRect(x, y, w, h, [56, 5
 // each door grows in at its words (no empty placeholder slots before them)
 function doorCard(i, a) {
 	const c = B.ctx(), x = cx(i), d = DOORS[i];
+	const CY = top(i);
 	if (a <= 0.01) return;
 	const dy = (1 - a) * 16;
 	c.save(); c.globalAlpha = a;
 	c.shadowColor = 'rgba(38,51,65,0.12)'; c.shadowBlur = 24; c.shadowOffsetY = 8;
-	doorPath(c, x, CY, CW, CH); c.fillStyle = C.surface; c.fill();
+	doorPath(c, x, CY, CW, DH[i]); c.fillStyle = C.surface; c.fill();
 	c.shadowColor = 'transparent'; c.lineWidth = 2; c.strokeStyle = C.line; c.stroke();
 	c.restore();
-	B.stepNum(i + 1, x + 58, CY + 54 + dy, 56, DARK, a);
-	B.iconDisc(d.icon, x + CW / 2, CY + 108 + dy, 112, B.RED, a);
-	d.title.forEach((ln, k) => S.text(ln, x + CW / 2, CY + 230 + k * 54 + dy, { size: 44, color: C.ink, align: 'center', alpha: a, bg: C.surface, tag: 'title' }));
-	const y0 = CY + 230 + d.title.length * 54 + 8;
-	d.sub.forEach((ln, k) => S.text(ln, x + CW / 2, y0 + k * 48 + dy, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'center', alpha: a, bg: C.surface, tag: 'sub' }));
+	B.stepNum(i + 1, x + 58, CY + 54 + dy, 56, B.BLUE, a); // template numeral: white serif in a solid accent circle
+	B.iconDisc(d.icon, x + CW / 2, CY + 92 + dy, 100, B.RED, a);
+	d.title.forEach((ln, k) => S.text(ln, x + CW / 2, CY + 190 + k * 48 + dy, { size: 44, color: C.ink, align: 'center', alpha: a, bg: C.surface, tag: 'title' }));
+	const y0 = CY + 190 + d.title.length * 48 + 4;
+	d.sub.forEach((ln, k) => S.text(ln, x + CW / 2, y0 + k * 42 + dy, { kind: 'bodyReg', size: 38, color: C.ink2, align: 'center', alpha: a, bg: C.surface, tag: 'sub' }));
 }
 
 // identity: who made the list. Big card first (the opening line), then it settles into a strip over the doors.
@@ -46,15 +49,15 @@ function identityCard(t, a, line) {
 	if (a <= 0.01) return;
 	const x = 260, w = 1400, y = 330, h = 330;
 	B.card(x, y, w, h, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: a });
-	B.iconDisc('shield', x + 150, y + h / 2, 170, B.BLUE, a);
+	B.iconDisc('doc', x + 150, y + h / 2, 170, B.BLUE, a); // a plain document (the guide), not a shield (DECISIONS-R4 I)
 	// the name sits centred in the card until its line arrives, then moves up to make room
 	S.text(ID_T, x + 290, y + 190 - 50 * ease.inOut(line), { kind: 'display', size: 72, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
 	if (line > 0.01) S.text(ID_L, x + 290 + (1 - line) * 10, y + 232, { size: 44, color: C.ink, alpha: a * line, bg: B.BLUE.bg, tag: 'id' });
 }
 function identityStrip(a) {
 	if (a <= 0.01) return;
-	const y = 236 + (1 - a) * 12;
-	B.iconDisc('shield', 152, y + 28, 60, B.BLUE, a);
+	const y = 226 + (1 - a) * 12;
+	B.iconDisc('doc', 152, y + 28, 60, B.BLUE, a);
 	const c = B.ctx(); c.save(); c.font = S.font('body', 40); const w0 = c.measureText(ID_T + ':').width; c.restore();
 	S.text(ID_T + ':', 198, y + 42, { size: 40, color: B.BLUE.fg, alpha: a, tag: 'strip' });
 	S.text('most common ways ransomware attackers get in', 198 + w0 + 14, y + 42, { kind: 'bodyReg', size: 40, color: C.ink, alpha: a, tag: 'strip' });
@@ -62,15 +65,16 @@ function identityStrip(a) {
 
 const tIn = DOORS.map((d) => at(ID, d.cue) - 0.15);
 const tLine = at(ID, 'most') - 0.2;
-const tSettle = tIn[0] - 1.0; // identity card hands over to the strip just before the first door
+const tSettle = tIn[0] - 0.75; // identity card hands over to the strip just before the first door (no gap with only the title)
 
 window.renderAt = (t) => {
 	S.begin();
-	B.header(t, 'Protect your business · Lesson 1', 'Three common ways in', ['Source: Own Your Online (NCSC), ransomware guide', 'checked 10 Dec 2026']);
+	B.header(t, 'Protect your business · Lesson 1', 'Three common ways in');
+	B.source(t, 'Own Your Online · Protect against ransomware · checked 10 Dec 2026');
 	// the big card leaves completely before the strip comes in, so the same words are never on screen twice
 	const big = B.exit(t, tSettle, 0.3);
 	identityCard(t, big, B.enter(t, tLine, 0.5));
-	identityStrip(B.enter(t, tSettle + 0.32, 0.45));
+	identityStrip(B.enter(t, tSettle + 0.25, 0.4));
 	DOORS.forEach((_, i) => doorCard(i, B.enter(t, tIn[i], 0.55)));
 	B.grain(t, 0.04);
 	B.finish(t, { D, in: 'full', out: 'header', inD: 0.28 });

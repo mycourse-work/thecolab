@@ -142,12 +142,12 @@
  {
   "scene": "s05",
   "id": "s05c",
-  "caption": "In 2024, the NCSC warned of a flaw in one that let attackers in without logging in.",
-  "tts": "In twenty twenty-four, the N C S C warned of a flaw in one that let attackers in without logging in.",
-  "speech_start": 0.05,
-  "speech_end": 6.31,
-  "speech_dur": 6.26,
-  "file_dur": 6.48
+  "caption": "In 2024, New Zealand’s cyber agency warned of a flaw in one that let attackers in without logging in.",
+  "tts": "In twenty twenty-four, New Zealand's cyber agency warned of a flaw in one that let attackers in without logging in.",
+  "speech_start": 0.06,
+  "speech_end": 6.88,
+  "speech_dur": 6.82,
+  "file_dur": 7.04
  },
  {
   "scene": "s05",

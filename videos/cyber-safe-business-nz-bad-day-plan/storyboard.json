@@ -72,9 +72,9 @@
     {
       "id": "s08",
       "chapter": 2,
-      "visual": "Report card: NCSC, 0800 114 115 big, or report online any time at ncsc.govt.nz/report; second card: danger -> 111.",
+      "visual": "Report card: report online at ncsc.govt.nz/report or call 0800 114 115; side cards; danger -> 111.",
       "clips": [
-        "Report to the NCSC on 0800 114 115, or online any time, even if it's under control.",
+        "Report it to the NCSC online at ncsc.govt.nz/report or call 0800 114 115, even if it's under control.",
         "Your report can help warn other businesses.",
         "If someone is in immediate danger, call 111."
       ]
@@ -134,6 +134,10 @@
   ],
   "posterAt": "s01:-0.5",
   "holds": {
-    "s14": 1.6
+    "s14": 1.6,
+    "s13": 1.7
+  },
+  "leads": {
+    "s14": -1.4
   }
 }

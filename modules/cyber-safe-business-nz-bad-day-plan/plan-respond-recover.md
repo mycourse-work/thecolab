@@ -33,7 +33,7 @@ Own Your Online says your contact list "would likely include your: IT service pr
 
 | Who | When | How |
 |---|---|---|
-| NCSC | Any cyber security incident, even one you have under control | [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) or 0800 114 115 |
+| NCSC | Any cyber security incident, even one you have under control | Report online at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) or call 0800 114 115 |
 | Police | Someone is in immediate danger or a crime is being committed | 111 |
 | Your bank | Money has gone, or may be about to go, to the wrong account | The number on your card or the bank's website |
 | Privacy Commissioner | A privacy breach that has caused, or is likely to cause, serious harm | [NotifyUs](https://www.privacy.org.nz/responsibilities/privacy-breaches/notify-us/) |
@@ -56,7 +56,7 @@ For ransomware specifically, Own Your Online advises:
 
 **Keep an incident record.** Own Your Online says this "could simply be a table where times, actions and decisions are recorded", and that it will be "useful for lessons learned, any insurance claims and/or external investigations." Start it in the first hour, on paper if you need to.
 
-**Report it to the NCSC.** Report online any time at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) (choose "Individuals and small business" unless you are an IT specialist reporting for an organisation), or call 0800 114 115. The NCSC says it can give advice "to limit the damage", which "could include switching off your device, changing passwords or contacting your bank urgently." Own Your Online's advice is to report "even if you have things under control", and the NCSC says reports help it "issue advisories and alerts to help others watch out for the same attack". The NCSC asks for your consent before sharing your report with partner agencies such as the Police, and offers anonymous reporting.
+**Report it to the NCSC.** Report online at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) or call 0800 114 115. Online, choose "Individuals and small business" unless you are an IT specialist reporting for an organisation. The NCSC says it can give advice "to limit the damage", which "could include switching off your device, changing passwords or contacting your bank urgently." Own Your Online's advice is to report "even if you have things under control", and the NCSC says reports help it "issue advisories and alerts to help others watch out for the same attack". The NCSC asks for your consent before sharing your report with partner agencies such as the Police, and offers anonymous reporting.
 
 **Lost money?** Call your bank straight away. If someone is in immediate danger or a crime is being committed, call 111.
 
@@ -109,3 +109,5 @@ description: Fill in roles and contacts for a one-page cyber incident plan and c
 - Office of the Privacy Commissioner, [Sorting out privacy breaches](https://www.privacy.org.nz/responsibilities/privacy-breaches/)
 - Office of the Privacy Commissioner, [NotifyUs of a serious privacy breach](https://www.privacy.org.nz/responsibilities/privacy-breaches/notify-us/)
 - Office of the Privacy Commissioner, [Breach management](https://www.privacy.org.nz/responsibilities/poupou-matatapu-doing-privacy-well/breach-management/)
+
+All pages checked 10 December 2026.

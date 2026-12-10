@@ -1,28 +1,27 @@
+// s01 opening title card (lesson 1 template): statement + photo from frame 0, then the three keys as spoken.
 const { D, at } = await B.scene('s01');
 const img = await B.photo('phone-approval.jpg');
-const keys = [
-	{ w: 'staff', title: 'Staff logins', body: 'Email, banking, cloud apps' },
-	{ w: 'backups,', title: 'Backups', body: 'Your way back after an attack' },
-	{ w: "provider's", title: "Your IT provider's access", body: 'Remote tools and admin accounts' },
-];
+const keys = [['staff', 'Staff logins'], ['backups,', 'Backups'], ["provider's", "Your IT provider's access"]];
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Three things hold the keys', t, 1, '', 'Accounts, backups and suppliers');
-	const z = 1 + 0.04 * B.seg(t, 0, D);
-	B.photoCard(img, 1010, 215, 790, 575, { scale: z });
-	keys.forEach((k, i) => {
-		const a = B.appear(t, at(k.w), 0.5), y = 225 + i * 150 + (1 - a) * 18;
+	B.header('Accounts, backups and suppliers', t);
+	B.photoCard(img, 860, 230, 940, 560, { scale: 1 + 0.05 * B.ease.inOut(B.seg(t, 0, D)) });
+	const p0 = 0.75 + 0.25 * B.ease.out(B.seg(t, 0, 0.5));
+	['Three things hold', 'the keys to', 'your business.'].forEach((ln, i) =>
+		B.text(ln, 120, 300 + i * 76, { kind: 'display', size: 64, color: B.C.ink, alpha: p0, tag: 'hook' }));
+	keys.forEach(([w, label], i) => {
+		const a = B.appear(t, at(w), 0.5), y = 512 + i * 96 + (1 - a) * 14;
 		if (a < 0.02) return;
-		B.card(120, y, 840, 130, { alpha: a });
-		B.num(i + 1, 190, y + 65, 34, B.C.accent, a);
-		B.text(k.title, 250, y + 58, { size: 44, color: B.C.ink, alpha: a, bg: '#FFFFFF' });
-		B.text(k.body, 250, y + 104, { kind: 'bodyReg', size: 36, color: B.C.ink2, alpha: a, bg: '#FFFFFF' });
+		B.card(120, y, 690, 80, { alpha: a, r: 40 });
+		B.num(i + 1, 160, y + 40, 26, null, a);
+		B.text(label, 204, y + 54, { size: 40, color: B.C.ink, alpha: a, bg: '#FFFFFF' });
 	});
-	const a4 = B.appear(t, at('Attackers'), 0.5);
+	// "Attackers want all three": a red label on the lower edge of the photo (desk area, clear of the face)
+	const a4 = B.appear(t, at('Attackers', 1, 0.35), 0.5); // 2 s readable before the 0.5 s fade-out
 	if (a4 > 0.02) {
-		B.card(120, 690, 840, 96, { fill: B.ST.stop.bg, stroke: B.ST.stop.bd, alpha: a4 });
-		B.text('Attackers want all three', 160, 752, { size: 44, color: B.ST.stop.fg, alpha: a4, bg: B.ST.stop.bg });
+		const y = 694 + (1 - a4) * 12;
+		B.card(900, y, 560, 70, { fill: B.ST.stop.bg, stroke: B.ST.stop.bd, alpha: a4, r: 35 });
+		B.text('Attackers want all three', 940, y + 48, { size: 40, color: B.ST.stop.fg, alpha: a4, bg: B.ST.stop.bg });
 	}
-	B.logo();
-	B.fadeIO(t, D, 0.2, true);
+	B.finish(t, D, { first: true, outD: 0.5 }); // long photo dissolve keeps every frame-to-frame change under the cut-check limit
 };

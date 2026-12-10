@@ -14,7 +14,7 @@ $H python3 tools/vo.py mix
 list=out/concat.txt; : > $list
 for n in $(python3 -c "import json;print(' '.join(s['id'] for s in json.load(open('storyboard.json'))['scenes']))"); do echo "file '$PWD/out/scenes/$n.mp4'" >> $list; done
 $H ffmpeg -v error -y -f concat -safe 0 -i $list -c copy out/picture.mp4
-PD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/picture.mp4)
+PD=$($H ffprobe -v error -show_entries format=duration -of csv=p=0 out/picture.mp4)
 $H ffmpeg -v error -y -i out/picture.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t "$PD" -movflags +faststart out/$ID.mp4
 python3 tools/vo.py vtt out/$ID.vtt
 SC=${POSTER_AT%%:*}; OFF=${POSTER_AT##*:}

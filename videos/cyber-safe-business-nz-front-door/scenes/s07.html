@@ -17,32 +17,38 @@ const tNot = at(ID, 'not required');
 const tData = at(ID, 'Data on') - 0.1, tCount = at(ID, '99,000') - 0.1;
 const tMove = tWeak - 0.55;
 const USER = 'reception@example.co.nz', tType = 0.05;
-const ly = 330;
 
-// layout: left column = the portal login; right column = what happened next
+// layout (r4): left column = the portal login (+ the two-factor row under it); right column = what happened next.
+// Everything ends by y 700 (source band from 724). The weakness chip sits level with the login card while it is the
+// only thing on the right (no empty column), then glides up as the count card arrives under it.
 const L = { x: 120, w: 800 };
 const R = { x: 1000, w: 800 };
+const LY0 = 330, K0 = 1.25, LY1 = 304;          // login card: big + centred at first, then 304-594 in the left column
+const CHIP = { h: 96, y0: LY1 + 145 - 48, y1: 236 }; // chip level with the login card centre, then up to 236-332
+const CNT = { y: 404, h: 258 };                  // count card 404-662: sized to its content, arrives complete
+const tUp = tData - 0.75;
 
 window.renderAt = (t) => {
 	S.begin();
 	const c = B.ctx();
-	B.header(t, 'Protect your business · Lesson 1', 'A stolen password opens a door too',
-		['Source: NCSC NZ, Cyber Threat Report 2026', 'case study (late 2025), checked 10 Dec 2026']);
+	B.header(t, 'Protect your business · Lesson 1', 'A stolen password opens a door too');
+	B.source(t, 'NCSC · Cyber Threat Report 2026: Judgement 3 · checked 10 Dec 2026');
 
 	// --- the login card: centred and larger at first, slides left (to its column) as the weakness chip arrives
 	const mv = ease.inOut(seg(t, tMove, tMove + 0.7));
-	const k = lerp(1.35, 1, mv);
-	const lx = lerp(960 - L.w * 1.35 / 2, L.x, mv);
+	const k = lerp(K0, 1, mv), ly = lerp(LY0, LY1, mv);
+	const lx = lerp(960 - L.w * K0 / 2, L.x, mv);
 
 	// label above the login: which door this was (moves with the card)
 	// "Late 2025" at its words, the rest of the label when the portal is named
 	const aL5 = B.enter(t, tLate, 0.45), aP = B.enter(t, tPortal, 0.5);
+	const by = lerp(238, 226, mv);
 	if (aL5 > 0.02) {
-		const b1 = B.E.badge('Late 2025', lx, 238 + (1 - aL5) * 12, 'info', { size: 36, alpha: aL5 });
-		if (aP > 0.02) B.E.badge('A New Zealand patient portal', lx + b1.w + 14 + (1 - aP) * 10, 238, 'info', { size: 36, alpha: aP });
+		const b1 = B.E.badge('Late 2025', lx, by + (1 - aL5) * 12, 'info', { size: 36, alpha: aL5 });
+		if (aP > 0.02) B.E.badge('A New Zealand patient portal', lx + b1.w + 14 + (1 - aP) * 10, by, 'info', { size: 36, alpha: aP });
 	}
 
-	// the sign-in form is neutral scaffolding from frame 0 (good thumbnail); the stolen login types in at its words
+	// the sign-in form is there from frame 0 with its labels (good thumbnail); the stolen login types in at its words
 	B.card(lx, ly, L.w * k, 290 * k, { fill: C.surface, stroke: C.line });
 	const aL = 0.9 + 0.1 * ease.out(seg(t, 0, 0.35));
 	const X = (v) => lx + v * k, Y = (v) => ly + v * k;
@@ -65,15 +71,15 @@ window.renderAt = (t) => {
 	for (let i = 0; i < nDots; i++) { c.beginPath(); c.arc(X(268 + i * 30), Y(214 + 32), 9 * k, 0, Math.PI * 2); c.fill(); }
 	c.restore();
 
-	// --- two-factor setting row (amber) under the login
+	// --- two-factor setting row (amber) under the login: a phone (the second factor), not a shield
 	const a2 = B.enter(t, t2fa, 0.5);
 	if (a2 > 0.02) {
-		const y = 650 + (1 - a2) * 14;
-		B.card(L.x, y, L.w, 120, { fill: B.AMBER.bg, stroke: B.AMBER.bd, alpha: a2, r: 20 });
-		B.iconDisc('shield', L.x + 64, y + 60, 76, B.AMBER, a2);
-		S.text('Two-factor sign-in: optional', L.x + 124, y + 73, { size: 40, color: B.AMBER.fg, alpha: a2, bg: B.AMBER.bg });
+		const y = 608 + (1 - a2) * 14, h = 92;
+		B.card(L.x, y, L.w, h, { fill: B.AMBER.bg, stroke: B.AMBER.bd, alpha: a2, r: 20 });
+		B.iconDisc('phone', L.x + 58, y + h / 2, 66, B.AMBER, a2);
+		S.text('Two-factor sign-in: optional', L.x + 112, y + h / 2 + 14, { size: 40, color: B.AMBER.fg, alpha: a2, bg: B.AMBER.bg });
 		// switch drawn in the off position; a short amber pulse at "not required"
-		const sx = L.x + L.w - 112, sy = y + 40;
+		const sx = L.x + L.w - 112, sy = y + h / 2 - 20;
 		const pulse = Math.sin(Math.PI * seg(t, tNot, tNot + 0.8));
 		c.save(); c.globalAlpha *= a2;
 		S.rrect(sx - pulse * 6, sy - pulse * 6, 80 + pulse * 12, 40 + pulse * 12, 20 + pulse * 6); c.fillStyle = '#FFFFFF'; c.fill();
@@ -82,34 +88,37 @@ window.renderAt = (t) => {
 		c.restore();
 	}
 
+	// --- weakness chip: level with the login card while alone, glides up as the count arrives
+	const up = ease.inOut(seg(t, tUp, tUp + 0.6));
+	const chipY = lerp(CHIP.y0, CHIP.y1, up), chipCy = chipY + CHIP.h / 2;
+
 	// --- red path: login -> weakness -> data taken (draws as each step is spoken)
 	const pIn = ease.inOut(seg(t, tWeak + 0.1, tWeak + 0.7));
-	if (pIn > 0) S.trace([[L.x + L.w + 6, ly + 80], [R.x - 40, ly + 80], [R.x - 40, 300], [R.x - 6, 300]], pIn, { color: B.RED.solid, width: 5, dash: [12, 10] });
-	const pOut = ease.inOut(seg(t, tData - 0.3, tData + 0.3));
-	if (pOut > 0) S.trace([[R.x + 60, 352], [R.x + 60, 430]], pOut, { color: B.RED.solid, width: 5, dash: [12, 10] });
+	if (pIn > 0) S.trace([[L.x + L.w + 6, ly + 80], [R.x - 40, ly + 80], [R.x - 40, chipCy], [R.x - 6, chipCy]], pIn, { color: B.RED.solid, width: 5, dash: [12, 10] });
+	const pOut = ease.inOut(seg(t, tData - 0.15, tData + 0.3));
+	if (pOut > 0) S.trace([[R.x + 60, chipY + CHIP.h + 4], [R.x + 60, CNT.y - 6]], pOut, { color: B.RED.solid, width: 5, dash: [12, 10] });
 
-	// --- weakness chip
 	const aW = B.enter(t, tWeak, 0.5);
 	if (aW > 0.02) {
-		const y = 248 + (1 - aW) * 12;
-		B.card(R.x, y, R.w, 104, { fill: B.RED.bg, stroke: B.RED.bd, alpha: aW, r: 52 });
-		B.iconDisc('bug', R.x + 60, y + 52, 76, B.RED, aW);
-		S.text('then a weakness in the portal', R.x + 118, y + 66, { size: 40, color: B.RED.fg, alpha: aW, bg: B.RED.bg });
+		const y = chipY + (1 - aW) * 12;
+		B.card(R.x, y, R.w, CHIP.h, { fill: B.RED.bg, stroke: B.RED.bd, alpha: aW, r: CHIP.h / 2 });
+		B.iconDisc('bug', R.x + 58, y + CHIP.h / 2, 72, B.RED, aW);
+		S.text('then a weakness in the portal', R.x + 112, y + CHIP.h / 2 + 14, { size: 40, color: B.RED.fg, alpha: aW, bg: B.RED.bg });
 	}
 
-	// --- the count: 99,000+ patients' data taken
-	const aC = B.enter(t, tData, 0.5); // the card at "Data on", the count runs on "99,000" and settles fast
+	// --- the count: 99,000+ patients' data taken. The card is sized to its content and arrives complete on "Data on":
+	// the number is on it from the first frame and counts up to 99,000 as that word is spoken; the "+" lands last.
+	const aC = B.enter(t, tData, 0.5);
 	if (aC > 0.02) {
-		const y = 440 + (1 - aC) * 14;
-		B.card(R.x, y, R.w, 330, { fill: C.surface, stroke: B.RED.bd, alpha: aC });
-		// count without the "+"; the "+" lands with the final figure (number right-aligned so it never shifts)
-		const n = B.count(t, tCount, tCount + 0.8, 99000);
-		c.save(); c.font = S.font('display', 156); const wN = c.measureText('99,000').width, wP = c.measureText('+').width; c.restore();
-		const ax = R.x + R.w / 2 - (wN + wP) / 2 + wN, plus = B.enter(t, tCount + 0.8, 0.25);
-		const aN = aC * B.enter(t, tCount, 0.25); // no number on the card until "99,000" is spoken
-		if (aN > 0.01) S.text(n, ax, y + 186, { kind: 'display', size: 156, color: B.RED.solid, align: 'right', alpha: aN, bg: C.surface, tag: 'stat' });
-		if (plus > 0.01) S.text('+', ax, y + 186, { kind: 'display', size: 156, color: B.RED.solid, alpha: aC * plus, bg: C.surface, tag: 'stat' });
-		S.text('patients’ data taken', R.x + R.w / 2, y + 274, { size: 44, color: C.ink, align: 'center', alpha: aC, bg: C.surface });
+		const y = CNT.y + (1 - aC) * 14;
+		B.card(R.x, y, R.w, CNT.h, { fill: C.surface, stroke: B.RED.bd, alpha: aC });
+		// count without the "+" (number right-aligned so it never shifts)
+		const n = B.count(t, tData, tCount + 0.7, 99000);
+		c.save(); c.font = S.font('display', 140); const wN = c.measureText('99,000').width, wP = c.measureText('+').width; c.restore();
+		const ax = R.x + R.w / 2 - (wN + wP) / 2 + wN, plus = B.enter(t, tCount + 0.7, 0.25);
+		S.text(n, ax, y + 148, { kind: 'display', size: 140, color: B.RED.solid, align: 'right', alpha: aC, bg: C.surface, tag: 'stat' });
+		if (plus > 0.01) S.text('+', ax, y + 148, { kind: 'display', size: 140, color: B.RED.solid, alpha: aC * plus, bg: C.surface, tag: 'stat' });
+		S.text('patients’ data taken', R.x + R.w / 2, y + 224, { size: 44, color: C.ink, align: 'center', alpha: aC, bg: C.surface });
 	}
 
 	B.grain(t, 0.04);

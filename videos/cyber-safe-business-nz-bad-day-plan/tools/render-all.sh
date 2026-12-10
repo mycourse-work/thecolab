@@ -3,4 +3,4 @@
 cd "$(dirname "$0")/.."
 H=${HEAVY:-/home/kev/kev-data/cyber-courses/build/bin/heavy}; [ -x "$H" ] || H=""
 names=${*:-$(ls scenes/s*.html | xargs -n1 basename | sed 's/.html//')}
-printf '%s\n' $names | xargs -P 4 -I{} sh -c "$H node tools/render.mjs {} > out/render-{}.log 2>&1 && tail -n1 out/render-{}.log || (echo FAIL {}; tail -n5 out/render-{}.log)"
+printf '%s\n' $names | xargs -P 4 -I{} sh -c "$H /usr/bin/node tools/render.mjs {} > out/render-{}.log 2>&1 && tail -n1 out/render-{}.log || (echo FAIL {}; tail -n5 out/render-{}.log)"

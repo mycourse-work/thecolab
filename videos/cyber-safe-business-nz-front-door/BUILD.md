@@ -6,13 +6,14 @@ This folder rebuilds the module's video, captions and poster from source.
 - `tools/vo_gen.py`: records the clips with ElevenLabs `eleven_v4` at normal speed via `/with-timestamps` (needs the `eleven` CLI and an API key). Spoken forms (acronyms letter by letter, numbers as words) are in its `SAY` list. Re-record one clip: `python3 tools/vo_gen.py --only s05c`. The recorded clips are committed, so a rebuild needs no key.
 - `tools/timeline.py`: lays the clips out. Pace comes from silence only: each clip is split at its own punctuation (from the character timings) with a short pause added, plus gaps between clips and scenes (no gap over 1.5 s, no tempo change). Writes `vo/timeline.json` and `scenes/timing.js` (scene durations, word times, and `at(scene, phrase)` used by every card cue).
 - `scenes/sNN.html`: one Canvas scene each (lib/biz.js + the kit's lib/style.js and lib/extra.js). `storyboard.md` is the spec.
-- `tools/music.py` (quiet stdlib music bed), `tools/mix.py` (narration + ducked bed), two-pass loudnorm to -14 LUFS in `build.sh`, `tools/join.sh` (concat + audio), `tools/vtt.py` (captions from the word times).
+- Source lines: `B.source(t, line | [[t0, line], ...])` in lib/biz.js draws the source band (Inter 44 px, baseline y 786); `render.mjs --stills` fails a still if anything else is drawn in y 724-810 in a scene with a source line.
+- `tools/music.py` (quiet stdlib music bed), `tools/mix.py` (narration + ducked bed; 12 ms raised-cosine fades at every clip join, in-clip splits moved to the quietest 10 ms, see out/joins.log), two-pass loudnorm to -14 LUFS in `build.sh`, `tools/join.sh` (concat + audio), `tools/vtt.py` (captions from the word times).
 
 ## Commands
 - Full build: `./build.sh` (writes out/ and copies the mp4, vtt and poster into `../../modules/<this folder>/assets/`).
 - Re-render one scene and re-join: `./build.sh s05` (re-runs the timeline, renders only s05, then re-mixes, re-joins, rebuilds captions and poster).
 - Re-join only (scenes already rendered): `./build.sh --join`.
-- Stills and a layout check for one scene: `node tools/render.mjs s05 --stills 2,6,9.5`.
+- Stills and a layout check for one scene: `/usr/bin/node tools/render.mjs s05 --stills 2,6,9.5` (the `node` on PATH on the build host is a shim; build.sh uses `NODEBIN`, default /usr/bin/node).
 - After changing narration: `python3 tools/vo_gen.py --only <clip>` then `./build.sh` (all scenes, because later scene start times move; a scene's own timing only changes if its clips change).
 - On the shared build host prefix heavy work: `HEAVY=/home/kev/kev-data/cyber-courses/build/bin/heavy ./build.sh s05`.
 

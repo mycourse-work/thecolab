@@ -9,9 +9,10 @@ await B.setup();
 const ID = 's04', D = TIMING[ID].dur;
 window.SCENE = { duration: D };
 
-const X0 = 170, X1 = 1750, LY = 540, YT = 330, YB = 790;
+const X0 = 170, X1 = 1750, LY = 488; // everything ends by y 720: the source band starts at 724 (DECISIONS-R4 S)
+const RULER = { y: 666, h: 54 };    // year ruler 666-720
 const mx = (y, m, d) => X0 + ((y - 2023) * 12 + (m - 1) + (d - 1) / 30) / 48 * (X1 - X0);
-// NCSC NZ alert dates (FACTS F6): six of them, so labels stay well apart on a phone (alternate above/below)
+// NCSC alert dates (FACTS F6): six of them, so labels stay well apart on a phone (alternate above/below)
 const EV = [
 	{ x: mx(2023, 6, 12), date: 'Jun 2023', name: ['FortiGate', 'SSL-VPN'] },
 	{ x: mx(2024, 1, 11), date: 'Jan 2024', name: ['Ivanti', 'VPN gateways'] },
@@ -30,21 +31,22 @@ const passT = (x) => tS + (x - X0) / (X1 - X0) * (tE - tS);
 window.renderAt = (t) => {
 	S.begin();
 	const c = B.ctx();
-	B.header(t, 'Protect your business · Lesson 1', 'New Zealand’s own alerts', ['Source: NCSC NZ alerts (selection)', 'ncsc.govt.nz/alerts, checked 10 Dec 2026']);
+	B.header(t, 'Protect your business · Lesson 1', 'New Zealand’s own alerts');
+	B.source(t, 'NCSC · Alerts (selection) · checked 10 Dec 2026');
 	// scaffolding from frame 0: a year ruler along the bottom (alternate shading) + faint track
 	for (let i = 0; i < 4; i++) {
 		const x = X0 + i * (X1 - X0) / 4, w = (X1 - X0) / 4, sh = i % 2 === 0 ? '#E6E0D3' : '#EFEBE2';
-		c.save(); S.rrect(x + 3, 742, w - 6, 54, 10); c.fillStyle = sh; c.fill(); c.restore();
-		S.text(String(2023 + i), x + w / 2, 782, { size: 36, color: C.ink2, align: 'center', bg: sh, tag: 'year' });
+		c.save(); S.rrect(x + 3, RULER.y, w - 6, RULER.h, 10); c.fillStyle = sh; c.fill(); c.restore();
+		S.text(String(2023 + i), x + w / 2, RULER.y + 40, { size: 36, color: C.ink2, align: 'center', bg: sh, tag: 'year' });
 	}
 	c.save(); c.strokeStyle = C.lineStrong; c.lineWidth = 3; c.setLineDash([4, 10]); c.lineCap = 'round';
 	c.beginPath(); c.moveTo(X0, LY); c.lineTo(X1, LY); c.stroke(); c.restore();
-	// heading: "NCSC NZ alerts" at "NCSC's", "about firewalls, VPNs ..." added when those words are spoken
+	// heading: "NCSC alerts" at "NCSC's", "about firewalls, VPNs ..." added when those words are spoken
 	const h = B.enter(t, tHead, 0.45), h2 = B.enter(t, tAbout, 0.45);
 	if (h > 0.01) {
-		B.iconDisc('bell', 152, 275, 64, B.RED, h);
-		const w0 = S.text('NCSC NZ alerts', 200, 290, { size: 44, color: C.ink, alpha: h, tag: 'heading' }).w;
-		if (h2 > 0.01) S.text('about firewalls, VPNs and remote-access gateways', 200 + w0 + 13 + (1 - h2) * 10, 290, { size: 44, color: C.ink, alpha: h2, tag: 'heading' });
+		B.iconDisc('bell', 152, 266, 64, B.RED, h);
+		const w0 = S.text('NCSC alerts', 200, 281, { size: 44, color: C.ink, alpha: h, tag: 'heading' }).w;
+		if (h2 > 0.01) S.text('about firewalls, VPNs and remote-access gateways', 200 + w0 + 13 + (1 - h2) * 10, 281, { size: 44, color: C.ink, alpha: h2, tag: 'heading' });
 	}
 	// the drawn line (constant speed: linear is right for a moving head)
 	const hx = headX(t);
@@ -62,12 +64,13 @@ window.renderAt = (t) => {
 		// stem
 		if (a > 0.01) {
 			c.save(); c.globalAlpha = a; c.strokeStyle = B.RED.bd; c.lineWidth = 3;
-			c.beginPath(); c.moveTo(e.x, up ? LY - 18 : LY + 18); c.lineTo(e.x, up ? 508 : 576); c.stroke(); c.restore();
+			c.beginPath(); c.moveTo(e.x, up ? LY - 18 : LY + 18); c.lineTo(e.x, up ? LY - 30 : LY + 30); c.stroke(); c.restore();
 			const dy = (1 - a) * (up ? 12 : -12);
 			const lines = e.name;
-			const top = up ? 494 - lines.length * 52 : 620;
-			S.text(e.date, e.x, top + dy, { size: 40, color: B.RED.fg, align: 'center', alpha: a, tag: 'date' });
-			lines.forEach((ln, k) => S.text(ln, e.x, top + 52 + k * 52 + dy, { size: 44, color: C.ink, align: 'center', alpha: a, tag: 'alert' }));
+			// above: date 350, names 398/444 (ends ~454); below: date 556, names 602/648 (ends ~658, ruler at 666)
+			const top = up ? LY - 44 - (lines.length - 1) * 46 - 48 : LY + 68;
+			S.text(e.date, e.x, top + dy, { size: 38, color: B.RED.fg, align: 'center', alpha: a, tag: 'date' });
+			lines.forEach((ln, k) => S.text(ln, e.x, top + 48 + k * 46 + dy, { size: 40, color: C.ink, align: 'center', alpha: a, tag: 'alert' }));
 		}
 		c.save(); c.beginPath(); c.arc(e.x, LY, r, 0, Math.PI * 2); c.fillStyle = B.RED.solid; c.fill();
 		c.lineWidth = 4; c.strokeStyle = C.bg; c.stroke(); c.restore();

@@ -59,7 +59,7 @@ Your IT provider, website host, accounting software and other suppliers may all 
 
 Remote-support tools are a good example. They let a provider work on your computers from anywhere, which is exactly why attackers want them. In February 2024, after ConnectWise confirmed attackers were exploiting a critical flaw in its ScreenConnect remote-support tool, CERT NZ (now part of the NCSC) said the flaw was "trivial to exploit" and recommended immediate patching; self-hosted servers needed the update. In the same CISA catalog as at 9 December 2026, our count found 21 entries for six remote-support and remote-management products (ConnectWise ScreenConnect, SimpleHelp, BeyondTrust, N-able N-central, Kaseya VSA and TeamViewer), with 9 marked as used in ransomware campaigns. (Lesson 1 counted the first three of these alone: 12 entries.)
 
-Trusted software can also be turned against you. In March 2023, a CERT NZ alert (now on the NCSC website) warned that versions of the 3CX desktop app had been "compromised, signed, and distributed", so even a normal update from a supplier can carry risk. That is why knowing what you run, and who supplies it, matters.
+Trusted software can also be turned against you. In March 2023, a CERT NZ alert (now on the NCSC website) warned that versions of a widely used business phone app had been "compromised, signed, and distributed", so even a normal update from a supplier can carry risk. That is why knowing what you run, and who supplies it, matters.
 
 ### Questions to ask your IT provider
 
@@ -90,7 +90,8 @@ A provider who answers these clearly is doing its job. Vague answers are a reaso
 - NCSC, [Implement and test backups](https://www.ncsc.govt.nz/protect-your-organisation/implement-and-test-backups/)
 - NCSC, [Asset lifecycle management](https://www.ncsc.govt.nz/protect-your-organisation/asset-lifecycle-management/)
 - NCSC alert, [Unauthenticated remote code execution in ConnectWise's ScreenConnect](https://www.ncsc.govt.nz/alerts/unauthenticated-remote-code-execution-in-connectwises-screenconnect/)
-- NCSC alert, [Supply chain attack against 3CXDesktopApp](https://www.ncsc.govt.nz/alerts/supply-chain-attack-against-3cxdesktopapp/)
 - Own Your Online, [Protect your business against ransomware](https://www.ownyouronline.govt.nz/business/get-protected/guides/protect-your-business-against-ransomware/)
 - Office of the Privacy Commissioner, [Breach management](https://www.privacy.org.nz/responsibilities/poupou-matatapu-doing-privacy-well/breach-management/)
-- CISA, [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) (counts from the catalog version 2026.12.09 data file)
+- CISA, [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) (counts from the catalog version 2026.12.09 data file, as at 9 December 2026)
+
+All pages checked 10 December 2026.

@@ -1,21 +1,23 @@
 <!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
 <script type="module">
-// s11 do this week: three numbered actions; empty numbered slots from frame 0, each fills at its words and ticks when said.
+// s11 do this week (DECISIONS-R4 T4, the closing template for all four lessons): three white rows, each arriving
+// COMPLETE (serif numeral badge, action, empty checkbox) on its words; disclaimer under row 3 from frame 0.
+// Empty checkboxes: these are things to do, not things already done.
 import * as B from '../lib/biz.js';
 import { TIMING, at } from './timing.js';
-const { S, C, ease, seg } = B;
+const { S, C } = B;
 await B.setup();
 const ID = 's11', D = TIMING[ID].dur;
 window.SCENE = { duration: D };
-// [label, card in (at its words), frame in]. Row 1's numbered frame comes in on "This week" (so the scene
-// never sits on its title alone); its words follow at "ask". Rows 2-3 arrive whole at their words, so the
-// list grows downwards. Each row has an empty checkbox: these are things to do, not things already done.
+// [action, row in]. Row 1 on "This week" (same sentence as its action), so the scene never sits on its title alone.
 const ACTIONS = [
-	['Ask your IT provider for the list of internet-facing systems', at(ID, 'ask') - 0.1, at(ID, 'This week') - 0.05],
-	['Check every remote login needs two-factor sign-in', at(ID, 'Check') - 0.1, at(ID, 'Check') - 0.1],
-	['Subscribe to NCSC alerts at ncsc.govt.nz', at(ID, 'subscribe') - 0.1, at(ID, 'subscribe') - 0.1],
+	['Ask your IT provider for the list of internet-facing systems', at(ID, 'This week') - 0.05],
+	['Check every remote login needs two-factor sign-in', at(ID, 'Check') - 0.1],
+	['Subscribe to NCSC alerts at ncsc.govt.nz', at(ID, 'subscribe') - 0.1],
 ];
-const X = 120, W = 1680, H = 146, Y0 = 250, GAP = 24;
+const X = 120, W = 1680, H = 146, Y0 = 250, GAP = 24; // row 3 ends y 736
+const DISC_TOP = Y0 + 2 * (H + GAP) + H + 32;          // disclaimer cap top 32 px below row 3 (y 768)
+const DISC_BASE = DISC_TOP + Math.round(36 * 0.727);   // Inter cap height 0.727 em -> baseline y 794
 
 function checkbox(cx, cy, s, a) {
 	const c = B.ctx();
@@ -28,17 +30,16 @@ function checkbox(cx, cy, s, a) {
 window.renderAt = (t) => {
 	S.begin();
 	B.header(t, 'Protect your business · Lesson 1', 'Do this week');
-	ACTIONS.forEach(([label, t0, tFrame], i) => {
-		const y = Y0 + i * (H + GAP);
-		const f = B.enter(t, tFrame, 0.5), a = B.enter(t, t0, 0.5);
+	ACTIONS.forEach(([label, t0], i) => {
+		const y = Y0 + i * (H + GAP), f = B.enter(t, t0, 0.5);
 		if (f <= 0.02) return;
 		const dy = (1 - f) * 14;
 		B.card(X, y + dy, W, H, { fill: C.surface, stroke: C.line, alpha: f });
 		B.stepNum(i + 1, X + 76, y + H / 2 + dy, 84, B.BLUE, f);
 		checkbox(X + W - 76, y + H / 2 + dy, 56, f);
-		if (a > 0.02) S.text(label, X + 150 + (1 - a) * 10, y + H / 2 + 1 + dy, { size: 42, baseline: 'middle', color: C.ink, alpha: a, bg: C.surface, maxW: W - 320 });
+		S.text(label, X + 150, y + H / 2 + 1 + dy, { size: 44, baseline: 'middle', color: C.ink, alpha: f, bg: C.surface, maxW: W - 320 });
 	});
-	S.text('General information, not professional security advice.', X, 780, { kind: 'bodyReg', size: 36, color: C.ink2, tag: 'disclaimer' });
+	S.text('General information, not professional security or legal advice.', X, DISC_BASE, { kind: 'bodyReg', size: 36, color: C.ink2, tag: 'disclaimer' });
 	B.grain(t, 0.04);
 	B.finish(t, { D, in: 'full', out: null });
 };

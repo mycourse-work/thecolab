@@ -52,7 +52,7 @@ Products are named here only because the alerts are about them. Every vendor has
 
 ### Remote-support tools are doors too
 
-Your IT provider may use a remote-support tool to fix your computers without visiting. That tool can reach every computer it's installed on, which makes it valuable to attackers. In February 2024 the NCSC warned that ScreenConnect version 23.9.7 and earlier had a flaw that let attackers run code without logging in. The fix was to update to 23.9.8 or later.
+Your IT provider may use a remote-support tool to fix your computers without visiting. That tool can reach every computer it's installed on, which makes it valuable to attackers. In February 2024 CERT NZ (now part of the NCSC) warned that ScreenConnect version 23.9.7 and earlier had a flaw that let attackers run code without logging in. The fix was to update to 23.9.8 or later.
 
 The US Cybersecurity and Infrastructure Security Agency (CISA) keeps a public list of flaws known to be used in real attacks (more on that list in the next lesson). For example, as at 9 December 2026, three remote-support tools (ConnectWise ScreenConnect, SimpleHelp and BeyondTrust Remote Support) account for 12 entries, all added since February 2024. CISA marks 6 of the 12 as used in ransomware campaigns.
 
@@ -91,7 +91,7 @@ For each internet-facing system, the NCSC suggests asking whether it needs to be
 - [ ] Check that every remote login (VPN, remote support, email, admin pages) requires two-factor sign-in, and ask for a date to fix any that don't.
 - [ ] Subscribe to NCSC alerts at ncsc.govt.nz so you hear about the next flaw early.
 
-If something does go wrong, you can report it to the NCSC through its online reporting tool for individuals and small to medium businesses. If you need help using the tool, call 0800 114 115 (free in New Zealand). You can report online any time. If anyone is in immediate danger or a crime is being committed, call 111.
+If something does go wrong, tell the NCSC: report online at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) or call 0800 114 115. If anyone is in immediate danger or a crime is being committed, call 111.
 
 > **Important:** General information, not professional security advice. Based on publicly available guidance from the NCSC and Own Your Online. Talk to your IT provider before changing systems. TheColab is independent and is not endorsed by the NCSC.
 
@@ -100,11 +100,11 @@ If something does go wrong, you can report it to the NCSC through its online rep
 - Own Your Online, [Protect your business against ransomware](https://www.ownyouronline.govt.nz/business/get-protected/guides/protect-your-business-against-ransomware/) (the most common ways in; identify and lock down exposed systems).
 - Own Your Online, [Top online security tips for your business](https://www.ownyouronline.govt.nz/business/get-protected/top-online-security-tips-for-your-business/) (default credentials).
 - NCSC, [Security for edge devices](https://www.ncsc.govt.nz/protect-your-organisation/joint-guidance-security-for-edge-devices/) (published 5 February 2025).
-- NCSC, [Alerts](https://www.ncsc.govt.nz/alerts/), including [ScreenConnect](https://www.ncsc.govt.nz/alerts/unauthenticated-remote-code-execution-in-connectwises-screenconnect/) (21 February 2024).
+- NCSC, [Alerts](https://www.ncsc.govt.nz/alerts/), including the CERT NZ alert on [ScreenConnect](https://www.ncsc.govt.nz/alerts/unauthenticated-remote-code-execution-in-connectwises-screenconnect/) (21 February 2024; CERT NZ is now part of the NCSC).
 - NCSC, [Cyber Threat Report 2026, Judgement 3](https://www.ncsc.govt.nz/insights-and-research/cyber-threat-reports/cyber-threat-report-2026/judgement-3/) (patient portal case study).
 - NCSC, [Critical Controls summary](https://www.ncsc.govt.nz/protect-your-organisation/summary/) (MFA).
 - NCSC, [Navigating the new vulnerability landscape](https://www.ncsc.govt.nz/insights-and-research/insights-reports/quarter-three-cyber-security-insights-2026/navigating-the-new-vulnerability-landscape/) (Quarter Three Cyber Security Insights 2026).
 - NCSC, [Contact us](https://www.ncsc.govt.nz/who-we-are/contact-us/) (reporting tool and phone line).
 - CISA, [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), version 2026.12.09 (counts by TheColab from CISA's published data file, as at 9 December 2026).
 
-All pages checked 10 December 2026. TheColab's Cyber Defence Commons, a project that compiles public advisory data, helped find these sources; every figure here was checked against the original page.
+All pages checked 10 December 2026. TheColab's Cyber Defence Commons, a project that compiles public advisory data, helped find these sources; every figure here comes from the page named beside it.

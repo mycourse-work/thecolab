@@ -142,9 +142,11 @@ def segments(cid, words, env, s0, s1):
 
 
 def timeline():
-    t = 0.0; scenes = []; extra = SB.get("holds", {})
+    t = 0.0; scenes = []; extra = SB.get("holds", {}); leads = SB.get("leads", {})
     for s in SB["scenes"]:
-        pos = LEAD; cl = []
+        # leads: per-scene start lead (default LEAD). With a hold added to the scene before, the cut moves later in the
+        # same pause and every voice segment keeps its absolute time (s13: "This week:" plays over the end of s12)
+        pos = leads.get(s["id"], LEAD); cl = []
         for k, cap in enumerate(s["clips"]):
             cid = f"{s['id']}{chr(97 + k)}"
             m = json.loads((CLIPS / f"{cid}.align.json").read_text())
@@ -196,7 +198,7 @@ def gaps():
     return g[0][0]
 
 
-PROTECT = ["New Zealand", "Privacy Act", "Privacy Commissioner", "0800 114 115", "9 December 2026", "Own Your Online", "The Colab", "multi-factor authentication", "remote-support tools", "IT provider", "finance systems", "72 hours", "cloud services", "social media"]
+PROTECT = ["for four well-known backup products", "log in", "New Zealand", "Privacy Act", "Privacy Commissioner", "0800 114 115", "9 December 2026", "Own Your Online", "The Colab", "multi-factor authentication", "remote-support tools", "IT provider", "finance systems", "72 hours", "cloud services", "social media"]
 
 
 def wrap2(words, n=42):
@@ -212,6 +214,13 @@ def wrap2(words, n=42):
     return best[1] if best else None
 
 
+def splits(ws, k):
+    """True if a cue break before ws[k] would cut a PROTECT phrase in two"""
+    a, b = " ".join(w["w"] for w in ws[max(0, k - 6):k]), " ".join(w["w"] for w in ws[k:k + 6])
+    j = a + " " + b
+    return any(p in j and p not in a and p not in b for p in PROTECT)
+
+
 def vtt(out):
     scenes = json.loads((ROOT / "vo" / "lines.json").read_text())
     cues = []
@@ -224,6 +233,7 @@ def vtt(out):
                 j = i + 1; last_ok = None; last_punct = None; last_sent = None
                 while j <= len(ws):
                     if wrap2([w["w"] for w in ws[i:j]]) is None: break
+                    if j < len(ws) and splits(ws, j): j += 1; continue   # cue break here would split a protected phrase
                     last_ok = j
                     if ws[j - 1]["w"][-1] in ".,:;?" and j - i >= 3: last_punct = j
                     if ws[j - 1]["w"][-1] in ".:?" and j - i >= 2: last_sent = j
@@ -269,7 +279,7 @@ def mix():
             a = load(CLIPS / f"{c['id']}.mp3", 1)[:, 0]
             for sg in c["segments"]:
                 fa, fb = int(sg["file"][0] * SR), min(int(sg["file"][1] * SR), len(a))
-                seg = a[fa:fb].copy(); f = min(240, len(seg) // 4)
+                seg = a[fa:fb].copy(); f = min(576, len(seg) // 4)  # 12 ms fades at every clip join (DECISIONS-R4 N)
                 seg[:f] *= np.linspace(0, 1, f); seg[len(seg) - f:] *= np.linspace(1, 0, f)
                 i = int(round((sc["start"] + sg["at"]) * SR)); n = min(len(seg), N - i); vo[i:i + n] += seg[:n]
             on, off = sc["start"] + c["speech"][0], sc["start"] + c["speech"][1]

@@ -1,24 +1,32 @@
 const { D, at } = await B.scene('s10');
 window.renderAt = (t) => {
 	B.begin();
-	B.header('A backup only counts if it restores', t, 2, 'Source: NCSC Implement and test backups, checked 10 Dec 2026');
-	const rows = [['restores.', 'Restore a single file', 'Often', 'single'], ['full', 'Restore a full system', 'Every couple of months', 'full']];
-	// two test cards (frame + label) from the start; each fills in as it is spoken
-	const rowsAt = [at('Restore'), at('full')], pillAt = [at('often,'), at('system')];
-	rows.forEach(([w, title, when, ww], i) => {
-		const f = B.appear(t, 0.3 + i * 0.25, 0.5), y = 250 + i * 270;
-		if (f < 0.02) return;
-		B.card(120, y, 1680, 230, { alpha: f });
-		B.text('TEST ' + (i + 1), 180, y + 70, { size: 30, color: B.C.accent, alpha: f, bg: '#FFFFFF' });
-		const a = B.appear(t, rowsAt[i], 0.5);
+	B.header('A backup only counts if it restores', t, 'NCSC · Implement and test backups · checked 10 Dec 2026');
+	// main visual from the start: backup copy -> restore -> your files back
+	const a0 = B.appear(t, at('A'), 0.5);
+	if (a0 > 0.02) {
+		const y = 232 + (1 - a0) * 12, ctx = B.getCtx();
+		B.card(120, y, 1680, 130, { alpha: a0, fill: B.ST.info.bg, stroke: B.ST.info.bd });
+		B.iconDisc('server', 220, y + 65, 90, B.BLUE, a0);
+		B.text('Backup copy', 290, y + 80, { size: 44, color: B.ST.info.fg, alpha: a0, bg: B.ST.info.bg });
+		ctx.save(); ctx.globalAlpha = a0; ctx.strokeStyle = B.C.accent; ctx.lineWidth = 6; ctx.lineCap = 'round';
+		ctx.beginPath(); ctx.moveTo(700, y + 65); ctx.lineTo(1100, y + 65); ctx.moveTo(1080, y + 50); ctx.lineTo(1100, y + 65); ctx.lineTo(1080, y + 80); ctx.stroke(); ctx.restore();
+		B.text('restore', 900, y + 48, { kind: 'bodyReg', size: 36, color: B.C.ink, align: 'center', alpha: a0, bg: B.ST.info.bg });
+		B.iconDisc('folder', 1220, y + 65, 90, B.BLUE, a0);
+		B.text('Your files back', 1290, y + 80, { size: 44, color: B.ST.info.fg, alpha: a0, bg: B.ST.info.bg });
+	}
+	const rows = [['Restore', 'often,', 'Check 1: restore a single file', 'Often'], ['and', 'system', 'Check 2: restore a full system', 'Every couple of months']];
+	rows.forEach(([w, wp, title, when], i) => {
+		// each check arrives complete as it is spoken; its "how often" pill follows on its words
+		const a = B.appear(t, at(w), 0.5), y = 392 + i * 160 + (1 - a) * 12;
 		if (a < 0.02) return;
-		B.text(title, 180, y + 150 + (1 - a) * 12, { kind: 'display', size: 64, color: B.C.ink, alpha: a, bg: '#FFFFFF' });
-		const aw = B.appear(t, pillAt[i], 0.45);
+		B.card(120, y, 1680, 140, { alpha: a });
+		B.text(title, 170, y + 90, { kind: 'display', size: 56, color: B.C.ink, alpha: a, bg: '#FFFFFF' });
+		const aw = B.appear(t, at(wp), 0.45);
 		if (aw > 0.02) {
-			B.card(1180, y + 60, 580, 110, { alpha: aw, fill: B.ST.info.bg, stroke: B.ST.info.bd, r: 55 });
-			B.text(when, 1470, y + 130, { size: 44, color: B.ST.info.fg, align: 'center', alpha: aw, bg: B.ST.info.bg });
+			B.card(1200, y + 22, 560, 96, { alpha: aw, fill: B.ST.info.bg, stroke: B.ST.info.bd, r: 48, shadow: false });
+			B.text(when, 1480, y + 85, { size: 42, color: B.ST.info.fg, align: 'center', alpha: aw, bg: B.ST.info.bg });
 		}
 	});
-	B.logo();
-	B.fadeIO(t, D, 0.2, false);
+	B.finish(t, D);
 };

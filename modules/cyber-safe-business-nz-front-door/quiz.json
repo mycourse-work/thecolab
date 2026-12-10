@@ -23,7 +23,7 @@
           "id": "q1_c",
           "text": "Exploiting weaknesses in systems exposed to the internet",
           "correct": false,
-          "feedback": "This is one of the three, and the focus of this module: email, remote access and other systems that face the internet."
+          "feedback": "This is one of the three, and the focus of this lesson: email, remote access and other systems that face the internet."
         },
         {
           "id": "q1_d",
@@ -75,7 +75,7 @@
           "id": "q3_a",
           "text": "It's reachable over the internet and can reach every computer it's on, so one flaw can open them all",
           "correct": true,
-          "feedback": "Correct. In February 2024 the NCSC warned of a ScreenConnect flaw that let attackers run code without logging in. The fix was an update. Remote-support tools need current updates and two-factor sign-in."
+          "feedback": "Correct. In February 2024 CERT NZ (now part of the NCSC) warned of a ScreenConnect flaw that let attackers run code without logging in. The fix was an update. Remote-support tools need current updates and two-factor sign-in."
         },
         {
           "id": "q3_b",
@@ -121,7 +121,7 @@
     {
       "id": "q5",
       "type": "MULTIPLE_CHOICE",
-      "question": "You run a 12-person business with an outside IT provider. Which first step does this module recommend for this week?",
+      "question": "You run a 12-person business with an outside IT provider. Which first step does this lesson recommend for this week?",
       "answers": [
         {
           "id": "q5_a",

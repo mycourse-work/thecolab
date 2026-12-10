@@ -11,14 +11,16 @@ const ID = 's03', D = TIMING[ID].dur;
 window.SCENE = { duration: D };
 
 // same geometry as s02 (keep in sync)
-const CW = (1680 - 80) / 3, CY = 316, CH = 470;
+const CW = (1680 - 80) / 3, FLOOR = 700; // doors end y 700: the source band starts at 724 (DECISIONS-R4 S)
+// (r4 QA) each door is sized to its own content and they stand on one floor line: the middle door (3 title
+// lines + subline) is the tallest, the side doors (2 title lines) are shorter, so none has a blank lower half
+const DH = [270, 400, 270], top = (i) => FLOOR - DH[i];
 const cx = (i) => 120 + i * (CW + 40);
 const DOORS = [
 	{ icon: 'key', title: ['Stolen usernames', 'and passwords'], sub: [] },
 	{ icon: 'globe', title: ['Weak spots in', 'systems open to', 'the internet'], sub: ['like email or', 'remote access'] },
 	{ icon: 'mail', title: ['Malware in email', 'attachments'], sub: [] },
 ];
-const DARK = { solid: C.ink };
 const hex = (h) => h.match(/\w\w/g).map((v) => parseInt(v, 16));
 const mix = (a, b, p) => { const A = hex(a), Bc = hex(b); return '#' + A.map((v, i) => Math.round(lerp(v, Bc[i], p)).toString(16).padStart(2, '0')).join(''); };
 function doorPath(c, x, y, w, h) { c.beginPath(); c.roundRect(x, y, w, h, [56, 56, 14, 14]); }
@@ -27,37 +29,38 @@ function doorPath(c, x, y, w, h) { c.beginPath(); c.roundRect(x, y, w, h, [56, 5
 function doorCard(i, a, ox, hi, badge) {
 	if (a <= 0.01) return;
 	const c = B.ctx(), x = cx(i) + ox, d = DOORS[i];
+	const CY = top(i);
 	const fill = mix(C.surface, B.BLUE.bg, hi), stroke = mix(C.line, B.BLUE.solid, hi);
 	c.save(); c.globalAlpha = a;
 	c.shadowColor = 'rgba(38,51,65,0.12)'; c.shadowBlur = 24; c.shadowOffsetY = 8;
-	doorPath(c, x, CY, CW, CH); c.fillStyle = fill; c.fill();
+	doorPath(c, x, CY, CW, DH[i]); c.fillStyle = fill; c.fill();
 	c.shadowColor = 'transparent'; c.lineWidth = 2 + 2 * hi; c.strokeStyle = stroke; c.stroke();
 	c.restore();
-	if (badge < 1) B.stepNum(i + 1, x + 58, CY + 54, 56, DARK, a * (1 - badge));
+	if (badge < 1) B.stepNum(i + 1, x + 58, CY + 54, 56, B.BLUE, a * (1 - badge)); // template numeral
 	if (badge > 0.01) { // tab on the top edge of the door
 		const c2 = B.ctx(); c2.save(); c2.font = S.font('body', 34); const bw = c2.measureText('The front door').width + 44; c2.restore();
 		B.E.badge('The front door', x + CW / 2 - bw / 2, CY - 30 + (1 - badge) * 10, 'info', { size: 34, padX: 22, h: 60, solid: true, alpha: a * badge });
 	}
 	// icon disc: red (a way in) on the dimmed doors, blue (information) on the highlighted one
-	B.iconDisc(d.icon, x + CW / 2, CY + 108, 112, B.RED, a * (1 - hi));
-	if (hi > 0.01) B.iconDisc(d.icon, x + CW / 2, CY + 108, 112, B.BLUE, a * hi);
+	B.iconDisc(d.icon, x + CW / 2, CY + 92, 100, B.RED, a * (1 - hi));
+	if (hi > 0.01) B.iconDisc(d.icon, x + CW / 2, CY + 92, 100, B.BLUE, a * hi);
 	const bg = hi > 0.5 ? B.BLUE.bg : C.surface;
-	d.title.forEach((ln, k) => S.text(ln, x + CW / 2, CY + 230 + k * 54, { size: 44, color: C.ink, align: 'center', alpha: a, bg, tag: 'title' }));
-	const y0 = CY + 230 + d.title.length * 54 + 8;
-	d.sub.forEach((ln, k) => S.text(ln, x + CW / 2, y0 + k * 48, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'center', alpha: a, bg, tag: 'sub' }));
+	d.title.forEach((ln, k) => S.text(ln, x + CW / 2, CY + 190 + k * 48, { size: 44, color: C.ink, align: 'center', alpha: a, bg, tag: 'title' }));
+	const y0 = CY + 190 + d.title.length * 48 + 4;
+	d.sub.forEach((ln, k) => S.text(ln, x + CW / 2, y0 + k * 42, { kind: 'bodyReg', size: 38, color: C.ink2, align: 'center', alpha: a, bg, tag: 'sub' }));
 }
 // the Own Your Online strip from s02 (same position), leaves with the doors
 function identityStrip(a) {
 	if (a <= 0.01) return;
-	const y = 236, idT = 'Own Your Online (NCSC):';
-	B.iconDisc('shield', 152, y + 28, 60, B.BLUE, a);
+	const y = 226, idT = 'Own Your Online (NCSC):';
+	B.iconDisc('doc', 152, y + 28, 60, B.BLUE, a);
 	const c = B.ctx(); c.save(); c.font = S.font('body', 40); const w0 = c.measureText(idT).width; c.restore();
 	S.text(idT, 198, y + 42, { size: 40, color: B.BLUE.fg, alpha: a, tag: 'strip' });
 	S.text('most common ways ransomware attackers get in', 198 + w0 + 14, y + 42, { kind: 'bodyReg', size: 40, color: C.ink, alpha: a, tag: 'strip' });
 }
 
 // edge-device tiles
-const TW = 380, TG = (1680 - 4 * TW) / 3, TY = 330, TH = 280;
+const TW = 380, TG = (1680 - 4 * TW) / 3, TY = 318, TH = 236; // tiles 318-554, banner 572-700 (clear of the source band)
 const TILES = [
 	{ icon: 'firewall', label: ['Firewall'], cue: 'firewalls' },
 	{ icon: 'router', label: ['Router'], cue: 'routers' },
@@ -71,8 +74,8 @@ function tile(i, p) {
 	const c = B.ctx(), d = TILES[i];
 	c.save(); c.translate(x + TW / 2, TY + TH / 2); c.scale(s, s); c.translate(-TW / 2, -TH / 2);
 	B.card(0, 0, TW, TH, { fill: C.surface, stroke: B.BLUE.bd, alpha: p });
-	B.iconDisc(d.icon, TW / 2, 95, 120, B.BLUE, p);
-	d.label.forEach((ln, k) => S.text(ln, TW / 2, 215 + k * 46, { size: 40, color: C.ink, align: 'center', alpha: p, bg: C.surface, tag: 'tile' }));
+	B.iconDisc(d.icon, TW / 2, 76, 100, B.BLUE, p);
+	d.label.forEach((ln, k) => S.text(ln, TW / 2, 172 + k * 44, { size: 40, color: C.ink, align: 'center', alpha: p, bg: C.surface, tag: 'tile' }));
 	c.restore();
 }
 
@@ -83,7 +86,9 @@ const tFive = at(ID, 'Five Eyes') - 0.15;
 
 window.renderAt = (t) => {
 	S.begin();
-	B.header(t, 'Protect your business · Lesson 1', 'The front door: edge devices', ['Source: NCSC NZ, Security for edge devices', 'published 5 Feb 2025']);
+	B.header(t, 'Protect your business · Lesson 1', 'The front door: edge devices');
+	// the doors carried over from s02 are Own Your Online's list; the line changes as they leave and the NCSC's edge devices arrive
+	B.source(t, [[0, 'Own Your Online · Protect against ransomware · checked 10 Dec 2026'], [tOut + 0.25, 'NCSC · Security for edge devices · 5 Feb 2025']]);
 	// phase 1: the three doors from s02
 	const hi = ease.inOut(seg(t, tHi, tHi + 0.5));
 	const badge = B.enter(t, tBadge, 0.45);
@@ -99,18 +104,18 @@ window.renderAt = (t) => {
 	// the kicker sits mid-stage with the front-door icon while it is alone, then rises as the first tile grows
 	const k = B.enter(t, tEdge - 0.1, 0.5), up = ease.inOut(seg(t, tTiles[0] - 0.45, tTiles[0] + 0.25));
 	if (k > 0.01) {
-		const ky = lerp(560, 296, up) + (1 - k) * 14;
+		const ky = lerp(540, 290, up) + (1 - k) * 14;
 		if (up < 0.99) B.iconDisc('doorOpen', 960, ky - 170, 150, B.BLUE, k * (1 - up));
 		S.text('What the NCSC calls edge devices', 960, ky, { kind: 'display', size: 60, color: B.BLUE.solid, align: 'center', alpha: k, tag: 'kicker' });
 	}
 	TILES.forEach((_, i) => tile(i, B.enter(t, tTiles[i], 0.6)));
 	const f = B.enter(t, tFive, 0.55);
 	if (f > 0.01) {
-		const y = 640 + (1 - f) * 16;
-		B.card(120, y, 1680, 145, { fill: B.RED.bg, stroke: B.RED.bd, alpha: f });
-		B.iconDisc('bell', 205, y + 72, 96, B.RED, f);
-		S.text('NZ’s NCSC and partner cyber security agencies (Five Eyes):', 290, y + 58, { size: 36, color: B.RED.fg, alpha: f, bg: B.RED.bg, tag: 'banner' });
-		S.text('more targeted attacks on edge devices', 290, y + 112, { kind: 'bodyReg', size: 40, color: C.ink, alpha: f, bg: B.RED.bg, tag: 'banner' });
+		const y = 572 + (1 - f) * 16;
+		B.card(120, y, 1680, 128, { fill: B.RED.bg, stroke: B.RED.bd, alpha: f });
+		B.iconDisc('bell', 205, y + 64, 92, B.RED, f);
+		S.text('NZ’s NCSC and partner cyber security agencies (Five Eyes):', 290, y + 52, { size: 36, color: B.RED.fg, alpha: f, bg: B.RED.bg, tag: 'banner' });
+		S.text('more targeted attacks on edge devices', 290, y + 102, { kind: 'bodyReg', size: 40, color: C.ink, alpha: f, bg: B.RED.bg, tag: 'banner' });
 	}
 	B.grain(t, 0.04);
 	B.finish(t, { D, in: 'header', out: 'full' });

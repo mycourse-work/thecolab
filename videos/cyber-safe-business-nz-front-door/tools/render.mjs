@@ -34,6 +34,7 @@ try {
 		for (const t of stills.split(',').map(Number)) {
 			await writeFile(`${ROOT}/out/stills/${name}-t${t}.png`, await page.frame(t));
 			const issues = await page.eval(`(${checkLayout.toString()})(window.__boxes, ${W}, ${H}, ${MY})`);
+			issues.push(...await page.eval(`(${checkBand.toString()})()`));
 			console.log(`${name} t=${t}: ${issues.length ? issues.join(' | ') : 'layout ok'}`);
 			if (issues.length) code = 1;
 		}
@@ -75,5 +76,26 @@ function checkLayout(boxes, W = 1920, H = 1080, MY = 40) {
 		const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
 		if (ox > 2 && oy > 4) out.push(`OVERLAP "${a.str}" x "${b.str}"`);
 	}
+	return out;
+}
+
+// runs in the page (DECISIONS-R4 S): in a scene with a source line, nothing but the source line may be drawn in
+// y 724-810. Checks text boxes and the pixels (anything not the cream background outside the source line's box;
+// tolerance covers the film grain).
+function checkBand() {
+	if (!window.__sourceBand) return [];
+	const out = [], boxes = window.__boxes;
+	for (const b of boxes) if (b.tag !== 'source' && b.y + b.h > 724 && b.y < 810) out.push(`BAND text "${b.str}" [y ${b.y | 0}-${(b.y + b.h) | 0}]`);
+	const src = boxes.filter((b) => b.tag === 'source').concat(window.__srcBoxes || []); // incl. lines mid cross-fade
+	const cv = document.querySelector('canvas'), c = cv.getContext('2d');
+	const d = c.getImageData(0, 724, cv.width, 86).data, bg = [0xF4, 0xF1, 0xEA];
+	let bad = 0, ex = null;
+	for (let y = 0; y < 86; y++) for (let x = 0; x < cv.width; x++) {
+		const i = (y * cv.width + x) * 4;
+		if (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) < 40) continue;
+		if (src.some((b) => x >= b.x - 4 && x <= b.x + b.w + 4 && y + 724 >= 736 && y + 724 <= 806)) continue;
+		bad++; if (!ex) ex = [x, y + 724];
+	}
+	if (bad > 30) out.push(`BAND pixels ${bad} not background (first at ${ex})`);
 	return out;
 }
