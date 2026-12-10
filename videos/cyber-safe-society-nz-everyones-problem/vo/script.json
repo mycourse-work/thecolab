@@ -6,16 +6,16 @@
    "chapter": 1,
    "clips": [
     [
-     "Your home router could be used to attack someone else, and you would probably never know.",
-     "Your home router could be used to attack someone else, and you would probably never know."
-    ],
-    [
-     "This is Protect our communities, from The Colab.",
+     "This is Protect our communities, from TheColab.",
      "This is Protect our communities, from The Colab."
     ],
     [
      "Why cyber security is everyone’s problem.",
      "Why cyber security is everyone's problem."
+    ],
+    [
+     "Your home router could be used to attack someone else, and you would probably never know.",
+     "Your home router could be used to attack someone else, and you would probably never know."
     ]
    ]
   },
@@ -135,7 +135,8 @@
      "Hang up, and report it."
     ]
    ],
-   "hold": 0.1
+   "hold": 1.6,
+   "holdMax": 1.6
   },
   {
    "id": "s09",

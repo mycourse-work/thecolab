@@ -25,15 +25,18 @@ window.renderAt = (t) => {
 	header(t, 4, 'Questions any board can ask', { chapters: CH2 });
 
 	const sc = 1.0 + 0.04 * ease.inOut(seg(t, 0, D));
-	const px = lerp(PX_START, PX_END, ease.inOut(seg(t, tNcsc, tSugg)));
+	// polish round: while alone the photo is a wider centred card (900 px, crop keeps all faces) and the source line is
+	// up from 0.6 s, so the stage is not half-empty; it narrows to 690 px as it slides into the left column
+	const pm = ease.inOut(seg(t, tNcsc, tSugg)), pw = lerp(900, PW, pm);
+	const px = lerp((1920 - 900) / 2, PX_END, pm);
 	// round 3: photo fades in over the first 0.4 s (was full from frame 0: hard cut from the cream s08)
 	ctx.save(); ctx.globalAlpha = ease.inOut(seg(t, 0, 0.4));
-	E.photoCard(img, px, PY, PW, PH, { scale: sc });
+	E.photoCard(img, px, PY, pw, PH, { scale: sc });
 	ctx.restore();
 
 	// label above the cards on "suggests"
 	const pl = pop(t, tSugg, 0.5);
-	S.text('Based on questions the NCSC suggests leaders ask', RX, 266 + (1 - pl) * 10, { size: 36, color: C.accent, alpha: pl, bg: C.bg, maxW: RW });
+	S.text('Questions the NCSC suggests leaders ask', RX, 266 + (1 - pl) * 10, { size: 40, color: C.accent, alpha: pl, bg: C.bg, maxW: RW });
 
 	qs.forEach((q, i) => {
 		const p = pop(t, q.t, 0.6);
@@ -47,7 +50,7 @@ window.renderAt = (t) => {
 		const y0 = y + QH / 2 - ((lines.length - 1) * lh) / 2 + 15;
 		lines.forEach((ln, k) => S.text(ln, RX + 52, y0 + k * lh, { kind: 'display', size: 44, color: C.ink, alpha: p, bg: C.surface, maxW: RW - 100 }));
 	});
-	source('NCSC · Cyber Threat Report 2026, Judgement 4 · checked 11 Dec 2026', t, tNcsc); // round 4: on "The NCSC"
+	source('NCSC · Cyber Threat Report 2026, Judgement 4 · checked 11 Dec 2026', t, 0.6); // polish round: with the photo (was on "The NCSC")
 	endFade(t, D);
 	window.__ready = true;
 };

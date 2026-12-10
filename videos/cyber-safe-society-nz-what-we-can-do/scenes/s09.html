@@ -10,10 +10,11 @@ window.SCENE = { duration: D };
 const { C } = S;
 const ctx = S.getCtx();
 const TITLE = 'The treasurer’s trap';
-const tMail = 0.35, tFlag = at(SID, 'change') - 0.4;
-const tStep1 = at(SID, 'number') - 0.5, tStep1Text = at(SID, 'number') - 0.5, tStep2 = at(SID, 'before') - 0.45;
+const tMail = 0.35, tFlag = at(SID, 'change') - 0.3;
+const tStep1 = at(SID, 'check') - 0.3, tStep1Text = tStep1, tStep2 = at(SID, 'before') - 0.3; // gate round: step 1 on "Check it by phone" (was "number", 2.5 s later)
+const tSlide = tStep1 - 0.6; // the email is centred while alone, slides left (done by tStep1) to make room for the flow
 // email card
-const EX = 120, EY = 272, EW = 770, EH = 310; // round 3: no body bars, ends 582 (+ shadow): source band clear
+const EX = 120, EY = 272, EW = 770, EH = 330; // round 3: no body bars, ends 582 (+ shadow): source band clear
 const SUBJ = 'Our bank details have changed', SS = 40;
 // flow
 const FX = 940, FW = 900, S1Y = 345, S1H = 140, S2Y = 545, S2H = 130; // ends 675
@@ -26,30 +27,31 @@ window.renderAt = (t) => {
 	// email (example)
 	const a = S.appear(t, tMail, 0.6);
 	if (a > 0) {
-		ctx.save(); ctx.translate(0, (1 - a) * 24);
+		const ox = S.lerp((1920 - EW) / 2 - EX, 0, S.ease.inOut(S.seg(t, tSlide, tStep1)));
+		ctx.save(); ctx.translate(ox, (1 - a) * 24);
 		S.card(EX, EY, EW, EH, { alpha: a, r: 24 });
-		S.chip('Example', EX + 40, EY + 36, { alpha: a, fill: C.surface2, stroke: C.lineStrong, color: C.ink2 });
+		S.chip('Example', EX + 40, EY + 32, { size: 40, alpha: a, fill: C.surface2, stroke: C.lineStrong, color: C.ink2 });
 		// flag highlight behind the subject row
 		const f = easeOut(S.seg(t, tFlag, tFlag + 0.5));
-		const RX = EX + 24, RY = EY + 146, RW = EW - 48, RH = 124;
+		const RX = EX + 24, RY = EY + 166, RW = EW - 48, RH = 136;
 		if (f > 0) {
 			ctx.save(); ctx.globalAlpha = a * f; S.rrect(RX, RY, RW, RH, 16); ctx.fillStyle = AMBERSOFT; ctx.fill();
 			ctx.lineWidth = 4; ctx.strokeStyle = AMBER; ctx.stroke(); ctx.restore();
 		}
 		const bgS = f > 0.5 ? AMBERSOFT : C.surface;
-		S.text('Subject:', EX + 48, EY + 192, { kind: 'bodyReg', size: 30, color: C.ink2, alpha: a, bg: bgS, tag: 'mail' });
-		S.text(SUBJ, EX + 48, EY + 246, { size: SS, color: C.ink, alpha: a, bg: bgS, tag: 'mail', maxW: EW - 96 });
+		S.text('Subject:', EX + 48, RY + 52, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: a, bg: bgS, tag: 'mail' });
+		S.text(SUBJ, EX + 48, RY + 110, { size: SS, color: C.ink, alpha: a, bg: bgS, tag: 'mail', maxW: EW - 96 });
 		// round 3: no grey placeholder body bars (read as a skeleton); the card is the label + subject only
-		// "Red flag" tag hanging off the highlight's top-right
+		// "Red flag" tag: polish round, fully outside the highlight (above its top-right corner, 12 px clear), 40 px
 		if (f > 0) {
 			const s = S.lerp(0.9, 1, f);
 			ctx.save(); ctx.globalAlpha = a * f;
-			const label = 'Red flag'; ctx.font = S.font('body', 30); const lw = ctx.measureText(label).width;
-			const TW = lw + 94, TH = 56, TX = RX + RW - TW - 16, TY = RY - TH / 2 - 4;
+			const label = 'Red flag'; ctx.font = S.font('body', 40); const lw = ctx.measureText(label).width;
+			const TW = lw + 110, TH = 68, TX = RX + RW - TW, TY = RY - TH - 12;
 			ctx.translate(TX + TW / 2, TY + TH / 2); ctx.scale(s, s); ctx.translate(-(TX + TW / 2), -(TY + TH / 2));
 			S.rrect(TX, TY, TW, TH, TH / 2); ctx.fillStyle = RED; ctx.fill(); // red = danger (standard 7)
-			glyph('alert', TX + 34, TY + TH / 2, 30, '#FFFFFF', 3.5);
-			S.text(label, TX + 62, TY + TH / 2 + 1, { size: 30, color: '#FFFFFF', baseline: 'middle', alpha: a * f, bg: RED, tag: 'flag' });
+			glyph('alert', TX + 40, TY + TH / 2, 36, '#FFFFFF', 4);
+			S.text(label, TX + 74, TY + TH / 2 + 1, { size: 40, color: '#FFFFFF', baseline: 'middle', alpha: a * f, bg: RED, tag: 'flag' });
 			ctx.restore();
 		}
 		ctx.restore();
@@ -77,12 +79,12 @@ window.renderAt = (t) => {
 		if (ar > 0.6) { ctx.globalAlpha = S.seg(ar, 0.6, 1); ctx.beginPath(); ctx.moveTo(x - 14, ye - 14); ctx.lineTo(x, ye); ctx.lineTo(x + 14, ye - 14); ctx.stroke(); }
 		ctx.restore();
 	}
-	const p2 = S.appear(t, tStep2, 0.6);
+	const p2 = S.appear(t, tStep2, 0.4);
 	if (p2 > 0) {
 		ctx.save(); ctx.translate((1 - p2) * 30, 0);
 		S.card(FX, S2Y, FW, S2H, { alpha: p2, r: 24 });
 		ctx.restore();
-		S.tick(FX + 84 + (1 - p2) * 30, S2Y + S2H / 2, 46, S.seg(t, tStep2 + 0.15, tStep2 + 0.55), { fill: GREEN });
+		S.tick(FX + 84 + (1 - p2) * 30, S2Y + S2H / 2, 46, S.seg(t, tStep2 + 0.15, tStep2 + 0.55), { fill: C.accent }); // POLISH-SPEC 4: ticks are accent blue
 		S.text('Only then pay', FX + 158 + (1 - p2) * 30, S2Y + S2H / 2 + 2, { size: 48, color: C.ink, baseline: 'middle', alpha: p2, bg: C.surface, tag: 'flow' });
 	}
 	circlesBadge('club');

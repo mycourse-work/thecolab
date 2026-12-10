@@ -22,14 +22,16 @@ const R = (k) => ({ x: H[k].x + 88, y: H[k].g - 12 }); // router centre
 const red = ['B0', 'A1', 'B2', 'A3', 'A4', 'B4', 'B5'];
 const step = (tRout + 0.3 - tComp) / (red.length - 1);
 const redAt = Object.fromEntries(red.map((k, i) => [k, tComp + i * step]));
-// the hidden route: from the left, hopping through 4 red routers, out to the target
-const TGT = { x: 1630, y: 420, w: 170, h: 76 };
-// routed in a lane above the roofs, dropping into each hop router (all row A, so the drops fall between houses)
-const LANE = 236;
-const hops = ['A1', 'A3', 'A4'];
-const route = [[132, 460], [330, 460], [330, LANE]]; // riser left of the street; the label sits under the line
-for (const k of hops) { const r = R(k); route.push([r.x - 12, LANE], [r.x - 12, r.y - 12], [r.x + 12, r.y - 12], [r.x + 12, LANE]); }
-route.push([TGT.x + TGT.w / 2, LANE], [TGT.x + TGT.w / 2, TGT.y]);
+// the hidden route: from the real source along a lane between the two rows, through ALL 7 red routers
+// (row B: dips down into the router top; row A: rises into the router bottom), then into the target's left side
+const LANE = 460;
+const TGT = { x: 1630, y: LANE - 38, w: 170, h: 76 };
+const route = [[132, LANE]];
+for (const k of [...red].sort((p, q) => R(p).x - R(q).x)) {
+	const r = R(k), yy = k[0] === 'A' ? r.y + 12 : r.y - 12;
+	route.push([r.x - 12, LANE], [r.x - 12, yy], [r.x + 12, yy], [r.x + 12, LANE]);
+}
+route.push([TGT.x - 4, LANE]);
 
 function house(h, a) {
 	const ctx = S.getCtx(), x = h.x - 55, w = 110, top = h.g - 70;
@@ -59,11 +61,6 @@ function mix(a, b, p) {
 	const pa = a.match(/\w\w/g).map((h) => parseInt(h, 16)), pb = b.match(/\w\w/g).map((h) => parseInt(h, 16));
 	return 'rgb(' + pa.map((v, i) => Math.round(v + (pb[i] - v) * clamp(p))).join(',') + ')';
 }
-function chipRight(label, right, y, a) {
-	const ctx = S.getCtx(); ctx.save(); ctx.font = S.font('body', 30);
-	const w = ctx.measureText(label).width + 42; ctx.restore();
-	S.chip(label, right - w, y, { size: 30, alpha: a });
-}
 // partial polyline (p 0..1 of total length); returns the head point
 function polyline(pts, p) {
 	const ctx = S.getCtx(); const L = []; let tot = 0;
@@ -81,7 +78,7 @@ window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	header(t, 3, 'Attackers borrow ordinary devices');
-	chipRight('NCSC alert · 24 April 2026', 1800, 112, pop(t, tApr));
+	// (no date chip: the date is in the source line, once per scene)
 
 	// ground lines
 	const pg = ease.out(seg(t, 0, 0.8));
@@ -92,16 +89,23 @@ window.renderAt = (t) => {
 	for (const h of houses) house(h, pop(t, 0.05 + (h.i % 6) * 0.06 + (h.g === GB ? 0.12 : 0), 0.5));
 
 	// no links between routers: the red routers alone show the compromised network, so the only line is the hidden route
-	const pr = ease.inOut(seg(t, tHide, tHide + 1.3));
+	const pr = ease.inOut(seg(t, tHide + 0.1, tHide + 1.7));
 	// the hidden route (dashed), drawn on "hide where attacks really come from"
 	if (pr > 0) {
 		ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 		ctx.strokeStyle = RED; ctx.lineWidth = 5; ctx.setLineDash([16, 12]); ctx.lineDashOffset = -t * 30;
 		polyline(route, pr);
 		ctx.restore();
+		// arrowhead into "Target" once the route arrives
+		const ah = ease.out(seg(pr, 0.96, 1));
+		if (ah > 0) {
+			const ax = TGT.x - 2, ay = LANE;
+			ctx.save(); ctx.globalAlpha = ah; ctx.fillStyle = RED;
+			ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax - 22, ay - 14); ctx.lineTo(ax - 22, ay + 14); ctx.closePath(); ctx.fill(); ctx.restore();
+		}
 		// origin dot
 		ctx.save(); ctx.globalAlpha = pop(t, tHide, 0.4);
-		ctx.beginPath(); ctx.arc(132, 460, 10, 0, Math.PI * 2); ctx.fillStyle = RED; ctx.fill(); ctx.restore();
+		ctx.beginPath(); ctx.arc(132, LANE, 10, 0, Math.PI * 2); ctx.fillStyle = RED; ctx.fill(); ctx.restore();
 	}
 	// routers
 	for (const h of houses) {
@@ -112,22 +116,22 @@ window.renderAt = (t) => {
 		const bump = tr !== undefined ? 1 + 0.25 * Math.sin(Math.PI * seg(t, tr, tr + 0.4)) : 1;
 		router(r.x, r.y, { h: hl, r: rp }, pop(t, 0.3 + (h.i % 6) * 0.06, 0.5), 1.35 * bump);
 	}
-	// target box
-	const pt = pop(t, tHide + 0.6, 0.5);
+	// target box: in place before the route reaches it, so the route always ends in it
+	const pt = pop(t, tHide - 0.2, 0.5);
 	if (pt > 0) {
 		S.card(TGT.x, TGT.y + (1 - pt) * 10, TGT.w, TGT.h, { alpha: pt, stroke: C.ink, r: 14 });
-		S.text('Target', TGT.x + TGT.w / 2, TGT.y + TGT.h / 2 + 2 + (1 - pt) * 10, { size: 36, color: C.ink, align: 'center', baseline: 'middle', alpha: pt, bg: C.surface });
+		S.text('Target', TGT.x + TGT.w / 2, TGT.y + TGT.h / 2 + 2 + (1 - pt) * 10, { size: 40, color: C.ink, align: 'center', baseline: 'middle', alpha: pt, bg: C.surface });
 	}
 	// labels
 	const ps = pop(t, tHide + 0.15, 0.5);
-	S.text('Real source', 120, 522 - (1 - ps) * 8, { size: 36, color: C.ink, alpha: ps, bg: C.bg });
-	S.text('hidden', 120, 566 - (1 - ps) * 8, { size: 36, color: C.ink, alpha: ps, bg: C.bg });
+	S.text('Real source', 120, 524 - (1 - ps) * 8, { size: 40, color: C.ink, alpha: ps, bg: C.bg });
+	S.text('hidden', 120, 574 - (1 - ps) * 8, { size: 40, color: C.ink, alpha: ps, bg: C.bg });
 	const pl = pop(t, tRout, 0.5);
 	if (pl > 0) {
-		router(146, 676, { h: 1, r: 1 }, pl, 1.35);
-		S.text('Mainly home and small office routers', 206, 690 + (1 - pl) * 10, { size: 40, color: C.ink, alpha: pl, bg: C.bg });
+		router(155, 676, { h: 1, r: 1 }, pl, 1.35); // left edge at x 120
+		S.text('Mainly home and small office routers', 215, 690 + (1 - pl) * 10, { size: 40, color: C.ink, alpha: pl, bg: C.bg });
 	}
-	source('NCSC alert · Covert networks of compromised devices · 24 Apr 2026', t);
+	source('NCSC alert · Covert networks of compromised devices · published 24 Apr 2026', t);
 	window.__ready = true;
 };
 window.__ready = true;

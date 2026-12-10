@@ -10,12 +10,13 @@ const logo = await E.loadImage('../assets/logo-light.png');
 const { C, ease, seg, lerp } = S;
 const SC = 's01', D = dur(SC);
 window.SCENE = { duration: D };
-const tTitle = at(SC, 'Lesson'), tOut = at(SC, 'outside platforms'), tRely = at(SC, 'rely on');
-// end of the "suppliers" clip: the hook annotations fade out in the pause, then the title block arrives (STANDARDS 8)
-const T1 = T.s01.clips[1].off, hookOut = (t) => 1 - ease.inOut(seg(t, T1 + 0.15, T1 + 0.55)), tBlock = T1 + 0.55;
+// polish round: the title card is complete at frame 0 (thumbnail = poster) and holds while "Lesson 2: the services
+// we rely on" is spoken (clip a); it fades out (0.4 s) before the hook, whose annotations then stay to the scene-end fade
+const tHook = at(SC, 'One ordinary'), tOut = at(SC, 'outside platforms'), tRely = at(SC, 'rely on', 1);
+const hookOut = () => 1;
 // pins in source-image pixels (1536x1024); stem length in px; label sits above the dot
 const PINS = [
-	{ label: 'Water', ix: 1344, iy: 236, stem: 34, t0: at(SC, 'water') },
+	// (no "Water" pin: the photo shows no reservoir or tank; the voice still names water)
 	{ label: 'School', ix: 1290, iy: 372, stem: 52, t0: at(SC, 'school') },
 	{ label: 'Medical centre', ix: 893, iy: 398, stem: 64, t0: at(SC, 'medical centre') },
 	{ label: 'Pharmacy', ix: 630, iy: 392, stem: 52, t0: at(SC, 'pharmacy') },
@@ -56,9 +57,9 @@ window.renderAt = (t) => {
 	ctx.drawImage(img, dx, dy, img.width * k, img.height * k);
 	const P = (ix, iy) => [dx + ix * k, dy + iy * k];
 	// left dark panel for text
-	const g = ctx.createLinearGradient(0, 0, 1000, 0);
-	g.addColorStop(0, 'rgba(24,33,44,0.93)'); g.addColorStop(0.55, 'rgba(24,33,44,0.84)'); g.addColorStop(1, 'rgba(24,33,44,0)');
-	ctx.fillStyle = g; ctx.fillRect(0, 0, 1000, 1080);
+	const g = ctx.createLinearGradient(0, 0, 1100, 0); // lesson 1 s01 panel (POLISH-SPEC 1)
+	g.addColorStop(0, 'rgba(24,33,44,0.92)'); g.addColorStop(0.62, 'rgba(24,33,44,0.80)'); g.addColorStop(1, 'rgba(24,33,44,0)');
+	ctx.fillStyle = g; ctx.fillRect(0, 0, 1100, 1080);
 	const pts = PINS.map((p) => P(p.ix, p.iy));
 	const ho = hookOut(t);
 	// pins first (lines are drawn from their label tops)
@@ -69,13 +70,12 @@ window.renderAt = (t) => {
 	if (pc > 0 && ho > 0.01) {
 		ctx.save(); ctx.globalAlpha = ho; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 3; ctx.setLineDash([10, 9]); ctx.lineCap = 'round';
 		const bottom = HUB.y + HUB.h / 2;
-		const ends = [[HUB.x + HUB.w / 2 + 8, HUB.y], [HUB.x + 110, bottom + 6], [HUB.x - 10, bottom + 6], [HUB.x - 110, bottom + 6]];
+		const ends = [[HUB.x + 110, bottom + 6], [HUB.x - 10, bottom + 6], [HUB.x - 110, bottom + 6]];
 		pills.forEach((b, i) => {
 			const q = ease.inOut(seg(pc * 1.3 - i * 0.1, 0, 1));
 			if (q <= 0) return;
 			const [x1, y1] = ends[i];
-			// Water sits right of the hub: leave from its left edge; others leave from their top edge
-			const x0 = i === 0 ? b.x - b.w / 2 - 6 : b.x, y0 = i === 0 ? b.y + b.h / 2 : b.y - 6;
+			const x0 = b.x, y0 = b.y - 6; // from the top edge of each label
 			ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(lerp(x0, x1, q), lerp(y0, y1, q)); ctx.stroke();
 		});
 		ctx.restore();
@@ -87,20 +87,20 @@ window.renderAt = (t) => {
 		ctx.restore();
 		S.text('Outside suppliers', HUB.x, HUB.y + 1 + (1 - ph) * 10, { size: 36, color: C.ink, align: 'center', baseline: 'middle', alpha: ph, bg: '#FFFFFF' });
 	}
-	// left text: hook line, then the course title
-	const hookA = pop(t, 0.3, 0.6) * ho;
+	// left text: hook line after the title block has gone
+	const hookA = pop(t, tHook - 0.3, 0.6);
 	if (hookA > 0.01) {
-		['One ordinary', 'week'].forEach((ln, i) => S.text(ln, 120, 470 + i * 96 + (1 - pop(t, 0.3, 0.6)) * 20, { kind: 'display', size: 80, color: '#FFFFFF', alpha: hookA, bg: C.dark }));
+		['One ordinary', 'week'].forEach((ln, i) => S.text(ln, 120, 470 + i * 96 + (1 - hookA) * 20, { kind: 'display', size: 80, color: '#FFFFFF', alpha: hookA, bg: C.dark }));
 	}
-	// title block (lesson 1 s01 template): eyebrow, title, lesson line, light logo; logo ends above y 760
-	const tA = pop(t, tBlock, 0.6);
+	// title block = lesson 1 s01 geometry: eyebrow y 250, title y 360 + i*96, lesson line y 610, light logo y 650
+	const tA = 1 - ease.inOut(seg(t, tHook - 0.9, tHook - 0.5));
 	if (tA > 0.01) {
-		const y = 280 + (1 - tA) * 20;
+		const y = 250;
 		S.text('PROTECT OUR COMMUNITIES', 120, y, { size: 34, color: '#B5DFF6', alpha: tA, bg: C.dark });
 		['The services', 'we rely on'].forEach((ln, i) => S.text(ln, 120, y + 110 + i * 96, { kind: 'display', size: 80, color: '#FFFFFF', alpha: tA, bg: C.dark }));
-		S.text('Lesson 2 · The Colab', 120, y + 300, { size: 40, color: '#E4F4FD', alpha: pop(t, tBlock + 0.3), bg: C.dark });
-		const la = pop(t, tBlock + 0.5), LW = 240, LH = LW * logo.height / logo.width;
-		if (la > 0) { ctx.save(); ctx.globalAlpha = la; ctx.drawImage(logo, 120, y + 340, LW, LH); ctx.restore(); }
+		S.text('Lesson 2 · TheColab', 120, y + 360, { size: 40, color: '#E4F4FD', alpha: tA, bg: C.dark });
+		const LW = 240, LH = LW * logo.height / logo.width;
+		ctx.save(); ctx.globalAlpha = tA; ctx.drawImage(logo, 120, y + 400, LW, LH); ctx.restore();
 	}
 	// fade to the cream background over the last 0.4 s, so the cut to the cream slides is not a hard luminance jump
 	const fo = ease.inOut(seg(t, D - 0.3, D)); // round 4: 0.3 s

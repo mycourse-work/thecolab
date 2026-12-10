@@ -25,8 +25,10 @@ window.renderAt = (t) => {
 	const pn = pop(t, tNext, 0.65);
 	S.text('Next: Who does what in New Zealand', 960, 640 + (1 - pn) * 20, { kind: 'display', size: 64, color: C.ink, align: 'center', alpha: pn, bg: C.bg });
 	// attribution: only the agencies whose sources appear on screen in this video
-	const pa = pop(t, tGeneral + 0.6, 0.6);
-	S.text('Based on publicly available guidance from the NCSC, Own Your Online and the Office of the Privacy Commissioner', 960, 752, { kind: 'bodyReg', size: 30, color: C.ink2, align: 'center', alpha: pa, bg: C.bg });
+	// polish round: 40 px (POLISH-SPEC 3), two centred lines ending by y 772, last, just after the Next line
+	const pa = pop(t, tNext + 0.4, 0.6);
+	// gate fix: one line at lesson 1's y 756 (>= 60 px clear of the Next line)
+	S.text('Based on guidance from the NCSC, Own Your Online and the Privacy Commissioner', 960, 756, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'center', alpha: pa, bg: C.bg, maxW: 1680 });
 	window.__ready = true;
 };
 window.__ready = true;

@@ -1,6 +1,6 @@
 # Why cyber security is everyone's problem
 
-Allow 10 minutes.
+Allow 7 minutes for this page.
 
 Most cyber security advice is about protecting yourself: your passwords, your phone, your bank account. That matters. This lesson looks at the other side. The systems we use are connected, so what happens on one person's router, inbox or phone can affect people they have never met. The same is true in reverse: one person who reports a scam can help protect many others.
 
@@ -18,7 +18,7 @@ Each year the NCSC publishes a Cyber Threat Report. The 2026 report covers 1 Jul
 | Reports made by individuals | 3,627 |
 | Reports made by organisations | 671 |
 | Incidents handled as being of potential national significance | 369 (up from 331 in 2024/25) |
-| Direct financial loss recorded (where victims chose to report it) | $23.8 million |
+| Direct financial loss recorded | $23.8 million |
 
 Two things stand out. First, most reports come from ordinary people, not organisations. Second, the number of incidents of potential national significance went up, even though total reports fell from 5,995 the year before. The NCSC says that fall may partly reflect changes in how and where people report, such as reporting directly to banks. The NCSC is open about the limits of its numbers: it says they "should be regarded as illustrative rather than a complete overview." It also says it does not have a perfect understanding of New Zealand's cyber security environment.
 
@@ -65,11 +65,11 @@ The same habit works for any unexpected call or message that claims to be from y
 
 ## Why one report helps everyone
 
-The NCSC says "almost half of the reports we receive are about phishing", which means fake emails or texts that try to get you to click a link or enter details.
+The NCSC's reporting page says almost half of the reports it receives are about phishing ("Almost half of the reports we receive are about phishing"). Phishing means fake emails or texts that try to get you to click a link or enter details.
 
 Here is what can happen after you report a phishing link, based on the NCSC's reporting page:
 
-1. **You report it** online at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/). You can report anonymously.
+1. **You report it:** report online at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) or call 0800 114 115. You can report anonymously.
 2. **The link is checked.** Links verified as phishing are listed on the NCSC Phishing Disruption Service.
 3. **It gets blocked.** Organisations subscribed to that service, such as cyber security providers, can block the site for everyone they serve.
 4. **The NCSC asks for a takedown.** It sends requests to the companies hosting the site. If they comply, the site "can't be used to scam other New Zealanders."
@@ -95,7 +95,7 @@ None of these steps needs technical skill. Each one protects people beyond the t
 
 - [ ] **Check your router.** Change its default admin login if you never have, and make sure it gets updates. If it came from your provider, ask what they do to keep it secure.
 - [ ] **Turn on two-factor authentication (2FA) for your email.** It adds a second check, like a code on your phone, as well as your password. Own Your Online's [2FA guide](https://www.ownyouronline.govt.nz/personal/get-protected/guides/set-up-2fa/) links to the steps for common services.
-- [ ] **Report the next scam you see** at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/), so it can be stopped before it reaches the next person.
+- [ ] **Report the next scam you see:** report online at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) or call 0800 114 115, so it can be stopped before it reaches the next person.
 
 ## Sources
 
@@ -108,6 +108,6 @@ All checked 11 December 2026.
 - NCSC, [Cyber Threat Report 2026: Judgement 4](https://www.ncsc.govt.nz/insights-and-research/cyber-threat-reports/cyber-threat-report-2026/judgement-4/)
 - NCSC alert, 24 April 2026, [Defending against China-nexus covert networks of compromised devices](https://www.ncsc.govt.nz/alerts/defending-against-china-nexus-covert-networks-of-compromised-devices/)
 - NCSC alert, 29 July 2026, [Scammers impersonating the NCSC](https://www.ncsc.govt.nz/alerts/scammers-impersonating-the-ncsc/)
-- NCSC, [Report an incident](https://www.ncsc.govt.nz/report/)
+- NCSC, [Report it](https://www.ncsc.govt.nz/report/) (the reporting page)
 - Own Your Online, [Secure your home network](https://www.ownyouronline.govt.nz/personal/get-protected/guides/secure-your-home-network/)
 - Own Your Online, [Five quick steps to online security](https://www.ownyouronline.govt.nz/personal/get-protected/guides/five-quick-steps-to-online-security/)

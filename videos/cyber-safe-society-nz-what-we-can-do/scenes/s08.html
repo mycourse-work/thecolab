@@ -10,17 +10,17 @@ window.SCENE = { duration: D };
 const { C } = S;
 const ctx = S.getCtx();
 const CARDS = [
-	{ label: 'The Privacy Act applies', g: 'lock', t: at(SID, 'Privacy Act') - 0.45 },
-	{ label: 'Each needs a privacy officer', g: 'people', t: at(SID, 'each needs') - 0.35 }, // on "each": held > 2 s
+	{ label: 'The Privacy Act applies', g: 'lock', t: at(SID, 'Privacy Act') - 0.3 },
+	{ label: 'Each needs a privacy officer', g: 'people', t: at(SID, 'each needs') - 0.3 }, // on "each": held > 2 s
 ];
 // the photo gives the right half to the cards earlier, on "They hold people's details" (not 9 s full-width)
-const PX = 120, PY = 262, PH = 420, tShrink = at(SID, 'they') - 0.3;
+const PX = 120, PY = 262, PH = 420, tShrink = at(SID, 'Privacy Act') - 0.9; // gate round: shrink just before the first card (0.6 s before it), not 2.9 s early
 const CX = 940, CW = 900, CH = 145, CY0 = 345, GAP = 24; // cards end 659; photo ends 682 (band clear)
 window.renderAt = (t) => {
 	S.begin();
 	header('Clubs and groups', 'Clubs hold people’s details too', t, -1, { maxW: 1380 });
 	// photo fills the stage first, then gives the right half to the cards
-	const PW = S.lerp(1420, 780, S.ease.inOut(S.seg(t, tShrink, tShrink + 0.8)));
+	const PW = S.lerp(1680, 780, S.ease.inOut(S.seg(t, tShrink, tShrink + 0.7))); // polish round: full content width first (no half-empty stage)
 	// photo fades in from the cream (first 0.4 s) and out to it (last 0.4 s): no hard luminance jump at the joins
 	const pa = S.ease.inOut(S.seg(t, 0, 0.4)) * (1 - S.ease.inOut(S.seg(t, D - 0.4, D)));
 	photo(img, PX, PY, PW, PH, t, D, { fx: 0.42, fy: 0.1, z0: 1.0, z1: 1.05, alpha: pa });

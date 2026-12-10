@@ -9,15 +9,15 @@ Your router, your inbox and your phone are connected to everyone else's. This fr
 3. Learn who does what in New Zealand: who to tell when something goes wrong, and why reporting helps everyone.
 4. Pick the few habits each of us can share with family, older relatives, clubs and community groups.
 
-Allow about 60 minutes, plus this two-minute welcome. Each of the four lessons starts with a video of about three minutes, then a reading page with worked examples and a "do this week" list, then a five-question quiz. If a video does not play, read its text summary and continue. Work through the lessons in order at your own pace.
+Allow about 70 minutes, plus this two-minute welcome. Each of the four lessons starts with a video of about three and a half minutes, then a reading page with worked examples and a "do this week" list, then a five-question quiz. If a video does not play, read its text summary and continue. Work through the lessons in order at your own pace.
 
 ## Your four lessons
 
 | Lesson | What you will cover | Estimated time |
 |---|---|---|
 | Why cyber security is everyone's problem | What the NCSC's reports show, shared suppliers, borrowed home routers, and how one report protects the next person | 15 minutes |
-| The services we rely on | How councils, schools and health providers get hit, the common fixes, privacy breach notices, and questions a board can ask | 15 minutes |
-| Who does what in New Zealand | Your bank, the NCSC, Police, Netsafe, scam texts to 7726 and the Privacy Commissioner, and what to do if you find a security hole | 15 minutes |
+| The services we rely on | How councils, schools and health providers get hit, the common fixes, privacy breach notices, and questions a board can ask | 20 minutes |
+| Who does what in New Zealand | Your bank, the NCSC, Police, Netsafe, scam texts to 7726 and the Privacy Commissioner, and what to do if you find a security hole | 20 minutes |
 | What each of us can do | Family and older relatives, clubs and volunteer groups, sharing official alerts, and talking about scams without blame | 15 minutes |
 
 Two interactive tools are built into the lessons: board questions for your council, school or club in lesson 2, and a "who do I tell?" helper in lesson 3.

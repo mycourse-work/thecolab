@@ -85,7 +85,7 @@ export function logoTop() {
 }
 
 // ---------- simple glyphs (drawn, not stock): name in bank, phone, chat, sms, lock, check, cross, link, people, clock, key, alert, house
-export function glyph(name, cx, cy, s, col = C.accent, lw) {
+export function glyph(name, cx, cy, s, col = C.accent, lw, gap = C.accentSoft) {
 	const ctx = S.getCtx(), r = s / 2;
 	ctx.save(); ctx.translate(cx, cy); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw ?? Math.max(3, s * 0.08); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 	ctx.beginPath();
@@ -110,9 +110,15 @@ export function glyph(name, cx, cy, s, col = C.accent, lw) {
 			ctx.moveTo(-r * 0.5, -r * 0.5); ctx.lineTo(r * 0.5, r * 0.5); ctx.moveTo(r * 0.5, -r * 0.5); ctx.lineTo(-r * 0.5, r * 0.5); ctx.stroke(); break;
 		case 'link':
 			ctx.lineWidth *= 1.1; S.rrect(-r, -r * 0.3, r * 1.15, r * 0.6, r * 0.3); ctx.stroke(); ctx.beginPath(); S.rrect(-r * 0.15, -r * 0.3, r * 1.15, r * 0.6, r * 0.3); ctx.stroke(); break;
-		case 'people':
-			ctx.arc(-r * 0.35, -r * 0.35, r * 0.28, 0, 7); ctx.moveTo(r * 0.63, -r * 0.35); ctx.arc(r * 0.35, -r * 0.35, r * 0.28, 0, 7); ctx.stroke(); ctx.beginPath();
-			ctx.moveTo(-r * 0.9, r * 0.7); ctx.quadraticCurveTo(-r * 0.35, -r * 0.15, r * 0.15, r * 0.7); ctx.moveTo(-r * 0.15, r * 0.7); ctx.quadraticCurveTo(r * 0.35, -r * 0.15, r * 0.9, r * 0.7); ctx.stroke(); break;
+		case 'people': {
+			// polish round: filled two-person icon (solid heads and shoulders; the front person is cut out of the back one
+			// by a thin gap in the background colour) so it reads as two people, never as a face
+			const body = (x, top, w, bottom) => { ctx.moveTo(x - w / 2, bottom); ctx.lineTo(x - w / 2, top + w / 2); ctx.arc(x, top + w / 2, w / 2, Math.PI, 0); ctx.lineTo(x + w / 2, bottom); ctx.closePath(); };
+			const person = (hx, hy, hr, top, w, bottom) => { ctx.moveTo(hx + hr, hy); ctx.arc(hx, hy, hr, 0, Math.PI * 2); body(hx, top, w, bottom); };
+			ctx.beginPath(); person(r * 0.36, -r * 0.46, r * 0.25, -r * 0.1, r * 0.86, r * 0.86); ctx.fill();
+			ctx.beginPath(); person(-r * 0.24, -r * 0.3, r * 0.3, r * 0.1, r * 1.04, r * 0.86);
+			ctx.lineWidth = r * 0.14; ctx.strokeStyle = gap; ctx.stroke(); ctx.fill(); break;
+		}
 		case 'clock':
 			ctx.arc(0, 0, r * 0.9, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, -r * 0.55); ctx.lineTo(0, 0); ctx.lineTo(r * 0.4, r * 0.25); ctx.stroke(); break;
 		case 'key':

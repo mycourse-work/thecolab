@@ -1,9 +1,9 @@
 <!doctype html><html><body style="margin:0;background:#1F2B38"><canvas id="c"></canvas>
 <script src="timeline.js"></script>
 <script type="module">
-// s01: hook (something goes wrong: three chips, "Who do you tell?") over a full-bleed photo with the dark left panel,
-// then the course title block (same template as lesson 1 s01). Fades to cream over the last 0.4 s.
-import { S, at, setupSoc, loadImg, creamEdges, sceneDur } from '../lib/soc.js';
+// s01: title card from frame 0 (POLISH-SPEC 1, lesson 1 s01 geometry) while the title line is spoken, then the hook
+// (three chips, "Who do you tell?") over the same full-bleed photo. Fades to cream over the last 0.4 s.
+import { S, at, endOf, setupSoc, loadImg, creamEdges, sceneDur } from '../lib/soc.js';
 await setupSoc();
 const img = await loadImg(new URL('../assets/l3-scam-text.png', import.meta.url).href);
 const logo = await loadImg(new URL('../assets/logo-light.png', import.meta.url).href);
@@ -15,7 +15,8 @@ const CHIPS = [
 	['A hacked account', at(SID, 'hacked') - 0.4],
 	['Money gone', at(SID, 'money') - 0.4],
 ];
-const tQ = at(SID, 'who') - 0.5, tTitle = at(SID, 'this is') + 0.2;   // question complete by 'Who', held >= 2 s before the hook fades (0.4 s)
+const tQ = at(SID, 'who do you') - 0.5;                       // question complete by 'Who'
+const tOut = endOf(SID, 'new zealand') + 0.35;                  // title block fades out (0.4 s) after the title line, before the hook
 const pop = (t, t0, d = 0.6) => S.ease.out(S.seg(t, t0, t0 + d));
 window.renderAt = (t) => {
 	S.begin();
@@ -28,28 +29,24 @@ window.renderAt = (t) => {
 	const g = ctx.createLinearGradient(0, 0, 1100, 0);
 	g.addColorStop(0, 'rgba(24,33,44,0.92)'); g.addColorStop(0.62, 'rgba(24,33,44,0.80)'); g.addColorStop(1, 'rgba(24,33,44,0)');
 	ctx.fillStyle = g; ctx.fillRect(0, 0, 1100, 1080);
-	// hook: chips + question, all faded out before the title block arrives
-	const hookOut = 1 - S.ease.out(S.seg(t, tTitle - 0.4, tTitle));
-	// the hook is faded out as one layer (group opacity), so no pill outlives its text
-	S.withLayer(hookOut, () => {
-		CHIPS.forEach(([label, t0], i) => {
-			const a = pop(t, t0, 0.5); if (a <= 0.01) return;
-			S.chip(label, 120, 230 + i * 92 + (1 - a) * 16, { size: 40, alpha: a, fill: C.surface, stroke: C.line, color: C.ink });
-		});
-		const b = pop(t, tQ, 0.5);
-		if (b > 0.01) S.text('Who do you tell?', 120, 620 + (1 - b) * 24, { kind: 'display', size: 96, color: '#FFFFFF', alpha: b, bg: C.dark, tag: 'headline' });
-	});
-	// title block (eyebrow 34, title 80 display, lesson line 40, light logo 240 wide)
-	const tA = pop(t, tTitle);
+	// title block: complete on frame 0 (thumbnail = poster), held while the title line is spoken, then fades out (0.4 s)
+	const tA = 1 - S.ease.inOut(S.seg(t, tOut, tOut + 0.4));
 	if (tA > 0.01) {
-		const y = 300 + (1 - tA) * 20;
+		const y = 250;
 		S.text('PROTECT OUR COMMUNITIES', 120, y, { size: 34, color: '#B5DFF6', alpha: tA, bg: C.dark, tag: 'eyebrow' });
-		['Who does what in', 'New Zealand'].forEach((ln, i) => S.text(ln, 120, y + 110 + i * 96, { kind: 'display', size: 80, color: '#FFFFFF', alpha: tA, bg: C.dark, tag: 'headline' }));
-		S.text('Lesson 3 · The Colab', 120, y + 290, { size: 40, color: '#E4F4FD', alpha: pop(t, tTitle + 0.4), bg: C.dark, tag: 'lesson' });
-		const la = pop(t, tTitle + 0.6), LW = 240, LH = LW * logo.height / logo.width;
-		if (la > 0) { ctx.save(); ctx.globalAlpha = la; ctx.drawImage(logo, 120, y + 330, LW, LH); ctx.restore(); }
+		['Who does what in', 'New Zealand'].forEach((ln, i) => S.text(ln, 120, 360 + i * 96, { kind: 'display', size: 80, color: '#FFFFFF', alpha: tA, bg: C.dark, tag: 'headline' }));
+		S.text('Lesson 3 · TheColab', 120, 610, { size: 40, color: '#E4F4FD', alpha: tA, bg: C.dark, tag: 'lesson' });
+		const LW = 240, LH = LW * logo.height / logo.width;
+		ctx.save(); ctx.globalAlpha = tA; ctx.drawImage(logo, 120, 650, LW, LH); ctx.restore();
 	}
-	creamEdges(t, D, { in: false });
+	// hook: chips + question, after the title block has gone
+	CHIPS.forEach(([label, t0], i) => {
+		const a = pop(t, t0, 0.5); if (a <= 0.01) return;
+		S.chip(label, 120, 230 + i * 92 + (1 - a) * 16, { size: 40, alpha: a, fill: C.surface, stroke: C.line, color: C.ink });
+	});
+	const b = pop(t, tQ, 0.5);
+	if (b > 0.01) S.text('Who do you tell?', 120, 620 + (1 - b) * 24, { kind: 'display', size: 96, color: '#FFFFFF', alpha: b, bg: C.dark, tag: 'headline' });
+	creamEdges(t, D, { in: false, outDur: 0.6 });   // 0.6 s photo-to-cream (gate m13)
 };
 window.__ready = true;
 </script></body></html>

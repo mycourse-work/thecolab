@@ -20,7 +20,7 @@ export const dur = (scene) => T[scene].dur;
 // Top band: eyebrow (chapter), title, chapter pills top-right
 export function header(t, chapter, title, o = {}) {
 	const p = S.ease.out(S.seg(t, 0, 0.4));
-	S.text(`${o.chapters ? o.chapters[chapter - 1] : CH[chapter - 1]}`.toUpperCase(), 120, 92, { size: 30, color: S.C.accent, alpha: p, bg: S.C.bg });
+	S.text(`${o.chapters ? o.chapters[chapter - 1] : CH[chapter - 1]}`.toUpperCase(), 120, 92, { size: 30, color: S.C.accent, alpha: p, bg: S.C.bg, tag: 'eyebrow' });
 	if (title) S.text(title, 120, 172, { kind: 'display', size: o.size || 64, color: S.C.ink, alpha: p, bg: S.C.bg, maxW: 1500 });
 	const ctx = S.getCtx();
 	// (no progress dots: one header pattern across the four lessons)

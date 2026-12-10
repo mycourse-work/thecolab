@@ -46,21 +46,17 @@ window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	header(t, 3, 'When personal information leaks', { chapters: CH2 });
-	// badge top-right on "Privacy Act"
-	const pb = pop(t, tAct, 0.5);
-	if (pb > 0) {
-		ctx.save(); ctx.font = S.font('body', 30); const bw = ctx.measureText('Privacy Act 2020').width + 40; ctx.restore();
-		E.badge('Privacy Act 2020', 1800 - bw, 128 + (1 - pb) * 10, 'info', { alpha: pb });
-	}
+	// polish round: no top-right "Privacy Act 2020" badge; the Act and section are named once, beside the timing line
 
 	// arrows (draw behind cards)
-	arrow(B1.x + B1.w + 14, MID, B2.x - 14, MID, ease.inOut(seg(t, tHarm - 0.05, tHarm + 0.35)), C.muted);
+	// gate fix: arrow + question box 0.3 s earlier (Privacy breach card alone ~1.5 s, was ~3 s)
+	arrow(B1.x + B1.w + 14, MID, B2.x - 14, MID, ease.inOut(seg(t, tHarm - 0.4, tHarm)), C.muted);
 	const fx = B2.x + B2.w + 14;
 	arrow(fx, MID, B3.x - 14, B3a.y + B3.h / 2, ease.inOut(seg(t, tComm - 0.25, tComm + 0.2)), ST.safe.solid);
 	arrow(fx, MID, B3.x - 14, B3b.y + B3.h / 2, ease.inOut(seg(t, tPeople - 0.25, tPeople + 0.2)), ST.safe.solid);
 
 	stepCard(B1, 'Privacy breach', pop(t, Math.min(tBreach, 0.45), 0.55), { bar: ST.stop.solid }); // round 3: by ~1.0 s
-	stepCard(B2, 'Serious harm caused or likely?', pop(t, tHarm, 0.55), { fill: ST.warn.bg, stroke: ST.warn.bd, color: ST.warn.fg });
+	stepCard(B2, 'Serious harm caused or likely?', pop(t, tHarm - 0.3, 0.55), { fill: ST.warn.bg, stroke: ST.warn.bd, color: ST.warn.fg });
 	stepCard(B3a, 'Tell the Privacy Commissioner', pop(t, tComm, 0.55), { ring: ST.safe.solid });
 	stepCard(B3b, 'Tell the people affected', pop(t, tPeople, 0.55), { ring: ST.safe.solid });
 
@@ -71,8 +67,10 @@ window.renderAt = (t) => {
 		ctx.beginPath(); ctx.moveTo(120, 630); ctx.lineTo(120 + 1680 * pr, 630); ctx.stroke(); ctx.restore();
 	}
 	const ps = pop(t, tSoon, 0.55);
-	// OPC's wording (FACTS F29: "as soon as you are practically able"), same words as the voice
-	S.text('As soon as they are practically able', 120, 688 + (1 - ps) * 10, { size: 40, color: C.accent, alpha: ps, bg: C.bg });
+	// polish round: the line is credited to the law, so it uses the Act's words (Privacy Act 2020, s 114:
+	// "as soon as practicable"), same words as the re-recorded voice; the section label sits beside it
+	const lw = S.text('By law: as soon as practicable', 120, 688 + (1 - ps) * 10, { size: 44, color: C.accent, alpha: ps, bg: C.bg }).w;
+	S.text('Privacy Act 2020, sections 114 and 115', 120 + lw + 48, 688 + (1 - ps) * 10, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: ps, bg: C.bg });
 
 	source('Privacy Commissioner · Privacy breaches · checked 11 Dec 2026', t);
 	endFade(t, D);

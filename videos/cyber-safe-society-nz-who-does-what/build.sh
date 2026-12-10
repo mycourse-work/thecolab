@@ -36,7 +36,7 @@ $HEAVY ffmpeg -y -hide_banner -nostats -i build/mix-lim.wav -af "loudnorm=$LN:$M
 grep -o '"normalization_type" : "[a-z]*"' build/loudnorm-pass2.txt || true
 $HEAVY ffmpeg -y -v error -i build/picture.mp4 -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t "$TOTAL" -movflags +faststart "build/$NAME.mp4"
 python3 tools/vtt.py "build/$NAME.vtt"
-POSTER_T=$(python3 -c "import json;tl=json.load(open('build/timeline.json'));s=[x for x in tl['scenes'] if x['id']=='s03'][0];print(s['start']+s['dur']-0.5)")
+POSTER_T=0   # poster = frame 0 = the complete title card (POLISH-SPEC 1)
 $HEAVY ffmpeg -y -v error -ss "$POSTER_T" -i "build/$NAME.mp4" -frames:v 1 -q:v 3 "build/$NAME-poster.jpg"
 cp "build/$NAME.mp4" "build/$NAME.vtt" "build/$NAME-poster.jpg" "$MOD/"
 ffprobe -v error -show_entries format=duration -of csv=p=0 "build/$NAME.mp4"

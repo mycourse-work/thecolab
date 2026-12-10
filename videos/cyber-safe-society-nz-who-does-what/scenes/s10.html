@@ -11,13 +11,13 @@ const { C } = S;
 // mulberry32: deterministic random numbers, same every frame
 function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
 
-const HTS = [3, 4, 5, 6, 7, 6, 5, 4, 3, 4, 6, 7, 8, 7, 4, 3, 2, 2, 2, 3, 4, 6, 7, 6, 5, 4];
+const HTS = Array(26).fill(5);   // an even block (gate m10: no peaks that read as data); "your report" lands on top of it
 const P = 46, R = 17, X0 = (1920 - HTS.length * P) / 2, BASE = 700, TOPY = 320, FALL = 0.55; // baseline rule ends y 707, clear of the source band
 const cx = (c) => X0 + P / 2 + c * P, cy = (k) => BASE - P / 2 - k * P;
 const YC = 17; // column that receives "your report" on top
 
 const tYour = at(SID, 'your'), tPic = at(SID, 'picture'), tHelps = at(SID, 'helps');
-const tA = 0.4, tB = tYour - 1.1;
+const tT = 0.1, tA = tT + 0.9, tB = tYour - 1.1;   // title complete first, then the baseline + dots (POLISH-SPEC 7)
 
 // build slots and their drop times once (pure data, no time dependence)
 const r = rng(20261210), slots = [];
@@ -46,13 +46,15 @@ window.renderAt = (t) => {
 	// question stays until the answer is spoken; the new title uses the spoken words
 	header('Why report?', '', t, -1);
 	const tSwap = tYour - 0.55, ho = 1 - S.ease.inOut(S.seg(t, tSwap, tSwap + 0.25));
-	if (ho > 0) { ctx.save(); ctx.globalAlpha = ho; header(null, 'Every report helps', t, at(SID, 'every report') - 0.5); ctx.restore(); }
+	if (ho > 0) { ctx.save(); ctx.globalAlpha = ho; header(null, 'Every report helps', t, tT); ctx.restore(); }
 	else header(null, 'Your small report adds to the picture', t, tSwap + 0.25);
 	const a2 = S.appear(t, tHelps - 0.5, 0.6);
-	S.text('Reports help the NCSC see which scams hit New Zealanders', 120, 268 + (1 - a2) * 14, { kind: 'bodyReg', size: 36, color: C.ink2, alpha: a2, tag: 'small' });
+	S.text('Reports help the NCSC see which scams hit New Zealanders', 120, 270 + (1 - a2) * 14, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: a2, tag: 'small' });
+	// no data behind the dots: labelled as an illustration (40 px, ink2), with the dots from their first frame
+	S.text('Illustration', 1800, 270, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'right', alpha: S.appear(t, tA, 0.3), tag: 'illus' });
 
 	// baseline
-	ctx.save(); ctx.globalAlpha = S.appear(t, tA + 0.3, 0.3); ctx.fillStyle = C.lineStrong; ctx.fillRect(X0 - 10, BASE + 4, HTS.length * P + 20, 3); ctx.restore();
+	ctx.save(); ctx.globalAlpha = S.appear(t, tA, 0.3); ctx.fillStyle = C.lineStrong; ctx.fillRect(X0 - 10, BASE + 4, HTS.length * P + 20, 3); ctx.restore();
 
 	const blue = S.ease.inOut(S.seg(t, tPic - 0.3, tPic + 0.5));
 	const col = mix(GREY, BLUE, blue);
@@ -71,14 +73,14 @@ window.renderAt = (t) => {
 	}
 	const la = S.appear(t, tYour - 0.45, 0.5);
 	if (la > 0) {
-		const x = cx(YOUR.c), yTop = cy(YOUR.k) - R - 8, size = 32;
+		const x = cx(YOUR.c), yTop = cy(YOUR.k) - R - 8, size = 40;
 		ctx.save(); ctx.font = S.font('body', size); const w = ctx.measureText('Your report').width + size * 1.4; ctx.restore();
 		const h = size * 1.9, ly = yTop - 34 - h + (1 - la) * 12;
 		ctx.save(); ctx.globalAlpha = la; ctx.strokeStyle = C.accent; ctx.lineWidth = 3;
 		ctx.beginPath(); ctx.moveTo(x, yTop); ctx.lineTo(x, ly + h); ctx.stroke(); ctx.restore();
 		S.chip('Your report', x - w / 2, ly, { size, fill: C.accent, stroke: C.accent, color: '#FFFFFF', alpha: la });
 	}
-	source('NCSC · Report a cyber security issue · checked 11 Dec 2026', a2);
+	source('NCSC · Report it page · checked 11 Dec 2026', a2);
 	logoTop();
 };
 window.__ready = true;

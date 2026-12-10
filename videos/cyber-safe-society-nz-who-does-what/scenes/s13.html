@@ -1,75 +1,43 @@
 <!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
 <script src="timeline.js"></script>
 <script type="module">
-// s13: "Do this week" checklist; three rows tick as spoken, settled by "report." (the disclaimer + next lesson are in s14).
+// s13: closing checklist, the shared component (POLISH-SPEC 2 = lesson 1 s11): eyebrow THIS WEEK, title "This week, do three things",
+// three rows with filled accent number discs, each row complete on its words (row 1 at the scene start). The disclaimer and next lesson are in s14.
 import { S, at, header, source, setupSoc, logoTop, sceneDur } from '../lib/soc.js';
 await setupSoc();
 const SID = 's13', D = sceneDur(SID);
 window.SCENE = { duration: D };
 const { C } = S;
-
-const CX = 120, CY = 226, CW = 1680;            // checklist card grows row by row (ends y 701, clear of the source band)
-const TX = 300, TICKX = 212, TS = 48;
-// row 1 is sized for its two lines of pills (pills end y 461, divider y 487: 26 px clear)
-const ROWS = [
-	{ s: 'Save these numbers in your phone', y0: CY, y1: CY + 261, ty: CY + 68, t: Math.min(0.6, at(SID, 'save') - 0.4), tick: at(SID, 'phone') },   // row 1 + all its pills, complete, by 0.6 s
-	{ s: 'Show one person how to forward a scam text to 7726 (DIA)', y0: CY + 261, y1: CY + 365, ty: CY + 329, t: at(SID, 'show') - 0.4, tick: at(SID, '7726') },
-	{ s: 'Bank first, then report', y0: CY + 365, y1: CY + 475, ty: CY + 439, t: at(SID, 'bank first') - 0.45, tick: at(SID, 'report') },
+const pop = (t, t0, d = 0.4) => S.ease.out(S.seg(t, t0, t0 + d));
+const items = [
+	{ n: '1', t0: Math.min(0.5, at(SID, 'save') - 0.3), main: 'Save your bank, NCSC 0800 114 115 and Police 105', sub: 'Netsafe 0508 638 723 (online harassment and threats)' },
+	{ n: '2', t0: at(SID, 'show') - 0.3, main: 'Show one person how to forward a scam text to 7726 (DIA)' },
+	{ n: '3', t0: at(SID, 'remember') - 0.3, main: 'Remember the order: bank first, then report' },
 ];
-// every number carries its agency name (spoken earlier in the video; held here to the end of the scene).
-// NCSC wording and order as in s05: web address first, then the phone number.
-const NUMS = [['Your bank', 0], ['NCSC: Report online at ncsc.govt.nz/report or call 0800 114 115', 0], ['Netsafe 0508 638 723', 1], ['Police 105', 1]];
-const tThen = at(SID, 'then');
-
-const ctx0 = S.getCtx();
-const pw = (s, size) => { ctx0.save(); ctx0.font = S.font('body', size); const w = ctx0.measureText(s).width + size * 1.4; ctx0.restore(); return w; };
-const NX = []; { const xs = [TX, TX]; NUMS.forEach(([n, r]) => { NX.push(xs[r]); xs[r] += pw(n, 32) + 20; }); }
-const P1 = { s: 'Bank first', x: 1040, w: pw('Bank first', 36) }, P2 = { s: 'then report', w: pw('then report', 36) };
-const AX0 = P1.x + P1.w + 18, AX1 = AX0 + 110; P2.x = AX1 + 18;
-
+const X = 120, W = 1680, H = 136, Y0 = 250, GAP = 18, R = 48, SIZE = 44;   // rows at y 250, 404, 558; last ends y 694
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	header('This week', 'Three things to do', t, -0.8);
-	// card height follows the rows that have arrived (no empty rows or slots waiting for words)
-	const ap = ROWS.map((r) => S.appear(t, r.t, 0.55));
-	const gr = ROWS.map((r) => S.ease.inOut(S.seg(t, r.t - 0.1, r.t + 0.4)));
-	const H = (ROWS[0].y1 - CY) * 1 + (ROWS[1].y1 - ROWS[1].y0) * gr[1] + (ROWS[2].y1 - ROWS[2].y0) * gr[2];
-	if (ap[0] <= 0) { source('Own Your Online · Get help now · checked 11 Dec 2026', 0); logoTop(); return; }
-	ctx.save(); ctx.globalAlpha = ap[0]; S.card(CX, CY + (1 - ap[0]) * 14, CW, H, { r: 26 }); ctx.restore();
-	// row 3 is highlighted as it arrives ("remember the order: bank first")
-	if (ap[2] > 0) { ctx.save(); ctx.globalAlpha = ap[2]; S.rrect(CX + 14, ROWS[2].y0 + 12, CW - 28, ROWS[2].y1 - ROWS[2].y0 - 24, 18); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.restore(); }
-	const rowBg = (i) => (i === 2 ? C.accentSoft : C.surface);
-	ctx.save(); ctx.fillStyle = C.line;
-	ctx.globalAlpha = ap[1]; ctx.fillRect(CX + 40, ROWS[1].y0, CW - 80, 2);
-	ctx.globalAlpha = ap[2]; ctx.fillRect(CX + 40, ROWS[2].y0, CW - 80, 2); ctx.restore();
-
-	ROWS.forEach((r, i) => {
-		const a = ap[i]; if (a <= 0) return;
-		// check circle arrives with its row, filled tick when the row is done
-		ctx.save(); ctx.globalAlpha = a; ctx.lineWidth = 4; ctx.strokeStyle = C.lineStrong; ctx.beginPath(); ctx.arc(TICKX, r.ty - 16, 34, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-		S.tick(TICKX, r.ty - 16, 37, S.seg(t, r.tick - 0.1, r.tick + 0.35));
-		S.text(r.s, TX + (1 - a) * 20, r.ty, { size: TS, color: C.ink, alpha: a, bg: rowBg(i), tag: 'row', maxW: CX + CW - 40 - TX });
+	header('This week', 'This week, do three things', t, -0.8);
+	items.forEach((it, i) => {
+		const y = Y0 + i * (H + GAP), cy = y + H / 2, cx = X + 84;
+		const pw = S.ease.out(S.seg(t, it.t0, it.t0 + 0.5));   // the row arrives complete (disc, text, second line) on its words
+		if (pw <= 0) return;
+		const next = items[i + 1];
+		const active = Math.min(pop(t, it.t0 + 0.3), next ? 1 - pop(t, next.t0 + 0.3) : 1);
+		ctx.save(); ctx.globalAlpha = pw; S.card(X, y + (1 - pw) * 12, W, H, { stroke: active > 0.5 ? C.accentLine : C.line }); ctx.restore();
+		if (active > 0.01) { ctx.save(); ctx.globalAlpha = active * pw; S.rrect(X, y, 8, H, 4); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore(); }
+		const oy = (1 - pw) * 12, tx = cx + R + 40;
+		if (it.sub) {
+			S.text(it.main, tx, cy - 20 + oy, { size: SIZE, color: C.ink, baseline: 'middle', alpha: pw, bg: C.surface, tag: 'row', maxW: X + W - 40 - tx });
+			S.text(it.sub, tx, cy + 34 + oy, { kind: 'bodyReg', size: 40, color: C.ink2, baseline: 'middle', alpha: pw, bg: C.surface, tag: 'row', maxW: X + W - 40 - tx });
+		} else S.text(it.main, tx, cy + 2 + oy, { size: SIZE, color: C.ink, baseline: 'middle', alpha: pw, bg: C.surface, tag: 'row', maxW: X + W - 40 - tx });
+		const s = 0.8 + 0.2 * pw;
+		ctx.save(); ctx.globalAlpha = pw; ctx.translate(cx, cy + oy); ctx.scale(s, s);
+		ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+		S.text(it.n, cx, cy + 4 + oy, { kind: 'display', size: 64, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: pw, bg: C.accent, tag: 'disc' });
 	});
-	// row 1: the numbers to save (two lines of pills)
-	NUMS.forEach(([n, r], i) => {
-		const a = ap[0]; if (a <= 0) return;   // the pills arrive with their row, in the same fade (no empty pill area)
-		S.chip(n, NX[i] + (1 - a) * 20, ROWS[0].ty + 34 + r * 72, { size: 32, alpha: a });
-	});
-	// row 3: Bank first -> then report
-	const py = ROWS[2].ty - 16 - 36 * 0.95;
-	const a1 = S.appear(t, ROWS[2].t + 0.15, 0.5), a2 = S.appear(t, tThen + 0.05, 0.4), ar = S.ease.out(S.seg(t, tThen - 0.3, tThen + 0.05));
-	if (a1 > 0) S.chip(P1.s, P1.x, py + (1 - a1) * 12, { size: 36, fill: C.accent, stroke: C.accent, color: '#FFFFFF', alpha: a1 });
-	if (ar > 0) {
-		const xe = S.lerp(AX0, AX1, ar), y = ROWS[2].ty - 16;
-		ctx.save(); ctx.strokeStyle = C.accent; ctx.fillStyle = C.accent; ctx.lineWidth = 5; ctx.lineCap = 'round';
-		ctx.beginPath(); ctx.moveTo(AX0, y); ctx.lineTo(xe - 8, y); ctx.stroke();
-		ctx.beginPath(); ctx.moveTo(xe, y); ctx.lineTo(xe - 18, y - 12); ctx.lineTo(xe - 18, y + 12); ctx.closePath(); ctx.fill(); ctx.restore();
-	}
-	if (a2 > 0) S.chip(P2.s, P2.x, py + (1 - a2) * 12, { size: 36, fill: C.accent, stroke: C.accent, color: '#FFFFFF', alpha: a2 });
-
-	// recap: one combined source for the numbers and the order
-	source('Own Your Online · Get help now · checked 11 Dec 2026', ap[0]);
+	source('Own Your Online · Get help now · checked 11 Dec 2026', pop(t, items[0].t0, 0.5));
 	logoTop();
 	// fade to the closing card's cream over the last 0.4 s
 	ctx.save(); ctx.globalAlpha = S.clamp((t - (D - 0.4)) / 0.4); ctx.fillStyle = C.bg; ctx.fillRect(0, 0, 1920, 1080); ctx.restore();

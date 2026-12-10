@@ -12,8 +12,12 @@ const RED = E.STATUS.stop.solid;
 const tMay = at(SC, 'May'), tPlat = at(SC, 'a learning'), tUsed = at(SC, 'used by some major tertiary providers');
 const tBreach = at(SC, 'breached'), tEst = at(SC, 'an estimated'), t110 = at(SC, '110,000'), t120 = at(SC, '120,000'), tStu = at(SC, 'students');
 // platform node (left), campus cards (right)
-const NX = 120, NY = 300, NW = 460, NH = 140;
-const CX = 1260, CW = 440, CHt = 76, CYS = [262, 360, 458, 556];
+// polish round: the node starts centred (no half-empty stage) and slides left just before the providers arrive;
+// date chip and "Breached" badge sit in one row above the node (fully outside it, 20 px clear), text >= 40 px
+const NY = 300, NW = 560, NH = 140;
+let NX = 120;
+const nodeX = (t) => lerp(960 - NW / 2, 120, ease.inOut(seg(t, tUsed - 0.75, tUsed - 0.05)));
+const CX = 1240, CW = 460, CHt = 76, CYS = [262, 360, 458, 556];
 function mix(a, b, p) {
 	const pa = a.match(/\w\w/g).map((h) => parseInt(h, 16)), pb = b.match(/\w\w/g).map((h) => parseInt(h, 16));
 	return 'rgb(' + pa.map((v, i) => Math.round(v + (pb[i] - v) * clamp(p))).join(',') + ')';
@@ -36,6 +40,7 @@ window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	header(t, 2, 'One platform, many campuses', { chapters: CH2 });
+	NX = nodeX(t);
 	const pr = ease.inOut(seg(t, tBreach, tBreach + 0.5));
 	const ox = NX + NW, oy = NY + NH / 2;
 	// lines + campus cards on "used by some major tertiary providers"
@@ -55,7 +60,7 @@ window.renderAt = (t) => {
 		const y = cy - CHt / 2 + (1 - pa) * 12;
 		S.card(CX, y, CW, CHt, { alpha: pa, r: 16 });
 		campus(CX + 52, y + CHt / 2, pa);
-		S.text('Tertiary provider', CX + 100, y + CHt / 2 + 2, { size: 36, color: C.ink, baseline: 'middle', alpha: pa, bg: C.surface });
+		S.text('Tertiary provider', CX + 100, y + CHt / 2 + 2, { size: 40, color: C.ink, baseline: 'middle', alpha: pa, bg: C.surface });
 	});
 	// platform node, red on "breached"
 	const pn = pop(t, tMay, 0.6); // round 3: main visual up by ~1.2 s (was "a learning" 2.3 s)
@@ -69,10 +74,13 @@ window.renderAt = (t) => {
 		S.text('Learning platform', NX + NW / 2, NY + NH / 2 + 2, { size: 44, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: pn, bg: pr > 0.5 ? RED : C.accent });
 	}
 	const pm = pop(t, tMay, 0.5);
-	if (pm > 0) S.chip('May 2026', NX, 222 + (1 - pm) * 10, { size: 30, alpha: pm });
-	// "Breached" pill sits on the node's lower left edge, clear of the connector lines (they leave from the right edge)
+	if (pm > 0) S.chip('May 2026', NX, 204 + (1 - pm) * 10, { size: 40, alpha: pm });
+	// "Breached" badge: right-aligned above the node, in the chip row (fully outside the node)
 	const pb = pop(t, tBreach, 0.5);
-	if (pb > 0) E.badge('Breached', NX + 28, NY + NH - 30 + (1 - pb) * 8, 'stop', { size: 36, alpha: pb });
+	if (pb > 0) {
+		ctx.save(); ctx.font = S.font('body', 40); const bw = ctx.measureText('Breached').width + 40; ctx.restore();
+		E.badge('Breached', NX + NW - bw, 204 + (1 - pb) * 10, 'stop', { size: 40, h: 76, alpha: pb });
+	}
 	// the estimate: the whole range slides in on "an estimated" (no count-up through non-fact numbers)
 	// round 2: "110,000" and its caption on "110,000", then "–120,000" on its word (each part enters at its final value)
 	// round 4: the whole range "110,000–120,000" arrives at once on "110,000" (no part shown alone: STANDARDS 2)
@@ -80,7 +88,7 @@ window.renderAt = (t) => {
 	if (p1 > 0) {
 		const sc = lerp(0.96, 1, p1);
 		ctx.save(); ctx.translate(112, 628); ctx.scale(sc, sc);
-		S.text('110,000–120,000', 0, 0, { kind: 'display', size: 120, color: C.ink, alpha: p1, bg: C.bg });
+		S.text('110,000–120,000', 0, 0, { kind: 'display', size: 104, color: C.ink, alpha: p1, bg: C.bg });
 		ctx.restore();
 		S.text('students and staff: data taken (estimate)', 120, 690 + (1 - p1) * 12, { kind: 'bodyReg', size: 40, color: C.ink, alpha: p1, bg: C.bg });
 	}

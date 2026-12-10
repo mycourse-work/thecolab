@@ -10,12 +10,12 @@ const { C } = S;
 
 const tRing0 = at(SID, 'offer') - 0.3, tRing1 = endOf(SID, 'phone');
 const ROWS = [
-	{ label: 'Turn on automatic updates', t: at(SID, 'turn') - 0.45 },
-	{ label: 'Use a long passphrase', t: at(SID, 'set') - 0.4 },
-	{ label: 'Two-factor authentication (2FA)', sub: 'on email and banking', t: at(SID, 'two-factor') - 0.45 },
+	{ label: 'Turn on automatic updates', t: at(SID, 'turn') - 0.3 },
+	{ label: 'Use a long passphrase', t: at(SID, 'set') - 0.3 },
+	{ label: 'Two-factor authentication (2FA)', sub: 'on email and banking', t: at(SID, 'two-factor') - 0.3 },
 ];
-const tGloss = at(SID, 'second') - 0.4;
-const RX = 320, RY = 478, RR = 140;            // clock ends ~629
+const tGloss = at(SID, 'a second') - 0.3;
+const RX0 = 320, RY = 478, RR = 140;            // clock ends ~629
 const KX = 560, KY = 270, KW = 980, ROWHS = [100, 100, 150]; // round 3: three row cards, 12 px apart; last ends 644, the gloss sits under it on the cream (ends ~700); x < 1560 keeps the badge clear
 const ROWY = [0, 112, 224];
 
@@ -26,6 +26,8 @@ window.renderAt = (t) => {
 
 	// ---- clock ring (decorative): track, hour marks, fill like a timer (constant rate = linear)
 	const p = S.seg(t, tRing0, tRing1);
+	// polish round: the clock starts centred on the stage and moves left as the first row arrives (no half-empty stage)
+	const RX = S.lerp(960, RX0, S.ease.inOut(S.seg(t, ROWS[0].t - 0.4, ROWS[0].t + 0.3)));
 	ctx.save();
 	ctx.lineWidth = 22; ctx.strokeStyle = C.line; ctx.beginPath(); ctx.arc(RX, RY, RR, 0, Math.PI * 2); ctx.stroke();
 	if (p > 0) { ctx.strokeStyle = C.accentLine; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(RX, RY, RR, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); ctx.stroke(); }
@@ -52,7 +54,7 @@ window.renderAt = (t) => {
 		if (r.sub) S.text(r.sub, KX + 140, cy + 63, { size: 40, color: C.ink, alpha: a, bg: C.surface, tag: 'row', maxW: KW - 180 });
 		const g = S.appear(t, tGloss, 0.5);
 		// the gloss is its own line under the card (so the card never holds empty space for it)
-		if (r.sub && g > 0) S.text('A second check, like a code sent to your phone', KX + 24, KY + ROWY[i] + ROWHS[i] + 46 + (1 - g) * 10, { kind: 'bodyReg', size: 34, color: C.ink2, alpha: g, bg: C.bg, tag: 'gloss', maxW: KW - 40 });
+		if (r.sub && g > 0) S.text('A second check, like a code sent to your phone', KX + 24, KY + ROWY[i] + ROWHS[i] + 46 + (1 - g) * 10, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: g, bg: C.bg, tag: 'gloss', maxW: KW - 40 });
 	});
 
 	source('Own Your Online · Five quick steps · checked 11 Dec 2026', S.appear(t, ROWS[0].t, 0.5));

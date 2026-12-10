@@ -10,10 +10,10 @@ window.SCENE = { duration: D };
 const { C } = S;
 
 const tLight = at(SID, 'last circle') - 0.2;          // outer ring lights on "Last circle"
-const tLeft = at(SID, 'share') - 0.4, tCross = at(SID, 'safe') - 0.3;
-const tRight = at(SID, 'link') - 0.4, tTick = at(SID, 'official') - 0.3;
-const tRow1 = at(SID, 'ncsc') - 0.4, tRow2 = at(SID, 'own') - 0.4;
-const tStrip = at(SID, 'scammers') - 0.4;
+const tLeft = at(SID, 'share') - 0.3, tCross = at(SID, 'safe') - 0.3;
+const tRight = at(SID, 'link') - 0.3, tTick = at(SID, 'official') - 0.3;
+const tRow1 = at(SID, 'ncsc') - 0.3, tRow2 = at(SID, 'own') - 0.3;
+const tStrip = at(SID, 'scammers') - 0.3;
 const tTitle = at(SID, 'share') - 0.55; // round 2: heading arrives with "Share alerts the safe way" (the eyebrow carries the ring part)
 
 // round 4: no corner tracker and no lone ring. The scene opens on the complete three-circle recap (every ring with
@@ -33,13 +33,14 @@ function circles(t) {
 		ctx.lineWidth = i === 2 ? 3 + 3 * lit : 3; ctx.strokeStyle = i === 2 && lit > 0 ? C.accent : C.accentLine; ctx.stroke();
 	}
 	ctx.restore();
-	S.text('Family', DX, DY + 13, { size: 36, color: C.ink, align: 'center', alpha: a, bg: PALE[0], tag: 'ring' });
-	[['Club or group', 1, 0.35, C.ink2], ['Community', 2, -0.55, C.ink]].forEach(([name, i, th, col]) => {
+	// polish round: one label style for all three rings (bold sans 44 px, ink)
+	S.text('Family', DX, DY + 15, { size: 44, color: C.ink, align: 'center', alpha: a, bg: PALE[0], tag: 'ring' });
+	[['Club or group', 1, 0.35], ['Community', 2, -0.55]].forEach(([name, i, th]) => {
 		const px = DX + DR[i] * Math.cos(th), py = DY + DR[i] * Math.sin(th), lx = 1180;
 		ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = C.accent; ctx.lineWidth = 3;
 		ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(lx - 20, py); ctx.stroke();
 		ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
-		S.text(name, lx, py + 14, { size: i === 2 ? 48 : 40, kind: i === 2 ? 'display' : 'body', color: col, alpha: a, tag: 'ring' });
+		S.text(name, lx, py + 15, { size: 44, color: C.ink, alpha: a, tag: 'ring' });
 	});
 }
 
@@ -66,9 +67,9 @@ window.renderAt = (t) => {
 		// round 4: a forwarded chain message with a few invented words (no grey skeleton bars); the red cross comes with the card
 		const bx = x + 40, by = y + 108, bw = w - 80, bh = 142;
 		ctx.save(); ctx.globalAlpha = a; S.rrect(bx, by, bw, bh, 14); ctx.fillStyle = C.surface2; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.line; ctx.stroke(); ctx.restore();
-		S.text('Forwarded', bx + 24, by + 38, { kind: 'bodyReg', size: 28, color: C.ink2, alpha: a, bg: C.surface2, tag: 'shot' });
-		S.text('WARNING!! Pass this', bx + 24, by + 82, { size: 34, color: C.ink, alpha: a, bg: C.surface2, tag: 'shot' });
-		S.text('on to everyone', bx + 24, by + 122, { size: 34, color: C.ink, alpha: a, bg: C.surface2, tag: 'shot' });
+		// polish round: the mock message is 40 px with fewer words (the card title already says it was forwarded)
+		S.text('WARNING!!', bx + 28, by + 60, { size: 40, color: C.ink, alpha: a, bg: C.surface2, tag: 'shot' });
+		S.text('Pass this on', bx + 28, by + 112, { size: 40, color: C.ink, alpha: a, bg: C.surface2, tag: 'shot' });
 		cross(bx + bw - 64, by + bh - 62, 40, S.seg(t, tLeft + 0.25, tLeft + 0.65));
 	}
 
@@ -82,14 +83,14 @@ window.renderAt = (t) => {
 		ctx.save(); ctx.globalAlpha = b; ctx.beginPath(); ctx.arc(x + 76, y + 62, 38, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.restore();
 		ctx.save(); ctx.globalAlpha = b; glyph('link', x + 82, y + 62, 46, C.accent, 5); ctx.restore();
 		S.text('Link to the official page', x + 134, y + 78, { size: 44, color: C.ink, alpha: b, bg: C.surface, tag: 'card' });
-		S.tick(x + w - 70, y + 62, 34, S.seg(t, tTick, tTick + 0.4), { fill: GREEN });
+		S.tick(x + w - 70, y + 62, 34, S.seg(t, tTick, tTick + 0.4), { fill: C.accent }); // POLISH-SPEC 4: ticks are accent blue
 		[['ncsc.govt.nz/alerts', tRow1], ['ownyouronline.govt.nz', tRow2]].forEach(([url, t0], j) => {
 			const r = S.appear(t, t0, 0.5); if (r <= 0) return;
-			const rx = x + 40 + (1 - r) * 16, ry = y + 116 + j * 78, rw = 560, rh = 62;
+			const rx = x + 40 + (1 - r) * 16, ry = y + 116 + j * 78, rw = 620, rh = 64;
 			ctx.save(); ctx.globalAlpha = b * r; S.rrect(rx, ry, rw, rh, rh / 2); ctx.fillStyle = C.accentSoft; ctx.fill();
 			ctx.lineWidth = 2; ctx.strokeStyle = C.accentLine; ctx.stroke(); ctx.restore();
 			ctx.save(); ctx.globalAlpha = b * r; glyph('link', rx + 42, ry + rh / 2, 30, C.accent, 3.5); ctx.restore();
-			S.text(url, rx + 80, ry + rh / 2 + 2, { size: 36, color: C.accent, baseline: 'middle', alpha: b * r, bg: C.accentSoft, tag: 'url' });
+			S.text(url, rx + 80, ry + rh / 2 + 2, { size: 40, color: C.accent, baseline: 'middle', alpha: b * r, bg: C.accentSoft, tag: 'url' });
 		});
 	}
 
@@ -100,8 +101,8 @@ window.renderAt = (t) => {
 		ctx.save(); ctx.globalAlpha = s; S.rrect(x, y, w, h, 18); ctx.fillStyle = AMBERSOFT; ctx.fill();
 		ctx.lineWidth = 2; ctx.strokeStyle = '#E9C98A'; ctx.stroke(); ctx.restore();
 		ctx.save(); ctx.globalAlpha = s; glyph('alert', x + 50, y + h / 2, 40, AMBER, 4); ctx.restore();
-		S.text('Scammers pretend to be the NCSC too: check at the source', x + 100, y + h / 2 + 2, { size: 36, color: AMBER, baseline: 'middle', alpha: s, bg: AMBERSOFT, tag: 'strip' });
-		source('NCSC alert · Scammers impersonating the NCSC · 29 Jul 2026', s);
+		S.text('Scammers pretend to be the NCSC too: check at the source', x + 100, y + h / 2 + 2, { size: 40, color: AMBER, baseline: 'middle', alpha: s, bg: AMBERSOFT, tag: 'strip' });
+		source('NCSC alert · Scammers impersonating the NCSC · published 29 Jul 2026', s);
 	}
 	circles(t);
 };

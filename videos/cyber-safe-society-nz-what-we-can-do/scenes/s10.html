@@ -10,12 +10,12 @@ const { C } = S;
 
 const TILES = [
 	{ name: 'Group email', icon: 'mail', x: 120, t: 0.3 }, // round 4: in by ~0.9 s (on "the group's"), so the title is never alone
-	{ name: 'Social media', icon: 'people', x: 1000, t: at(SID, 'social') - 0.5 },
+	{ name: 'Social media', icon: 'people', x: 1000, t: at(SID, 'social') - 0.3 },
 ];
 const TY = 345, TW = 840, TH = 144; // round 3: the tile is the account name only (complete on arrival); the two pills arrive under it on their words, last ends 669; top 345 keeps the badge clear
 const ROWS = [
-	{ label: 'Long passphrase', glyph: 'key', t: at(SID, 'long') - 0.4 },
-	{ label: 'Two-factor authentication (2FA)', glyph: 'sms', t: at(SID, 'two-factor') - 0.4 },
+	{ label: 'Long passphrase', glyph: 'key', t: at(SID, 'long') - 0.3 },
+	{ label: 'Two-factor authentication (2FA)', glyph: 'sms', t: at(SID, 'two-factor') - 0.3 },
 ];
 const tLock = at(SID, 'authentication') - 0.2;
 
@@ -33,7 +33,8 @@ window.renderAt = (t) => {
 	header('Clubs and groups', 'Lock the group’s accounts', t, -1, { maxW: 1380 });
 	TILES.forEach((tile, k) => {
 		const a = S.appear(t, tile.t, 0.6); if (a <= 0) return;
-		const x = tile.x, y = TY + (1 - a) * 24;
+		// polish round: "Group email" starts centred (no half-empty stage) and moves left as "Social media" arrives
+		const x = k === 0 ? S.lerp(540, tile.x, S.ease.inOut(S.seg(t, TILES[1].t - 0.2, TILES[1].t + 0.4))) : tile.x, y = TY + (1 - a) * 24;
 		S.card(x, y, TW, TH, { alpha: a, r: 28 });
 		ctx.save(); ctx.globalAlpha = a;
 		ctx.beginPath(); ctx.arc(x + 84, y + 72, 46, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
@@ -50,13 +51,13 @@ window.renderAt = (t) => {
 		}
 		ROWS.forEach((r, j) => {
 			const b = S.appear(t, r.t + k * 0.12, 0.5); if (b <= 0) return;
-			const rx = x + (1 - b) * 20, ry = TY + 164 + j * 88, rw = TW, rh = 76;
+			const rx = x + (1 - b) * 20 + 0, ry = TY + 164 + j * 88, rw = TW, rh = 76;
 			ctx.save(); ctx.globalAlpha = a * b;
 			S.rrect(rx, ry, rw, rh, rh / 2); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.accentLine; ctx.stroke();
 			ctx.beginPath(); ctx.arc(rx + 42, ry + rh / 2, 30, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
 			ctx.restore();
 			ctx.save(); ctx.globalAlpha = a * b; glyph(r.glyph, rx + 42, ry + rh / 2, 36, '#FFFFFF', 4); ctx.restore();
-			S.text(r.label, rx + 90, ry + rh / 2 + 2, { size: 38, maxW: rw - 110, color: C.accent, baseline: 'middle', alpha: a * b, bg: C.accentSoft, tag: 'badge-row' });
+			S.text(r.label, rx + 90, ry + rh / 2 + 2, { size: 40, maxW: rw - 110, color: C.accent, baseline: 'middle', alpha: a * b, bg: C.accentSoft, tag: 'badge-row' });
 		});
 	});
 	source('Own Your Online · Five quick steps · checked 11 Dec 2026', S.appear(t, ROWS[0].t, 0.5));

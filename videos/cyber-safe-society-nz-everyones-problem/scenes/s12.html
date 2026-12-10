@@ -25,9 +25,9 @@ window.renderAt = (t) => {
 	}
 	const pn = pop(t, tNext, 0.65);
 	S.text('Next: The services we rely on', 960, 640 + (1 - pn) * 20, { kind: 'display', size: 64, color: C.ink, align: 'center', alpha: pn, bg: C.bg });
-	// small attribution line, settles with the disclaimer
-	const pa = pop(t, tGeneral + 0.6, 0.6);
-	S.text('Based on publicly available guidance from the NCSC and Own Your Online', 960, 752, { kind: 'bodyReg', size: 30, color: C.ink2, align: 'center', alpha: pa, bg: C.bg });
+	// attribution line (40 px, POLISH-SPEC 3), last, just after the Next line (no gap above it that fills in later)
+	const pa = pop(t, tNext + 0.4, 0.6);
+	S.text('Based on publicly available guidance from the NCSC and Own Your Online', 960, 756, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'center', alpha: pa, bg: C.bg });
 	window.__ready = true;
 };
 window.__ready = true;

@@ -35,7 +35,8 @@ window.renderAt = (t) => {
 		ctx.save(); ctx.lineWidth = DT; ctx.strokeStyle = C.accent; ctx.lineCap = 'butt';
 		ctx.beginPath(); ctx.arc(DX, DY, DR, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 / 3) * pa); ctx.stroke(); ctx.restore();
 	}
-	const pc = pop(t, tThird, 0.6);
+	// gate fix: the centre value arrives with the ring (same frame), never an empty centre
+	const pc = pop(t, tPub, 0.4);
 	S.text('A third', DX, DY + 22 + (1 - pc) * 12, { kind: 'display', size: 60, color: C.accent, align: 'center', alpha: pc, bg: C.bg });
 	const pl = pop(t, tPub, 0.6);
 	['Public administration', 'and safety'].forEach((ln, k) => S.text(ln, DX, 624 + k * 48 + (1 - pl) * 12, { size: 40, color: C.ink, align: 'center', alpha: pl, bg: C.bg }));
@@ -53,7 +54,7 @@ window.renderAt = (t) => {
 		const px2 = 1;
 		if (px2 > 0) E.badge('×2', BX + BW - 44 - 110, y + RH / 2 - 40, 'info', { size: 44, h: 80, padX: 28, alpha: pr * px2, solid: true });
 	});
-	source('NCSC · Threat Report 2026, incident analysis · checked 11 Dec 2026', t, 0.4);
+	source('NCSC · Cyber Threat Report 2026, incident analysis · checked 11 Dec 2026', t, 0.4);
 	endFade(t, D);
 	window.__ready = true;
 };

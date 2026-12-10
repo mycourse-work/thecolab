@@ -15,7 +15,7 @@ const RINGS = [
 ];
 // round 4: no unlabelled rings. "The answer is each other" opens on a group of people (complete from ~0.8 s); each ring
 // then arrives together with its label on its word (Family, Club or group, Community), so no ring ever waits empty.
-const tPeople = 0.25, tPeopleOut = RINGS[0].t - 0.2;
+const tPeople = 0.25, tPeopleOut = RINGS[0].t - 0.45; // gate round: icon fully out (0.4 s fade) 0.05 s before the Family ring starts (no cross-fade)
 window.renderAt = (t) => {
 	S.begin();
 	header('Who can help', 'The answer is each other', t, 0.1);

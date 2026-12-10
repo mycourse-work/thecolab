@@ -23,34 +23,27 @@ window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	header(t, 1, 'Who was hit hardest', { chapters: CH2 });
-	// context card: in on "In the year" (complete by ~1.0 s), out just before the first row
-	const out = ease.inOut(seg(t, tPub - 0.5, tPub - 0.05));
-	const pk = pop(t, tYear, 0.6) * (1 - out);
-	if (pk > 0.001) {
-		const y = 330 + (1 - pop(t, tYear, 0.6)) * 16, h = 300;
-		S.card(CX, y, CW, h, { alpha: pk, r: 26 });
-		ctx.save(); ctx.globalAlpha = pk; ctx.fillStyle = C.accentSoft;
-		ctx.beginPath(); ctx.arc(CX + 170, y + h / 2, 96, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-		ctx.save(); ctx.globalAlpha = pk; S.icon('doc', CX + 170, y + h / 2, 104, C.accent); ctx.restore();
-		S.text('Incidents of potential', CX + 330, y + 118, { kind: 'display', size: 60, color: C.ink, alpha: pk, bg: C.surface, maxW: 1300 });
-		S.text('national significance', CX + 330, y + 190, { kind: 'display', size: 60, color: C.ink, alpha: pk, bg: C.surface, maxW: 1300 });
-		S.text('Year to 30 June 2026', CX + 330, y + 252, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: pk, bg: C.surface });
-	}
-	const ps = pop(t, tPub - 0.4, 0.5);
-	if (ps > 0) S.text('Incidents of potential national significance, year to 30 June 2026', 120, 256 + (1 - ps) * 12, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: ps, bg: C.bg, maxW: 1680 });
-	// each numbered row arrives complete on its words
+	// polish round: no lead-in card. The subtitle (what was counted, period) and the three complete rows are the main
+	// visual from ~0.5 s (no title-only stage); each row takes the 8 px accent edge on its own words.
+	const ps = pop(t, 0.3, 0.5);
+	S.text('Incidents of potential national significance, year to 30 June 2026', 120, 256 + (1 - ps) * 12, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: ps, bg: C.bg, maxW: 1680 });
 	CARDS.forEach((c, i) => {
-		const pf = pop(t, c.t0, 0.6);
+		// gate fix: row 1 is the main visual from the start; rows 2 and 3 arrive on their own words (0.2 s lead)
+		const pf = pop(t, i === 0 ? 0.5 : c.t0 - 0.2, 0.5);
 		if (pf <= 0) return;
 		const y = RY + i * (RH + GAP) + (1 - pf) * 16;
 		S.card(CX, y, CW, RH, { alpha: pf, r: 22 });
+		// active edge: on while this row's words play (until the next row's words)
+		const nxt = CARDS[i + 1] ? CARDS[i + 1].t0 : D + 1;
+		const pe = pop(t, c.t0 - 0.1, 0.3) * (1 - ease.inOut(seg(t, nxt - 0.1, nxt + 0.2)));
+		if (pe > 0) { ctx.save(); ctx.globalAlpha = pf * pe; ctx.beginPath(); ctx.rect(CX, y, 8, RH); ctx.clip(); S.rrect(CX, y, CW, RH, 22); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore(); }
 		ctx.save(); ctx.globalAlpha = pf;
 		ctx.beginPath(); ctx.arc(CX + 80, y + RH / 2, 40, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
 		S.text(c.n, CX + 80, y + RH / 2 + 2, { kind: 'display', size: 44, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: pf, bg: C.accent });
 		const tw = S.text(c.title, CX + 160, y + RH / 2 + 2, { size: 44, color: C.ink, baseline: 'middle', alpha: pf, bg: C.surface, maxW: 1000 }).w;
 		if (c.note) S.text(c.note, CX + 160 + tw + 40, y + RH / 2 + 2, { kind: 'bodyReg', size: 40, color: C.ink2, baseline: 'middle', alpha: pf * pop(t, at(SC, 'including'), 0.5), bg: C.surface });
 	});
-	source('NCSC · Threat Report 2026, incident analysis · checked 11 Dec 2026', t, tYear + 0.3);
+	source('NCSC · Cyber Threat Report 2026, incident analysis · checked 11 Dec 2026', t, 0.6);
 	endFade(t, D);
 	window.__ready = true;
 };

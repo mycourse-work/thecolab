@@ -48,12 +48,15 @@ window.renderAt = (t) => {
 	// the two small segments: one plain legend row on the right, same line as Individuals (held to the scene end)
 	const a2 = pop(t, tNum + 0.3, 0.5);
 	if (a2 > 0) {
+		// 40 px legend, right-aligned to the bar end (x 1800): swatch, label; swatch, label
+		ctx.save(); ctx.font = S.font('body', 40); const lw1 = ctx.measureText('Organisations 671').width, lw2 = ctx.measureText('Not specified 375').width; ctx.restore();
+		const L2 = 1800 - lw2, S2 = L2 - 36, L1 = S2 - 40 - lw1, S1 = L1 - 36;
 		ctx.save(); ctx.globalAlpha = a2;
-		ctx.fillStyle = C.ink2; ctx.fillRect(1120, 650, 22, 22);
-		ctx.fillStyle = C.lineStrong; ctx.fillRect(1470, 650, 22, 22);
+		ctx.fillStyle = C.ink2; ctx.fillRect(S1, 646, 24, 24);
+		ctx.fillStyle = C.lineStrong; ctx.fillRect(S2, 646, 24, 24);
 		ctx.restore();
-		S.text('Organisations 671', 1152, 672, { size: 34, color: C.ink2, alpha: a2, bg: C.bg });
-		S.text('Not specified 375', 1502, 672, { size: 34, color: C.ink2, alpha: a2, bg: C.bg });
+		S.text('Organisations 671', L1, 672, { size: 40, color: C.ink2, alpha: a2, bg: C.bg });
+		S.text('Not specified 375', L2, 672, { size: 40, color: C.ink2, alpha: a2, bg: C.bg });
 	}
 	source('NCSC · Cyber Threat Report 2026 · checked 11 Dec 2026', t, 0.7);
 	window.__ready = true;

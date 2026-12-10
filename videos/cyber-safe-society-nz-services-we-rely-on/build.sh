@@ -24,6 +24,6 @@ $H ffmpeg -v error -y -f concat -safe 0 -i build/concat.txt -c copy build/pictur
 $H python3 tools/mix.py
 $H ffmpeg -v error -y -i build/picture.mp4 -i build/audio.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t "$TOTAL" -movflags +faststart "build/$NAME.mp4"
 python3 tools/vtt.py "build/$NAME.vtt"
-$H ffmpeg -v error -y -ss "${POSTER_AT:-3}" -i "build/$NAME.mp4" -frames:v 1 -q:v 3 "build/$NAME-poster.jpg"
+$H ffmpeg -v error -y -ss "${POSTER_AT:-0}" -i "build/$NAME.mp4" -frames:v 1 -q:v 3 "build/$NAME-poster.jpg"
 cp "build/$NAME.mp4" "build/$NAME.vtt" "build/$NAME-poster.jpg" "$MOD/"
 ffprobe -v error -show_entries format=duration -of csv=p=0 "build/$NAME.mp4"

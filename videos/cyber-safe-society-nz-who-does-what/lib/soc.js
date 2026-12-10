@@ -67,7 +67,8 @@ export function source(str, alpha = 1, o = {}) {
 }
 // Cream wash for photo <-> cream joins: 0..1 over the first / last 0.4 s of the scene (STANDARDS 4).
 export function creamEdges(t, D, o = {}) {
-	const a = Math.max(o.in === false ? 0 : 1 - S.clamp(t / 0.4), o.out === false ? 0 : S.clamp((t - (D - 0.45)) / (0.45 - 1 / 30)));   // fully cream on the last frame (no jump at the join)
+	const od = o.outDur ?? 0.45;
+	const a = Math.max(o.in === false ? 0 : 1 - S.clamp(t / 0.4), o.out === false ? 0 : S.clamp((t - (D - od)) / (od - 1 / 30)));   // fully cream on the last frame (no jump at the join)
 	if (a <= 0) return;
 	const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.bg; ctx.fillRect(o.x ?? 0, o.y ?? 0, o.w ?? 1920, o.h ?? 1080); ctx.restore();
 }
@@ -182,7 +183,7 @@ export function circlesBadge(active, a = 1) {
 	const fade = (t) => {
 		const D = window.SCENE && window.SCENE.duration;
 		if (!D || isLast()) return;
-		const a = S.ease.inOut(S.seg(t, D - 0.3, D - 1 / 30));   // fully cream on the last frame
+		const a = (window.SCENE.endFadeTo ?? 1) * S.ease.inOut(S.seg(t, D - 0.3, D - 1 / 30));   // fully cream on the last frame (endFadeTo < 1: a faint trace stays, dissolving into the next scene's fade-in)
 		if (a > 0) { const c = S.getCtx(); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = a; c.fillStyle = C.bg; c.fillRect(0, 0, 1920, 1080); c.restore(); }
 	};
 	Object.defineProperty(window, 'renderAt', {

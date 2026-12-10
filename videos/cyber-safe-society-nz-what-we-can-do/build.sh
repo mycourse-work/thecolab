@@ -31,8 +31,8 @@ M=$(python3 -c "import json,re;t=open('build/loudnorm-pass1.txt').read();j=json.
 $HEAVY ffmpeg -y -v error -i build/mix-pre.wav -af "loudnorm=$LN:$M:linear=true:print_format=summary" -ar 48000 build/mix.wav
 $HEAVY ffmpeg -y -v error -i build/picture.mp4 -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t "$TOTAL" -movflags +faststart "build/$NAME.mp4"
 python3 tools/vtt.py "build/$NAME.vtt"
-POSTER_T=$(python3 -c "import json;tl=json.load(open('build/timeline.json'));s=[x for x in tl['scenes'] if x['id']=='s03'][0];print(s['start']+s['dur']-0.5)")
-$HEAVY ffmpeg -y -v error -ss "$POSTER_T" -i "build/$NAME.mp4" -frames:v 1 -q:v 3 "build/$NAME-poster.jpg"
+# poster = frame 0 = the complete title card (POLISH-SPEC 1)
+$HEAVY ffmpeg -y -v error -i "build/$NAME.mp4" -frames:v 1 -q:v 3 "build/$NAME-poster.jpg"
 cp "build/$NAME.mp4" "build/$NAME.vtt" "build/$NAME-poster.jpg" "$MOD/"
 ffprobe -v error -show_entries format=duration -of csv=p=0 "build/$NAME.mp4"
 cat build/timeline.txt | head -1

@@ -15,15 +15,15 @@ const tHang = at(SID, 'hang up'), tLook = at(SID, 'look up'), tCall = at(SID, 'c
 const PX = 130, PY = 236, PW = 330, PH = 440;          // phone ends y 676 (shadow clear of the band)          // phone
 const RX = 560, RW = 1240;                              // right column
 const CARDS = [
-	{ date: '29 Jul 2026:', rest: " scam calls using the NCSC’s name", t: t2026 - 0.4, y: 250 },
-	{ date: '17 Jul 2026:', rest: ' scammers posing as NZ Police', t: tPolCard - 0.25, y: 396 },
+	{ date: 'NCSC alert:', rest: " scam calls using the NCSC’s name", t: tScam - 0.2, y: 250 },   // on "Scammers pretend..." (gate m8: phone not alone)
+	{ date: 'NCSC alert:', rest: ' scammers posing as NZ Police', t: tPolCard - 0.25, y: 396 },
 ];
 const FLOW = [
 	{ s: 'Hang up', t: tHang - 0.4, fill: RED },
 	{ s: 'Look up the number yourself', t: tLook - 0.4, fill: C.accent },
 	{ s: 'Call back', t: tCall - 0.6, fill: C.accent },
 ];
-const FS = 36, FH = FS * 1.9, FY = 596;          // pills end y 664
+const FS = 40, FH = FS * 1.9, FY = 596;          // pills end y 672
 const ctx0 = S.getCtx();
 ctx0.save(); ctx0.font = S.font('body', FS); FLOW.forEach((f) => (f.w = ctx0.measureText(f.s).width + FS * 1.4)); ctx0.restore();
 const GAP = (RW - FLOW.reduce((a, f) => a + f.w, 0)) / 2;
@@ -52,7 +52,7 @@ function phoneScreen(t) {
 		// caller line: "Incoming call", then "NCSC?", then "Police?"
 		const n1 = S.appear(t, tAg - 0.4, 0.45), out1 = S.ease.inOut(S.seg(t, tPol - 0.4, tPol - 0.15)), n2 = S.appear(t, tPol - 0.25, 0.45);
 		const ny = iy + 270;
-		if (n1 < 1) S.text('Incoming call', cx, ny - 6, { kind: 'bodyReg', size: 34, color: C.ink2, align: 'center', alpha: 1 - n1, bg: C.surface2, tag: 'caller' });   // real words, not a grey placeholder bar
+		if (n1 < 1) S.text('Incoming call', cx, ny - 6, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'center', alpha: 1 - n1, bg: C.surface2, tag: 'caller' });   // real words, not a grey placeholder bar
 		const name = (s, a, dy) => S.text(s, cx, ny + dy, { size: 56, color: C.ink, align: 'center', alpha: a, bg: C.surface2, tag: 'caller' });
 		if (n1 * (1 - out1) > 0) name('NCSC?', n1 * (1 - out1), (1 - n1) * 14 - out1 * 14);
 		if (n2 > 0) name('Police?', n2, (1 - n2) * 14);
@@ -93,7 +93,7 @@ window.renderAt = (t) => {
 		const d = S.text(c.date, x + 136, c.y + h / 2 + 2, { size: 40, color: RED, baseline: 'middle', alpha: a, bg: C.surface, tag: 'card' });
 		S.text(c.rest, x + 136 + d.w, c.y + h / 2 + 2, { kind: 'bodyReg', size: 40, color: C.ink, baseline: 'middle', alpha: a, bg: C.surface, tag: 'card' });
 	});
-	source('NCSC alerts · Fake Police and NCSC calls · 17 and 29 Jul 2026', S.appear(t, CARDS[0].t, 0.55));
+	source('NCSC alerts · Fake Police and NCSC calls · published 17 and 29 Jul 2026', S.appear(t, CARDS[0].t, 0.55));
 
 	// safe flow along the bottom, left to right in the order you do it and as spoken: hang up, look up the number, call back
 	arrow(FLOW[0].x + FLOW[0].w + 16, FLOW[1].x - 16, FY + FH / 2, S.ease.out(S.seg(t, FLOW[1].t - 0.1, FLOW[1].t + 0.3)), C.accent);

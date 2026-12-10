@@ -1,6 +1,6 @@
 # Who does what in New Zealand
 
-Allow 10 minutes.
+Allow 10 minutes for this page.
 
 When something goes wrong online, people often lose time working out who to call. In a 2025 survey of 1,000 New Zealand adults by the Global Anti-Scam Alliance with Netsafe, the most common reason people gave for not reporting a scam was that they were unsure who to report it to (35%). This lesson fixes that. Keep it handy, and share it.
 
@@ -33,11 +33,11 @@ When something goes wrong online, people often lose time working out who to call
 
 **NZ Police** deal with crime. 111 is for emergencies. 105 is the non-emergency number, and 105 online reporting has a "Fraud/Scam/Cyber" option.
 
-**Netsafe** is an independent, non-profit online safety organisation. It is the approved agency under the Harmful Digital Communications Act 2015, so it is the first stop for online harassment, threats and harmful posts. It also takes reports about scams.
+**Netsafe** is an independent, non-profit online safety organisation. It is the approved agency under the Harmful Digital Communications Act 2015, so it is the first stop for online harassment, threats and harmful posts. It also takes reports about scams online at netsafe.org.nz.
 
 **The Department of Internal Affairs** runs the 7726 service for scam and spam texts. Forward the text and DIA replies asking you to finish the report.
 
-**The Office of the Privacy Commissioner** oversees the Privacy Act 2020. If an organisation has a privacy breach that has caused or is likely to cause anyone serious harm, it must tell the Privacy Commissioner and the people affected as soon as it practically can. That duty applies to clubs, charities and community groups as well as businesses.
+**The Office of the Privacy Commissioner** oversees the Privacy Act 2020. If an organisation has a privacy breach that has caused or is likely to cause anyone serious harm, the Privacy Act says it must tell the Privacy Commissioner and the people affected as soon as practicable. That duty applies to clubs, charities and community groups as well as businesses.
 
 **Your bank** is the one that can try to reverse a payment, so call it first. Ring the number on its website or your card, never a number from the message that worried you.
 
@@ -50,7 +50,7 @@ These are made-up examples to show the routes.
 **1. The parcel text.** Mere gets a text saying a parcel is waiting and a small fee is due. She taps the link and types in her card number before she stops to think.
 - Ring the bank now and ask it to stop the card.
 - Forward the text to 7726.
-- Report it to the NCSC at ncsc.govt.nz/report.
+- Report it to the NCSC: report online at ncsc.govt.nz/report or call 0800 114 115.
 
 **2. The threatening messages.** A teenager is getting messages threatening to share photos of them.
 - If they feel unsafe right now, call 111.
@@ -65,7 +65,7 @@ These are made-up examples to show the routes.
 **4. The "official" phone call.** A caller says they are from the NCSC, or from Police, and need you to move money or share account details.
 - Hang up. In 2026 the NCSC warned about scam calls using its name and said it does not generally make unsolicited phone calls. It also warned about scammers pretending to be NZ Police.
 - If you want to check, call back on a number you look up yourself on the official website.
-- Report the call to the NCSC.
+- Report the call to the NCSC: report online at ncsc.govt.nz/report or call 0800 114 115.
 
 ## Found a hole in someone else's system?
 
@@ -95,7 +95,7 @@ description: Pick what happened online and see who to contact in New Zealand, in
 
 ## Do this week
 
-- [ ] Save these in your phone: your bank's fraud number, NCSC 0800 114 115, Netsafe 0508 638 723, Police 105.
+- [ ] Save these in your phone: your bank's fraud number, NCSC 0800 114 115, Netsafe 0508 638 723 (online harassment and threats), Police 105.
 - [ ] Show one person how to forward a scam text to 7726.
 - [ ] Remember the order when money is involved: bank first, then report.
 
@@ -105,7 +105,7 @@ Checked 11 December 2026.
 
 - NCSC, Report a cyber security issue: [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/)
 - NCSC, Contact us (0800 114 115): [ncsc.govt.nz/who-we-are/contact-us](https://www.ncsc.govt.nz/who-we-are/contact-us/)
-- NCSC, NCSC and CERT NZ integration now complete: [ncsc.govt.nz/news](https://www.ncsc.govt.nz/news/ncsc-and-cert-nz-integration-now-complete/)
+- NCSC, Reporting cyber incidents now easier with the completed integration of CERT NZ and the NCSC: [ncsc.govt.nz/news](https://www.ncsc.govt.nz/news/reporting-cyber-incidents-now-easier-with-the-completed-integration-of-cert-nz-and-the-ncsc/)
 - NCSC alert, Scammers impersonating the NCSC: [ncsc.govt.nz/alerts](https://www.ncsc.govt.nz/alerts/scammers-impersonating-the-ncsc/)
 - NCSC alert, Scammers impersonating police to target victims for cryptocurrency theft: [ncsc.govt.nz/alerts](https://www.ncsc.govt.nz/alerts/scammers-impersonating-police-to-target-victims-for-cryptocurrency-theft/)
 - NCSC, Coordinated vulnerability disclosure: [ncsc.govt.nz/report/how-to-report-a-vulnerability](https://www.ncsc.govt.nz/report/how-to-report-a-vulnerability/)

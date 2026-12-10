@@ -23,11 +23,12 @@ window.renderAt = (t) => {
 		ctx.beginPath(); ctx.moveTo(960 - 60 * pr, 548); ctx.lineTo(960 + 60 * pr, 548); ctx.stroke(); ctx.restore();
 	}
 	const pn = pop(t, tNext - 0.1, 0.65);
-	S.text('Next: What each of us can do', 960, 655 + (1 - pn) * 20, { kind: 'display', size: 64, color: C.ink, align: 'center', alpha: pn, tag: 'next' });
+	S.text('Next: What each of us can do', 960, 640 + (1 - pn) * 20, { kind: 'display', size: 64, color: C.ink, align: 'center', alpha: pn, tag: 'next' });
 	const pa = pop(t, tGeneral + 0.6, 0.6);
 	// two centred lines; names match the source lines shown in this video
-	S.text('Based on publicly available guidance from the NCSC, Own Your Online, NZ Police, DIA,', 960, 740, { kind: 'bodyReg', size: 30, color: C.ink2, align: 'center', alpha: pa, tag: 'attribution' });
-	S.text('the Privacy Commissioner and victimsinfo.govt.nz; survey by the Global Anti-Scam Alliance with Netsafe', 960, 782, { kind: 'bodyReg', size: 30, color: C.ink2, align: 'center', alpha: pa, tag: 'attribution' });
+	// 40 px, two centred lines ending by y 772; names = the publishers of this video's source lines
+	S.text('Based on publicly available guidance from the NCSC, Own Your Online,', 960, 718, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'center', alpha: pa, tag: 'attribution', maxW: 1680 });
+	S.text('NZ Police, DIA, Privacy Commissioner, Victims Information, Netsafe and GASA', 960, 768, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'center', alpha: pa, tag: 'attribution', maxW: 1680 });
 };
 window.__ready = true;
 </script></body></html>

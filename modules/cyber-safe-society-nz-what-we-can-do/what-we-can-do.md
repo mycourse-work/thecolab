@@ -1,6 +1,6 @@
 # What each of us can do
 
-Allow 10 minutes.
+Allow 7 minutes for this page.
 
 Most online safety advice talks to you as one person with one phone. But scams and attacks land on families, clubs and whole communities, and the people around us are often the best protection we have. This lesson works through three circles: your family, the clubs and groups you belong to, and the wider community.
 
@@ -8,7 +8,7 @@ Most online safety advice talks to you as one person with one phone. But scams a
 
 ## Why "each other" is the answer
 
-A 2025 report on scams in New Zealand, *The crime of the future that's here today* (January 2025), funded through the New Zealand Crime and Victims Survey Contestable Fund and published on the Ministry of Justice website, makes two points worth knowing:
+A 2025 report on scams in New Zealand by Jarrod Gilbert and Ben Elley, *The crime of the future that's here today* (January 2025), funded through the New Zealand Crime and Victims Survey Contestable Fund and published on the Ministry of Justice website, makes two points worth knowing:
 
 - Research has found that some scams, such as romance scams, "may be designed specifically to create shame as a means of isolating their victim and preventing them from going to the authorities."
 - Experts interviewed for the report "regarded shame as a significant broader influence on non-reporting patterns", and victim blaming "needlessly increased the suffering of victims, and ultimately undermined the goal of scam prevention."
@@ -53,7 +53,7 @@ Sports clubs, church groups, kapa haka groups, playcentres, residents' associati
 2. **How do we check a change of bank details?** Own Your Online's guidance: treat any request to change payment details as suspicious, and check it by phone or text using contact details you already have or that are publicly listed, never the ones in the message. Write this into the treasurer's routine so nobody feels awkward checking.
 3. **Which accounts do we have, and who can get in?** List the group's email, social media, website, bank and booking accounts. Give each a long passphrase and two-factor authentication (2FA).
 4. **Where are the member lists?** Keep them where only the people who need them can see them.
-5. **What do we do on a bad day?** If an account is taken over, report it to the NCSC. If member details are exposed and the breach is likely to cause serious harm, the Privacy Act says the club must report it to its Office (through NotifyUs) and tell the people affected.
+5. **What do we do on a bad day?** If an account is taken over, report it to the NCSC. If member details are exposed and the breach is likely to cause serious harm, the club must notify the Privacy Commissioner (through NotifyUs) and tell the people affected.
 
 **Worked example (made up).** The rugby club treasurer gets an email that looks like it comes from the usual bus company: "We've changed banks, please pay this month's invoice into our new account." She rings the bus company on the number in last season's contract. They have not changed banks. She forwards the email to the committee, reports it to the NCSC, and the club adds a line to the treasurer's checklist.
 
@@ -77,7 +77,7 @@ Sports clubs, church groups, kapa haka groups, playcentres, residents' associati
 
 Checked 11 December 2026.
 
-- *The crime of the future that's here today: a report on scams and what New Zealand needs to do* (January 2025, NZ Crime and Victims Survey Contestable Fund, published by the Ministry of Justice): [PDF](https://www.justice.govt.nz/assets/Documents/Publications/Scams-Report.pdf)
+- *The crime of the future that's here today: a report on scams and what New Zealand needs to do* (Jarrod Gilbert and Ben Elley, January 2025, funded by the NZ Crime and Victims Survey Contestable Fund, published on the Ministry of Justice website): [PDF](https://www.justice.govt.nz/assets/Documents/Publications/Scams-Report.pdf)
 - Own Your Online, Five quick steps to online security: [ownyouronline.govt.nz](https://www.ownyouronline.govt.nz/personal/get-protected/guides/five-quick-steps-to-online-security/)
 - Own Your Online, Recognise scam calls: [ownyouronline.govt.nz](https://www.ownyouronline.govt.nz/personal/get-protected/guides/recognising-scam-calls/)
 - Own Your Online, Protect yourself from invoice scams: [ownyouronline.govt.nz](https://www.ownyouronline.govt.nz/personal/get-protected/guides/protect-yourself-from-invoice-scams/)

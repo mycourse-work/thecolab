@@ -49,7 +49,7 @@ window.renderAt = (t) => {
 		ctx.save(); S.rrect(b.x, BASE - bh, BWID, bh, [10, 10, 0, 0]); ctx.fillStyle = b.col; ctx.fill(); ctx.restore();
 		const pv = pop(t, b.t0 + 0.2, 0.5);
 		S.text(String(b.v), b.x + BWID / 2, BASE - hOf(b.v) - 18 + (1 - pv) * 14, { kind: 'display', size: 72, color: b.v === 369 ? C.accent : C.ink, align: 'center', alpha: pv, bg: C.bg });
-		S.text(b.year, b.x + BWID / 2, 606, { size: 36, color: C.ink2, align: 'center', alpha: p, bg: C.bg });
+		S.text(b.year, b.x + BWID / 2, 612, { size: 40, color: C.ink2, align: 'center', alpha: p, bg: C.bg });
 	}
 	const pc = pop(t, at(SC, 'incidents'), 0.6);
 	S.text('Incidents of potential national significance', 120, 672 + (1 - pc) * 12, { kind: 'bodyReg', size: 40, color: C.ink, alpha: pc, bg: C.bg });

@@ -15,6 +15,6 @@ Files:
 - tools/vo_gen.py: regenerates clips (ElevenLabs eleven_v4, normal speed, voice hp7ETPcMxGdsmsPtJd8I, with-timestamps route). `python3 tools/vo_gen.py --only s05b` remakes one clip. Needs ElevenLabs access through the `eleven` CLI.
 - tools/timeline.py: places clips (0.5 s lead, 1.4 s between clips, 0.9 s tail; asserts no silence over 1.5 s), writes vo/lines.json and scenes/timing.js. Scenes time every entrance from narration words with `at(scene, 'phrase')` (lib/soc.js), so changing narration re-times the cards automatically; a removed cue word fails loudly.
 - scenes/sNN.html: one Canvas 2D scene each (lib/style.js, lib/extra.js, lib/soc.js). storyboard.md is the spec.
-- tools/music.py: code-generated calm bed (stdlib only). tools/mix.py: music at -31 dBFS RMS, ducked 9 dB under speech, 2-pass loudnorm to -14 LUFS / -1 dBTP.
+- tools/music.py: code-generated calm bed (stdlib only). tools/mix.py: music at -31 dBFS RMS, ducked 9 dB under speech, 2-pass loudnorm to -14 LUFS / -2.5 dBTP (final AAC measures about -2 dBTP).
 - tools/vtt.py: captions from the word timings (max 2 lines of 42 characters, protected phrases kept together).
 - Photos: copied at build time from ../../modules/cyber-safe-society-nz-services-we-rely-on/assets/*.jpg into assets/img/.

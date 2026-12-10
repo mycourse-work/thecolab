@@ -7,10 +7,10 @@ await E.setup();
 const { C, ease, seg, lerp } = S;
 const SC = 's04', D = dur(SC);
 window.SCENE = { duration: D };
-const tNode = at(SC, 'suppliers'), tOrgs = at(SC, 'Many organisations'), tFail = at(SC, 'one failure');
+const tOrgs0 = at(SC, 'Many organisations'), tNode = tOrgs0 - 0.2, tOrgs = tOrgs0 + 0.3, tFail = at(SC, 'one failure');
 const tCard = at(SC, 'can cascade'), tCasc = at(SC, 'cascade');
 const RED = E.STATUS.stop.solid;
-// centre node
+// centre node: built first (on the scene's first words), then the cards and the lines that join them to it
 const NX = 960, NY = 400, NW = 440, NH = 120;
 // organisation cards: left column right-aligned at 520, right column left-aligned at 1400
 const ROWS = [260, 400, 540];
@@ -26,7 +26,7 @@ window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	header(t, 2, 'One supplier, many organisations');
-	ctx.save(); ctx.font = S.font('body', 36);
+	ctx.save(); ctx.font = S.font('body', 40);
 	for (const o of ORGS) o.w = ctx.measureText(o.name).width + 72;
 	ctx.restore();
 	const pf = ease.inOut(seg(t, tFail, tFail + 0.5));
@@ -57,7 +57,7 @@ window.renderAt = (t) => {
 		const x = o.side < 0 ? 520 - o.w : 1400, y = o.cy - 42 + (1 - a) * 14;
 		S.card(x, y, o.w, 84, { alpha: a, r: 18 });
 		if (o.hit > 0) { ctx.save(); ctx.globalAlpha = o.hit; S.rrect(x, y, o.w, 84, 18); ctx.lineWidth = 4; ctx.strokeStyle = RED; ctx.stroke(); ctx.restore(); }
-		S.text(o.name, x + o.w / 2, y + 44, { size: 36, color: C.ink, align: 'center', baseline: 'middle', alpha: a, bg: C.surface });
+		S.text(o.name, x + o.w / 2, y + 44, { size: 40, color: C.ink, align: 'center', baseline: 'middle', alpha: a, bg: C.surface });
 	});
 	// centre node: accent, turns red on "one failure"
 	const pn = pop(t, tNode, 0.6);
@@ -74,11 +74,11 @@ window.renderAt = (t) => {
 	// "Compromised" label under the node
 	const pc = pop(t, tFail + 0.25, 0.5);
 	if (pc > 0) {
-		ctx.save(); ctx.font = S.font('body', 34); const w = ctx.measureText('Compromised').width + 56; ctx.restore();
+		ctx.save(); ctx.font = S.font('body', 40); const w = ctx.measureText('Compromised').width + 56; ctx.restore();
 		const y = 488 + (1 - pc) * -12;
-		ctx.save(); ctx.globalAlpha = pc; S.rrect(NX - w / 2, y, w, 60, 30); ctx.fillStyle = E.STATUS.stop.bg; ctx.fill();
+		ctx.save(); ctx.globalAlpha = pc; S.rrect(NX - w / 2, y, w, 68, 34); ctx.fillStyle = E.STATUS.stop.bg; ctx.fill();
 		ctx.lineWidth = 2; ctx.strokeStyle = E.STATUS.stop.bd; ctx.stroke(); ctx.restore();
-		S.text('Compromised', NX, y + 31, { size: 34, color: E.STATUS.stop.fg, align: 'center', baseline: 'middle', alpha: pc, bg: E.STATUS.stop.bg });
+		S.text('Compromised', NX, y + 35, { size: 40, color: E.STATUS.stop.fg, align: 'center', baseline: 'middle', alpha: pc, bg: E.STATUS.stop.bg });
 	}
 	// bottom statement card
 	const pb = pop(t, tCard - 0.3, 0.6);

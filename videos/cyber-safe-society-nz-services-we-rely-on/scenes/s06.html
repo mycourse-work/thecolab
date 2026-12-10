@@ -10,11 +10,12 @@ window.SCENE = { duration: D };
 const CH2 = ['Why it matters', 'How attacks get in', 'What good looks like', 'Where you come in', 'This week'];
 const RED = E.STATUS.stop.solid;
 const tGo = at(SC, 'go straight'), tDec = at(SC, 'December 2025'), tHack = at(SC, 'hacktivists'), tInfra = at(SC, 'infrastructure');
-const tUS = at(SC, 'in the US'), tPoor = at(SC, 'poorly secured remote connections'), tWay = at(SC, 'Their way in');
+const tAdv = at(SC, 'advisory'), tUS = at(SC, 'in the US'), tPoor = at(SC, 'poorly secured remote connections'), tWay = at(SC, 'Their way in');
 // control panel (left), internet globe (right), link between them
-const PX = 120, PY = 300, PW = 700, PH = 320; // panel + shadow end above y 660; label ends by 700
+// polish round: the panel starts centred (no half-empty stage) and slides left just before the internet globe arrives
+let PX = 120; const PY = 300, PW = 700, PH = 320; // panel + shadow end above y 660; label ends by 700
 const GX = 1560, GY = 456, GR = 130;
-const LY = 456, MX = (PX + PW + GX - GR) / 2;
+const LY = 456; let MX = (PX + PW + GX - GR) / 2;
 const STEEL = '#5A6B7D', WATER = '#9FD3EE', LIGHT = '#E4F4FD';
 function panel(t, a) {
 	const ctx = S.getCtx();
@@ -86,19 +87,18 @@ window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	header(t, 2, 'Some attacks go straight at the service', { chapters: CH2 });
-	const pd = pop(t, tDec, 0.5);
-	let cw = 0;
-	if (pd > 0) cw = S.chip('Joint advisory · December 2025', PX, 222 + (1 - pd) * 10, { size: 30, alpha: pd });
-	else { ctx.save(); ctx.font = S.font('body', 30); cw = ctx.measureText('Joint advisory · December 2025').width + 42; ctx.restore(); }
+	// gate fix: the panel's label arrives with the panel; the panel slides left and the globe arrives on "advisory"
+	PX = lerp(960 - PW / 2, 120, ease.inOut(seg(t, tAdv - 0.8, tAdv - 0.05))); MX = (PX + PW + GX - GR) / 2;
+	// polish round: no date chip (the source line carries the advisory date once); the scope line is a subtitle
 	const pu = pop(t, tUS, 0.5);
-	S.text('Advisory covers the US and elsewhere', PX + cw + 28, 251 + (1 - pu) * 8, { kind: 'bodyReg', size: 40, color: C.ink2, baseline: 'middle', alpha: pu, bg: C.bg });
+	S.text('Advisory covers the US and elsewhere', 120, 251 + (1 - pu) * 8, { kind: 'bodyReg', size: 40, color: C.ink2, baseline: 'middle', alpha: pu, bg: C.bg });
 	// the service, on "go straight" (round 2; was frame 0)
 	const pv = pop(t, 0.3, 0.6); // round 3: complete by ~0.9 s (title no longer alone ~1.2 s)
 	if (pv > 0) panel(t, pv);
-	const pi = pop(t, tInfra, 0.6);
+	const pi = pv;
 	S.text('Infrastructure control system', PX, 686 + (1 - pi) * 12, { size: 40, color: C.ink, alpha: pi, bg: C.bg });
 	// the internet
-	const pg = pop(t, tHack, 0.6);
+	const pg = pop(t, tAdv, 0.6);
 	if (pg > 0) globe(pg);
 	S.text('Internet', GX, GY + GR + 64 + (1 - pg) * 12, { size: 40, color: C.ink, align: 'center', alpha: pg, bg: C.bg });
 	// poorly secured remote connection: link draws from the internet into the panel, open padlock at its midpoint
@@ -117,7 +117,7 @@ window.renderAt = (t) => {
 	}
 	const pt = pop(t, tPoor, 0.5);
 	['Poorly secured', 'remote connection'].forEach((ln, i) => S.text(ln, MX, 580 + i * 52 + (1 - pt) * 10, { size: 40, color: C.ink, align: 'center', alpha: pt, bg: C.bg }));
-	source('NCSC joint alert · Pro-Russia hacktivists · 15 Dec 2025', t, tDec); // round 4: on its words
+	source('NCSC joint alert · Pro-Russia hacktivists · published 15 Dec 2025', t, tDec); // round 4: on its words
 	endFade(t, D);
 	window.__ready = true;
 };

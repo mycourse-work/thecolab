@@ -69,7 +69,7 @@ A horizontal flow of 3 steps with arrows, entering on words:
 1. "Privacy breach" (card, on "privacy breach")
 2. "Serious harm caused or likely?" (amber STATUS.warn card, on "has caused")
 3. Two stacked green-outline cards: "Tell the Privacy Commissioner" (on "Privacy Commissioner") and "Tell the people affected" (on "people affected")
-Under the flow, a line (40 px) on "as soon as": "As soon as practically able". Badge top-right "Privacy Act 2020" (30 px).
+Under the flow, a line (44 px) on "as soon as": "By law: as soon as practicable" (the Act's words, voice re-recorded in the polish round), with "Privacy Act 2020, section 114" (40 px) beside it. No top-right badge.
 Source: "Source: Office of the Privacy Commissioner · checked 11 Dec 2026"
 
 ## s09 Boards and committees (chapter 4)

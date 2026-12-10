@@ -10,7 +10,7 @@ window.SCENE = { duration: D };
 const { C } = S;
 
 const tTitle = at(SID, 'be the person') - 0.5;
-const tLabel = at(SID, 'before') - 0.5;
+const tLabel = at(SID, 'before') - 0.3;
 const CHIPS = [
 	{ label: 'Click a link', t: at(SID, 'click') - 0.35 },
 	{ label: 'Pay', t: at(SID, 'pay') - 0.35 },
@@ -25,10 +25,13 @@ window.renderAt = (t) => {
 
 	// photo fades in from the cream (first 0.4 s) and back out to it (last 0.4 s): no hard luminance jump at the joins
 	const pa = S.ease.inOut(S.seg(t, 0, 0.4)) * (1 - S.ease.inOut(S.seg(t, D - 0.4, D)));
-	photo(img, PX, PY, PW, PH, t, D, { fx: 0.5, fy: 0.45, z0: 1.0, z1: 1.04, alpha: pa });
+	// polish round: the photo fills the content width first (no half-empty stage), then gives the left side to the
+	// "Before they..." list just before its words
+	const sh = S.ease.inOut(S.seg(t, tLabel - 0.8, tLabel));
+	photo(img, S.lerp(120, PX, sh), PY, S.lerp(1680, PW, sh), PH, t, D, { fx: 0.5, fy: S.lerp(0.3, 0.45, sh), z0: 1.0, z1: 1.04, alpha: pa });
 
 	const l = S.appear(t, tLabel, 0.5);
-	S.text('Before they...', 120, 350 + (1 - l) * 12, { size: 36, color: C.ink2, alpha: l, tag: 'label' });
+	S.text('Before they...', 120, 350 + (1 - l) * 12, { size: 40, color: C.ink2, alpha: l, tag: 'label' });
 	CHIPS.forEach((c, i) => {
 		const p = S.appear(t, c.t, 0.3); if (p <= 0) return;
 		S.chip(c.label, 120 - (1 - p) * 24, 385 + i * 104, { size: 44, alpha: p });

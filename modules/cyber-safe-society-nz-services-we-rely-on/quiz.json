@@ -119,13 +119,13 @@
           "id": "q4_c",
           "text": "Within one year, at the next annual report",
           "correct": false,
-          "feedback": "Notification must happen as soon as the organisation is practically able, not at the next annual report."
+          "feedback": "The Privacy Act 2020 says notification must happen as soon as practicable, not at the next annual report."
         },
         {
           "id": "q4_d",
           "text": "When it has caused or is likely to cause serious harm",
           "correct": true,
-          "feedback": "Correct. The organisation must then notify the Commissioner and affected people as soon as it is practically able."
+          "feedback": "Correct. The organisation must then notify the Commissioner and affected people as soon as practicable."
         }
       ],
       "feedback": "The Office of the Privacy Commissioner says that if a privacy breach has caused, or is likely to cause, anyone serious harm, the organisation must notify the Privacy Commissioner and any affected people as soon as it is practically able."

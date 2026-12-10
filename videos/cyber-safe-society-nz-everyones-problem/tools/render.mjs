@@ -85,6 +85,7 @@ function checkLayout(boxes, W = 1920, H = 1080, MY = 40) {
 	for (const b of boxes) {
 		if (b.x < 60 || b.y < MY || b.x + b.w > W - 60 || b.y + b.h > H - MY) out.push(`OFF-EDGE "${b.str}" [${b.x | 0},${b.y | 0},${b.w | 0}x${b.h | 0}]`);
 		if (b.maxW && b.w > b.maxW + 1) out.push(`TOO-WIDE "${b.str}"`);
+		if (b.h / 1.05 < 39.5 && !['eyebrow'].includes(b.tag)) out.push(`SMALL ${Math.round(b.h / 1.05)}px "${b.str}" (${b.tag})`);
 		if (/^#[0-9a-f]{6}$/i.test(b.color) && /^#[0-9a-f]{6}$/i.test(b.bg) && ratio(b.color, b.bg) < 4.5) out.push(`LOW-CONTRAST "${b.str}" ${ratio(b.color, b.bg).toFixed(2)}`);
 	}
 	for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {

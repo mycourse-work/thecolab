@@ -21,7 +21,7 @@ When something goes wrong online, many people lose time working out who to tell.
 
 Every report helps the NCSC see which scams are hitting New Zealanders. Scammers also pretend to be these agencies: hang up, look up the number yourself, then call back. If you spot a security hole in someone else's system, do not test it. Tell the organisation, or the NCSC, which can pass it on. You can ask to stay anonymous.
 
-This week: save these numbers in your phone (your bank, NCSC: report online at ncsc.govt.nz/report or call 0800 114 115, Netsafe 0508 638 723, Police 105), show one person how to forward a scam text to 7726, and remember the order: bank first, then report.
+This week: save these numbers in your phone (your bank, NCSC: report online at ncsc.govt.nz/report or call 0800 114 115, Netsafe 0508 638 723 for online harassment and threats, Police 105), show one person how to forward a scam text to 7726, and remember the order: bank first, then report.
 
 > **Important:** General information only, not professional security advice. Based on publicly available guidance from the NCSC, Own Your Online, NZ Police, Netsafe, DIA and the Privacy Commissioner; not endorsed by the agencies named.
 

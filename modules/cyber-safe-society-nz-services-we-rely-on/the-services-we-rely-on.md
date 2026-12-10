@@ -1,6 +1,6 @@
-# How councils, schools and health services get hit, and how we help
+# The services we rely on
 
-Allow 12 minutes.
+Allow 10 minutes for this page.
 
 Water from the council, a child's school, the local medical centre, the pharmacy, the rest home down the road. These services hold some of our most sensitive information and we notice straight away when they stop. Many of them now depend on outside platforms and suppliers that most of us never see.
 
@@ -58,7 +58,7 @@ Its 2026 report lists the common factors across many incidents: no two-factor au
 
 ## When personal information leaks
 
-Councils, schools and clinics hold a lot of personal information, and the Privacy Act 2020 sets out what must happen when a serious breach happens. The Office of the Privacy Commissioner explains the rule: "if your organisation or business has a privacy breach that either has caused (or is likely to cause) anyone serious harm, you must notify the Privacy Commissioner and any affected people as soon as you are practically able." Organisations report through the Commissioner's NotifyUs tool.
+Councils, schools and clinics hold a lot of personal information, and the Privacy Act 2020 sets out what must happen when a serious breach happens. The Office of the Privacy Commissioner explains the rule: "if your organisation or business has a privacy breach that either has caused (or is likely to cause) anyone serious harm, you must notify the Privacy Commissioner and any affected people as soon as you are practically able." The Privacy Act 2020 itself says "as soon as practicable" (sections 114 and 115). Organisations report through the Commissioner's NotifyUs tool.
 
 If a breach may result in imminent harm to someone, the Commissioner says to call NZ Police on 111 straight away, before reporting through NotifyUs.
 

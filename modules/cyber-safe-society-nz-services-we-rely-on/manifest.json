@@ -2,7 +2,7 @@
   "id": "cyber-safe-society-nz-services-we-rely-on",
   "title": "The services we rely on",
   "description": "Learn how councils, schools and health services in New Zealand get hit, including through shared suppliers, the basics that protect them, and what you can do as a board member, patient, parent or ratepayer.",
-  "estimatedDuration": "25 minutes",
+  "estimatedDuration": "20 minutes",
   "tags": ["cyber-security", "councils", "schools", "health", "supply-chain", "privacy-act-2020", "nz"],
   "lessons": [
     {"id": "video", "title": "The services we rely on video", "type": "content", "markdownPath": "video.md"},

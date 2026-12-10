@@ -33,8 +33,9 @@ window.renderAt = (t) => {
 			}
 			const pt = pw;
 			let tx = cx + R + 40;
-			const ly = it.sub ? cy - 20 : cy + 2;
-			if (it.sub) { const ps = pop(t, it.sub[1], 0.5); S.text(it.sub[0], cx + R + 40, cy + 34, { kind: 'bodyReg', size: 34, color: C.ink2, baseline: 'middle', alpha: ps, bg: C.surface }); }
+			const ly = it.sub ? cy - 22 : cy + 2;
+			if (it.sub) { const ps = pt; // the row arrives complete (POLISH-SPEC 2), sub-line included
+				 S.text(it.sub[0], cx + R + 40, cy + 32, { kind: 'bodyReg', size: 40, color: C.ink2, baseline: 'middle', alpha: ps, bg: C.surface }); }
 			for (const [str, col] of it.parts) {
 				const r = S.text(str, tx, ly, { size: SIZE, color: col, baseline: 'middle', alpha: pt, bg: C.surface, maxW: W - (tx - X) - 40 });
 				tx += r.w;

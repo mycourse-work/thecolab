@@ -12,7 +12,10 @@ const RED = E.STATUS.stop.solid;
 const tWayIn = at(SC, 'common way in'), tShared = at(SC, 'shared supplier'), tFeb = at(SC, 'February'), tMed = at(SC, 'medication');
 const tHack = at(SC, 'hacked'), tDis = at(SC, 'disrupted'), tRec = at(SC, 'Some patient records'), tAlt = at(SC, 'were altered');
 // platform node (left)
-const NX = 120, NY = 280, NW = 520, NH = 210;
+// polish round: the node starts centred (no half-empty stage) and slides to the left edge just before the groups arrive;
+// date chip and "Hacked" badge sit in a row above it (fully outside the box, 16 px clear), all text >= 40 px
+const NY = 296, NW = 600, NH = 210;
+let NX = 120;
 // groups of small building cards (right), each disrupted shortly after it lands
 const GX = 1080, BW = 140, BHt = 88, GAP = 16; // bigger building cards so they read on a phone
 const GROUPS = [
@@ -52,6 +55,9 @@ window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	header(t, 2, 'A common way in: a shared supplier', { chapters: CH2 });
+	// gate fix: the node no longer starts centred alone; it sits at the left from the start and the supplier fan
+	// (lines + building cards of the services it feeds, 30% ghosts, no labels) is up within ~1 s
+	NX = 120;
 	const pr = ease.inOut(seg(t, tHack, tHack + 0.5));
 	const ox = NX + NW, oy = NY + NH / 2;
 	// disruption: one red ring leaves the platform on "disrupted"
@@ -61,7 +67,15 @@ window.renderAt = (t) => {
 		S.rrect(NX - 40 * pp, NY - 40 * pp, NW + 80 * pp, NH + 80 * pp, 26 + 20 * pp); ctx.stroke(); ctx.restore();
 	}
 	// connection lines: solid on arrival, then dashed grey once the group is disrupted
+	const pgh = 0.3 * pop(t, tWayIn + 0.1, 0.6);
 	GROUPS.forEach((g) => {
+		const x1g = GX - 14, mxg = (ox + x1g) / 2;
+		const ga = pgh * (1 - pop(t, g.t0, 0.5));
+		if (ga > 0.005) {
+			ctx.save(); ctx.globalAlpha = ga; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.strokeStyle = C.ink2;
+			ctx.beginPath(); ctx.moveTo(ox, oy); ctx.bezierCurveTo(mxg, oy, mxg, g.yc, x1g, g.yc); ctx.stroke(); ctx.restore();
+			for (let i = 0; i < g.n; i++) building(GX + i * (BW + GAP), g.yc - BHt / 2 + 6, ga);
+		}
 		const pl = ease.out(seg(t, g.t0 + 0.05, g.t0 + 0.6));
 		if (pl <= 0) return;
 		const pd = ease.inOut(seg(t, g.t0 + 0.8, g.t0 + 1.3));
@@ -79,15 +93,15 @@ window.renderAt = (t) => {
 		// building cards (dim slightly when disrupted) + label line
 		for (let i = 0; i < g.n; i++) {
 			const a = pop(t, g.t0 + i * 0.12, 0.5);
-			if (a > 0) building(GX + i * (BW + GAP), g.yc - BHt / 2 + (1 - a) * 12, a * lerp(1, 0.55, pd));
+			if (a > 0) building(GX + i * (BW + GAP), g.yc - BHt / 2 + 6, a * lerp(1, 0.55, pd));
 		}
 		const la = pop(t, g.t0, 0.5);
-		const lw = S.text(g.label, GX, g.yc - 60 + (1 - la) * 10, { size: 36, color: C.ink, alpha: la, bg: C.bg }).w;
+		const lw = S.text(g.label, GX, g.yc - 62 + (1 - la) * 10, { size: 40, color: C.ink, alpha: la, bg: C.bg }).w;
 		const da = pop(t, g.t0 + 0.9, 0.5);
 		if (da > 0) {
 			const dx = GX + lw + 34;
-			ctx.save(); ctx.globalAlpha = da; ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(dx, g.yc - 72, 7, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-			S.text('Disrupted', dx + 20, g.yc - 60, { size: 36, color: RED, alpha: da, bg: C.bg });
+			ctx.save(); ctx.globalAlpha = da; ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(dx, g.yc - 76, 8, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+			S.text('Disrupted', dx + 20, g.yc - 62, { size: 40, color: RED, alpha: da, bg: C.bg });
 		}
 	});
 	// platform node: a soft "Shared supplier" card on "shared supplier"; on "hacked" it becomes the named
@@ -114,11 +128,11 @@ window.renderAt = (t) => {
 		}
 	}
 	const pf = pop(t, tFeb, 0.5);
-	if (pf > 0) S.chip('February 2026', NX, 222 + (1 - pf) * 10, { size: 30, alpha: pf });
+	if (pf > 0) S.chip('February 2026', NX, 204 + (1 - pf) * 10, { size: 40, alpha: pf });
 	const ph = pop(t, tHack, 0.5);
 	if (ph > 0) {
-		ctx.save(); ctx.font = S.font('body', 36); const w = ctx.measureText('Hacked').width + 40; ctx.restore();
-		E.badge('Hacked', NX + NW - w + 24, NY - 34 + (1 - ph) * -8, 'stop', { size: 36, alpha: ph });
+		ctx.save(); ctx.font = S.font('body', 40); const w = ctx.measureText('Hacked').width + 40; ctx.restore();
+		E.badge('Hacked', NX + NW - w, 204 + (1 - ph) * 10, 'stop', { size: 40, h: 76, alpha: ph });
 	}
 	// record card (round 4: real words, no grey skeleton bars), complete on "Some patient records"
 	const pc = pop(t, tRec, 0.6);
@@ -126,7 +140,7 @@ window.renderAt = (t) => {
 		const x = NX, y = 518 + (1 - pc) * 14, w = NW, h = 150;
 		S.card(x, y, w, h, { alpha: pc, r: 20 });
 		S.text('Some patient records', x + 36, y + 62, { size: 40, color: C.ink, alpha: pc, bg: C.surface, maxW: w - 60 });
-		S.text('altered by the attackers', x + 36, y + 114, { size: 36, color: RED, alpha: pc, bg: C.surface, maxW: w - 60 });
+		S.text('altered by the attackers', x + 36, y + 114, { size: 40, color: RED, alpha: pc, bg: C.surface, maxW: w - 60 });
 	}
 	source('NCSC · Cyber Threat Report 2026, Judgement 3 · checked 11 Dec 2026', t, 0.6);
 	endFade(t, D);

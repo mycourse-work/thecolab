@@ -51,3 +51,16 @@ so in badge scenes DO NOT call logoTop() (the badge carries the brand position) 
 - s11: only the eyebrow "CIRCLE 3: THE WIDER COMMUNITY" with the rings; heading "Share alerts the safe way" on "Share"; cards 322..598, X inside the screenshot image, amber strip 622..694.
 - s12: no columns or trend line. Houses in two rows; dots rise to a clear lane, run right, and gather into one cluster (sunflower packing) in the plain NCSC tile; soft halo on "what is hitting". No numbers implied.
 - s13: card ends with an "Official links" panel (with row 3, held ~5 s): "Report scams: NCSC, ncsc.govt.nz/report", "Alerts: NCSC, ncsc.govt.nz/alerts", "Own Your Online: ownyouronline.govt.nz".
+
+## Polish round (11 Dec, POLISH-SPEC.md; overrides the tables above where they differ)
+- s00: complete title card at frame 0 (no fade-in), lesson 1 s01 geometry (eyebrow y 250, title y 360/456, "Lesson 4 · TheColab" y 610, logo y 650). Caption "from TheColab." (TTS unchanged). Poster = frame 0.
+- s01: no lead-in card. Subtitle "A 2025 New Zealand report on scams" (40 px ink2, y 250); dot cluster labelled "Illustration", centred until the finding card arrives on "Some scams", then moves right. Source "Gilbert & Elley · The crime of the future · published Jan 2025" (also s06).
+- people glyph (s02, s06, s08, s10): filled two-person icon (solid heads and shoulders).
+- s03 / s08: photo fills the content width first, then narrows for the list/cards. s10: "Group email" starts centred, moves left as "Social media" arrives.
+- s04: phone + example call + red hang-up button arrive with the title at the cut; "Hang up" card on "one simple rule". Phone 440 wide, all phone text 40 px.
+- s09: "Red flag" pill fully above the highlight (12 px clear), 40 px; "Example" and "Subject:" 40 px.
+- s11: ring labels one style (bold sans 44 ink); mock message "WARNING!! / Pass this on" 40 px; URL pills and warning strip 40 px.
+- s12: "Illustration" label over the cluster; source "NCSC · Report it page · checked 11 Dec 2026".
+- s13: shared checklist component (eyebrow THIS WEEK, "This week, do three things", numbered discs, rows 250/404/558). No rings, ticks, panel or source.
+- s14: closing card L4 variant, block up 60 px: logo, disclaimer, rule, "Course complete: Protect our communities", "NCSC: report online at ncsc.govt.nz/report or call 0800 114 115" (40 px accent), attribution (40 px, two lines) "the NCSC, Own Your Online and the Privacy Commissioner".
+- All ticks accent blue; all meaning text >= 40 px; cards on their words (-0.3 s) except "Call back" and "Share a code" (-0.6 s, 2 s hold).

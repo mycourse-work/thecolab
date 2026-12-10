@@ -7,7 +7,7 @@ await E.setup();
 const { C, ease, seg, clamp } = S;
 const SC = 's07', D = dur(SC);
 window.SCENE = { duration: D };
-const tQuote = at(SC, 'Own Your Online'), tNotice = at(SC, 'without you noticing');
+const tQuote = at(SC, 'Own Your Online'), tNotice = at(SC, 'an attack');
 const items = [
 	{ label: 'Change the default login', t: at(SC, 'change your router’s default login') },
 	{ label: 'Keep it updated', t: at(SC, 'keep it updated') },
@@ -16,6 +16,8 @@ const items = [
 const RED = E.STATUS.stop.solid, SAFE = E.STATUS.safe.solid;
 // router geometry (left column)
 const RX = 140, RY = 300, RW = 560, RH = 150;
+// "Someone else" pill at the end of the red line (clear above the checklist, which starts at y 300)
+const PX = 1480, PY = 196, PW = 320, PH = 76;
 
 function routerBig(t, redP) {
 	const ctx = S.getCtx();
@@ -57,21 +59,27 @@ window.renderAt = (t) => {
 	const ctx = S.getCtx();
 	header(t, 3, 'Your router is part of the picture');
 
-	// the faint red line: from the router out to the right edge, fading along its length; retracts when item 1 ticks
+	// the red line: from the router to a labelled "Someone else" pill (top right); both leave before item 1
 	const grow = ease.inOut(seg(t, tNotice, tNotice + 1.1));
 	const gone = ease.inOut(seg(t, items[0].t - 0.7, items[0].t - 0.1));
 	const redP = grow * (1 - gone);
 	if (redP > 0.001) {
-		const x0 = RX + RW - 30, y0 = RY + 20, x1 = 1800, y1 = 236;
-		const cx = 1150, cy = 150;
+		const x0 = RX + RW - 30, y0 = RY + 20, x1 = PX - 6, y1 = PY + PH / 2;
+		const cx = 1080, cy = 170;
 		const g = ctx.createLinearGradient(x0, 0, x1, 0);
-		g.addColorStop(0, 'rgba(185,28,28,0.75)'); g.addColorStop(0.7, 'rgba(185,28,28,0.35)'); g.addColorStop(1, 'rgba(185,28,28,0)');
+		g.addColorStop(0, 'rgba(185,28,28,0.75)'); g.addColorStop(1, 'rgba(185,28,28,0.9)');
 		ctx.save(); ctx.strokeStyle = g; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.globalAlpha = 1 - gone;
 		ctx.setLineDash([18, 12]); ctx.lineDashOffset = -t * 40;
 		ctx.beginPath(); ctx.moveTo(x0, y0);
 		const N = 48, to = grow;
 		for (let i = 1; i <= N * to; i++) { const u = i / N; ctx.lineTo((1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * cx + u * u * x1, (1 - u) * (1 - u) * y0 + 2 * u * (1 - u) * cy + u * u * y1); }
 		ctx.stroke(); ctx.restore();
+		// destination: the line ends at its label
+		const pp = ease.out(seg(t, tNotice + 0.8, tNotice + 1.2)) * (1 - gone);
+		if (pp > 0) {
+			ctx.save(); ctx.globalAlpha = pp; S.rrect(PX, PY, PW, PH, PH / 2); ctx.fillStyle = RED; ctx.fill(); ctx.restore();
+			S.text('Someone else', PX + PW / 2, PY + PH / 2 + 1, { size: 40, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: pp, bg: RED });
+		}
 	}
 	routerBig(t, redP);
 
@@ -81,9 +89,10 @@ window.renderAt = (t) => {
 		const qx = 120, qy = 506 + (1 - pq) * 14, qw = 760, qh = 168;
 		S.card(qx, qy, qw, qh, { alpha: pq, fill: C.surface });
 		ctx.save(); ctx.globalAlpha = pq; ctx.fillStyle = C.accent; S.rrect(qx, qy, 8, qh, 4); ctx.fill(); ctx.restore();
-		const lw = S.text('Own Your Online:', qx + 44, qy + 70, { size: 36, color: C.accent, alpha: pq, bg: C.surface }).w;
-		S.text('your devices could', qx + 44 + lw + 12, qy + 70, { kind: 'bodyReg', size: 36, color: C.ink, alpha: pq, bg: C.surface });
-		S.text('join an attack on someone else', qx + 44, qy + 124, { kind: 'bodyReg', size: 36, color: C.ink, alpha: pq, bg: C.surface });
+		// 40 px (POLISH-SPEC 5): words cut to fit two lines ("on someone else" is already the red pill above)
+		const lw = S.text('Own Your Online:', qx + 44, qy + 72, { size: 40, color: C.accent, alpha: pq, bg: C.surface }).w;
+		S.text('your devices', qx + 44 + lw + 12, qy + 72, { kind: 'bodyReg', size: 40, color: C.ink, alpha: pq, bg: C.surface });
+		S.text('could join an attack', qx + 44, qy + 130, { kind: 'bodyReg', size: 40, color: C.ink, alpha: pq, bg: C.surface });
 	}
 
 	// checklist (right)
@@ -93,7 +102,7 @@ window.renderAt = (t) => {
 		if (p <= 0) return;
 		const y = LY0 + i * GAP;
 		S.card(LX, y + (1 - p) * 14, 840, 108, { alpha: p, r: 20 });
-		S.tick(LX + 62, y + 54 + (1 - p) * 14, 30, seg(t, it.t + 0.1, it.t + 0.55), { fill: SAFE });
+		S.tick(LX + 62, y + 54 + (1 - p) * 14, 30, seg(t, it.t + 0.1, it.t + 0.55), { fill: C.accent });
 		S.text(it.label, LX + 118, y + 70 + (1 - p) * 14, { size: 44, color: C.ink, alpha: p, bg: C.surface, maxW: 700 });
 	});
 	source('Own Your Online · Secure your home network · checked 11 Dec 2026', t);

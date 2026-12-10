@@ -2,35 +2,33 @@
 <script src="timeline.js"></script>
 <script type="module">
 // s08: Forward scam texts to 7726. Example text in a phone; on "Forward" a copy flies along an arrow to the 7726 pill.
-import { S, at, header, source, setupSoc, logoTop, glyph, placeStrip, sceneDur, GREEN, GREENSOFT } from '../lib/soc.js';
+import { S, at, header, source, setupSoc, logoTop, glyph, sceneDur, GREEN, GREENSOFT } from '../lib/soc.js';
 await setupSoc();
 const SID = 's08', D = sceneDur(SID);
 window.SCENE = { duration: D };
 const { C } = S;
-const tMsg = -1;                                   // the example text is the subject: on screen from frame 0
+// join (gate M1): no pop from cream. Header + source are on stage from frame 0 at low alpha and fade up (0.45 s), continuing
+// the dissolve s07 ends with; the phone and its text arrive on "Scam texts?" (0.25 s).
+const tHead = -0.05, tMsg = at(SID, 'scam texts') - 0.2;
 const tFwd = at(SID, 'forward') - 0.25;              // arrow draws, copy flies
 const tFree = at(SID, 'free') - 0.4;                 // "Free" stamp on the arrow
 const tLand = tFwd + 1.3;                            // copy lands, pill pops (before "7726")
 const tPill = Math.min(tLand - 0.15, at(SID, '7726') - 0.45);
 const tDia = at(SID, 'department') - 0.45;
 // phone
-const PX = 500, PY = 230, PW = 420, PH = 440, PAD = PW * 0.045, IX = PX + PAD, IY = PY + PAD, IW = PW - 2 * PAD;
+const PX = 140, PY = 228, PW = 480, PH = 462, PAD = PW * 0.045, IX = PX + PAD, IY = PY + PAD, IW = PW - 2 * PAD;
 const MSG = 'Your parcel is on hold. Pay a small fee here.';
-const BX = IX + 18, BY = IY + 128, BW = IW - 44, TS = 36, LH = 46;
+const BX = IX + 18, BY = IY + 120, BW = IW - 36, TS = 40, LH = 50;
 let LINES = null;
 // pill
-const LW = 560, LHt = 200, LX = 1250, LY = 290, LCX = LX + LW / 2;
+const LW = 560, LHt = 200, LX = 1160, LY = 290, LCX = LX + LW / 2;
 // arrow: quadratic curve from the phone edge to the pill
-const A0 = [PX + PW + 20, 530], A1 = [1110, 540], A2 = [LX - 24, LY + LHt / 2 + 10];
+const A0 = [PX + PW + 2, 540], A1 = [900, 550], A2 = [LX - 24, LY + LHt / 2 + 10];
 const bez = (q) => [0, 1].map((k) => (1 - q) * (1 - q) * A0[k] + 2 * (1 - q) * q * A1[k] + q * q * A2[k]);
 const PTS = Array.from({ length: 41 }, (_, i) => bez(i / 40));
 function title(t) {
-	// "Forward scam texts to" in Playfair, the number in Inter (lining digits)
-	header('Scam texts?', '', t, -1, { x: 460 });
-	const ctx = S.getCtx(), a = S.appear(t, -1, 0.6);
-	ctx.save(); ctx.font = S.font('display', 64); const w = ctx.measureText('Forward scam texts to ').width; ctx.restore();
-	S.text('Forward scam texts to', 460, 172, { kind: 'display', size: 64, color: C.ink, alpha: a, tag: 'headline' });
-	S.text('7726', 460 + w, 172, { kind: 'body', size: 60, color: C.ink, alpha: a, tag: 'headline' });
+	// one face (gate m7): the whole title in the display face
+	header('Scam texts?', 'Forward scam texts to 7726', t, tHead);
 }
 function msgBubble(t) {
 	const ctx = S.getCtx();
@@ -44,17 +42,19 @@ function msgBubble(t) {
 	ctx.save(); ctx.globalAlpha *= a;
 	glyph('link', BX + 42, ly + 13, 30, '#6F6A60');
 	ctx.restore();
-	S.text('Tap here to pay', BX + 72, ly + 24, { kind: 'bodyReg', size: 30, color: '#5E5A52', alpha: a, bg: '#E9E5DC', tag: 'msg' });
+	S.text('Tap here to pay', BX + 72, ly + 26, { kind: 'bodyReg', size: 40, color: '#5E5A52', alpha: a, bg: '#E9E5DC', tag: 'msg' });
 }
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	placeStrip('dia');
 	title(t);
 	// phone with the example label and the incoming text
-	S.phone(PX, PY, PW, PH, () => {});
-	ctx.save(); ctx.font = S.font('body', 30); const ew = ctx.measureText('Example').width + 42; ctx.restore();
-	S.chip('Example', IX + IW / 2 - ew / 2, IY + 52, { size: 30, fill: C.surface, stroke: C.lineStrong, color: C.ink2 });
+	const ph = S.appear(t, tMsg, 0.45);
+	S.withLayer(ph, () => {
+		S.phone(PX, PY + (1 - ph) * 16, PW, PH, () => {});
+		ctx.save(); ctx.font = S.font('body', 40); const ew = ctx.measureText('Example').width + 56; ctx.restore();
+		S.chip('Example', IX + IW / 2 - ew / 2, IY + 36 + (1 - ph) * 16, { size: 40, fill: C.surface, stroke: C.lineStrong, color: C.ink2 });
+	});
 	msgBubble(t);
 	// arrow from phone to pill
 	const pa = S.ease.inOut(S.seg(t, tFwd, tFwd + 0.8));
@@ -79,10 +79,10 @@ window.renderAt = (t) => {
 	// "Free" stamp above the arrow
 	const fa = S.seg(t, tFree, tFree + 0.35);
 	if (fa > 0) {
-		const s = S.ease.back(fa), fx = 1040, fy = 400;
-		ctx.save(); ctx.translate(fx, fy); ctx.scale(s, s); ctx.rotate(-0.06); ctx.globalAlpha = Math.min(1, fa * 2);
-		S.rrect(-74, -36, 148, 72, 14); ctx.fillStyle = GREENSOFT; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = GREEN; ctx.stroke();
-		S.text('Free', 0, 2, { kind: 'body', size: 40, color: GREEN, align: 'center', baseline: 'middle', bg: GREENSOFT, tag: 'stamp' });
+		const s = S.ease.back(fa), fx = 880, fy = 420;
+		ctx.save(); ctx.translate(fx, fy); ctx.scale(s, s); ctx.globalAlpha = Math.min(1, fa * 2);   // level, accent blue (gate m7)
+		S.rrect(-74, -36, 148, 72, 14); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.accent; ctx.stroke();
+		S.text('Free', 0, 2, { kind: 'body', size: 40, color: C.accent, align: 'center', baseline: 'middle', bg: C.accentSoft, tag: 'stamp' });
 		ctx.restore();
 	}
 	// the 7726 pill
@@ -100,10 +100,10 @@ window.renderAt = (t) => {
 	}
 	const da = S.appear(t, tDia, 0.5);
 	if (da > 0) {
-		ctx.save(); ctx.font = S.font('body', 36); const cw = ctx.measureText('Department of Internal Affairs').width + 36 * 1.4; ctx.restore();
-		S.chip('Department of Internal Affairs', LCX - cw / 2, LY + LHt + 50 + (1 - da) * 14, { size: 36, alpha: da });
+		ctx.save(); ctx.font = S.font('body', 40); const cw = ctx.measureText('Department of Internal Affairs').width + 40 * 1.4; ctx.restore();
+		S.chip('Department of Internal Affairs', LCX - cw / 2, LY + LHt + 50 + (1 - da) * 14, { size: 40, alpha: da });
 	}
-	source('Internal Affairs · Report spam texts · checked 11 Dec 2026');
+	source('Internal Affairs · Report spam texts · checked 11 Dec 2026', S.appear(t, tHead, 0.45));
 	logoTop();
 };
 window.__ready = true;

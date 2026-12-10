@@ -9,19 +9,19 @@ const SID = 's04', D = sceneDur(SID);
 window.SCENE = { duration: D };
 const { C } = S;
 
-const tCall = 0.15; // round 3: the phone and the example call arrive together (never an empty phone), complete by ~0.65 s
+const tCall = 0; // polish round: the phone (with the example call and its red hang-up button) arrives with the title at the cut
 const tHang = at(SID, 'hang up');
-const tBtn = tHang - 0.5;
 // steps enter on their own words, in the order you do them (the voice now says them in that order too)
 const STEPS = [
-	{ label: 'Hang up', t: tHang - 0.3, w: 360, icon: 'hangup' },
-	{ label: 'Look up the number yourself', t: at(SID, 'look up') - 0.45, w: 480, icon: 'search' },
-	{ label: 'Call back', t: at(SID, 'call back') - 0.65, w: 360, icon: 'callback' }, // fully up ~2.2 s before the scene ends
+	// polish round: "Hang up" (the one simple rule) arrives on "one simple rule", so the title is never alone
+	{ label: 'Hang up', t: at(SID, 'one simple rule') - 0.3, w: 300, icon: 'hangup' },
+	{ label: 'Look up the number yourself', t: at(SID, 'look up') - 0.3, w: 480, icon: 'search' },
+	{ label: 'Call back', t: at(SID, 'and call back') - 0.6, w: 300, icon: 'callback' }, // 0.3 s fade: fully up 2.0 s before the end fade
 ];
-const FX = 520, FGAP = 60, FY = 400, FH = 270;
+const FX = 610, FGAP = 60, FY = 400, FH = 270; // flow ends x 1810
 let fx = FX; STEPS.forEach((s) => { s.x = fx; fx += s.w + FGAP; });
 
-const PH = { x: 120, y: 250, w: 330, h: 430 }; // ends 680 (+ shadow): clear of the source band
+const PH = { x: 120, y: 250, w: 440, h: 430 }; // ends 680 (+ shadow): clear of the source band; wide enough for 40 px text
 
 function hangGlyph(cx, cy, s, col) {
 	const ctx = S.getCtx(); ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.PI * 0.75); glyph('phone', 0, 0, s, col); ctx.restore();
@@ -37,17 +37,18 @@ function arrow(x0, x1, y, col, a) {
 	ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.moveTo(x1 - 12, y - 12); ctx.lineTo(x1, y); ctx.lineTo(x1 - 12, y + 12); ctx.stroke(); ctx.restore();
 }
 
+let scr = null;
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	header('Family', 'One simple rule', t, -1, { maxW: 1380 });
+	header('Family', 'One simple rule', t, 0, { maxW: 1380 }); // title and phone arrive together at the cut
 
 	// ---- the phone (arrives with the call on it; dims once the call is ended so the flow leads)
 	const dim = 0.5 * S.ease.inOut(S.seg(t, tHang + 0.5, tHang + 1.2)); // wash toward the background
 	const cA = S.appear(t, tCall, 0.5);
 	const drop = S.seg(t, tHang + 0.1, tHang + 0.55), dropE = Math.pow(drop, 2.2); // ease-in exit
 	const callA = cA * (1 - drop);
-	const btnA = S.appear(t, tBtn, 0.35) * (1 - S.seg(t, tHang + 0.3, tHang + 0.6));
+	const btnA = cA * (1 - S.seg(t, tHang + 0.3, tHang + 0.6)); // the incoming call screen has its red hang-up button from the start
 	const press = Math.sin(Math.PI * S.seg(t, tHang - 0.15, tHang + 0.25));
 	S.phone(PH.x, PH.y + (1 - cA) * 24, PH.w, PH.h, (c, ix, iy, iw, ih) => {
 		// round 4: the hang-up button is drawn under the call card and its press ring is small, so it never covers the message text
@@ -59,26 +60,26 @@ window.renderAt = (t) => {
 			hangGlyph(bx, by, 46, '#FFFFFF'); c.restore();
 		}
 		if (callA > 0.001) {
-			// "Example" label + the urgent call card
-			S.chip('Example', ix + 22, iy + 36 - dropE * 40, { size: 28, fill: AMBERSOFT, stroke: '#E9C98E', color: AMBER, alpha: callA });
-			const lines = S.wrap('Urgent: your account is locked', 'body', 36, iw - 76);
-			const cx = ix + 16, cy = iy + 96 + (1 - cA) * -24 - dropE * 40, cw = iw - 32, chh = 76 + lines.length * 42; // ends ~iy+298: the hang-up button below never covers the text
-			c.save(); c.translate(cx + cw / 2, cy + chh / 2); c.rotate(0); c.translate(-(cx + cw / 2), -(cy + chh / 2)); // round 4: the ended call fades and lifts away (it used to drop under the hang-up button)
+			// "Example" label + the urgent call card (polish round: all text 40 px; glyph and "Urgent:" share the first row)
+			S.chip('Example', ix + 22, iy + 30 - dropE * 40, { size: 40, fill: AMBERSOFT, stroke: '#E9C98E', color: AMBER, alpha: callA });
+			const cx = ix + 16, cy = iy + 124 - dropE * 40, cw = iw - 32, chh = 140; // ends iy+264: the hang-up button below never covers the text
 			S.card(cx, cy, cw, chh, { alpha: callA, r: 22 });
-			c.save(); c.globalAlpha = callA; glyph('phone', cx + 46, cy + 46, 40, C.accent); c.restore();
-			lines.forEach((ln, i) => S.text(ln, cx + 22, cy + 100 + i * 42, { size: 36, color: C.ink, alpha: callA, bg: C.surface, tag: 'call' }));
-			c.restore();
+			c.save(); c.globalAlpha = callA; glyph('phone', cx + 44, cy + 46, 40, C.accent); c.restore();
+			S.text('Urgent:', cx + 84, cy + 60, { size: 40, color: C.ink, alpha: callA, bg: C.surface, tag: 'call' });
+			S.text('account locked', cx + 24, cy + 116, { size: 40, color: C.ink, alpha: callA, bg: C.surface, tag: 'call', maxW: cw - 40 });
 		}
-		const endA = S.appear(t, tHang + 0.5, 0.5);
-		if (endA > 0) S.text('Call ended', ix + iw / 2, iy + ih / 2, { size: 36, color: C.ink2, align: 'center', alpha: endA, bg: C.surface2, tag: 'ended' });
+		scr = { ix, iy, iw, ih };
 	}, { alpha: cA });
 	if (dim > 0) { ctx.save(); ctx.globalAlpha = dim; ctx.fillStyle = C.bg; ctx.fillRect(PH.x - 60, PH.y - 50, PH.w + 120, PH.h + 120); ctx.restore(); }
+	// gate round: "Call ended" is drawn after the dim wash, in full ink (it was C.ink2 under a 50% wash, ~2.5:1)
+	const endA = S.appear(t, tHang + 0.5, 0.5);
+	if (endA > 0 && scr) S.text('Call ended', scr.ix + scr.iw / 2, scr.iy + scr.ih / 2, { size: 40, color: C.ink, align: 'center', alpha: endA, bg: '#F2F0EA', tag: 'ended' });
 
 	// ---- the flow (the hero). Round 3: no dashed placeholder slots. Each step card arrives complete on its word,
 	// and the arrow into it arrives with it.
 	const midY = FY + FH / 2;
 	STEPS.forEach((s, i) => {
-		const p = S.appear(t, s.t, 0.55);
+		const p = S.appear(t, s.t, 0.3);
 		if (i > 0 && p > 0) {
 			const x0 = STEPS[i - 1].x + STEPS[i - 1].w + 10, x1 = s.x - 10;
 			arrow(x0, x1, midY, C.accent, p);
