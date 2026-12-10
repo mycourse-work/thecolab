@@ -1,0 +1,167 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:06.950
+Three things hold the keys to your
+business: staff log-ins, backups,
+
+2
+00:00:07.630 --> 00:00:10.040
+and your IT provider’s access.
+
+3
+00:00:10.740 --> 00:00:13.070
+Attackers want all three.
+
+4
+00:00:13.950 --> 00:00:15.880
+Start with log-ins.
+
+5
+00:00:16.550 --> 00:00:22.990
+The NCSC says multi-factor authentication,
+a second check after the password,
+
+6
+00:00:23.670 --> 00:00:27.840
+is the most critical control for
+preventing unauthorised access.
+
+7
+00:00:28.873 --> 00:00:35.633
+Turn it on first for email, finance
+systems, remote access, cloud services,
+
+8
+00:00:35.673 --> 00:00:38.003
+social media and admin accounts.
+
+9
+00:00:38.983 --> 00:00:42.913
+Security keys come first,
+then app approvals.
+
+10
+00:00:43.603 --> 00:00:49.333
+Text message codes are easier to get
+around, but still beat a password alone.
+
+11
+00:00:50.253 --> 00:00:55.253
+Invoice scams, where bank details
+change after an invoice is sent,
+
+12
+00:00:55.933 --> 00:00:58.183
+are among the most common incidents.
+
+13
+00:00:58.893 --> 00:01:04.543
+Before paying a changed account, call the
+supplier on a number you already have.
+
+14
+00:01:05.520 --> 00:01:08.720
+And give anyone with admin
+rights a separate account,
+
+15
+00:01:09.400 --> 00:01:11.810
+used only for admin tasks.
+
+16
+00:01:12.817 --> 00:01:19.557
+Next, backups. Ransomware attackers
+also delete backup copies,
+
+17
+00:01:20.237 --> 00:01:21.927
+then lock your files.
+
+18
+00:01:22.950 --> 00:01:33.890
+So the NCSC recommends three, two, one,
+one: three copies, on two kinds of media,
+
+19
+00:01:34.570 --> 00:01:38.220
+one offsite, and at least one offline.
+
+20
+00:01:39.183 --> 00:01:41.833
+Backup software is a target too.
+
+21
+00:01:42.433 --> 00:01:45.473
+As at 9 December 2026,
+
+22
+00:01:46.153 --> 00:01:51.873
+CISA’s list of exploited flaws held 10
+for four well-known backup products,
+
+23
+00:01:51.913 --> 00:01:53.923
+7 linked to ransomware.
+
+24
+00:01:54.853 --> 00:01:58.063
+A backup only counts if it restores.
+
+25
+00:01:58.773 --> 00:02:04.103
+Restore a single file often, and a
+full system every couple of months.
+
+26
+00:02:05.117 --> 00:02:12.857
+Last, suppliers. Remote-support tools let
+your IT provider work on your systems from
+
+27
+00:02:12.897 --> 00:02:13.947
+afar.
+
+28
+00:02:14.627 --> 00:02:20.147
+The same list held 21 flaws in six
+widely used remote-support products,
+
+29
+00:02:20.907 --> 00:02:22.997
+9 linked to ransomware.
+
+30
+00:02:23.950 --> 00:02:31.180
+So ask your provider: Who can log
+in to our systems, and is MFA on?
+
+31
+00:02:32.030 --> 00:02:38.420
+How is your remote tool kept updated?
+When did you last test our backups?
+
+32
+00:02:39.130 --> 00:02:41.940
+Will you tell us quickly
+if something goes wrong?
+
+33
+00:02:43.083 --> 00:02:48.913
+This week: turn on MFA
+for email and banking.
+
+34
+00:02:49.633 --> 00:02:53.083
+Agree a call-back rule
+for changed bank details.
+
+35
+00:02:53.833 --> 00:02:57.683
+Ask your IT provider when
+they last tested a restore.
+
+36
+00:02:58.343 --> 00:03:02.873
+General information,
+not professional security advice.
