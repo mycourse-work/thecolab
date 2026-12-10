@@ -196,7 +196,7 @@ def gaps():
     return g[0][0]
 
 
-PROTECT = ["New Zealand", "Privacy Act", "Privacy Commissioner", "0800 114 115", "9 December 2026", "Own Your Online", "The Colab", "multi-factor authentication", "remote-support tools", "IT provider"]
+PROTECT = ["New Zealand", "Privacy Act", "Privacy Commissioner", "0800 114 115", "9 December 2026", "Own Your Online", "The Colab", "multi-factor authentication", "remote-support tools", "IT provider", "finance systems", "72 hours", "cloud services", "social media"]
 
 
 def wrap2(words, n=42):
@@ -230,7 +230,8 @@ def vtt(out):
                     if j < len(ws) and ws[j]["s"] - ws[j - 1]["s"] > 2.2 and j - i >= 2: break   # long pause (onset to onset): end the cue here
                     j += 1
                 k = last_ok if last_ok == len(ws) else (last_sent or last_punct or last_ok)
-                if len(ws) - k == 1 and k - i >= 3: k -= 1   # never leave one word alone in the next cue
+                rest = len(ws) - k
+                if 0 < rest <= 2 and k - i >= 5: k -= (3 - rest)   # no one- or two-word tail cues
                 cues.append({"s": ws[i]["s"], "e": ws[k - 1]["e"], "lines": wrap2([w["w"] for w in ws[i:k]])})
                 i = k
             cues[-1]["e"] += 0.25

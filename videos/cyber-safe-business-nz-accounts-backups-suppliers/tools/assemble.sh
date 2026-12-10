@@ -3,7 +3,7 @@
 # Needs out/scenes/<id>.mp4 for every scene (tools/render-all.sh). FFmpeg work goes through the shared heavy queue.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-H=/home/kev/kev-data/cyber-courses/build/bin/heavy
+H=${HEAVY:-/home/kev/kev-data/cyber-courses/build/bin/heavy}; [ -x "$H" ] || H=""
 ID=$(python3 -c "import json;print(json.load(open('storyboard.json'))['moduleId'])")
 MOD=../../modules/$ID/assets
 POSTER_AT=${POSTER_AT:-$(python3 -c "import json;print(json.load(open('storyboard.json')).get('posterAt','s01:-0.5'))")}

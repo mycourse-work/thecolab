@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # stills for every scene at entry, middle and settled end: tools/stills.sh [s01 s02 ...]
 cd "$(dirname "$0")/.."
-H=/home/kev/kev-data/cyber-courses/build/bin/heavy
+H=${HEAVY:-/home/kev/kev-data/cyber-courses/build/bin/heavy}; [ -x "$H" ] || H=""
 mkdir -p out/stills
 if [ $# -gt 0 ]; then for n in "$@"; do rm -f out/stills/$n-t*.png; done; else rm -f out/stills/*.png; fi
 names=${*:-$(ls scenes/s*.html | xargs -n1 basename | sed 's/.html//')}
