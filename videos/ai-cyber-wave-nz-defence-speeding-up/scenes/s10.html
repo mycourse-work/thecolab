@@ -11,7 +11,7 @@ const cT = T.w('s10c', 'thecolab'), nT = T.w('s10b2', 'never'), dT = T.w('s11a',
 window.renderAt = (t) => {
 	S.begin(); W.header('The AI wave · Lesson 3', 2);
 	W.title('A public-data experiment', t, 0);
-	W.source('TheColab · Cyber Defence Commons · as at 11 Dec 2026', t);
+	W.source('TheColab · Cyber Defence Commons · 11 Dec 2026', t);
 	W.body('TheColab’s experiment: AI agents that read published security advisories and draft pages for defenders', 120, 322, 1680, { size: 44, color: C.ink, bg: C.bg, kind: 'body', lineHeight: 56 });
 	const Y = 416, H = 230, BW = 500;  // r5b: all text >= 40 px
 	const box = (x, a, draw, w = BW) => { if (a <= 0.01) return; W.card(x, Y + (1 - a) * 12, w, H, { alpha: a }); draw(Y + (1 - a) * 12, a); };
@@ -30,7 +30,7 @@ window.renderAt = (t) => {
 	box(1300, dA, (y, a) => {
 		S.text('5,801', 1340, y + 100, { kind: 'display', size: Math.round(76 + 8 * a), color: C.accent, bg: C.surface, alpha: a, tag: 'count' });
 		S.text('draft pages', 1340, y + 154, { size: 40, color: C.ink, bg: C.surface, alpha: a });
-		S.text('as at 11 Dec 2026', 1340, y + 206, { size: 40, color: C.ink2, bg: C.surface, alpha: a, kind: 'bodyReg' });
+		S.text('by 11 Dec 2026', 1340, y + 206, { size: 40, color: C.ink2, bg: C.surface, alpha: a, kind: 'bodyReg' });
 	});
 	// two calm labels: who runs it (on "TheColab"), what it never does (on "never")
 	const nA = appear(t, nT - 0.15, 0.45), oA = appear(t, cT - 0.1, 0.45);

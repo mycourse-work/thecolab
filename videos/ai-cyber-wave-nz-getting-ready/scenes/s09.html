@@ -13,10 +13,12 @@ window.renderAt = (t) => {
 	const xf = ease.inOut(seg(t, T.at('s09b1', 0) - 0.9, T.at('s09b1', 0) - 0.4));
 	const wq = appear(t, T.w('s09a', 'warnings') - 0.1, 0.5) * (1 - xf);
 	if (wq > 0.02) E.para('Warnings only help when they reach people.', 960, 440 - xf * 24, 820, { size: 60, kind: 'display', color: C.ink, bg: C.bg, alpha: wq, lineHeight: 74 });
-	const nT = T.w('s09b1', '26,000'), a = appear(t, T.at('s09b1', 0) - 0.4, 0.6), b = appear(t, nT - 0.1, 0.5);
+	// r6: the whole sentence "In December 2025 the NCSC contacted 26,000 New Zealanders" arrives as one block on its
+	// first word (no fragment alone on screen); the relative clause follows on its own clip
+	const a = appear(t, T.at('s09b1', 0) - 0.4, 0.6);
 	S.text('In December 2025 the NCSC contacted', 960, 330, { size: 40, color: C.ink2, alpha: a, kind: 'bodyReg' });
-	S.text('26,000', 960, 490, { kind: 'display', size: 150, color: C.accent, alpha: b });
-	S.text('New Zealanders', 960, 570, { size: 50, color: C.ink, alpha: b });
+	S.text('26,000', 960, 490, { kind: 'display', size: 150, color: C.accent, alpha: a });
+	S.text('New Zealanders', 960, 570, { size: 50, color: C.ink, alpha: a });
 	const c = appear(t, T.at('s09b2', 0) - 0.1, 0.5);
 	E.para('whose logins had been stolen by malware.', 960, 650, 840, { size: 40, color: C.ink, bg: C.bg, alpha: c });
 	W.source("NCSC NZ · Cyber Threat Report 2026, Judgement 3 · published Sep 2026", t);

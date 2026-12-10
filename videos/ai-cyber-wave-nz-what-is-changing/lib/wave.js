@@ -76,7 +76,7 @@ export const CONTENT_TOP = 290;                      // scene content (cards, ph
 export const TITLE = { kickerY: 250, line1Y: 380, line2Y: 510, size: 120, pillY: 580, pillSize: 40, subY: 600, subSize: 40, subMaxW: 840, sourceY: 776, photo: [1000, 90, 800, 700] };
 // end card (lesson 1 s14): kicker, title, subtitle, two-line disclaimer, logo right (no course kicker, no dots)
 export const ENDC = { kickerY: 300, titleY: 430, titleSize: 96, subY: 540, subSize: 40, disc1Y: 690, disc1Size: 40, disc2Y: 746, disc2Size: 40, // r5 s8: >= 40 px
-	 maxW: 1240, discMaxW: 1680, logo: [1580, 380, 340] };
+	 maxW: 1240, discMaxW: 1710 /* r6: course disclaimer wording, ~1700 px, ends x 1820 (title-safe) */, logo: [1580, 380, 340] };
 export const kicker = (n) => `THE AI WAVE · LESSON ${n}`;
 // alpha for a scene's main visual (card, table, chart frame, photo): on screen from the first frame with the header
 // (85% -> 100% in 0.4 s), so the frames on both sides of every join show a complete scene (SPEC-v2 3 and 6)

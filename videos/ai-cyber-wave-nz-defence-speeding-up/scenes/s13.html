@@ -13,15 +13,20 @@ window.renderAt = (t) => {
 	// r5c: full headline and the source line on from frame 0 (the scene sums up the swarm example)
 	const hA = appear(t, kT - 0.15, 0.45);
 	W.rich([['AI drafts fast. ', C.ink], ['Checking makes it usable.', C.accent]], 120, 176, { size: 66 });
-	W.source('TheColab · Cyber Defence Commons · as at 11 Dec 2026', t);
-	const Y = 300, H = 200, BW = 500;
+	W.source('TheColab · Cyber Defence Commons · 11 Dec 2026', t);
+	const Y = 320, H = 200, BW = 500;  // r6: block centred in the stage
 	const card = (x, a, title, sub, hi) => {
 		if (a <= 0.01) return; const y = Y + (1 - a) * 12;
 		W.card(x, y, BW, H, { alpha: a, stroke: hi ? C.accent : C.line });
 		S.text(title, x + 40, y + 90, { kind: 'display', size: 52, color: hi ? C.accent : C.ink, bg: C.surface, alpha: a });
 		S.text(sub, x + 40, y + 154, { size: 40, color: C.ink2, bg: C.surface, alpha: a, kind: 'bodyReg' });
 	};
-	card(120, 1, 'Draft', 'fast, may be wrong', false);
+	// r6 (thin stage fixed by layout): while it is alone the Draft card is centred at hero size; it moves (0.4 s) into
+	// the row just before the Check card arrives on "checking"
+	const M = ease.inOut(seg(t, kT - 0.55, kT - 0.15)), sc = lerp(1.35, 1, M);
+	const cx = lerp(960, 120 + BW / 2, M), cy = lerp(535, Y + H / 2, M);
+	{ const ctx = S.getCtx(); ctx.save(); ctx.translate(cx, cy); ctx.scale(sc, sc); ctx.translate(-(120 + BW / 2), -(Y + H / 2));
+	  card(120, 1, 'Draft', 'fast, may be wrong', false); ctx.restore(); }
 	W.arrow(632, Y + H / 2, 708, ease.out(seg(t, kT - 0.25, kT + 0.2)));
 	card(710, hA, 'Check', 'against the original', hA > 0.5);
 	const oA = appear(t, sT - 0.45, 0.45);  // r5c: row 1 completes before the row-2 card (reading order)
@@ -30,7 +35,7 @@ window.renderAt = (t) => {
 	// the learner's own use of AI
 	const lA = appear(t, sT, 0.5);
 	if (lA > 0.01) {
-		const y = 580 + (1 - lA) * 12;
+		const y = 600 + (1 - lA) * 12;
 		W.card(120, y, 1680, 150, { alpha: lA, fill: C.accentSoft, stroke: C.accentLine });
 		S.text('Same for your own use of AI: check the original source.', 170, y + 95, { kind: 'display', size: 54, color: C.ink, bg: C.accentSoft, alpha: lA, tag: 'own-use' });
 	}

@@ -15,9 +15,12 @@ window.renderAt = (t) => {
 	S.begin();
 	// r5c: ONE 0.4 s cross-fade from the complete title card to the complete first content state (kicker, dots,
 	// headline, source and the quote card together), as in lesson 3 and at every scene join
-	const X = ease.inOut(seg(t, hOut, hOut + 0.4));
-	if (X < 0.99) W.titleCard('THE AI WAVE · LESSON 4', 'Getting', 'ready', I.home, t, T.dur, 1 - X,
-		{ photoA: 1 - X, sub: 'Three plans: home, work and community.' });
+	// r6b: no dissolve of two text layers: the title card fades fully out (0.2 s), then the content fades in (0.2 s);
+	// the content is complete at hOut + 0.4 s as before (quote not moved earlier)
+	const XO = ease.inOut(seg(t, hOut, hOut + 0.2));
+	const X = ease.inOut(seg(t, hOut + 0.2, hOut + 0.4));
+	if (XO < 0.99) W.titleCard('THE AI WAVE · LESSON 4', 'Getting', 'ready', I.home, t, T.dur, 1 - XO,
+		{ photoA: 1 - XO, sub: 'Three plans: home, work and community.' });
 	if (X <= 0.01) return;
 	S.text('THE AI WAVE · LESSON 4', 120, 92, { size: 40, color: C.accent, alpha: X, tag: 'eyebrow' });
 	W.progressDots(1, 3, X);

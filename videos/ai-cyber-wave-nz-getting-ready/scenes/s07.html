@@ -37,8 +37,9 @@ window.renderAt = (t) => {
 		S.text(lab, x + w / 2, y + 66, { size: 40, color: off > 0.5 ? C.ink2 : C.ink, bg: off > 0.5 ? C.surface2 : C.surface, align: 'center' });
 		if (off > 0.02) {
 			const lab2 = kind === 'off' ? 'OFFLINE' : 'RETIRE';
-			const bw = W.measure(lab2, 'body', 40) + 40;
-			E.badge(lab2, x + (w - bw) / 2, y + h + 18, 'info', { size: 40, alpha: off, solid: true });
+			// r6: neutral grey label (was the positive blue badge)
+			const bw = W.measure(lab2, 'body', 40) + 48;
+			W.pill(lab2, x + (w - bw) / 2, y + h + 18, { size: 40, alpha: off, fill: '#E7E3DA', color: C.ink2, stroke: C.lineStrong });
 		}
 	});
 	const pA = appear(t, T.at('s07b1', 0) - 0.1, 0.5);

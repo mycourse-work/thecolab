@@ -5,14 +5,23 @@ const { S, E, C, appear, seg, ease, lerp, clamp } = W;
 const T = W.timing('s08');
 await W.setup();
 window.SCENE = { duration: T.dur };
-// checklist row: an open circle + label until its word, then lesson 1's tick (W.checkRow) cross-fades in on it
+// r6 checklist row: a plain label (no empty circle); lesson 1's tick (W.checkRow) fills in beside it on its word.
+// The label keeps the same x before and after, so the tick lands in the reserved space on its left.
 function todo(label, x, y, t, t0, a = 1) {
 	if (a <= 0.01) return;
-	const size = 42, r = size * 0.62, on = appear(t, t0, 0.45), ctx = S.getCtx();
-	ctx.save(); ctx.globalAlpha *= a * (1 - on); ctx.beginPath(); ctx.arc(x + r, y - size * 0.32, r - 2, 0, Math.PI * 2);
-	ctx.strokeStyle = C.lineStrong; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
-	if (on < 1) S.text(label, x + r * 2 + 26, y, { size, color: C.ink, alpha: a * (1 - on), bg: C.surface, tag: 'check' });
-	if (on > 0.01) { ctx.save(); W.checkRow(label, x, y, t, t0, { size }); ctx.restore(); }
+	// r6b: the label is ONE layer at a fixed place (it used to cross-fade with checkRow's sliding copy, which looked
+	// doubled for ~0.3 s); only the tick disc fades in (lesson 1's tick drawing, same geometry as W.checkRow)
+	const size = 42, r = size * 0.62, on = appear(t, t0, 0.45);
+	S.text(label, x + r * 2 + 26, y, { size, color: C.ink, alpha: a, bg: C.surface, tag: 'check' });
+	if (on <= 0.01) return;
+	const ctx = S.getCtx(), cy = y - size * 0.32;
+	ctx.save(); ctx.globalAlpha *= a * on;
+	ctx.beginPath(); ctx.arc(x + r, cy, r, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
+	ctx.strokeStyle = '#fff'; ctx.lineWidth = size * 0.11; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+	const q = ease.out(seg(t, t0 + 0.15, t0 + 0.5));
+	ctx.beginPath(); ctx.moveTo(x + r * 0.55, cy); ctx.lineTo(x + r * 0.55 + r * 0.33 * Math.min(1, q * 2), cy + r * 0.33 * Math.min(1, q * 2));
+	if (q > 0.5) ctx.lineTo(x + r * 0.88 + r * 0.6 * (q - 0.5) * 2, cy + r * 0.33 - r * 0.62 * (q - 0.5) * 2);
+	ctx.stroke(); ctx.restore();
 }
 window.renderAt = (t) => {
 	S.begin(); W.header('The AI wave · Lesson 4', 2);
@@ -22,7 +31,8 @@ window.renderAt = (t) => {
 	const ctx = S.getCtx(), CY = 300, CH = 470;
 	W.card(120, CY, 800, CH);  // backup card (drive + laptop) on screen from frame 0
 	S.text('Backup', 170, 372, { kind: 'display', size: 56, color: C.ink, bg: C.surface });
-	const u = ease.out(seg(t, T.w('s08a', 'offline') - 0.2, T.w('s08a', 'offline') + 0.5));
+	// r6: the drive is drawn already unplugged from frame 0 (never plugged in beside "Kept offline")
+	const u = 1;
 	ctx.save(); ctx.translate(0, 20);
 	// external drive: body, top face, label strip, activity light
 	S.rrect(180, 390, 230, 150, 18); ctx.fillStyle = C.heading; ctx.fill();
@@ -30,12 +40,13 @@ window.renderAt = (t) => {
 	ctx.fillStyle = C.heading; ctx.fillRect(180, 408, 230, 16);
 	S.rrect(204, 450, 120, 14, 7); ctx.fillStyle = '#6C8299'; ctx.fill();
 	S.rrect(204, 474, 80, 14, 7); ctx.fillStyle = '#6C8299'; ctx.fill();
-	ctx.fillStyle = '#7FD1A0'; ctx.beginPath(); ctx.arc(380, 512, 8, 0, Math.PI * 2); ctx.fill();
+	// r6b: activity light OFF (grey): the drive is unplugged, so it is not powered
+	ctx.fillStyle = '#8F9AA6'; ctx.beginPath(); ctx.arc(380, 512, 8, 0, Math.PI * 2); ctx.fill();
 	// laptop on the right
 	S.rrect(690, 400, 170, 112, 10); ctx.fillStyle = C.dark; ctx.fill();
 	S.rrect(700, 410, 150, 92, 4); ctx.fillStyle = '#9FD3EE'; ctx.fill();
 	S.rrect(670, 512, 210, 16, 6); ctx.fillStyle = C.heading; ctx.fill();
-	// cable from the drive; its USB plug slides out of the laptop port as the speaker says "offline"
+	// cable from the drive; its USB plug sits out of the laptop port
 	const px = 640 - 70 * u;
 	ctx.strokeStyle = C.ink2; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 	ctx.beginPath(); ctx.moveTo(410, 470); ctx.bezierCurveTo(480, 470, 500, 520, px - 70, 520); ctx.lineTo(px - 30, 520); ctx.stroke();
@@ -43,7 +54,7 @@ window.renderAt = (t) => {
 	S.rrect(px, 512, 22, 16, 2); ctx.fillStyle = '#B8C2CC'; ctx.fill();
 	S.rrect(662, 512, 10, 16, 2); ctx.fillStyle = C.dark; ctx.fill();
 	ctx.restore();
-	S.text('unplugged', 560, 606, { size: 40, color: C.ink2, bg: C.surface, alpha: u, align: 'center', kind: 'bodyReg' });
+	S.text('unplugged', 560, 606, { size: 44, color: C.ink2, bg: C.surface, alpha: u, align: 'center', kind: 'bodyReg' });
 	todo('Kept offline', 180, 670, t, T.w('s08a', 'offline') - 0.1);
 	todo('Tested: it restores', 180, 732, t, T.w('s08a', 'test') - 0.1);
 	// incident plan: arrives on "Print" with its three rows (all said in the same sentence), ticks on "Print", "out", "practise"
@@ -52,9 +63,11 @@ window.renderAt = (t) => {
 		W.card(1000, CY + (1 - pA) * 14, 800, CH, { alpha: pA });
 		ctx.save(); ctx.translate(0, (1 - pA) * 14);
 		S.text('Incident plan', 1050, 372, { kind: 'display', size: 56, color: C.ink, bg: C.surface, alpha: pA });
-		todo('Printed copy', 1060, 492, t, T.w('s08b1', 'print'), pA);
-		todo('Out-of-hours phone numbers', 1060, 612, t, T.w('s08b1', 'out') - 0.1, pA);
-		todo('Practised', 1060, 732, t, T.w('s08b2', 'practise') - 0.1, pA);
+		// r6b: the three rows (62 px pitch) centred vertically in the card's space under the heading (y ~396..770)
+		const RY = 530;
+		todo('Printed copy', 1060, RY, t, T.w('s08b1', 'print'), pA);
+		todo('Out-of-hours phone numbers', 1060, RY + 62, t, T.w('s08b1', 'out') - 0.1, pA);
+		todo('Practised', 1060, RY + 124, t, T.w('s08b2', 'practise') - 0.1, pA);
 		ctx.restore();
 	}
 	W.source("Own Your Online · Backups for your business · checked 11 Dec 2026", t);

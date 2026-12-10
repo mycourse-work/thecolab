@@ -208,6 +208,7 @@ SC.s07 = {
 		const swapT = k.at('The NCSC’s') - 0.2;
 		const sw = ease.inOut(seg(t, swapT, swapT + 0.6));
 		const a = W.atCut(t); // r4: main visual on from frame 0
+		ctx.save(); ctx.translate(0, 60); // r6: content block centred vertically in the stage (between source band and y 800)
 		S.card(120, 300, 860, lerp(340, 290, sw), { alpha: a }); // r5c: 860 wide = longest line + padding // r5: height follows the text (3 lines old style, 2 lines AI-written)
 		S.text(sw < 0.5 ? 'Phishing email, old style (illustrative)' : 'Phishing email, AI-written (illustrative)', 170, 368, { size: 40, color: sw < 0.5 ? C.ink2 : RED.fg, alpha: a });
 		const bad = ['Dear costumer, you acount', 'has been suspend. Verifiy', 'you details imediatly.'];
@@ -231,9 +232,10 @@ SC.s07 = {
 		const r2 = appear(t, k.at('says AI') - 0.2, 0.4);
 		if (r2 > 0.01) {
 			S.card(1030, 300, 640, 290, { alpha: r2, fill: C.accentSoft, stroke: C.accentLine }); // r5: 290 tall (was 340 with a gap above the credit)
-			W.para('AI can write phishing in flawless English or te reo Māori', 1070, 376, 560, { size: 40, color: C.ink, alpha: r2, bg: C.accentSoft });
-			S.text('NCSC NZ, 2025', 1070, 552, { size: 40, color: C.accent, alpha: r2, bg: C.accentSoft });
+			// r6: no in-card credit (the source band carries NCSC NZ 2025); the three lines sit centred in the card
+			W.para('AI can write phishing in flawless English or te reo Māori', 1070, 402, 560, { size: 40, color: C.ink, alpha: r2, bg: C.accentSoft });
 		}
+		ctx.restore();
 		W.end();
 	},
 };
@@ -294,35 +296,34 @@ SC.s09 = {
 		const a = W.atCut(t); // main visual on from frame 0
 		const tS = k.at('stolen');
 		const fold = ease.inOut(seg(t, tS - 1.1, tS - 0.5));
-		const bh = lerp(420, 200, fold);
-		const bwC = Math.max(tw('Some attacks now run at machine speed', 'display', 60), tw('GOOGLE’S THREAT TEAM · NOV 2026', 'body', 40)) + 120;
-		S.card(120, 300, lerp(1680, bwC, fold), bh, { alpha: a, fill: C.dark, stroke: C.dark }); // r5c: folds to its text width too
-		// speed lane: inside the card, below the statement, clipped to its own inset box; gone once the banner folds
-		const laneA = a * (1 - clamp(fold * 1.6));
-		if (laneA > 0.01) {
-			const lx0 = 180, lx1 = 1740, ly0 = 530, ly1 = Math.min(680, 300 + bh - 30);
-			if (ly1 > ly0 + 10) {
-				ctx.save(); ctx.beginPath(); ctx.rect(lx0, ly0, lx1 - lx0, ly1 - ly0); ctx.clip();
-				for (let i = 0; i < 12; i++) {
-					const yy = 538 + i * 11.5, len = 180 + (i * 53) % 260;
-					const xx = lx0 - len + ((t * (900 + (i % 3) * 160) + i * 380) % (lx1 - lx0 + len));
-					// fade each streak near the lane ends so nothing appears to run off the card
-					const mid = xx + len / 2, edge = Math.min(mid - lx0, lx1 - mid);
-					ctx.globalAlpha = laneA * 0.6 * clamp(edge / 160);
-					ctx.fillStyle = '#9CD2F2'; ctx.fillRect(xx, yy, len, 6);
-				}
-				ctx.restore();
+		// r6: no in-card attribution (the source band carries Google Threat Intelligence Group, 17 Nov 2026). The banner opens
+		// 330 tall with the speed lane under the statement and folds to 150 (the statement alone); the lane is clipped to the
+		// card's own (shrinking) box, so the streaks stay inside it until the bottom edge passes them: no empty band after
+		// they leave. Block (banner 150 + 60 gap + cards 120) centred in the stage: Y0 365, cards at 575.
+		const Y0 = 365, CY = 575;
+		const bh = lerp(330, 150, fold);
+		const bw = lerp(1680, tw('Some attacks now run at machine speed', 'display', 60) + 120, fold);
+		S.card(120, Y0, bw, bh, { alpha: a, fill: C.dark, stroke: C.dark });
+		const lx0 = 180, lx1 = Math.min(1740, 120 + bw - 60), ly0 = Y0 + 150, ly1 = Math.min(Y0 + 300, Y0 + bh - 14);
+		if (ly1 > ly0 + 2) {
+			ctx.save(); ctx.beginPath(); ctx.rect(lx0, ly0, lx1 - lx0, ly1 - ly0); ctx.clip();
+			for (let i = 0; i < 12; i++) {
+				const yy = ly0 + 8 + i * 11.5, len = 180 + (i * 53) % 260;
+				const xx = lx0 - len + ((t * (900 + (i % 3) * 160) + i * 380) % (1740 - lx0 + len));
+				// fade each streak near the lane ends so nothing appears to run off the card
+				const mid = xx + len / 2, edge = Math.min(mid - lx0, lx1 - mid);
+				ctx.globalAlpha = a * 0.6 * clamp(edge / 160);
+				ctx.fillStyle = '#9CD2F2'; ctx.fillRect(xx, yy, len, 6);
 			}
+			ctx.restore();
 		}
-		// "In November 2026, Google's threat team ..." labels the banner from the start
-		S.text('GOOGLE’S THREAT TEAM · NOV 2026', 180, 370, { size: 40, color: '#9CD2F2', alpha: a, bg: C.dark });
-		S.text('Some attacks now run at machine speed', 180, 450, { kind: 'display', size: 60, color: '#FFFFFF', alpha: a, bg: C.dark });
+		S.text('Some attacks now run at machine speed', 180, Y0 + 92, { kind: 'display', size: 60, color: '#FFFFFF', alpha: a, bg: C.dark });
 		// the two unchanged methods, as cards on their words (label arrives with the first card)
 		const m = appear(t, tS - 0.5, 0.35);
-		S.text('Same methods:', 120, 666, { size: 40, color: C.ink2, alpha: m });
+		S.text('Same methods:', 120, CY + 76, { size: 40, color: C.ink2, alpha: m });
 		const c1 = appear(t, tS - 0.4, 0.35), c2 = appear(t, k.at('and unpatched') - 0.1, 0.35);
-		W.stepCard('1', 'Stolen passwords', 520, 590, 600, 120, c1, { size: 44 });
-		W.stepCard('2', 'Unpatched systems', 1180, 590, 620, 120, c2, { size: 44 });
+		W.stepCard('1', 'Stolen passwords', 520, CY, 600, 120, c1, { size: 44 });
+		W.stepCard('2', 'Unpatched systems', 1180, CY, 620, 120, c2, { size: 44 });
 		W.end();
 	},
 };
@@ -336,15 +337,17 @@ SC.s10 = {
 		// post-QA: the quote card sits centred until "had not", then slides left for the early-stage card
 		const mv = ease.inOut(seg(t, k.at('had not') - 0.8, k.at('had not') - 0.3));
 		const dx = lerp(410, 120, mv) - 120;
-		S.card(120 + dx, 300, 1100, 340, { alpha: a });
+		const ctx = S.getCtx(); ctx.save(); ctx.translate(0, 90); // r6: content block centred vertically in the stage
+		S.card(120 + dx, 300, 1100, 280, { alpha: a }); // r6: sized to heading + quote (no in-card credit)
 		S.text('AI-driven malware found in 2025', 170 + dx, 376, { size: 40, color: C.ink, alpha: a });
 		const qA = a; // r4: the quote arrives with its card (one fade)
-		const qy = W.para('“...does not demonstrate an ability to compromise a victim network or device.”', 170 + dx, 460, 1000, { kind: 'display', size: 46, color: C.ink, alpha: qA, lh: 62 });
-		S.text('Google Threat Intelligence Group, Nov 2025', 170 + dx, qy + 70, { size: 40, color: C.ink2, alpha: qA });
+		W.para('“...does not demonstrate an ability to compromise a victim network or device.”', 170 + dx, 460, 1000, { kind: 'display', size: 46, color: C.ink, alpha: qA, lh: 62 });
+		// r6: the credit line "Google Threat Intelligence Group, Nov 2025" is gone: the source band already carries it
 		const sA = appear(t, k.at('had not') - 0.2, 0.4);
-		S.card(1280, 300, 520, 270, { alpha: sA, fill: AMBER.bg, stroke: AMBER.bd }); // r5: sized to its text
+		S.card(1280, 300, 520, 280, { alpha: sA, fill: AMBER.bg, stroke: AMBER.bd }); // r5: sized to its text; r6: 280 = quote card
 		S.text('EXPERIMENTAL', 1320, 378, { size: 40, color: AMBER.fg, alpha: sA, bg: AMBER.bg });
 		W.para('It had not yet broken into anything.', 1320, 450, 440, { size: 40, color: C.ink, alpha: sA, bg: AMBER.bg });
+		ctx.restore();
 		W.end();
 	},
 };
@@ -414,11 +417,12 @@ SC.s12 = {
 		ctx.fillStyle = RED.solid; ctx.fillRect(L + w - 4, y - 30, 8, 184);
 		ctx.restore();
 		S.text('Flaw goes public', L - 10, y - 50, { size: 40, color: C.ink, alpha: a });
-		S.text('Attackers use it', Math.min(L + w - 10, 1480), y + 200, { size: 40, color: RED.fg, alpha: a, align: 'left' });
+		// r6: never past the timeline end (axis ends at L + full + 140 = 1760)
+		S.text('Attackers use it', Math.min(L + w - 10, L + full + 140 - tw('Attackers use it', 'body', 40)), y + 200, { size: 40, color: RED.fg, alpha: a, align: 'left' });
 		const lab = shrink1 > 0.5 ? 'Days' : 'Time to update';
 		S.text(lab, L + 30, y + 80, { kind: 'display', size: 48, color: C.accent, alpha: a, bg: C.accentSoft });
 		const aiA = appear(t, k.at('It says') - 0.1, 0.4);
-		W.pill('AI is almost certain to shrink it further', 120, 658, { alpha: aiA, size: 40 });
+		W.pill('AI is almost certain to shrink it further', 120, 667, { alpha: aiA, size: 40 }); // r6: 667 + 66/2 = 700 = card centre
 		const uA = appear(t, k.at('So updates') - 0.2, 0.4);
 		const uw = tw('Updates can’t wait', 'display', 50) + 80; // r5c: sized to its text, equal padding, right-aligned
 		S.card(1800 - uw, 650, uw, 100, { alpha: uA, fill: C.dark, stroke: C.dark });
@@ -453,7 +457,7 @@ SC.s13 = {
 SC.s14 = {
 	render(t, k) {
 		W.endCard('NEXT LESSON', 'Scams get personal', 'Fake voices, fake video calls, and the habits that stop them.', // r5: a teaser, not the title restated
-			'Based on public reports by NCSC NZ, UK NCSC, CISA, Mandiant, Google, Anthropic.', t); // r5 s8: 40 px, cut to fit one line (1622 px)
+			'Based on public guidance from NCSC NZ, UK NCSC, CISA, Mandiant, Google, Anthropic.', t); // r6: the course wording (lessons 2-4), same sources
 	},
 };
 

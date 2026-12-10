@@ -13,7 +13,7 @@ const hOut = T.end('s01a') + 0.3;          // title card holds at full opacity 0
 const tD = T.w('s01b', 'defenders');
 // Race graphic (B8): two lines, both accelerating, no axis, no numbers, both heads end at the same x (no "longer bar").
 // Each line is a motion trail: marks at equal time steps, spacing growing as it speeds up, then an arrowhead.
-function race(y, col, label, t0, t, alpha) {
+function race(y, col, label, t0, t, alpha, solid = false) {
 	const ctx = S.getCtx(), x0 = 160, x1 = 1640, D = 2.2;
 	const p = clamp((t - t0) / D);                 // time fraction of the run
 	if (p <= 0 || alpha <= 0.01) return;
@@ -29,8 +29,10 @@ function race(y, col, label, t0, t, alpha) {
 	for (let k = 1; k <= N; k++) {
 		const q = k / N; if (q > p) break;
 		const xa = pos(q - 1 / N * 0.55), xb = pos(q);
+		if (solid || xb - 22 <= xa + 6) continue;  // r6: no doubled dots at the start; defenders drawn as one solid trail
 		ctx.lineWidth = 20; ctx.beginPath(); ctx.moveTo(xa, y); ctx.lineTo(xb - 22, y); ctx.stroke();
 	}
+	if (solid) { ctx.globalAlpha = alpha; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(hx - 10, y); ctx.stroke(); }
 	// arrowhead
 	ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(hx + 44, y); ctx.lineTo(hx - 18, y - 38); ctx.lineTo(hx - 18, y + 38); ctx.closePath(); ctx.fill();
 	ctx.restore();
@@ -41,9 +43,10 @@ window.renderAt = (t) => {
 	S.begin();
 	// r5c: ONE 0.4 s cross-fade from the complete title card to the complete first content state (kicker, dots,
 	// headline, source and the race graphic together), like every scene join
-	const X = ease.inOut(seg(t, hOut, hOut + 0.4));
-	if (X < 0.99) W.titleCard('THE AI WAVE · LESSON 3', 'Defence is', 'speeding up too', I.cafe, t, T.dur, 1 - X,
-		{ photoA: 1 - X, sub: 'How updates, passkeys and AI help defenders.', size: 112 });  // 120 px puts "too" 17 px from the photo
+	// r6: fade the title card fully out (0.2 s) before the content fades in (0.2 s): never two text layers at once
+	const Xo = ease.inOut(seg(t, hOut, hOut + 0.2)), X = ease.inOut(seg(t, hOut + 0.2, hOut + 0.4));
+	if (Xo < 0.99) W.titleCard('THE AI WAVE · LESSON 3', 'Defence is', 'speeding up too', I.cafe, t, T.dur, 1 - Xo,
+		{ photoA: 1 - Xo, sub: 'How updates, passkeys and AI help defenders.', size: 112 });  // 120 px puts "too" 17 px from the photo
 	if (X <= 0.01) return;
 	const ctx = S.getCtx();
 	S.text('THE AI WAVE · LESSON 3', 120, 92, { size: 40, color: C.accent, alpha: X, tag: 'eyebrow' });
@@ -52,7 +55,7 @@ window.renderAt = (t) => {
 	W.source('NCSC NZ · Defending against AI-assisted cyber attacks · published 27 Nov 2026', t, 0, { alpha: X });
 	W.shift();
 	race(400, C.heading, 'Attackers: faster with AI', hOut, t, X);
-	race(620, C.accent, 'Defenders: speeding up too', tD - 0.2, t, 1);
+	race(620, C.accent, 'Defenders: speeding up too', tD - 0.2, t, 1, true);
 };
 window.__ready = true;
 </script></body></html>

@@ -14,7 +14,8 @@ window.renderAt = (t) => {
 	// r5c: before "54" a complete intro card (what the challenge was); on "54" it cross-fades to the grid, which arrives
 	// with all 54 found already filled; the 43 ticks fade in together on "patched". No sweep through other numbers.
 	const tP = T.w('s08a', 'patched');
-	const gA = appear(t, fT - 0.25, 0.4), iA = 1 - gA, tk = appear(t, tP - 0.15, 0.4);
+	// r6: intro card fades fully out (0.2 s) before the grid fades in (0.2 s): never two text layers at once
+	const iA = 1 - appear(t, fT - 0.45, 0.2), gA = appear(t, fT - 0.25, 0.2), tk = appear(t, tP - 0.15, 0.4);
 	if (iA > 0.01) {
 		W.card(120, 240, 860, 300, { alpha: iA });
 		S.text('AI Cyber Challenge final', 170, 340, { kind: 'display', size: 56, color: C.ink, bg: C.surface, alpha: iA });

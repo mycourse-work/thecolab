@@ -114,19 +114,18 @@ export function bulletRow(label, x, y, a, o = {}) {
 // ONE subtitle line y 600 (40 px ink2, max 840 px, throws if it wraps), photo [1000, 90, 800, 700].
 // No pill, no source line, no logo. a = alpha (1 from frame 0); o.size steps the title down only if it would hit the photo.
 export function titleCard(kicker, l1, l2, img, t, dur, a = 1, o = {}) {
-	if (img) photo(img, 1000, 90, 800, 700, t, dur, { alpha: o.photoA ?? a });
+	// r6: subtitle always Inter SEMIBOLD 40 px ink2 (lesson 1 style); if it is wider than 840 px the photo starts later
+	// (keeps 40 px clear of the subtitle) instead of the subtitle dropping to the regular weight.
+	const subW = o.sub ? measure(o.sub, 'body', 40) : 0, px = Math.max(1000, Math.ceil(120 + subW + 40));
+	if (img) photo(img, px, 90, 1800 - px, 700, t, dur, { alpha: o.photoA ?? a });
 	S.text(kicker, 120, 250, { size: 40, color: C.accent, alpha: a, tag: 'eyebrow' });
 	const sz = o.size || 120;
 	for (const l of [l1, l2]) if (measure(l, "display", sz) > 840) throw new Error(`title line hits the photo at ${sz} px: ${l} (${Math.round(measure(l, "display", sz))} px > 840: keep 40 px clear of the photo)`);
 	S.text(l1, 120, 380, { kind: 'display', size: sz, color: C.ink, alpha: a, tag: 'hero' });
 	S.text(l2, 120, 510, { kind: 'display', size: sz, color: C.ink, alpha: a, tag: 'hero' });
 	if (o.sub) {
-		// 40 px where it fits 840 px (clear of the photo at x 1000); else the regular weight, then down to 36 px
-		const opts = [['body', 40], ['bodyReg', 40], ['bodyReg', 39], ['bodyReg', 38], ['bodyReg', 37], ['bodyReg', 36]];
-		const f = opts.find(([k, z]) => measure(o.sub, k, z) <= 840);
-		if (!f) throw new Error(`title subtitle wraps: ${o.sub} (${Math.round(measure(o.sub, 'bodyReg', 36))} px at 36)`);
-		window.__subtitle = `${f[0]} ${f[1]} px, ${Math.round(measure(o.sub, f[0], f[1]))} px wide`;
-		S.text(o.sub, 120, 600, { kind: f[0], size: f[1], color: C.ink2, alpha: a, tag: 'subtitle' });
+		window.__subtitle = `body 40 px, ${Math.round(subW)} px wide, photo x ${px}`;
+		S.text(o.sub, 120, 600, { kind: 'body', size: 40, color: C.ink2, alpha: a, tag: 'subtitle' });
 	}
 }
 
@@ -137,9 +136,11 @@ export function closeCard(kicker, title, sub, disc2, a = 1, sa = a, d = a) {
 	S.text(title, 120, 430, { kind: 'display', size: 96, color: C.ink, alpha: a, tag: 'headline' });
 	S.text(sub, 120, 540, { size: 40, color: C.ink2, alpha: sa });
 	// r5b: disclaimer 40 px (SPEC-r5 8: no meaningful text under 40 px); throws if line 2 is wider than 1680 px
-	if (measure(disc2, 'body', 40) > 1680) throw new Error(`disclaimer too wide: ${disc2}`);
-	S.text('General information, not professional security advice.', 120, 686, { size: 40, color: C.ink2, alpha: d });
-	S.text(disc2, 120, 746, { size: 40, color: C.ink2, alpha: d });
+	// r6: the source list wraps to a second line when it is wider than 1680 px; the block keeps its last line at y 746
+	// (nothing below), lines 56 px apart, all 40 px semibold ink2
+	const dl = ['General information, not professional security advice.', ...disc2.split('\n').flatMap((l) => S.wrap(l, 'body', 40, 1680))]  // '\n' = chosen line break;
+	if (dl.length > 3) throw new Error(`disclaimer too long: ${disc2}`);
+	dl.forEach((ln, i) => S.text(ln, 120, 746 - (dl.length - 1 - i) * 56, { size: 40, color: C.ink2, alpha: d }));
 	S.logoCentre(1580, 380, 340, a);
 }
 

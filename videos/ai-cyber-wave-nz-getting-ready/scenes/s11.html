@@ -11,19 +11,19 @@ window.renderAt = (t) => {
 	// r4: lesson 1 header (headline + source band) from frame 0; the spoken lead-in sits under the band
 	W.title('The core habits stay the same', t, 0);
 	W.source('NCSC NZ · Cyber Threat Report 2026 · published Sep 2026', t);
-	S.text('No plan stops everything.', 120, 340, { size: 44, color: C.ink2, alpha: a, kind: 'bodyReg' });
-	// five habit cards on screen from frame 0 (r5: the join cross-fades them in; 3 + 2, second row centred); each ticks on its spoken word
+	S.text('No plan stops everything.', 120, 360, { size: 44, color: C.ink2, alpha: a, kind: 'bodyReg' });
+	// r6: five plain habit chips on screen from frame 0 (3 + 2, second row centred), no circles and no ticks (a full set
+	// of ticks under "No plan stops everything." read as "done / guaranteed"). Each chip lights up on its spoken word:
+	// accent border + accent label, i.e. "this is the habit being named", not "this is done".
+	// r6: block centred vertically in the stage (line 328 .. chips 750).
 	const chips = [['Strong sign-ins', T.w('s11a3', 'strong')], ['Fast updates', T.w('s11a3', 'fast')], ['Tested backups', T.w('s11a3', 'tested')], ['Check another way', T.w('s11a4', 'checking')], ['Report', T.w('s11a4', 'reporting')]];
 	chips.forEach(([lab, t0], i) => {
-		const p = 1, row = Math.floor(i / 3), col = row ? i - 3 : i;
-		const x = row ? 405 + col * 570 : 120 + col * 570, y = 420 + row * 170;
-		if (p < 0.02) return;
+		const row = Math.floor(i / 3), col = row ? i - 3 : i;
+		const x = row ? 405 + col * 570 : 120 + col * 570, y = 440 + row * 170;
 		const on = appear(t, t0 - 0.15, 0.4);
-		W.card(x, y + (1 - p) * 12, 540, 140, { alpha: p, stroke: on > 0.5 ? C.accent : undefined });
-		const ctx = S.getCtx(), r = 42 * 0.62, cx = x + 36 + r, cy = y + 90 - 42 * 0.32;
-		ctx.save(); ctx.globalAlpha = p * (1 - on); ctx.beginPath(); ctx.arc(cx, cy, r - 2, 0, Math.PI * 2); ctx.strokeStyle = C.lineStrong; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
-		if (on > 0.01) W.checkRow(lab, x + 36, y + 90, t, t0 - 0.15, { size: 42 });
-		if (on < 1) S.text(lab, x + 36 + r * 2 + 26, y + 90, { size: 42, color: C.ink, alpha: p * (1 - on), bg: C.surface, kind: 'body' });
+		W.card(x, y, 540, 140, { stroke: on > 0.5 ? C.accent : undefined });
+		if (on > 0.01) { const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha = on; S.rrect(x + 1, y + 1, 538, 138, 23); ctx.lineWidth = 4; ctx.strokeStyle = C.accent; ctx.stroke(); ctx.restore(); }
+		S.text(lab, x + 270, y + 85, { size: 44, color: on > 0.5 ? C.accent : C.ink, bg: C.surface, kind: 'body', align: 'center' });
 	});
 };
 window.__ready = true;

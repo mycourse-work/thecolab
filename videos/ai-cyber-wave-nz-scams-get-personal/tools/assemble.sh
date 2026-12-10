@@ -14,13 +14,20 @@ fc=$(python3 - "$XF" <<'PY'
 import json, sys
 xf = float(sys.argv[1]); L = json.load(open('vo/lines.json'))
 ins = " ".join(f"-i out/scenes/{s['id']}.mp4" for s in L)
-parts = [f"[{i}:v]fps=30,format=yuv420p,settb=1/30[v{i}]" for i in range(len(L))]
+# r6: no two text layers at once: the outgoing scene fades fully to the page colour (#F4F1EA) over the first half of the
+# 0.4 s join (6 frames), then the incoming scene fades in from it (6 frames). Custom xfade in planar RGB (gbrp: G, B, R);
+# P runs 1 -> 0 over the join.
+# (no st()/ld(): the expression runs in slice threads that share its variables, which gave coloured fringes)
+BG = "if(eq(PLANE,0),241,if(eq(PLANE,1),234,244))"
+EXPR = f"if(gt(P,0.5),{BG}+(A-{BG})*(2*P-1),{BG}+(B-{BG})*(1-2*P))"
+parts = [f"[{i}:v]fps=30,format=gbrp,settb=1/30[v{i}]" for i in range(len(L))]
 prev = "v0"
 for i in range(1, len(L)):
     off = round(L[i]["start"] * 30) / 30
     out = "vout" if i == len(L) - 1 else f"x{i}"
-    parts.append(f"[{prev}][v{i}]xfade=transition=fade:duration={xf}:offset={off:.4f}[{out}]")
+    parts.append(f"[{prev}][v{i}]xfade=transition=custom:expr='{EXPR}':duration={xf}:offset={off:.4f}[{out}]")
     prev = out
+parts[-1] = parts[-1].replace("[vout]", "[vrgb]"); parts.append("[vrgb]format=yuv420p[vout]")
 print(ins + "|" + ";".join(parts))
 PY
 )

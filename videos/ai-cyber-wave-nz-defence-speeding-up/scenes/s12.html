@@ -12,7 +12,7 @@ const aT = T.w('s12c', '130'), rT = T.w('s12c', '466'), mT = T.w('s12c', 'marked
 window.renderAt = (t) => {
 	S.begin(); W.header('The AI wave · Lesson 3', 2);
 	W.title('Then the checking agents', t, 0);
-	W.source('TheColab · Cyber Defence Commons · as at 11 Dec 2026', t);
+	W.source('TheColab · Cyber Defence Commons · 11 Dec 2026', t);
 	const tA = appear(t, aT - 0.3, 0.45);
 	W.calmLabel('At 1:30 am, 11 Dec 2026', 120, 296 + (1 - tA) * 10, tA);
 	const Y = 400, H = 230, BW = 500;  // r5b: labels 40 px
@@ -29,7 +29,10 @@ window.renderAt = (t) => {
 	W.arrow(1218, Y + H / 2, 1292, ease.out(seg(t, mT - 0.25, mT + 0.2)));
 	step(1300, a3, '247', 'marked for correction');
 	const pA = appear(t, pT - 0.15, 0.45);
-	W.calmLabel('Not yet reviewed by a person', 1800 - (W.measure('Not yet reviewed by a person', 'body', 40) + 48), 676 + (1 - pA) * 10, pA);  // right-aligned to the flow
+	// r6: both caveats as pills under the counts row: "Not an NCSC service" carried over from s10 (already said there),
+	// "Not yet reviewed by a person" on its words ("No person has reviewed")
+	const wN = W.calmLabel('Not an NCSC service', 120, 676, 1);
+	W.calmLabel('Not yet reviewed by a person', 120 + wN + 30, 676 + (1 - pA) * 10, pA);
 };
 window.__ready = true;
 </script></body></html>

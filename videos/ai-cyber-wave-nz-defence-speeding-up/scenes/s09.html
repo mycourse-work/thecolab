@@ -7,11 +7,19 @@ await W.setup();
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
 	S.begin(); W.header('The AI wave · Lesson 3', 2);
-	W.title('Early results, reported by the people running them', t, 0); W.shift();
-	const rT = T.w('s09a', 'reported');
-	[['Google: a report on its own tool', 0], ['DARPA: a contest on planted flaws', 1]].forEach(([lab, i]) => {
-		const p = 1;  // r5: both pills from frame 0 (spoken from 0.4 s; complete frame at the cross-fade)
-		if (p > 0.02) W.pill(lab, 120 + i * 840, 300, { size: 40, alpha: p, fill: C.surface, color: C.ink, stroke: C.lineStrong });
+	W.title('Early results, reported by the people running them', t, 0); W.shift(30);  // r6: block centred in the stage
+	// r6 (thin stage fixed by layout): until the quote arrives the two pills are ONE centred hero block (52 px, stacked,
+	// mid-stage); on the quote they move (0.4 s) to the top row at 40 px and the quote card fades in below.
+	// r6b: the move FINISHES before the quote card starts to fade in (nothing else moves meanwhile), and each pill has
+	// its own path: first sideways + shrink while still in their own stacked rows (Google left, DARPA right), then
+	// straight up into the row; in that second half their x-ranges are disjoint, so they never overlap.
+	const q0 = T.at('s09b', 0) - 0.1, M = seg(t, q0 - 0.55, q0 - 0.05);
+	const MA = ease.inOut(clamp(M * 2, 0, 1)), MB = ease.inOut(clamp(M * 2 - 1, 0, 1));
+	const labs = ['Google: a report on its own tool', 'DARPA: a contest on planted flaws'];
+	const hz = 52, ph = hz * 1.75, gap = 28, hy0 = 505 - (2 * ph + gap) / 2;
+	labs.forEach((lab, i) => {
+		const xh = 960 - (W.measure(lab, 'body', hz) + 48) / 2, yh = hy0 + i * (ph + gap), xf = 120 + i * 840;
+		W.pill(lab, lerp(xh, xf, MA), lerp(yh, 300, MB), { size: Math.round(lerp(hz, 40, MA)), fill: C.surface, color: C.ink, stroke: C.lineStrong });
 	});
 	const qA = appear(t, T.at('s09b', 0) - 0.1, 0.5);
 	W.card(120, 400, 1680, 330, { alpha: qA });  // r5 (B10): attribution inside the card

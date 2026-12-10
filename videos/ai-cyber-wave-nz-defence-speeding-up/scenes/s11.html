@@ -16,19 +16,19 @@ window.renderAt = (t) => {
 	// r5b: one source line per scene = the source of the correction; all text in the cards >= 40 px (the Microsoft
 	// line that sat inside the card is now this band line; the draft card says whose draft it is)
 	W.source('Microsoft · Exchange Server 2016 lifecycle · checked 11 Dec 2026', t);
-	const ctx = S.getCtx(), Y = 296, H = 404;
+	const ctx = S.getCtx(), Y = 334, H = 404;  // r6: block centred in the stage
 	// left: the draft line
 	W.card(120, Y, 760, H);
-	E.badge('DRAFT LINE', 160, Y + 30, 'info', { size: 40 });
-	const lines = S.wrap('Exchange Server 2016 extended support ended 2020', 'display', 54, 680);
+	E.badge('WRONG', 160, Y + 30, 'warn', { size: 40, solid: true });  // r6: marked wrong from frame 0, warning colour
+	const lines = S.wrap('Exchange Server 2016 extended support ended 2020', 'display', 48, 680);
 	const sp = ease.inOut(seg(t, mT - 0.1, mT + 0.7));
 	lines.forEach((ln, i) => {
-		const yy = Y + 168 + i * 68;
-		S.text(ln, 160, yy, { kind: 'display', size: 54, color: sp > 0.5 ? C.ink2 : C.ink, bg: C.surface, tag: 'draft' });
+		const yy = Y + 190 + i * 62;
+		S.text(ln, 160, yy, { kind: 'display', size: 48, color: sp > 0.5 ? C.ink2 : C.ink, bg: C.surface, tag: 'draft' });
 		const lp = clamp(sp * lines.length - i);
-		W.strike(156, yy, W.measure(ln, 'display', 54) + 8, 54, lp, C.ink);
+		W.strike(156, yy, W.measure(ln, 'display', 48) + 8, 48, lp, E.STATUS.warn.solid);
 	});
-	S.text('TheColab draft, as at 11 Dec 2026', 160, Y + H - 34, { size: 40, color: C.ink2, bg: C.surface, kind: 'bodyReg' });
+	S.text('TheColab draft · 11 Dec 2026', 160, Y + H - 34, { size: 40, color: C.ink2, bg: C.surface, kind: 'bodyReg' });
 	// arrow between the cards
 	W.arrow(892, Y + H / 2, 990, ease.out(seg(t, mT, mT + 0.5)));
 	// right: the correction

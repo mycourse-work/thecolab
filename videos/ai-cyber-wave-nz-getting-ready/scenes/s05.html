@@ -31,13 +31,13 @@ function line(segs, x, y, size, a) {
 window.renderAt = (t) => {
 	S.begin(); W.header('The AI wave · Lesson 4', 1);
 	W.title('Where to report', t, 0);
-	W.source('Internal Affairs · Spam reporting; NCSC NZ · Contact us · checked 11 Dec 2026', t);
+	W.source('NCSC NZ · Contact us · checked 11 Dec 2026', t);  // r6: one source (report + 0800 + 111 rows); DIA stays named in its row and on the lesson page
 	const a1 = appear(t, T.at('s05a1', 0) - 0.3, 0.4);
 	const a2 = appear(t, T.at('s05b1', 0) - 0.2, 0.45);
 	const a3 = appear(t, T.at('s05c', 0) - 0.2, 0.45);
 	row(290, 146, a1, 'Scam text?', (y, a) => {
 		line([['Forward it free to ', C.ink], ['7726', C.accent]], RX, y + 66, 52, a);
-		S.text('Department of Internal Affairs', RX, y + 118, { size: 40, color: C.ink2, bg: C.surface, alpha: a, kind: 'bodyReg' });
+		S.text('Department of Internal Affairs', RX, y + 118, { size: 44, color: C.ink2, bg: C.surface, alpha: a, kind: 'bodyReg' });
 	});
 	row(456, 156, a2, 'Cyber incident?', (y, a) => {
 		line([['Report online at ', C.ink], ['ncsc.govt.nz/report', C.accent]], RX, y + 68, 48, a);

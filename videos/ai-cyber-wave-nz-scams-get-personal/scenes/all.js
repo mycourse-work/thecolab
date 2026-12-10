@@ -31,7 +31,7 @@ function phone(x, y, w, h, a, fn) {
 	ctx.lineWidth = 2; ctx.strokeStyle = C.ink2; S.rrect(x + w - 72, y + 24, 36, 18, 5); ctx.stroke();
 	ctx.fillRect(x + w - 69, y + 27, 24, 12);
 	ctx.restore();
-	S.text('9:41', x + 44, y + 42, { kind: 'body', size: 22, color: C.ink2, alpha: a, bg: '#FFFFFF' });
+	// r6: the "9:41" placeholder clock is gone (review: placeholder look)
 	fn(x + 9, y + 52, w - 18, h - 61);
 }
 function bubble(x, y, w, lines, a, o = {}) {
@@ -66,7 +66,11 @@ SC.s02 = {
 		W.header(KICK, 'A text you may have seen', t, 1);
 		W.source('CERT NZ (now part of NCSC) · “Mum I dropped my phone” · published 8 Aug 2023', t); // alert pre-dates the 2024 merger; r5 steer: "alert" cut so "published" fits one line
 		const a = 1; // phone on screen, fully opaque, from frame 0
-		phone(220, 300, 560, 440, a, (x, y, w) => { // r4: y 300 keeps the phone shadow out of the source band
+		// r6b (QA thin stage): while the phone is the only element it sits centred in the stage, then slides to the left
+		// column (0.4 s) just before the "2023" block fades in on its word (nothing shown early)
+		const nz = k.at('New Zealanders'), mv2 = ease.inOut(seg(t, nz - 0.55, nz - 0.15));
+		const px2 = lerp((1920 - 560) / 2, 220, mv2);
+		phone(px2, 300, 560, 440, a, (x, y, w) => { // r4: y 300 keeps the phone shadow out of the source band
 			// r5: "Unknown number" (was a "+64 2X ..." placeholder); all screen text 40 px (steer), the "Text message" line cut
 			S.text('Unknown number', x + w / 2, y + 44, { size: 40, color: C.ink, align: 'center', alpha: a, bg: '#FFFFFF' });
 			// r5c QA (steer 2): both bubbles from frame 0: they are one message, read in one breath, so the phone
@@ -74,9 +78,9 @@ SC.s02 = {
 			bubble(x + 30, y + 62, 482, ['Hi Mum, I dropped', 'my phone.'], 1, { size: 40 });
 			bubble(x + 30, y + 222, 482, ['This is my new', 'number.'], 1, { size: 40 });
 		});
-		S.text('Illustrative message', 500, 790, { size: 40, color: C.ink2, align: 'center', alpha: a });
+		S.text('Illustrative message', px2 + 280, 790, { size: 40, color: C.ink2, align: 'center', alpha: a });
 		// the whole statement (with its year) enters together on "New Zealanders": no pre-allocated hole
-		const c = appear(t, k.at('New Zealanders') - 0.1, 0.4);
+		const c = appear(t, nz - 0.1, 0.4);
 		S.text('Sent to New Zealanders', 900, 440, { size: 44, color: C.ink2, alpha: c });
 		S.text('since at least', 900, 500, { size: 44, color: C.ink2, alpha: c });
 		S.text('2023', 900, 680, { kind: 'display', size: 180, color: C.accent, alpha: c });
@@ -163,35 +167,42 @@ SC.s05 = {
 		W.source(DFI, t);
 		const ctx = S.getCtx();
 		const a = 0.85 + 0.15 * appear(t, 0, 0.3);
-		S.card(120, 290, 940, 456, { alpha: a, fill: C.dark, stroke: C.dark }); // r5: sized to the 2x2 tiles
-		// r5: deliberate flat illustrated people (distinct hair and clothes), name bar under each person, one tag wording
+		// r6: taller tiles (frame 290-794) so each bust is centred in its tile with the tag top-right, clear of the head
+		S.card(120, 290, 940, 504, { alpha: a, fill: C.dark, stroke: C.dark });
 		const tiles = [
 			['Finance chief', true, '#DCE6EE', k.at('deepfaked'), { skin: '#E6C2A0', hair: 'short', hairC: '#8C8F94', top: '#2F4A6B', collar: '#FFFFFF' }],
 			['Colleague', true, '#E3EDE2', k.at('fake colleagues'), { skin: '#C58F68', hair: 'long', hairC: '#5A3A24', top: '#2F7F7A' }],
 			['Colleague', true, '#EFE6DA', k.at('fake colleagues') + 0.15, { skin: '#8A5A3C', hair: 'curly', hairC: '#1F1A17', top: '#C08A2B' }],
 			['Finance worker', false, '#E8E3EF', 0, { skin: '#F0D0B4', hair: 'bun', hairC: '#3B2A20', top: '#8A3B4A' }]];
 		tiles.forEach(([n, tag, bgc, t0, look], i) => {
-			const tx = 145 + (i % 2) * 450, ty = 312 + Math.floor(i / 2) * 212, tw = 440, th = 200, barH = 58;
+			const tx = 145 + (i % 2) * 450, ty = 308 + Math.floor(i / 2) * 238, tw = 440, th = 228, barH = 52;
 			ctx.save(); ctx.globalAlpha *= a; S.rrect(tx, ty, tw, th, 14); ctx.clip();
 			ctx.fillStyle = bgc; ctx.fillRect(tx, ty, tw, th);
 			ctx.restore();
+			// r6b: the bust sits 12 px lower so every tag clears the hair by >= 16 px; it is clipped at the top of the name bar
+			// (cropped like a video frame), so nothing shows through the translucent bar
+			ctx.save(); ctx.beginPath(); ctx.rect(tx, ty, tw, th - barH); ctx.clip();
+			person(tx + tw / 2, ty + th - barH + 12, look, a, 0.78);
+			ctx.restore();
 			ctx.save(); ctx.beginPath(); S.rrect(tx, ty, tw, th, 14); ctx.clip();
-			person(tx + 68, ty + th - barH, look, a, 0.84); // left of the tag, clear of it
 			ctx.globalAlpha *= a; ctx.fillStyle = 'rgba(15,22,30,0.86)'; ctx.fillRect(tx, ty + th - barH, tw, barH);
 			ctx.restore();
-			S.text(n, tx + 18, ty + th - 15, { size: 40, color: '#FFFFFF', alpha: a, bg: '#0F161E' }); // r5 steer: 40 px
-			if (i === 3) { ctx.save(); ctx.globalAlpha *= a; ctx.beginPath(); ctx.arc(tx + tw - 26, ty + th - 29, 8, 0, Math.PI * 2); ctx.fillStyle = '#22A355'; ctx.fill(); ctx.restore(); }
-			if (tag) W.pill('AI-generated', tx + tw - 14, ty + (th - barH) / 2 - 33, // centred beside the person
-				 { alpha: appear(t, t0 - 0.15, 0.3), size: 40, align: 'right', fill: RED.solid, color: '#FFFFFF' });
+			S.text(n, tx + 18, ty + th - 12, { size: 40, color: '#FFFFFF', alpha: a, bg: '#0F161E' });
+			if (i === 3) { ctx.save(); ctx.globalAlpha *= a; ctx.beginPath(); ctx.arc(tx + tw - 26, ty + th - 26, 8, 0, Math.PI * 2); ctx.fillStyle = '#22A355'; ctx.fill(); ctx.restore(); }
+			if (tag) { // tag top-right: 40 px text in a 54 px pill (bottom ty + 62; r6b: the hair top is at ty + 80 or lower)
+				const ta = appear(t, t0 - 0.15, 0.3), sz = 40;
+				ctx.save(); ctx.font = S.font('body', sz); const pw = ctx.measureText('AI-generated').width + 36; ctx.restore();
+				ctx.save(); ctx.globalAlpha *= ta; S.rrect(tx + tw - 8 - pw, ty + 8, pw, 54, 27); ctx.fillStyle = RED.solid; ctx.fill(); ctx.restore();
+				S.text('AI-generated', tx + tw - 8 - pw + 18, ty + 8 + 28, { size: sz, color: '#FFFFFF', baseline: 'middle', alpha: ta, bg: RED.solid });
+			}
 		});
 		const d = appear(t, k.at('2024') - 0.1, 0.35);
 		S.text('HONG KONG, 2024', 1120, 350, { size: 40, color: C.accent, alpha: d });
+		// r6 (blocker): the whole sentence arrives together on "after" (never the "..., colleagues," fragment alone)
 		const v = appear(t, k.at('after') - 0.1, 0.35);
 		W.para('After a video call with a deepfaked boss and fake colleagues,', 1120, 420, 680, { size: 40, color: C.ink2, alpha: v });
-		const p = appear(t, k.at('Hong') - 0.2, 0.35);
-		W.para('a finance worker sent fraudsters', 1120, 556, 680, { size: 40, color: C.ink, alpha: p });
-		const m = appear(t, k.at('fraudsters') - 0.1, 0.35);
-		S.text('US$25 million', 1120, 666, { kind: 'display', size: 96, color: RED.solid, alpha: m });
+		W.para('a finance worker sent fraudsters', 1120, 556, 680, { size: 40, color: C.ink, alpha: v });
+		S.text('US$25 million', 1120, 666, { kind: 'display', size: 96, color: RED.solid, alpha: v });
 		S.text('Illustration, not the real call', 1120, 774, { size: 40, color: C.ink2, alpha: a });
 		W.end();
 	},
@@ -285,7 +296,7 @@ SC.s08 = {
 		W.source(FBI, t);
 		W.photo(st.im, 120, 290, 780, 500, t, k.D, { fx: 0.5 });
 		const a = appear(t, k.at('agree') - 0.2, 0.35);
-		W.stepCard(1, 'Agree a secret family word or phrase', 960, 300, 840, 150, a, { size: 40, lines: ['Agree a secret family', 'word or phrase'] });
+		W.stepCard(1, 'Agree a secret family word or phrase', 960, 300, 840, 150, a, { size: 40, lines: ['Agree a secret family word', 'or phrase'] } /* r6: uses the card width */);
 		const q = appear(t, k.at('asks') - 0.2, 0.5);
 		S.text('A call or message asks for money?', 960, 540, { size: 40, color: C.ink2, alpha: q });
 		const b = appear(t, k.at('money') - 0.1, 0.5);
@@ -300,27 +311,31 @@ SC.s09 = {
 		W.header(KICK, 'Habit 2: hang up and call back', t, 2);
 		W.source(FBI, t); // main source only (the CERT NZ alert is on the lesson page)
 		const a = 1; // phone on screen from frame 0
-		const hung = appear(t, k.at('hang') - 0.1, 0.4);
+		// r6b (QA: two text layers): the call text fades fully out (6 frames) before "You hung up" fades in on "hang"
+		const hungOut = appear(t, k.at('hang') - 0.3, 0.2), hung = appear(t, k.at('hang') - 0.1, 0.25);
 		// r5c QA (steer 2): the phone is sized to its content: a short call screen (call banner only), which grows to
 		// full height just before "call back" and the contacts list arrive (no blank screen area waiting to be filled)
 		const cb = k.at('call back');
-		const ph = lerp(232, 470, ease.inOut(seg(t, cb - 0.5, cb + 0.1)));
+		const mv9 = ease.inOut(seg(t, cb - 0.85, cb - 0.25)); // r6: grows and moves left together, done before row 1 (cb - 0.2)
+		const ph = lerp(232, 470, mv9);
+		// r6 (thin stage): while the phone is the only element it sits centred in the stage (x and y), then moves to the left column
+		const px = lerp((1920 - 500) / 2, 220, mv9), py = lerp(545 - 232 / 2, 300, mv9);
 		// each contacts line fades in as the growing phone's bottom edge passes it (never a blank band in the screen)
-		const shown = (yy) => clamp((300 + ph - yy) / 28); // 1 once the bottom edge is 28 px below the baseline
-		phone(220, 300, 500, ph, a, (x, y, w) => { // r4: y 300 keeps the phone shadow out of the source band
-			S.text('Incoming call', x + w / 2, y + 70, { size: 40, color: C.ink2, align: 'center', alpha: a * (1 - hung), bg: '#FFFFFF' });
-			S.text('Unknown number', x + w / 2, y + 130, { size: 40, color: C.ink, align: 'center', alpha: a * (1 - hung), bg: '#FFFFFF' });
+		const shown = (yy) => clamp((py + ph - yy) / 28); // 1 once the bottom edge is 28 px below the baseline
+		phone(px, py, 500, ph, a, (x, y, w) => { // r4: y 300 keeps the phone shadow out of the source band
+			S.text('Incoming call', x + w / 2, y + 70, { size: 40, color: C.ink2, align: 'center', alpha: a * (1 - hungOut), bg: '#FFFFFF' });
+			S.text('Unknown number', x + w / 2, y + 130, { size: 40, color: C.ink, align: 'center', alpha: a * (1 - hungOut), bg: '#FFFFFF' });
 			S.text('You hung up', x + w / 2, y + 130, { size: 40, color: GREEN.fg, align: 'center', alpha: a * hung, bg: '#FFFFFF' });
 			S.text('Your contacts', x + 40, y + 206, { size: 40, color: C.ink2, alpha: shown(y + 206), bg: '#FFFFFF' });
 			['Mum', 'Ben', 'My bank'].forEach((n, i) => { // r5 steer: 40 px, the small "saved" tags cut
 				S.text(n, x + 40, y + 270 + i * 58, { size: 40, color: C.ink, alpha: shown(y + 270 + i * 58), bg: '#FFFFFF' });
 			});
 		});
-		const s1 = appear(t, k.at('call back') - 0.2, 0.35);
+		const s1 = appear(t, k.at('call back') - 0.15, 0.25 /* r6: quick fade on its word */);
 		W.stepCard('✓', 'Call back on a number you already have', 800, 320, 1000, 140, s1, { size: 40, badge: GREEN.solid });
-		const s2 = appear(t, k.at('Not the number') - 0.2, 0.35);
+		const s2 = appear(t, k.at('Not the number') - 0.15, 0.25 /* r6: quick fade on its word */);
 		W.stepCard('✕', 'Not the number that called you', 800, 500, 1000, 120, s2, { size: 40, badge: RED.solid });
-		const s3 = appear(t, k.at('not one') - 0.2, 0.35);
+		const s3 = appear(t, k.at('not one') - 0.15, 0.25 /* r6: quick fade on its word */);
 		W.stepCard('✕', 'Not a number in the message', 800, 650, 1000, 120, s3, { size: 40, badge: RED.solid });
 		W.end();
 	},
@@ -380,8 +395,14 @@ SC.s12 = {
 		const c1 = W.atCut(t); // r4: on from frame 0 (no title-only stage; the headline "If you have already paid" leads into it)
 		W.stepCard(1, 'Call your bank straight away', 120, 290, 1160, 110, c1, { size: 44 });
 		const c2 = appear(t, k.at('Then report') - 0.2, 0.35);
-		W.stepCard(2, 'Report online at ncsc.govt.nz/report or call 0800 114 115', 120, 418, 1160, 170, c2,
-			{ size: 46, lines: ['Report online at ncsc.govt.nz/report', 'or call 0800 114 115'] });
+		// r6: lesson 4's treatment of the reporting line: 48 px, the address and the number in the accent blue
+		W.stepCard(2, 'Report online at ncsc.govt.nz/report or call 0800 114 115', 120, 418, 1160, 170, c2, { size: 48, lines: [] });
+		if (c2 > 0.01) {
+			const ctx = S.getCtx(), yy = 418 + (1 - c2) * 16;
+			const seg2 = (parts, y) => { let cx = 232; for (const [str, col] of parts) { S.text(str, cx, y, { size: 48, color: col, baseline: 'middle', alpha: c2, bg: C.surface }); ctx.save(); ctx.font = S.font('body', 48); cx += ctx.measureText(str).width; ctx.restore(); } if (cx > 120 + 1160 - 30) throw new Error('s12 reporting line too wide'); };
+			seg2([['Report online at ', C.ink], ['ncsc.govt.nz/report', C.accent]], yy + 85 - 30);
+			seg2([['or call ', C.ink], ['0800 114 115', C.accent]], yy + 85 + 32);
+		}
 		const c3 = appear(t, k.at('Forward') - 0.2, 0.35);
 		W.stepCard(3, 'Forward scam texts free to 7726', 120, 606, 1160, 150, c3, { size: 44, sub: 'Run by the Department of Internal Affairs', subSize: 40 });
 		const d = appear(t, k.at('If someone') - 0.15, 0.35);

@@ -99,7 +99,7 @@ export function titleCard(n, line1, line2, t, o = {}) {
 	S.text(line2, 120, TITLE.line2Y, { kind: 'display', size: TITLE.size, color: C.ink, alpha: a, tag: 'headline' });
 	if (o.pill) pill(o.pill, 120, TITLE.pillY, { alpha: o.pillA ?? 1, size: TITLE.pillSize });
 	if (o.sub) {
-		const sz = TITLE.subSize, kind = o.subKind || 'bodyReg';
+		const sz = TITLE.subSize, kind = o.subKind || 'body'; // r6: Inter SemiBold, ink2, 40 px (lesson 1's course style)
 		if (S.wrap(o.sub, kind, sz, TITLE.subMaxW).length > 1) throw new Error(`title subtitle wraps: ${o.sub}`);
 		para(o.sub, 120, TITLE.subY, TITLE.subMaxW, { kind, size: sz, color: C.ink2, alpha: o.subA ?? 1 });
 	}
