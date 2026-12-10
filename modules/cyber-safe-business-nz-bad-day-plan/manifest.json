@@ -1,0 +1,27 @@
+{
+  "id": "cyber-safe-business-nz-bad-day-plan",
+  "title": "The plan for a bad day",
+  "description": "Write a short incident response plan, know what to do in the first hours, when to report to the NCSC and the Privacy Commissioner, and how to get back up and learn from it.",
+  "estimatedDuration": "25 minutes",
+  "tags": ["cyber-security", "incident-response", "privacy-act-2020", "ransomware", "nz-sme"],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "The plan for a bad day video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "plan-respond-recover",
+      "title": "Plan, respond, report and recover",
+      "type": "content",
+      "markdownPath": "plan-respond-recover.md"
+    },
+    {
+      "id": "quiz",
+      "title": "The plan for a bad day quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}
