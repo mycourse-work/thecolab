@@ -31,7 +31,7 @@
     {
       "id": "q2",
       "type": "MULTIPLE_CHOICE",
-      "question": "In the NCSC's report for April to June 2026, which incident category was the most common?",
+      "question": "In the NCSC's report for July to September 2026, which incident category was reported most often?",
       "answers": [
         {
           "id": "q2_a",
@@ -43,16 +43,16 @@
           "id": "q2_b",
           "text": "Denial of service attacks",
           "correct": false,
-          "feedback": "Not this one. The top two categories were both attacks that ask people to do something."
+          "feedback": "Not this one. By the NCSC's definitions, the top two categories were both about tricking people."
         },
         {
           "id": "q2_c",
-          "text": "Scams and fraud",
+          "text": "Phishing and credential harvesting",
           "correct": true,
-          "feedback": "Correct. Scams and fraud was the most common category, with 348 incidents, followed by phishing and credential harvesting."
+          "feedback": "Correct. Phishing and credential harvesting was the most commonly reported category, with 511 incidents. Scams and fraud came second."
         }
       ],
-      "feedback": "Scams and fraud led the April to June 2026 report, followed by phishing and credential harvesting."
+      "feedback": "Phishing and credential harvesting led the July to September 2026 report, followed by scams and fraud."
     },
     {
       "id": "q3",
@@ -69,7 +69,7 @@
           "id": "q3_b",
           "text": "It's a normal extra check that some websites use for busy pages.",
           "correct": false,
-          "feedback": "The NCSC lists a page that copies a command for you to run as a sign of this scam. Close the page instead."
+          "feedback": "The NCSC's alert says these fake checks copy a command for you to run. Don't paste or run it. Close the page."
         },
         {
           "id": "q3_c",

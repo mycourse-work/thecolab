@@ -23,7 +23,7 @@
           "id": "q1_c",
           "text": "Email providers don't offer two-factor authentication.",
           "correct": false,
-          "feedback": "Most email services do offer 2FA. Turning it on is one of this week's actions."
+          "feedback": "Major email services offer 2FA, and Own Your Online lists how to turn it on. It's one of this week's actions."
         }
       ],
       "feedback": "Protect your email first, then banking and social media."
@@ -101,7 +101,7 @@
           "id": "q4_c",
           "text": "Send the code to the service's help team so they can check it.",
           "correct": false,
-          "feedback": "Never share login codes. Change the password instead."
+          "feedback": "Sending the code on doesn't help. The code means someone may have your password, so change it."
         }
       ],
       "feedback": "An unexpected code is a warning that your password may be known. Change it."
@@ -115,7 +115,7 @@
           "id": "q5_a",
           "text": "It lets you share one login with your family safely.",
           "correct": false,
-          "feedback": "Passkeys are tied to your own device and its screen lock. Own Your Online says not to share passwords with anyone."
+          "feedback": "A passkey is kept by your own device or password manager and unlocked with your screen lock. Own Your Online says not to share passwords with anyone."
         },
         {
           "id": "q5_b",

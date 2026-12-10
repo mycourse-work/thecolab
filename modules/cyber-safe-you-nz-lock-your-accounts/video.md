@@ -10,13 +10,13 @@ Allow about 4 minutes for the video. A text summary follows it.
 
 ## Text summary
 
-If someone gets into your email, they can press "forgot password" on your other accounts and lock you out. Attackers don't need to guess: they try email addresses and passwords leaked in data breaches, or bought in lists online. So one reused password can open every account that shares it.
+If someone gets into your email, they can press "forgot password" on your other accounts and lock you out. Attackers often don't need to guess: they try email addresses and passwords leaked in data breaches, or bought in lists online. So one reused password can open every account that shares it.
 
 **Step 1: give every account its own password.** Not the old one with a new number on the end. Make it long: Own Your Online suggests a passphrase of four or more random words, which is easier to remember and stronger than a mix of numbers, letters and symbols. Leave out names, birthdays and addresses.
 
 **Step 2: let a password manager remember them.** It creates and stores strong passwords, so you remember one master passphrase. There are free and paid options; pick one you'll actually use.
 
-**Step 3: turn on two-factor authentication (2FA).** Then a stolen password alone won't get someone in without your phone or fingerprint too. Start with email, then banking and social media. If you can, choose an authenticator app or a security key over text codes, though any 2FA is better than none. If a code arrives that you didn't ask for, change that password.
+**Step 3: turn on two-factor authentication (2FA).** Then a stolen password alone is much less likely to get someone in. Start with email, then banking and social media. If you can, choose an authenticator app or a security key over text codes, though any 2FA is better than none. If a code arrives that you didn't ask for, change that password.
 
 **Step 4: use passkeys where they're offered.** You sign in with your face, fingerprint or screen lock, and Inland Revenue's myIR already offers them. The UK's National Cyber Security Centre says passkeys resist phishing, because they can't be stolen and reused like a password. No passkey yet? A password manager plus 2FA still holds up.
 

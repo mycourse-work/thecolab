@@ -44,13 +44,13 @@ Nobody can remember dozens of long, unique passwords. A password manager can. It
 
 You remember one **master password**. Own Your Online's advice for that one: make it a long passphrase, don't use personal information, and turn on two-factor authentication for the password manager itself.
 
-When you choose one, Own Your Online suggests reading reviews and checking that it encrypts your passwords, offers two-factor authentication, warns you if a password turns up in a leak, and works on all your devices. There are free and paid options. Own Your Online says the best choice is one that's easy to use, so you'll keep using it. It also notes that the password managers built into phones and browsers are better than nothing but not as secure as stand-alone ones, so if you use a built-in one, make sure the device itself is secured. If your password manager only stores the vault on one device, back that vault up regularly.
+When you choose one, Own Your Online suggests reading reviews and checking that it encrypts your passwords, offers two-factor authentication, warns you if a password turns up in a leak, and works on the devices you use. There are free and paid options. Own Your Online says the best choice is one that's easy to use, so you'll keep using it. It also notes that the password managers built into phones and other devices are better than nothing but not as secure as stand-alone ones, so if you use a built-in one, make sure the device itself is secured. If your password manager only stores the vault on one device, back that vault up regularly.
 
 This course doesn't recommend a particular product.
 
 ## Step 3: Turn on two-factor authentication
 
-Two-factor authentication (2FA) adds a second check when you log in, such as a code from an app on your phone, a security key, or your fingerprint. It might also be called two-step verification or multi-factor authentication (MFA). Even if someone steals your password, they can't get in without the second factor too.
+Two-factor authentication (2FA) adds a second check when you log in, such as a code from an app on your phone, a security key, or your fingerprint. It might also be called two-step verification or multi-factor authentication (MFA). It makes it much harder for someone with your password to get in, because they need the second factor too.
 
 - **Start with your most important accounts**: email, internet banking, social media, then other accounts with financial details, such as Inland Revenue, investment or online shopping accounts.
 - **Choose the strongest option you're offered.** The NCSC recommends a security key or an authentication app where they're available. These are more secure than codes sent by text or email, but any 2FA is better than none.
@@ -90,7 +90,7 @@ General information, not professional security advice. Based on publicly availab
 
 Checked 10 December 2026.
 
-- Own Your Online, [How to create good passwords](https://www.ownyouronline.govt.nz/personal/get-protected/guides/how-to-create-good-passwords/)
+- Own Your Online, [Create good passwords](https://www.ownyouronline.govt.nz/personal/get-protected/guides/how-to-create-good-passwords/)
 - Own Your Online, [Top tips for online security](https://www.ownyouronline.govt.nz/personal/get-protected/top-tips-for-online-security/)
 - Own Your Online, [Keep your data safe with a password manager](https://www.ownyouronline.govt.nz/personal/get-protected/guides/keep-your-data-safe-with-a-password-manager/)
 - Own Your Online, [What to look for when choosing a password manager](https://www.ownyouronline.govt.nz/personal/get-protected/guides/choosing-a-password-manager/)
