@@ -1,6 +1,6 @@
 # How attacks actually reach you
 
-Allow about 4 minutes for the video. A text summary follows it.
+Allow about 3.5 minutes for the video. A text summary follows it.
 
 <video controls poster="/api/content/cyber-safe-you-nz/@modules/cyber-safe-you-nz-how-attacks-reach-you/assets/cyber-safe-you-nz-how-attacks-reach-you-poster.jpg" playsinline preload="metadata" aria-label="How attacks actually reach you" style="width: 100%; max-width: 800px; border-radius: 12px; margin: 1.5rem auto; display: block;">
   <source src="./assets/cyber-safe-you-nz-how-attacks-reach-you.mp4" type="video/mp4">
@@ -14,7 +14,7 @@ A text from your son saying he has dropped his phone and has a new number. A cal
 
 From July to September 2026, the NCSC received 1,694 incident reports, its busiest quarter in two years. Phishing was the most reported type, then scams and fraud, and $5.9 million in direct losses was reported across all incident types.
 
-Attacks reach you through everyday doors: texts, emails, phone calls, messaging apps and web pages. A message says a parcel is waiting, a toll is unpaid or your account needs action, and the link leads to a page that asks for your login. A caller claims to be a tech company, your phone provider, the Police or even the NCSC, and some ask for remote access to your computer. In busy-looking investment chat groups, scammers push an app and ask you to turn off the setting that blocks unknown apps. A hacked website can show a fake "verify you are human" check that tells you to copy and run a command, which the NCSC warns leads to malware.
+Attacks reach you through everyday doors: texts, emails, phone calls, messaging apps and web pages. A message says a parcel is waiting, a toll is unpaid or your account needs action, and the link leads to a page that asks for your login. A caller claims to be a tech company, your phone provider, the Police or even the NCSC, and some ask for remote access to your computer. In busy-looking investment chat groups, scammers push an app and ask you to change a setting so unknown apps can install. A hacked website can show a fake "verify you are human" check that tells you to copy and run a command, which the NCSC warns leads to malware.
 
 Different doors, same tells: the message wants you to click, log in, pay, install something or change a setting, and often it wants you to do it now. It may even use your name, because details from old data breaches make a scam feel real.
 

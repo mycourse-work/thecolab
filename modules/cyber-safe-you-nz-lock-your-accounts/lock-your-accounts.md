@@ -4,7 +4,7 @@ Allow about 15 minutes, plus time to try the account planner.
 
 Your accounts hold your money, your messages and your photos. Own Your Online, the National Cyber Security Centre's (NCSC) public advice site, says most online security attacks are random: attackers look for easy ways in and aren't picky about whose account it is. Four steps make your accounts a much harder target. You can do the first one tonight.
 
-![A man in his thirties sits on a couch in a New Zealand lounge, setting up a phone app with a laptop open on the coffee table in front of him.](./assets/couch-setup.png)
+![A man in a dark jumper sits on a couch in a lamp-lit lounge, looking down at his phone, with a laptop and a mug on the coffee table and rain on the window behind him.](./assets/couch-setup.jpg)
 
 ## Why your email comes first
 
@@ -62,6 +62,8 @@ Two-factor authentication (2FA) adds a second check when you log in, such as a c
 
 ## Step 4: Use passkeys where they're offered
 
+![A young woman with curly hair at a city bus shelter holds up her phone to unlock it with her face, with a bus and a tall city tower blurred in the background.](./assets/phone-unlock.jpg)
+
 A passkey lets you sign in with your face, fingerprint or the screen lock on your device instead of typing a password. Inland Revenue's myIR already offers passkeys, and some services now prompt you to create one.
 
 The UK's National Cyber Security Centre recommends passkeys over passwords wherever they're available, because they are resistant to phishing: they can't be intercepted, reused or stolen like passwords. Look for the option in an account's security settings, or accept the prompt when a service offers one.
@@ -77,6 +79,9 @@ Some accounts ask security questions, such as your first school or your mother's
 Use the planner to list your accounts in the order to fix them, with the next step for each. Copy your plan into a note or your password manager.
 
 :::widget cyber-account-lockdown-planner
+title: Account lock-down planner
+description: Tick your accounts and what's already done, then copy your next steps, email first.
+:::
 
 ## Do this week
 

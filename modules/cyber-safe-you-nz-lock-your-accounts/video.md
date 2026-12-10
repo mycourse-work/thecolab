@@ -1,6 +1,6 @@
 # Lock your accounts
 
-Allow about 4 minutes for the video. A text summary follows it.
+Allow about 3 minutes for the video. A text summary follows it.
 
 <video controls poster="/api/content/cyber-safe-you-nz/@modules/cyber-safe-you-nz-lock-your-accounts/assets/cyber-safe-you-nz-lock-your-accounts-poster.jpg" playsinline preload="metadata" aria-label="Lock your accounts" style="width: 100%; max-width: 800px; border-radius: 12px; margin: 1.5rem auto; display: block;">
   <source src="./assets/cyber-safe-you-nz-lock-your-accounts.mp4" type="video/mp4">

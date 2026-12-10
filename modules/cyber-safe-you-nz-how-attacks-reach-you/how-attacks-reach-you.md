@@ -4,7 +4,7 @@ Allow about 12 minutes.
 
 The incidents most often reported to the National Cyber Security Centre (NCSC) usually don't need to break anything. They arrive as a text, an email, a call, a chat message or a web page, and they ask you to do something. If you know the doors they use and the tells they share, you can stop many of them with one habit: stop, and check another way.
 
-![A woman in her sixties sits at a kitchen table in a New Zealand home, holding her phone and looking at it with a slight frown, a mug of tea beside her.](./assets/kitchen-table-text.png)
+![A grey-haired woman in a dark cardigan sits at a kitchen table with her chin on her hand, frowning slightly at her phone. A mug of tea and a newspaper are on the table, and a tree fern grows in the garden outside the window.](./assets/kitchen-table-text.jpg)
 
 ## What New Zealand's reports show
 
@@ -73,6 +73,8 @@ When something ticks a box, don't use any link, phone number or app that came wi
 | A website "check" | Don't follow instructions to run anything. Close the page. |
 
 Own Your Online's rule of thumb: if something sounds too good to be true, it probably is.
+
+![A smiling man in a checked shirt talks on his phone on the wooden deck of a weatherboard house, with hydrangeas and a garden behind him.](./assets/family-call.jpg)
 
 ## If you've already clicked, replied or paid
 
