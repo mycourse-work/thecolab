@@ -14,7 +14,7 @@ The same page says: "The NCSC is consistently observing that AI is compressing a
 
 That is the idea behind this lesson. Most of the fastest defences are not new or clever. They are settings you can switch on today.
 
-## 1. Fixes arrive faster than ever: let them in
+## 1. Let the fixes in
 
 When a software maker learns of a weakness, it changes the code and ships the fix as an update. Own Your Online, the NCSC's public advice site, puts it simply: "Timing is important here – the sooner your system is updated, the more secure you are."
 
@@ -37,7 +37,7 @@ Many attacks still start with a stolen login. The NCSC says "AI-assisted attacks
 
 A **passkey** replaces the password on accounts that support it. The FIDO Alliance, the standards body behind passkeys, describes them as "FIDO cryptographic credentials that are tied to a user's account on a website or application." You approve a sign-in "with the same process they use to unlock their device (for example, biometrics, PIN, or pattern)."
 
-Why that helps against AI-written phishing: a passkey only works with the real site it was made for, and in FIDO's words "there are no passwords to steal". A perfect copy of your bank's login page gets nothing to reuse.
+Why that helps against AI-written phishing: FIDO says passkeys are "phishing-resistant" and "With passkeys there are no passwords to steal". A convincing copy of your bank's login page has no password to collect.
 
 The NCSC's Cyber Threat Report 2026 lists passkeys alongside "multi-factor authentication, long strong passwords" and "software allow lists" as tools for the "simple actions" that could prevent most common cybercrime.
 
@@ -54,29 +54,29 @@ Here are three named, public reports. Read them as early signs, not proof that d
 | Report | What it says | How strong is it? |
 |---|---|---|
 | Google Project Zero, "From Naptime to Big Sleep" (2024) | Google's Big Sleep agent found "an exploitable stack buffer underflow in SQLite", which was fixed "on the same day" and before "an official release, so SQLite users were not impacted." | Google's own report about its own tool. Google itself says "these are highly experimental results". |
-| Google Cloud blog (18 July 2025) | "We believe this is the first time an AI agent has been used to directly foil efforts to exploit a vulnerability in the wild." | Google's claim; few technical details were published. |
+| Google Cloud blog (18 July 2025) | "We believe this is the first time an AI agent has been used to directly foil efforts to exploit a vulnerability in the wild." | Google's own claim about its own tool. |
 | DARPA AI Cyber Challenge results (August 2025) | AI systems "discovered 54 unique synthetic vulnerabilities in the Final Competition's 63 challenges. Of those, they patched 43." Teams also found "18 real, non-synthetic vulnerabilities". | A US government agency's own results, but on prepared competition code with planted ("synthetic") flaws. |
 
-The NCSC says it is "focusing our efforts on understanding how these frontier AI models can support cyber defence" and "will publish further advice on how to best utilise AI for defensive and detection measures." Until that advice arrives, the basics in sections 1 and 2 do most of the work.
+The NCSC says it is "focusing our efforts on understanding how these frontier AI models can support cyber defence" and "will publish further advice on how to best utilise AI for defensive and detection measures." Check the NCSC site for that advice. In the meantime, the basics in sections 1 and 2 are things you can do today.
 
-A caution from the same NCSC advice: some "AI security tools originally developed to help defenders" are being "repurposed by cybercriminals". A tool is not automatically on your side because it was built for defence.
+A caution from the NCSC's 20 November 2026 advice: some "AI security tools originally developed to help defenders" are being "repurposed by cybercriminals". A tool is not automatically on your side because it was built for defence.
 
 ## 4. An honest look at our own experiment
 
-TheColab runs an experiment called the Cyber Defence Commons: a swarm of AI agents that reads **only published security advisories** (the US CISA list of exploited vulnerabilities, NCSC alerts, and software makers' own advisories) and drafts a wiki for New Zealand defenders. It never scans, probes or contacts anyone's systems.
+TheColab runs an independent experiment called the Cyber Defence Commons: a swarm of AI agents that reads **published security advisories and records** (the US CISA list of exploited vulnerabilities, NCSC alerts, CVE records and software makers' own advisories) and drafts a wiki for New Zealand defenders. It only reads public pages from those publishers. It never scans, probes or tests anyone's systems.
 
 As at 11 December 2026 (01:32 NZ time):
 - it had drafted **5,801** pages, including **3,047** pages on single vulnerabilities
-- **466** pages had been re-checked by its checking agents against the publisher's own page, and **247** of them needed a correction
+- **466** pages had been re-checked by its own checking agents against the publisher's own page, and **247** of them needed a correction. The agents made those corrections; no person has reviewed them yet.
 
-One example: a draft page said Exchange Server 2016's extended support ended in 2020. Microsoft's lifecycle page gives the mainstream end date as October 2020 and the extended end date as October 2025.
+We also found an error ourselves while writing this lesson: a draft page said Exchange Server 2016's extended support ended in 2020. Microsoft's lifecycle page gives the mainstream end date as October 2020 and the extended end date as October 2025.
 
 What this shows:
 - **AI makes drafting fast.** It produced thousands of draft pages.
-- **Speed is not accuracy.** More than half of the pages checked so far needed a fix.
+- **Speed is not accuracy.** More than half of the pages re-checked by 11 December 2026 (247 of 466) needed a fix.
 - **The source still decides.** Every page in the swarm tells readers to verify against the vendor's own advisory. Treat any AI summary, ours included, as a lead to confirm with the original publisher.
 
-All pages are drafts still being verified. The swarm is not an NCSC service and is not endorsed by any agency.
+All its pages are drafts, and as at 11 December 2026 most had not been re-checked. The swarm is not an NCSC service and is not endorsed by any agency.
 
 ## Do this week
 
@@ -93,7 +93,7 @@ All checked 11 December 2026 (NZ time).
 - NCSC, [Cyber Threat Report 2026](https://www.ncsc.govt.nz/insights-and-research/cyber-threat-reports/cyber-threat-report-2026/) and [Judgement 3](https://www.ncsc.govt.nz/insights-and-research/cyber-threat-reports/cyber-threat-report-2026/judgement-3/)
 - Own Your Online, [Five quick steps to online security](https://www.ownyouronline.govt.nz/personal/get-protected/guides/five-quick-steps-to-online-security/)
 - FIDO Alliance, [Passkeys](https://fidoalliance.org/passkeys/)
-- Google Project Zero, [From Naptime to Big Sleep](https://projectzero.google/2024/10/from-naptime-to-big-sleep.html)
+- Google Project Zero, [From Naptime to Big Sleep](https://projectzero.google/2024/10/from-naptime-to-big-sleep.html) (1 November 2024)
 - Google Cloud, [Cloud CISO Perspectives: Our Big Sleep agent makes a big leap](https://cloud.google.com/blog/products/identity-security/cloud-ciso-perspectives-our-big-sleep-agent-makes-big-leap) (18 July 2025)
 - DARPA, [AIxCC results](https://www.darpa.mil/news/2025/aixcc-results) (2025)
 - Microsoft, [Exchange Server 2016 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/exchange-server-2016)

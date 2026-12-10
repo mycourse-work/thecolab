@@ -43,9 +43,9 @@ The NCSC's advice of 20 November 2026, "Businesses and organisations need to pla
 | 7. Prepare for rapid incident response | Do we have a plan, and have we practised it? |
 
 Three details worth knowing:
-- **Why MFA comes first.** The NCSC says "Many AI-enabled attack tools obtain initial access through compromised credentials."
+- **Why MFA matters here.** The NCSC says "Many AI-enabled attack tools obtain initial access through compromised credentials."
 - **Patch speed.** The NCSC's Quarter Three Cyber Security Insights 2026: "Install critical software patches ideally within 24 to 48 hours to restrict the exposure window."
-- **Backups and the plan on paper.** Own Your Online says "Ideally, you need to store your backups somewhere offline" and to test them regularly. The NCSC's 27 November 2026 advice says to keep contact details "including out-of-hours numbers", to "Print-out and securely contain a physical copy of the incident response plan", and to run "table-top exercises", a practice run around a table, to check the plan works.
+- **Backups and the plan on paper.** Own Your Online says "Ideally, you need to store your backups somewhere offline" and to test them regularly. The NCSC's 27 November 2026 advice says to keep contact details that "should also include out-of-hours numbers", to "Print-out and securely contain a physical copy of the incident response plan", and to run "table-top exercises", a practice run around a table, to check the plan works.
 
 ### Worked example (illustrative)
 
@@ -71,11 +71,11 @@ title: Getting-ready plan builder
 description: Pick your actions for home, work and community, then copy a short plan.
 :::
 
-## The habits that hold up
+## The core habits
 
-Whatever AI brings next, the same few habits do most of the work:
+No plan stops every attack: the NCSC says "some threats may not be preventable". But these habits come up again and again in NCSC and Own Your Online advice:
 - **Strong logins:** passphrases, a password manager, 2FA or passkeys.
-- **Fast updates:** automatic at home, critical patches within 24 to 48 hours at work.
+- **Fast updates:** automatic at home, critical patches ideally within 24 to 48 hours at work.
 - **Tested backups:** one copy offline, and a test restore.
 - **Check another way:** a call-back or code word before money or passwords change hands.
 - **Report:** 7726 for scam texts, the NCSC for cyber incidents, 105 for online crime, 111 in an emergency.

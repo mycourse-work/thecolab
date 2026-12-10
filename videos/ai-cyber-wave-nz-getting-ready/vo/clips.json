@@ -1,26 +1,146 @@
 [
- ["s01","s01a","Nobody knows exactly what AI will do to cyber attacks next.","Nobody knows exactly what A I will do to cyber attacks next."],
- ["s01","s01b","But in the NCSC's words, the good news is we know what we need to do.","But in the N C S C's words, the good news is we know what we need to do."],
- ["s02","s02a","It also warns there may be little warning before disruption.","It also warns there may be little warning before disruption."],
- ["s02","s02b","So let's set up three plans now: for home, for work, and for your community.","So let's set up three plans now: for home, for work, and for your community."],
- ["s03","s03a","At home, start with Own Your Online's basics.","At home, start with Own Your Online's basics."],
- ["s03","s03b","Long passphrases, kept in a password manager. Two-factor on banking, email and social media. Automatic updates on.","Long passphrases, kept in a password manager. Two-factor on banking, email and social media. Automatic updates on."],
- ["s04","s04a","Add one habit for an age of convincing fakes.","Add one habit for an age of convincing fakes."],
- ["s04","s04b","If someone you know asks for money or help, check with them another way first.","If someone you know asks for money or help, check with them another way first."],
- ["s05","s05a","Got a scam text? Forward it free to 7726.","Got a scam text? Forward it free to seven seven two six."],
- ["s05","s05b","Report cyber incidents to the NCSC online, or call 0800 114 115.","Report cyber incidents to the N C S C online, or call oh eight hundred, one one four, one one five."],
- ["s06","s06a","At work, the NCSC says many AI attack tools get in with stolen logins.","At work, the N C S C says many A I attack tools get in with stolen logins."],
- ["s06","s06b","So turn on multi-factor authentication everywhere, starting with email.","So turn on multi-factor authentication everywhere, starting with email."],
- ["s07","s07a","Take anything off the internet that doesn't need to be there.","Take anything off the internet that doesn't need to be there."],
- ["s07","s07b","Patch critical fixes ideally within 24 to 48 hours, and retire old technology.","Patch critical fixes ideally within twenty-four to forty-eight hours, and retire old technology."],
- ["s08","s08a","Keep a backup offline, and test it.","Keep a backup offline, and test it."],
- ["s08","s08b","Print your incident plan, with out-of-hours phone numbers, and practise it.","Print your incident plan, with out-of-hours phone numbers, and practise it."],
- ["s09","s09a","In your community, warnings only help when they reach people.","In your community, warnings only help when they reach people."],
- ["s09","s09b","In December 2025, the NCSC contacted 26,000 New Zealanders whose logins had been stolen by malware.","In December twenty twenty-five, the N C S C contacted twenty-six thousand New Zealanders whose logins had been stolen by malware."],
- ["s10","s10a","Anyone can subscribe to NCSC alerts by email. Share the ones that matter.","Anyone can subscribe to N C S C alerts by email. Share the ones that matter."],
- ["s10","s10b","Talk about scams without shame, and help an older relative switch on updates and two-factor.","Talk about scams without shame, and help an older relative switch on updates and two-factor."],
- ["s11","s11a","Whatever AI brings, the same habits hold: strong logins, fast updates, tested backups, checking another way, and reporting.","Whatever A I brings, the same habits hold: strong logins, fast updates, tested backups, checking another way, and reporting."],
- ["s12","s12a","This week: put two-factor or a passkey on your email.","This week: put two-factor or a passkey on your email."],
- ["s12","s12b","Check that one backup really restores.","Check that one backup really restores."],
- ["s12","s12c","And subscribe to NCSC alerts, then share one with someone you look out for.","And subscribe to N C S C alerts, then share one with someone you look out for."]
+ [
+  "s01",
+  "s01a",
+  "Nobody knows exactly what AI will do to cyber attacks next.",
+  "Nobody knows exactly what A I will do to cyber attacks next."
+ ],
+ [
+  "s01",
+  "s01b",
+  "But in the NCSC's words, the good news is we know what we need to do.",
+  "But in the N C S C's words, the good news is we know what we need to do."
+ ],
+ [
+  "s02",
+  "s02a",
+  "It also warns there may be little warning before disruption.",
+  "It also warns there may be little warning before disruption."
+ ],
+ [
+  "s02",
+  "s02b",
+  "So let's set up three plans now: for home, for work, and for your community.",
+  "So let's set up three plans now: for home, for work, and for your community."
+ ],
+ [
+  "s03",
+  "s03a",
+  "At home, start with Own Your Online's basics.",
+  "At home, start with Own Your Online's basics."
+ ],
+ [
+  "s03",
+  "s03b",
+  "Long passphrases, kept in a password manager. Two-factor on banking, email and social media. Automatic updates on.",
+  "Long passphrases, kept in a password manager. Two-factor on banking, email and social media. Automatic updates on."
+ ],
+ [
+  "s04",
+  "s04a",
+  "Add one habit for an age of convincing fakes.",
+  "Add one habit for an age of convincing fakes."
+ ],
+ [
+  "s04",
+  "s04b",
+  "If someone you know asks for money or help, check with them another way first.",
+  "If someone you know asks for money or help, check with them another way first."
+ ],
+ [
+  "s05",
+  "s05a",
+  "Got a scam text? Forward it free to 7726.",
+  "Got a scam text? Forward it free to seven seven two six."
+ ],
+ [
+  "s05",
+  "s05b",
+  "Report cyber incidents to the NCSC online, or call 0800 114 115.",
+  "Report cyber incidents to the N C S C online, or call oh eight hundred, one one four, one one five."
+ ],
+ [
+  "s06",
+  "s06a",
+  "At work, the NCSC says many AI attack tools get in with stolen logins.",
+  "At work, the N C S C says many A I attack tools get in with stolen logins."
+ ],
+ [
+  "s06",
+  "s06b",
+  "So turn on multi-factor authentication everywhere, starting with email.",
+  "So turn on multi-factor authentication everywhere, starting with email."
+ ],
+ [
+  "s07",
+  "s07a",
+  "Take anything off the internet that doesn't need to be there.",
+  "Take anything off the internet that doesn't need to be there."
+ ],
+ [
+  "s07",
+  "s07b",
+  "Patch critical fixes ideally within 24 to 48 hours, and retire old technology.",
+  "Patch critical fixes ideally within twenty-four to forty-eight hours, and retire old technology."
+ ],
+ [
+  "s08",
+  "s08a",
+  "Keep a backup offline, and test it.",
+  "Keep a backup offline, and test it."
+ ],
+ [
+  "s08",
+  "s08b",
+  "Print your incident plan, with out-of-hours phone numbers, and practise it.",
+  "Print your incident plan, with out-of-hours phone numbers, and practise it."
+ ],
+ [
+  "s09",
+  "s09a",
+  "In your community, warnings only help when they reach people.",
+  "In your community, warnings only help when they reach people."
+ ],
+ [
+  "s09",
+  "s09b",
+  "In December 2025, the NCSC contacted 26,000 New Zealanders whose logins had been stolen by malware.",
+  "In December twenty twenty-five, the N C S C contacted twenty-six thousand New Zealanders whose logins had been stolen by malware."
+ ],
+ [
+  "s10",
+  "s10a",
+  "Anyone can subscribe to NCSC alerts by email. Share the ones that matter.",
+  "Anyone can subscribe to N C S C alerts by email. Share the ones that matter."
+ ],
+ [
+  "s10",
+  "s10b",
+  "Talk about scams without shame, and help an older relative switch on updates and two-factor.",
+  "Talk about scams without shame, and help an older relative switch on updates and two-factor."
+ ],
+ [
+  "s11",
+  "s11a",
+  "No plan stops everything, but the core habits stay the same: strong logins, fast updates, tested backups, checking another way, and reporting.",
+  "No plan stops everything, but the core habits stay the same: strong logins, fast updates, tested backups, checking another way, and reporting."
+ ],
+ [
+  "s12",
+  "s12a",
+  "This week: put two-factor or a passkey on your email.",
+  "This week: put two-factor or a passkey on your email."
+ ],
+ [
+  "s12",
+  "s12b",
+  "Check that one backup really restores.",
+  "Check that one backup really restores."
+ ],
+ [
+  "s12",
+  "s12c",
+  "And subscribe to NCSC alerts, then share one with someone you look out for.",
+  "And subscribe to N C S C alerts, then share one with someone you look out for."
+ ]
 ]

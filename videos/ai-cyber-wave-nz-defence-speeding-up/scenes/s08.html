@@ -1,0 +1,30 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s08');
+await W.setup();
+window.SCENE = { duration: T.dur };
+window.renderAt = (t) => {
+	S.begin(); W.header('The coming wave · Lesson 3', 3);
+	W.title('US government AI Cyber Challenge, 2025', t, 0, { size: 64 });
+	const ctx = S.getCtx(), fT = T.w('s08a', '54'), pT = T.w('s08a', '43');
+	const gA = appear(t, T.w('s08a', 'ai', 4) - 0.3, 0.5);
+	for (let i = 0; i < 63; i++) {
+		const c = i % 9, r = Math.floor(i / 9), x = 190 + c * 76, y = 300 + r * 70;
+		const found = i < 54 && t > fT + i * 0.012, patched = i < 43 && t > pT + i * 0.012;
+		ctx.save(); ctx.globalAlpha = gA; ctx.beginPath(); ctx.arc(x, y, 26, 0, Math.PI * 2);
+		ctx.fillStyle = found ? C.accent : C.surface; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = found ? C.accent : C.lineStrong; ctx.stroke();
+		if (patched) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 11, y + 1); ctx.lineTo(x - 3, y + 9); ctx.lineTo(x + 12, y - 8); ctx.stroke(); }
+		ctx.restore();
+	}
+	S.text('63 planted flaws', 190 - 26, 790 - 30, { size: 36, color: C.ink2, alpha: gA, kind: 'bodyReg' });
+	const a1 = appear(t, fT - 0.1, 0.5), a2 = appear(t, pT - 0.1, 0.5);
+	S.text(W.countTo(54, t, fT, 1.0), 1000, 450, { kind: 'display', size: 120, color: C.accent, alpha: a1 });
+	S.text('of 63 found by AI systems', 1000, 520, { size: 42, color: C.ink, alpha: a1 });
+	S.text(W.countTo(43, t, pT, 1.0), 1000, 660, { kind: 'display', size: 120, color: C.ink, alpha: a2 });
+	S.text('patched', 1000, 730, { size: 42, color: C.ink, alpha: a2 });
+	W.source('Source: DARPA, AIxCC final results (August 2025)', 0, 0, { x: 1800, align: 'right' });
+};
+window.__ready = true;
+</script></body></html>

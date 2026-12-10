@@ -109,13 +109,13 @@
     {
       "id": "q5",
       "type": "MULTIPLE_CHOICE",
-      "question": "TheColab's Cyber Defence Commons drafted thousands of pages from published advisories. What did re-checking show as at 11 December 2026?",
+      "question": "TheColab's Cyber Defence Commons drafted thousands of pages from published advisories. What did its checking agents find, as at 11 December 2026?",
       "answers": [
         {
           "id": "q5_a",
           "text": "Of 466 pages re-checked against the publisher's own page, 247 needed a correction, so its pages are drafts to verify.",
           "correct": true,
-          "feedback": "Correct. More than half of the checked pages needed a fix, which is why every page tells readers to verify against the vendor's own advisory."
+          "feedback": "Correct. As at 11 December 2026, 247 of the 466 re-checked pages needed a fix, which is why every page tells readers to verify against the vendor's own advisory."
         },
         {
           "id": "q5_b",
@@ -127,10 +127,10 @@
           "id": "q5_c",
           "text": "It scans New Zealand networks directly to confirm which organisations' systems are vulnerable, then lists them.",
           "correct": false,
-          "feedback": "No. It reads only published advisories and never scans, probes or contacts anyone's systems."
+          "feedback": "No. It reads published advisories and security records and never scans, probes or tests anyone's systems."
         }
       ],
-      "feedback": "AI made drafting fast, but speed is not accuracy. Treat any AI summary, including TheColab's, as a lead to confirm with the original publisher."
+      "feedback": "AI made drafting fast, but speed is not accuracy: as at 11 December 2026, 247 of 466 re-checked pages needed a correction. Treat any AI summary, including TheColab's, as a lead to confirm with the original publisher."
     }
   ]
 }

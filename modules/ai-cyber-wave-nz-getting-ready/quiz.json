@@ -37,7 +37,7 @@
           "id": "q2_a",
           "text": "Back to the number it came from, replying STOP.",
           "correct": false,
-          "feedback": "Replying confirms your number is active. Report it instead."
+          "feedback": "Replying to a scam message does not report it. Forward it free to 7726 instead."
         },
         {
           "id": "q2_b",

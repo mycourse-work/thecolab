@@ -23,6 +23,6 @@ Nobody knows exactly how AI will change cyber attacks, but the National Cyber Se
 ## By the end of this lesson
 - Write a short household, workplace and community plan.
 - Name New Zealand's main reporting routes for scam texts and cyber incidents.
-- Explain why a few habits hold up whatever AI brings.
+- Name the core habits that NCSC and Own Your Online guidance keeps returning to.
 
 If the video does not load, read this summary and continue to the next lesson to build your plan.

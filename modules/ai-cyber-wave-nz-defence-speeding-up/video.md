@@ -16,7 +16,7 @@ The fastest defences are already in your hands. Automatic updates get fixes onto
 
 AI is also finding flaws for defenders. Google reported that its Big Sleep agent found an exploitable flaw in the SQLite database before release, fixed the same day. In DARPA's 2025 AI Cyber Challenge, AI systems found 54 of 63 planted flaws and patched 43. These are early results reported by the people running them.
 
-TheColab's own experiment, a swarm of AI agents that reads only published advisories, had drafted 5,801 pages by 11 December 2026. Of 466 pages re-checked against the publisher's own page, 247 needed a correction. AI drafts fast; people and primary sources still decide what is true.
+TheColab's own independent experiment, a swarm of AI agents that reads published advisories and security records, had drafted 5,801 pages by 11 December 2026. Its checking agents re-checked 466 pages against the publisher's own page, and 247 needed a correction. AI drafts fast, but speed is not accuracy: always check the original source. The swarm is not an NCSC service and is not endorsed by any agency.
 
 > **Important:** General information only, not professional security advice.
 

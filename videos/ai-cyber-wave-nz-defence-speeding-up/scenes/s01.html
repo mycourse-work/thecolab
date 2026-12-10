@@ -1,0 +1,29 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s01');
+await W.setup();
+window.SCENE = { duration: T.dur };
+const tD = T.w('s01b', 'defenders');
+window.renderAt = (t) => {
+	S.begin(); W.header('The coming wave · Lesson 3', 1);
+	const a1 = 1 - seg(t, tD - 0.5, tD - 0.15);
+	if (a1 > 0.01) W.title('Attackers are moving faster', t, 0, { alpha: a1 });
+	if (t > tD - 0.2) W.title('Defence is speeding up too', t, tD - 0.15);
+	const ctx = S.getCtx();
+	const lanes = [
+		{ y: 380, label: 'Attack', col: E.STATUS.warn.solid, w: 0.80 * ease.out(seg(t, T.at('s01a', 0), T.end('s01a') + 0.8)), inside: 'faster with AI' },
+		{ y: 580, label: 'Defence', col: C.accent, w: t < tD ? 0.24 * ease.out(seg(t, 0.4, 3)) : lerp(0.24, 0.88, ease.inOut(seg(t, tD, tD + 1.8))), inside: 'speeding up too' },
+	];
+	for (const L of lanes) {
+		S.text(L.label, 120, L.y + 62, { size: 52, color: C.ink, tag: 'lane' });
+		ctx.save(); S.rrect(420, L.y, 1380, 100, 50); ctx.fillStyle = C.surface2; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.line; ctx.stroke(); ctx.restore();
+		const bw = Math.max(100, 1380 * L.w);
+		ctx.save(); S.rrect(420, L.y, bw, 100, 50); ctx.fillStyle = L.col; ctx.fill(); ctx.restore();
+		if (bw > 520) S.text(L.inside, 420 + bw - 36, L.y + 64, { size: 40, color: '#FFFFFF', bg: L.col, align: 'right', alpha: clamp((bw - 520) / 120), tag: 'bar' });
+	}
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>
