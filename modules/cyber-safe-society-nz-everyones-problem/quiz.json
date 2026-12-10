@@ -1,0 +1,166 @@
+{
+  "title": "Why cyber security is everyone's problem quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "According to the NCSC's Cyber Threat Report 2026, who made most of the 4,673 reports the NCSC received in the year to 30 June 2026?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Large companies and their IT teams",
+          "correct": false,
+          "feedback": "Organisations made 671 reports. Most came from individuals."
+        },
+        {
+          "id": "q1_b",
+          "text": "Individual New Zealanders",
+          "correct": true,
+          "feedback": "Correct. Individuals made 3,627 of the 4,673 reports."
+        },
+        {
+          "id": "q1_c",
+          "text": "Government agencies only",
+          "correct": false,
+          "feedback": "Government agencies are among the organisations that report, but individuals made most of the reports."
+        },
+        {
+          "id": "q1_d",
+          "text": "Overseas cyber security agencies",
+          "correct": false,
+          "feedback": "The figures are reports made to the NCSC by people and organisations in New Zealand. Individuals made most of them."
+        }
+      ],
+      "feedback": "Individuals made 3,627 of the 4,673 reports and organisations made 671. The NCSC says its figures are illustrative rather than a complete overview."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Why does the NCSC treat a compromised supplier as a risk to many organisations at once?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Suppliers are legally responsible for the security of every client they serve",
+          "correct": false,
+          "feedback": "The lesson does not make that claim. The point is about scale: one supplier can be a way into many clients."
+        },
+        {
+          "id": "q2_b",
+          "text": "Suppliers must always store their clients' data inside New Zealand",
+          "correct": false,
+          "feedback": "The NCSC notes many suppliers are based overseas. The risk is that one failure can spread to many clients."
+        },
+        {
+          "id": "q2_c",
+          "text": "Getting into one supplier can give access to many of its clients",
+          "correct": true,
+          "feedback": "Correct. The NCSC says one security failure at a vendor, here or overseas, can cascade to multiple compromises in New Zealand."
+        },
+        {
+          "id": "q2_d",
+          "text": "Suppliers are not allowed to install security updates on client systems",
+          "correct": false,
+          "feedback": "Nothing in the NCSC report says that. The risk is that one weak point is shared by many clients."
+        }
+      ],
+      "feedback": "The NCSC's 2026 report says compromising a supplier may provide access to many client organisations, greatly expanding the scale of a breach."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "An April 2026 NCSC alert describes 'covert networks' used to hide where attacks come from. What are they mainly made up of?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Compromised home and small office routers",
+          "correct": true,
+          "feedback": "Correct. The alert says they are mainly made up of compromised small office and home office routers, plus smart devices, firewalls and network storage devices."
+        },
+        {
+          "id": "q3_b",
+          "text": "Government servers in other countries",
+          "correct": false,
+          "feedback": "The alert describes everyday equipment, mainly home and small office routers, not government servers."
+        },
+        {
+          "id": "q3_c",
+          "text": "Stolen mobile phones and tablets",
+          "correct": false,
+          "feedback": "The alert names routers, smart devices, firewalls and network storage devices, not stolen phones."
+        },
+        {
+          "id": "q3_d",
+          "text": "Rented servers in large data centres",
+          "correct": false,
+          "feedback": "The alert's point is that ordinary compromised devices, mainly routers, are used."
+        }
+      ],
+      "feedback": "Covert networks are mainly made up of compromised small office and home office (SOHO) routers, as well as smart devices, firewalls and network storage devices. Own Your Online warns you would be unlikely to notice if your devices were used this way."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "You get an unexpected phone call from someone who says they are from the NCSC. Based on the NCSC's July 2026 alert, what should you do?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Follow their instructions, because the NCSC is a government agency",
+          "correct": false,
+          "feedback": "The NCSC warned that scammers are impersonating it. Do not follow the caller's instructions."
+        },
+        {
+          "id": "q4_b",
+          "text": "Hang up, then call back the number that rang you to check it",
+          "correct": false,
+          "feedback": "The NCSC recommends these calls are not answered or called back."
+        },
+        {
+          "id": "q4_c",
+          "text": "End the call and report it through the NCSC's official portal",
+          "correct": true,
+          "feedback": "Correct. The NCSC does not generally make unsolicited phone calls. A genuine follow-up can give you your report's reference number."
+        },
+        {
+          "id": "q4_d",
+          "text": "Give them your report reference number so they can confirm who you are",
+          "correct": false,
+          "feedback": "It works the other way: a genuine NCSC caller will be able to give you the reference number from your report."
+        }
+      ],
+      "feedback": "The NCSC does not generally initiate unsolicited contact by phone. If you pick up, end the call, do not follow the caller's instructions, and report it through the official portal at ncsc.govt.nz/report."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "How can reporting a phishing text to the NCSC protect other people?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "The NCSC refunds anyone else who lost money to the same text",
+          "correct": false,
+          "feedback": "The NCSC does not refund losses. If you lost money, contact your bank straight away."
+        },
+        {
+          "id": "q5_b",
+          "text": "Confirmed phishing links can be blocked and taken down",
+          "correct": true,
+          "feedback": "Correct. Verified links go on the NCSC Phishing Disruption Service, and the NCSC sends takedown requests to the companies hosting them."
+        },
+        {
+          "id": "q5_c",
+          "text": "The NCSC phones every person who received the same text",
+          "correct": false,
+          "feedback": "The NCSC's reporting page does not describe contacting everyone who got the same message. It describes blocking and taking down verified phishing links."
+        },
+        {
+          "id": "q5_d",
+          "text": "It automatically blocks the sender's phone number for every network",
+          "correct": false,
+          "feedback": "The NCSC's reporting page describes blocking and taking down verified phishing links, not blocking phone numbers."
+        }
+      ],
+      "feedback": "Verified phishing links are listed on the NCSC Phishing Disruption Service so subscribed organisations can block them, and the NCSC asks hosting companies to take the sites down. Reports also feed NCSC alerts and advice."
+    }
+  ]
+}

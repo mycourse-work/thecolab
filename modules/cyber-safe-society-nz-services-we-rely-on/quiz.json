@@ -1,0 +1,166 @@
+{
+  "title": "The services we rely on quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "According to the NCSC's Cyber Threat Report 2026, which sector had a third of the incidents of potential national significance in the year to 30 June 2026?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Retail trade and accommodation",
+          "correct": false,
+          "feedback": "Retail was not one of the three most affected sectors the NCSC named."
+        },
+        {
+          "id": "q1_b",
+          "text": "Agriculture, forestry and fishing",
+          "correct": false,
+          "feedback": "The NCSC did not name agriculture among the most affected sectors."
+        },
+        {
+          "id": "q1_c",
+          "text": "Public administration and safety",
+          "correct": true,
+          "feedback": "Correct. This sector, which includes local councils, had a third of these potentially high-impact incidents."
+        },
+        {
+          "id": "q1_d",
+          "text": "Construction and manufacturing",
+          "correct": false,
+          "feedback": "Neither was named among the three most affected sectors."
+        }
+      ],
+      "feedback": "Public administration and safety, which includes central government agencies, local councils, public order and safety services and defence, had a third of the incidents of potential national significance. Health and education were the other two most affected sectors."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "In February 2026 a medication management platform was hacked. What does this example show?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "One supplier's compromise can disrupt many services that rely on it",
+          "correct": true,
+          "feedback": "Correct. The NCSC reported disruption at many aged care facilities, hospices and community pharmacies."
+        },
+        {
+          "id": "q2_b",
+          "text": "Pharmacies were careless with their own computer passwords and logins",
+          "correct": false,
+          "feedback": "The NCSC's account is about the platform they relied on being hacked, not about the pharmacies' own passwords."
+        },
+        {
+          "id": "q2_c",
+          "text": "Health services should stop using any outside software",
+          "correct": false,
+          "feedback": "The NCSC does not say that. It asks leaders to check suppliers' security and plan for a supplier being compromised."
+        },
+        {
+          "id": "q2_d",
+          "text": "Only large hospitals need to worry about cyber attacks on health",
+          "correct": false,
+          "feedback": "The services disrupted were aged care facilities, hospices and community pharmacies, not only large hospitals."
+        }
+      ],
+      "feedback": "The NCSC reported that the hack disrupted many aged care facilities, hospices and community pharmacies, some patient records were altered, and medication distribution was disrupted while the system was offline. One supplier can be a shared weak point."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A December 2025 joint advisory described how hacktivists reached infrastructure control systems. What was the main way in?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Breaking into buildings to plug devices into control equipment",
+          "correct": false,
+          "feedback": "The advisory describes remote access over the internet, not physical break-ins."
+        },
+        {
+          "id": "q3_b",
+          "text": "Poorly secured remote connections open to the internet",
+          "correct": true,
+          "feedback": "Correct. The advisory says they used minimally secured, internet-facing remote access connections."
+        },
+        {
+          "id": "q3_c",
+          "text": "Bribing staff at overseas equipment makers for passwords",
+          "correct": false,
+          "feedback": "The advisory does not describe bribery. It describes exposed, poorly secured remote access."
+        },
+        {
+          "id": "q3_d",
+          "text": "Advanced tools that no defence can stop",
+          "correct": false,
+          "feedback": "The advisory calls these less sophisticated, lower-impact attacks, and gives prevention steps that work."
+        }
+      ],
+      "feedback": "The advisory says the groups used minimally secured, internet-facing remote access connections. Its prevention advice: reduce exposure of control systems to the internet, know what equipment you have, and use robust authentication."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Under the Privacy Act 2020, when must an organisation notify the Privacy Commissioner and affected people about a privacy breach?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Only when more than 1,000 people are affected",
+          "correct": false,
+          "feedback": "There is no number threshold in the rule the Commissioner describes. The test is serious harm."
+        },
+        {
+          "id": "q4_b",
+          "text": "Only if the media has already reported the breach",
+          "correct": false,
+          "feedback": "Media coverage is not the test. The test is whether the breach has caused or is likely to cause serious harm."
+        },
+        {
+          "id": "q4_c",
+          "text": "Within one year, at the next annual report",
+          "correct": false,
+          "feedback": "Notification must happen as soon as the organisation is practically able, not at the next annual report."
+        },
+        {
+          "id": "q4_d",
+          "text": "When it has caused or is likely to cause serious harm",
+          "correct": true,
+          "feedback": "Correct. The organisation must then notify the Commissioner and affected people as soon as it is practically able."
+        }
+      ],
+      "feedback": "The Office of the Privacy Commissioner says that if a privacy breach has caused, or is likely to cause, anyone serious harm, the organisation must notify the Privacy Commissioner and any affected people as soon as it is practically able."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your child's school tells parents it has had a data breach. The next day you get a text with a link to 'check your details'. What fits Own Your Online's advice?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Tap the link quickly, before the school deletes the information",
+          "correct": false,
+          "feedback": "Own Your Online warns people to watch out for phishing after a breach. Messages like this can be scams using the news as cover."
+        },
+        {
+          "id": "q5_b",
+          "text": "Check with the school using contact details you know are genuine",
+          "correct": true,
+          "feedback": "Correct. Confirm the breach with the organisation directly, change affected passwords and watch out for phishing."
+        },
+        {
+          "id": "q5_c",
+          "text": "Reply to the text with your child's name and class to confirm",
+          "correct": false,
+          "feedback": "Sending personal details to an unexpected message is what phishing relies on. Contact the school directly instead."
+        },
+        {
+          "id": "q5_d",
+          "text": "Ignore it, since a school holds no useful information about you",
+          "correct": false,
+          "feedback": "Schools hold personal information. Own Your Online's advice is to confirm the breach, change passwords, turn on 2FA and watch for phishing."
+        }
+      ],
+      "feedback": "After a breach, Own Your Online says confirm it with the organisation, change the affected passwords and your most important ones, turn on 2FA, monitor your accounts and watch out for phishing. Check unexpected messages using contact details you already know are genuine."
+    }
+  ]
+}
