@@ -11,7 +11,7 @@ window.renderAt = (t) => {
 		B.text('Backup copy', 290, y + 80, { size: 44, color: B.ST.info.fg, alpha: a0, bg: B.ST.info.bg });
 		ctx.save(); ctx.globalAlpha = a0; ctx.strokeStyle = B.C.accent; ctx.lineWidth = 6; ctx.lineCap = 'round';
 		ctx.beginPath(); ctx.moveTo(700, y + 65); ctx.lineTo(1100, y + 65); ctx.moveTo(1080, y + 50); ctx.lineTo(1100, y + 65); ctx.lineTo(1080, y + 80); ctx.stroke(); ctx.restore();
-		B.text('restore', 900, y + 48, { kind: 'bodyReg', size: 36, color: B.C.ink, align: 'center', alpha: a0, bg: B.ST.info.bg });
+		B.text('restore', 900, y + 46, { kind: 'bodyReg', size: 40, color: B.C.ink, align: 'center', alpha: a0, bg: B.ST.info.bg });
 		B.iconDisc('folder', 1220, y + 65, 90, B.BLUE, a0);
 		B.text('Your files back', 1290, y + 80, { size: 44, color: B.ST.info.fg, alpha: a0, bg: B.ST.info.bg });
 	}

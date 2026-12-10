@@ -23,7 +23,7 @@ const EV = [
 ];
 // the line runs at constant speed from "alerts" (the alerts are what the first line is about) and reaches
 // Dec 2026 by "warned", so the full timeline then holds for ~6 s
-const tS = at(ID, 'alerts') - 0.1, tE = at(ID, 'warned');
+const tS = 0, tE = at(ID, 'warned'); // gate r5: the line starts at frame 0 so the first dot pops at ~0.75 s (no empty ruler)
 const tHead = at(ID, 'NCSC’s') - 0.1, tAbout = at(ID, 'about firewalls') - 0.1;
 const headX = (t) => X0 + (X1 - X0) * seg(t, tS, tE);
 const passT = (x) => tS + (x - X0) / (X1 - X0) * (tE - tS);
@@ -37,7 +37,7 @@ window.renderAt = (t) => {
 	for (let i = 0; i < 4; i++) {
 		const x = X0 + i * (X1 - X0) / 4, w = (X1 - X0) / 4, sh = i % 2 === 0 ? '#E6E0D3' : '#EFEBE2';
 		c.save(); S.rrect(x + 3, RULER.y, w - 6, RULER.h, 10); c.fillStyle = sh; c.fill(); c.restore();
-		S.text(String(2023 + i), x + w / 2, RULER.y + 40, { size: 36, color: C.ink2, align: 'center', bg: sh, tag: 'year' });
+		S.text(String(2023 + i), x + w / 2, RULER.y + 40, { size: 40, color: C.ink2, align: 'center', bg: sh, tag: 'year' });
 	}
 	c.save(); c.strokeStyle = C.lineStrong; c.lineWidth = 3; c.setLineDash([4, 10]); c.lineCap = 'round';
 	c.beginPath(); c.moveTo(X0, LY); c.lineTo(X1, LY); c.stroke(); c.restore();
@@ -69,7 +69,7 @@ window.renderAt = (t) => {
 			const lines = e.name;
 			// above: date 350, names 398/444 (ends ~454); below: date 556, names 602/648 (ends ~658, ruler at 666)
 			const top = up ? LY - 44 - (lines.length - 1) * 46 - 48 : LY + 68;
-			S.text(e.date, e.x, top + dy, { size: 38, color: B.RED.fg, align: 'center', alpha: a, tag: 'date' });
+			S.text(e.date, e.x, top + dy, { size: 40, color: B.RED.fg, align: 'center', alpha: a, tag: 'date' });
 			lines.forEach((ln, k) => S.text(ln, e.x, top + 48 + k * 46 + dy, { size: 40, color: C.ink, align: 'center', alpha: a, tag: 'alert' }));
 		}
 		c.save(); c.beginPath(); c.arc(e.x, LY, r, 0, Math.PI * 2); c.fillStyle = B.RED.solid; c.fill();

@@ -13,7 +13,7 @@ const tTiles = tSecond - 0.1;
 
 // ---- shared with s08-s10 (identical block): the three habit chips + the door tiles ----
 const HABITS = ['Know your doors', 'Shut what you don’t need', 'Lock the rest'];
-const CHIP = { y: 240, h: 84, size: 36 };
+const CHIP = { y: 240, h: 84, size: 40 };
 // active: fractional index of the active habit (-1 = none yet); alphaFor(i): entrance of chip i
 function habitChips(t, active, alphaFor) {
 	const c = B.ctx();
@@ -34,7 +34,7 @@ function habitChips(t, active, alphaFor) {
 		x += w + gap;
 	});
 }
-const TILES = [['Firewall', 'firewall'], ['VPN', 'globe'], ['Remote support', 'headset'], ['Old file server', 'server'], ['Camera system', 'camera']];
+const TILES = [['Firewall', 'firewall'], ['VPN', 'globe'], ['Remote tool', 'headset'], ['Old file server', 'server'], ['Cameras', 'camera']];
 const TILE = { y: 414, h: 280, w: 312, gap: 30 }; // tiles 414-694, clear of the source band (from 724)
 const tileX = (i) => 120 + i * (TILE.w + TILE.gap);
 const GREY = { bg: '#ECE9E2', bd: '#CEC8BA', solid: '#8A939D' };
@@ -64,7 +64,7 @@ function doorTile(i, o) {
 	c.save(); c.globalAlpha *= a;
 	B.icon(ic, fx + fw / 2, fy + fh / 2, Math.round(fw * 0.6), st.solid);
 	c.restore();
-	S.text(label, x + TILE.w / 2, y + th0 - 26, { size: 36, align: 'center', color: isGrey ? C.muted : C.ink, alpha: a, bg: isGrey ? C.surface2 : C.surface, tag: 'tile' });
+	S.text(label, x + TILE.w / 2, y + th0 - 26, { size: 40, align: 'center', color: isGrey ? C.muted : C.ink, alpha: a, bg: isGrey ? C.surface2 : C.surface, tag: 'tile' });
 	if (lock > 0.01) {
 		const s = ease.back(clamp(lock));
 		c.save(); c.translate(x + TILE.w - 40, y + 40); c.scale(s, s);
@@ -80,19 +80,19 @@ function offTag(t, a) {
 	c.beginPath(); c.moveTo(x0, TILE.y - 2); c.lineTo(x0, 402); c.lineTo(x1, 402); c.lineTo(x1, TILE.y - 2); c.stroke(); c.restore();
 	const w = 330;
 	c.save(); c.globalAlpha *= a; S.rrect(cx - w / 2, 338, w, 54, 27); c.fillStyle = '#ECE9E2'; c.fill(); c.lineWidth = 2; c.strokeStyle = GREY.bd; c.stroke(); c.restore();
-	S.text('Off the internet', cx, 366, { size: 36, align: 'center', baseline: 'middle', color: C.ink2, alpha: a, bg: '#ECE9E2', tag: 'off' });
+	S.text('Off the internet', cx, 366, { size: 40, align: 'center', baseline: 'middle', color: C.ink2, alpha: a, bg: '#ECE9E2', tag: 'off' });
 }
 // ---- end shared block ----
 
 window.renderAt = (t) => {
 	S.begin();
 	B.header(t, 'Protect your business · Lesson 1', 'Habit 2: shut the doors you don’t need');
-	B.source(t, 'NCSC · Navigating the new vulnerability landscape · checked 10 Dec 2026'); // F14: assess whether they need to be exposed
+	B.source(t, 'NCSC · New vulnerability landscape · checked 10 Dec 2026'); // F14: assess whether they need to be exposed
 	// chips carried over from s08 (habit 1 lit), habit 2 lights at "Second"
 	habitChips(t, lerp(0, 1, ease.inOut(seg(t, tSecond - 0.1, tSecond + 0.4))), () => 1);
 	// five example doors, all open to the internet
 	const ex = B.enter(t, tTiles, 0.5);
-	if (ex > 0.02) B.E.badge('Example', 120, 342 + (1 - ex) * 10, 'info', { size: 36, alpha: ex });
+	if (ex > 0.02) B.E.badge('Example', 120, 342 + (1 - ex) * 10, 'info', { size: 40, alpha: ex });
 	for (let i = 0; i < 5; i++) {
 		const sh = i >= 3 ? seg(t, tShut + (i - 3) * 0.15, tShut + (i - 3) * 0.15 + 0.8) : 0;
 		doorTile(i, { a: B.enter(t, tTiles + i * 0.1, 0.5), shut: sh, grey: sh > 0.95 ? 1 : 0 });

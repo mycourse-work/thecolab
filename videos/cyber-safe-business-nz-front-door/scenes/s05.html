@@ -44,7 +44,7 @@ window.renderAt = (t) => {
 	S.begin();
 	B.header(t, 'Protect your business · Lesson 1', 'Remote-support tools are doors too');
 	// the alert is the fact: its source line arrives with the alert card (CERT NZ issued it; it is now part of the NCSC)
-	B.source(t, [[tFlaw - 0.05, 'NCSC · CERT NZ alert: ScreenConnect · 21 Feb 2024']]);
+	B.source(t, [[tFlaw - 0.05, 'NCSC · CERT NZ alert: ScreenConnect · published 21 Feb 2024']]);
 	const oy = 80 * (1 - ease.inOut(seg(t, tFlaw - 0.8, tFlaw - 0.1)));
 	// flaw = the tool has a bug (from "flaw"); atk = an outside attacker uses it (from "attackers"); both end at the fix
 	const fixed = ease.inOut(seg(t, tFix, tFix + 0.5));
@@ -55,9 +55,9 @@ window.renderAt = (t) => {
 	const pvCol = mix(B.BLUE.bd, C.lineStrong, atk);
 
 	// lines (drawn first, under the nodes)
-	const pl = ease.inOut(seg(t, tProv + 0.2, tProv + 0.8));
+	const pl = 1; // gate r5: full diagram from frame 0
 	line(PV.x + PV.w, TL.y + oy, TL.x - TL.d / 2, TL.y + oy, pl, pvCol);
-	const fan = ease.inOut(seg(t, tFan + 0.1, tFan + 0.6));
+	const fan = 1;
 	LYS.forEach((y) => line(TL.x + TL.d / 2, TL.y + oy, LX - 70, y + oy, fan, pcCol));
 	// attacker -> tool: a red line straight down into the door
 	const atkIn = B.enter(t, tAtk, 0.45) * (1 - fixed);
@@ -72,14 +72,20 @@ window.renderAt = (t) => {
 		packet(TL.x, ay0, TL.x, ay1, f, B.RED.solid, atkIn);
 	}
 
-	// the tool: a door, there from frame 0 (named in the first words)
-	const p0 = 0.75 + 0.25 * ease.out(seg(t, tTool, tTool + 0.5));
+	// the tool: a door, there from frame 0 (named in the first words). Final follow-up (R4): until the provider is named
+	// it is the scene's full-size main visual (icon + label on a card, 1.5x, centred), then it settles into the diagram.
+	const p0 = 1;
 	const toolSt = { bg: mix(B.BLUE.bg, B.RED.bg, flaw), bd: mix(B.BLUE.solid, B.RED.solid, flaw), solid: mix(B.BLUE.solid, B.RED.solid, flaw) };
 	const ty = TL.y + oy;
+	const zm = 1, z = 1; // gate r5: open on the full diagram (no centred card)
+	const c0 = B.ctx(); c0.save();
+	c0.translate(lerp(960, TL.x, zm), lerp(427, ty, zm)); c0.scale(z, z); c0.translate(-TL.x, -ty);
+	if (zm < 0.99) B.card(TL.x - 245, ty - 100, 490, 250, { fill: C.surface, stroke: C.line, alpha: 1 - zm });
 	B.iconDisc('doorOpen', TL.x, ty, TL.d, toolSt, p0);
 	const c = B.ctx();
 	c.save(); c.globalAlpha = p0; c.beginPath(); c.arc(TL.x, ty, TL.d / 2, 0, Math.PI * 2); c.lineWidth = 4; c.strokeStyle = toolSt.bd; c.stroke(); c.restore();
-	S.text('Remote-support tool', TL.x, ty + TL.d / 2 + 44, { size: 36, color: C.ink, align: 'center', alpha: p0, tag: 'tool' });
+	S.text('Remote-support tool', TL.x, ty + TL.d / 2 + 44, { size: 40, color: C.ink, align: 'center', alpha: p0, tag: 'tool' });
+	c0.restore();
 	// bug on the tool at "flaw"; refresh (update) replaces it at "fix"
 	const bug = B.enter(t, tFlaw, 0.35) * (1 - fixed);
 	if (bug > 0.01) B.iconDisc('bug', TL.x + 56, ty - 56, 72 * (0.85 + 0.15 * bug), B.RED, bug);
@@ -94,11 +100,11 @@ window.renderAt = (t) => {
 		const w = lw + 130, x = TL.x - w / 2, y = AT.y + oy + (1 - aA) * 10;
 		B.card(x, y, w, AT.h, { fill: st.bg, stroke: st.bd, alpha: aA, r: AT.h / 2 });
 		B.iconDisc('globe', x + 46, y + AT.h / 2, 60, st, aA);
-		S.text(label, x + 92, y + AT.h / 2 + 13, { size: 38, color: st.fg, alpha: aA, bg: st.bg, tag: 'attacker' });
+		S.text(label, x + 92, y + AT.h / 2 + 14, { size: 40, color: st.fg, alpha: aA, bg: st.bg, tag: 'attacker' });
 	}
 
 	// provider card: arrives complete on its words
-	const pv = B.enter(t, tProv, 0.5);
+	const pv = 0.4 + 0.6 * B.enter(t, tProv, 0.5); // gate r5: on screen from frame 0, dimmed until named
 	if (pv > 0.01) {
 		const y = PV.y + oy;
 		B.card(PV.x, y, PV.w, PV.h, { alpha: pv });
@@ -108,11 +114,11 @@ window.renderAt = (t) => {
 	}
 	// laptops + label
 	LYS.forEach((y, j) => {
-		const a = B.enter(t, tFan + j * 0.06, 0.4);
+		const a = 0.4 + 0.6 * B.enter(t, tFan + j * 0.06, 0.4); // dimmed until named, then highlighted
 		if (a <= 0.01) return;
 		c.save(); c.globalAlpha = a; B.icon('laptop', LX, y + oy, 84, C.ink); c.restore();
 	});
-	const lb = B.enter(t, tFan, 0.4);
+	const lb = 0.4 + 0.6 * B.enter(t, tFan, 0.4);
 	if (lb > 0.01) S.text('Your computers', LX + 76, TL.y + 14 + oy, { size: 40, color: C.ink, alpha: lb, tag: 'pcs' });
 
 	// alert card at "flaw"
@@ -121,9 +127,9 @@ window.renderAt = (t) => {
 		const y = CARD.y + (1 - al) * 16;
 		B.card(120, y, 1000, CARD.h, { fill: B.RED.bg, stroke: B.RED.bd, alpha: al });
 		B.iconDisc('bell', 200, y + CARD.h / 2, 92, B.RED, al);
-		S.text('CERT NZ alert, Feb 2024:', 280, y + 48, { size: 40, color: B.RED.fg, alpha: al, bg: B.RED.bg, tag: 'alert' });
-		S.text('a flaw in ScreenConnect let attackers', 280, y + 90, { kind: 'bodyReg', size: 36, color: C.ink, alpha: al, bg: B.RED.bg, tag: 'alert' });
-		S.text('in without logging in', 280, y + 128, { kind: 'bodyReg', size: 36, color: C.ink, alpha: al, bg: B.RED.bg, tag: 'alert' });
+		S.text('CERT NZ alert, Feb 2024:', 280, y + 46, { size: 40, color: B.RED.fg, alpha: al, bg: B.RED.bg, tag: 'alert' });
+		S.text('a flaw in ScreenConnect let attackers', 280, y + 90, { kind: 'bodyReg', size: 40, color: C.ink, alpha: al, bg: B.RED.bg, tag: 'alert' });
+		S.text('in without logging in', 280, y + 132, { kind: 'bodyReg', size: 40, color: C.ink, alpha: al, bg: B.RED.bg, tag: 'alert' });
 	}
 	// fix card at "The fix" (worded as what happened then, not as an instruction)
 	// keyed to "The" (first word of its sentence) with a quick 0.2 s fade so it holds 2.1 s for its 7 words before the scene fade

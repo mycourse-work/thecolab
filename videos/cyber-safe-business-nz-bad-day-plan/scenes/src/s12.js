@@ -4,11 +4,7 @@ const { D, at } = await B.scene('s12');
 const steps = [['Then', 'Restore from tested backups', 'server'], ['change', 'Change passwords', 'key'], ['and', 'Watch closely in case it comes back', 'bell']];
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Recover: get back up and running', t, 3, [
-		['Own Your Online · Protect against ransomware · checked 10 Dec 2026', 0],
-		['NCSC · Report a cyber security issue · checked 10 Dec 2026', at('change')],
-		['Own Your Online · If you’ve had a security incident · checked 10 Dec 2026', at('in')],
-	]);
+	B.header('Recover: get back up and running', t, 3, 'NCSC · Ransomware and incident guides · checked 10 Dec 2026');
 	steps.forEach(([w, s, ic], i) => {
 		const a = B.appear(t, at(w), 0.5), y = 240 + i * 160 + (1 - a) * 14;
 		if (a < 0.02) return;

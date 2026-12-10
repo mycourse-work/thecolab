@@ -4,21 +4,15 @@ const { D, at } = await B.scene('s08');
 // grows to take "or call 0800 114 115" on "call" (never an empty body). The source line changes with the fact.
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Report it to the NCSC', t, 2, [
-		['NCSC · Report a cyber security issue · checked 10 Dec 2026', 0],
-		['NCSC · NCSC and CERT NZ integration now complete · 23 Jul 2025', at('call')],
-		['Own Your Online · Create an incident response plan · checked 10 Dec 2026', at('even')],
-		['NCSC · Report a cyber security issue · checked 10 Dec 2026', at('warn')],
-		['Own Your Online · Get help now · checked 10 Dec 2026', at('danger,')],
-	]);
+	B.header('Report it to the NCSC', t, 2, 'NCSC · Report page, CERT NZ integration · checked 10 Dec 2026');
 	const a = B.appear(t, at('Report'), 0.5), y = 230 + (1 - a) * 14;
 	if (a > 0.02) {
 		const g = B.ease.inOut(B.seg(t, at('call'), at('call') + 0.4)), ac = B.appear(t, at('call') + 0.1, 0.45);
 		B.card(120, y, 1100, 178 + 152 * g, { alpha: a });
-		B.text('Report online at', 180, y + 66, { size: 38, color: B.C.ink2, alpha: a, bg: '#FFFFFF' });
+		B.text('Report online at', 180, y + 66, { size: 40, color: B.C.ink2, alpha: a, bg: '#FFFFFF' });
 		B.text('ncsc.govt.nz/report', 180, y + 146, { kind: 'display', size: 66, color: B.C.accent, alpha: a, bg: '#FFFFFF' });
 		if (ac > 0.02) {
-			B.text('or call', 180, y + 218, { size: 38, color: B.C.ink2, alpha: ac, bg: '#FFFFFF' });
+			B.text('or call', 180, y + 218, { size: 40, color: B.C.ink2, alpha: ac, bg: '#FFFFFF' });
 			B.text('0800 114 115', 180, y + 298, { kind: 'display', size: 66, color: B.C.ink, alpha: ac, bg: '#FFFFFF' });
 		}
 	}

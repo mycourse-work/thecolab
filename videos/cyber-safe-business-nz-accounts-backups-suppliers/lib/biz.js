@@ -166,6 +166,11 @@ export function icon(name, cx, cy, s, col = C.accent) {
 			c.beginPath(); c.roundRect(-r * 0.78, -r * 0.05, r * 0.3, r * 0.55, 6); c.roundRect(r * 0.48, -r * 0.05, r * 0.3, r * 0.55, 6); c.stroke();
 			c.beginPath(); c.moveTo(r * 0.63, r * 0.5); c.quadraticCurveTo(r * 0.6, r * 0.85, r * 0.1, r * 0.85); c.stroke();
 			break;
+		case 'link': // remote-support tool: two chain links (headset = IT provider only)
+			c.rotate(-Math.PI / 4);
+			c.roundRect(-r * 0.95, -r * 0.3, r * 1.05, r * 0.6, r * 0.3); c.stroke();
+			c.beginPath(); c.roundRect(-r * 0.1, -r * 0.3, r * 1.05, r * 0.6, r * 0.3); c.stroke();
+			break;
 		case 'bug': // a software flaw
 			c.ellipse(0, r * 0.1, r * 0.42, r * 0.58, 0, 0, Math.PI * 2); c.stroke();
 			c.beginPath(); c.moveTo(0, -r * 0.48); c.lineTo(0, r * 0.68);

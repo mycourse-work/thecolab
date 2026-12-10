@@ -15,9 +15,9 @@ const ACTIONS = [
 	['Check every remote login needs two-factor sign-in', at(ID, 'Check') - 0.1],
 	['Subscribe to NCSC alerts at ncsc.govt.nz', at(ID, 'subscribe') - 0.1],
 ];
-const X = 120, W = 1680, H = 146, Y0 = 250, GAP = 24; // row 3 ends y 736
-const DISC_TOP = Y0 + 2 * (H + GAP) + H + 32;          // disclaimer cap top 32 px below row 3 (y 768)
-const DISC_BASE = DISC_TOP + Math.round(36 * 0.727);   // Inter cap height 0.727 em -> baseline y 794
+const X = 120, W = 1680, H = 140, Y0 = 250, GAP = 20; // R7: row 3 ends y 710
+const DISC_TOP = Y0 + 2 * (H + GAP) + H + 60;          // R7: disclaimer cap top 60 px below row 3 (y 770)
+const DISC_BASE = DISC_TOP + Math.round(36 * 0.727);   // Inter cap height 0.727 em -> baseline y 796
 
 function checkbox(cx, cy, s, a) {
 	const c = B.ctx();

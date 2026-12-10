@@ -12,17 +12,17 @@ const tQuote = at(ID, 'NCSC'), tLook = at(ID, 'Let’s');
 
 // Source band (DECISIONS-R4 S): the quote is the only fact here, so its source line shows while the quote does.
 // Content therefore ends at y 700 (photo card 230-700, card shadows clear of the band from y 724).
-const SRC_QUOTE = 'NCSC · Security for edge devices · 5 Feb 2025';
+const SRC_QUOTE = 'NCSC · Security for edge devices · published 5 Feb 2025';
 const tQIn = tQuote - 0.1, tQOut = tLook - 0.4;
 
 window.renderAt = (t) => {
 	S.begin();
 	const c = B.ctx();
-	B.header(t, 'Protect your business · Lesson 1', 'The front door');
+	B.header(Math.max(t, 1), 'Protect your business · Lesson 1', 'The front door'); // title at full strength from frame 0
 	// photo: the open front door, slow push 1.00 -> 1.05 (stops nothing is read on it)
 	B.E.photoCard(img, 860, 230, 940, 470, { scale: 1 + 0.05 * ease.inOut(seg(t, 0, D)) });
 	// left: the hook line, present from frame 0 (thumbnail), then the NCSC quote, then the lesson promise
-	const p0 = 0.75 + 0.25 * ease.out(seg(t, 0, 0.5));
+	const p0 = 1; // final follow-up: full strength from frame 0 (thumbnail), no fade-up
 	['Your business has', 'doors onto', 'the internet.'].forEach((ln, i) =>
 		S.text(ln, 120, 300 + i * 76, { kind: 'display', size: 64, color: C.ink, alpha: p0, tag: 'hook' }));
 	// the NCSC quote: arrives complete (label + words) on "NCSC"; a quote mark, not an agency badge (DECISIONS-R4 I)
@@ -31,9 +31,9 @@ window.renderAt = (t) => {
 		const y = 494 + (1 - q) * 16;
 		B.card(120, y, 690, 206, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: q });
 		S.text('“', 150, y + 112, { kind: 'display', size: 120, color: B.BLUE.solid, alpha: q, bg: B.BLUE.bg, tag: 'quotemark' });
-		S.text('NCSC:', 230, y + 62, { size: 38, color: B.BLUE.fg, alpha: q, bg: B.BLUE.bg });
-		S.text('Unsecured entry points are', 230, y + 118, { kind: 'bodyReg', size: 38, color: C.ink, alpha: q, bg: B.BLUE.bg });
-		S.text('“like leaving the doors open”.', 230, y + 168, { kind: 'bodyReg', size: 38, color: C.ink, alpha: q, bg: B.BLUE.bg });
+		S.text('NCSC:', 230, y + 62, { size: 40, color: B.BLUE.fg, alpha: q, bg: B.BLUE.bg });
+		S.text('Unsecured entry points are', 230, y + 118, { kind: 'bodyReg', size: 40, color: C.ink, alpha: q, bg: B.BLUE.bg });
+		S.text('“like leaving the doors open”.', 230, y + 168, { kind: 'bodyReg', size: 40, color: C.ink, alpha: q, bg: B.BLUE.bg });
 	}
 	B.source(t, [[tQIn, SRC_QUOTE], [tQOut + 0.3, null]]);
 	// lesson promise: two chips

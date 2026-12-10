@@ -35,7 +35,7 @@ function identityCard(a, us) {
 	B.card(x, y, w, h, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: a });
 	B.iconDisc('doc', x + 150, y + h / 2, 170, B.BLUE, a); // the catalog: a plain document, not a shield (DECISIONS-R4 I)
 	S.text('CISA: Known Exploited', x + 290, y + 118, { kind: 'display', size: 64, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
-	S.text('Vulnerabilities Catalog', x + 290, y + 196, { kind: 'display', size: 64, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
+	S.text('Vulnerabilities catalog', x + 290, y + 196, { kind: 'display', size: 64, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
 	if (us > 0.01) S.text('the US cyber security agency', x + 290 + (1 - us) * 10, y + 270, { size: 44, color: C.ink, alpha: a * us, bg: B.BLUE.bg, tag: 'id' });
 }
 function identityStrip(a) {
@@ -44,7 +44,7 @@ function identityStrip(a) {
 	B.iconDisc('doc', 152, y + 28, 60, B.BLUE, a);
 	const c = B.ctx(); c.save(); c.font = S.font('body', 40); const w0 = c.measureText(lead).width; c.restore();
 	S.text(lead, 198, y + 42, { size: 40, color: B.BLUE.fg, alpha: a, tag: 'strip' });
-	S.text('Known Exploited Vulnerabilities Catalog', 198 + w0 + 14, y + 42, { kind: 'bodyReg', size: 40, color: C.ink, alpha: a, tag: 'strip' });
+	S.text('Known Exploited Vulnerabilities catalog', 198 + w0 + 14, y + 42, { kind: 'bodyReg', size: 40, color: C.ink, alpha: a, tag: 'strip' });
 }
 
 window.renderAt = (t) => {
@@ -58,7 +58,9 @@ window.renderAt = (t) => {
 	// the big stat
 	const st = B.enter(t, tSettle + 0.1, 0.45);
 	if (st > 0.01) {
-		S.text(B.count(t, tSettle + 0.1, tStat + 1.0, 363), 120, 394 + (1 - st) * 14, { kind: 'display', size: 128, color: B.RED.solid, alpha: st, tag: 'stat' });
+		// no count-up (R2): the true figure scales/fades in
+		const sk = 0.92 + 0.08 * st; c.save(); c.translate(120, 394); c.scale(sk, sk); c.translate(-120, -394);
+		S.text('363', 120, 394 + (1 - st) * 14, { kind: 'display', size: 128, color: B.RED.solid, alpha: st, tag: 'stat' }); c.restore();
 		S.text('exploited flaws linked to ransomware', 390, 378 + (1 - st) * 14, { size: 44, color: C.ink, alpha: st, tag: 'statlabel' });
 	}
 	// axis: arrives with the first bar and draws downwards
@@ -78,9 +80,11 @@ window.renderAt = (t) => {
 		if (a <= 0.01) return;
 		const y = RY0 + i * RG, w = r.v * PX * g;
 		const col = r.edge ? mix(GREY, C.accent, fw) : GREY;
-		S.text(r.name, 120, y + 13, { size: 36, color: r.edge ? mix(C.ink, C.accent, fw) : C.ink, alpha: a, tag: 'vendor' });
+		S.text(r.name, 120, y + 14, { size: 40, color: r.edge ? mix(C.ink, C.accent, fw) : C.ink, alpha: a, tag: 'vendor' });
 		c.save(); c.globalAlpha = a; S.rrect(BX + 2, y - BH / 2, Math.max(w, 1), BH, 8); c.fillStyle = col; c.fill(); c.restore();
-		S.text(String(Math.round(r.v * g)), BX + w + 18, y + 13, { size: 36, color: r.edge ? mix(C.ink, C.accent, fw) : C.ink, alpha: a, tag: 'value' });
+		// value appears only when the bar is full (R2: no counting label)
+		const va = B.enter(t, t0 + dur, 0.3);
+		if (va > 0.01) S.text(String(r.v), BX + w + 18, y + 14, { size: 40, color: r.edge ? mix(C.ink, C.accent, fw) : C.ink, alpha: a * va, tag: 'value' });
 	});
 	// tag for the three firewall / remote-access vendors
 	if (fw > 0.01) {

@@ -23,15 +23,15 @@ window.renderAt = (t) => {
 		const y = 230 + (1 - a1) * 14;
 		B.card(800, y, 1000, 250, { alpha: a1 });
 		B.text('Ideally within 72 hours', 850, y + 84, { size: 50, color: B.C.ink, alpha: a1, bg: '#FFFFFF' });
-		B.text('of knowing the breach is notifiable,', 850, y + 150, { kind: 'bodyReg', size: 38, color: B.C.ink, alpha: a1, bg: '#FFFFFF' });
-		B.text('even if you’re still investigating', 850, y + 200, { kind: 'bodyReg', size: 38, color: B.C.ink, alpha: a1, bg: '#FFFFFF' });
+		B.text('of knowing the breach is notifiable,', 850, y + 150, { kind: 'bodyReg', size: 40, color: B.C.ink, alpha: a1, bg: '#FFFFFF' });
+		B.text('even if you’re still investigating', 850, y + 200, { kind: 'bodyReg', size: 40, color: B.C.ink, alpha: a1, bg: '#FFFFFF' });
 	}
 	const a3 = B.appear(t, at('Its'), 0.5);
 	if (a3 > 0.02) {
 		const y = 500 + (1 - a3) * 14;
 		B.card(800, y, 1000, 200, { alpha: a3, fill: B.ST.info.bg, stroke: B.ST.info.bd });
 		B.text('NotifyUs self-assessment', 850, y + 84, { size: 50, color: B.ST.info.fg, alpha: a3, bg: B.ST.info.bg });
-		B.text('privacy.org.nz', 850, y + 150, { kind: 'bodyReg', size: 38, color: B.C.ink, alpha: a3, bg: B.ST.info.bg });
+		B.text('privacy.org.nz', 850, y + 150, { kind: 'bodyReg', size: 40, color: B.C.ink, alpha: a3, bg: B.ST.info.bg });
 	}
 	B.logo();
 };

@@ -15,6 +15,7 @@ const tWeak = at(ID, 'weakness') - 0.2;
 const t2fa = at(ID, 'Two-factor') - 0.15;
 const tNot = at(ID, 'not required');
 const tData = at(ID, 'Data on') - 0.1, tCount = at(ID, '99,000') - 0.1;
+const tCnt = tCount - 0.25; // the card arrives complete with the true figure (R2: no count-up), on "99,000"
 const tMove = tWeak - 0.55;
 const USER = 'reception@example.co.nz', tType = 0.05;
 
@@ -32,7 +33,7 @@ window.renderAt = (t) => {
 	S.begin();
 	const c = B.ctx();
 	B.header(t, 'Protect your business · Lesson 1', 'A stolen password opens a door too');
-	B.source(t, 'NCSC · Cyber Threat Report 2026: Judgement 3 · checked 10 Dec 2026');
+	B.source(t, 'NCSC · Cyber Threat Report 2026 · checked 10 Dec 2026');
 
 	// --- the login card: centred and larger at first, slides left (to its column) as the weakness chip arrives
 	const mv = ease.inOut(seg(t, tMove, tMove + 0.7));
@@ -44,8 +45,8 @@ window.renderAt = (t) => {
 	const aL5 = B.enter(t, tLate, 0.45), aP = B.enter(t, tPortal, 0.5);
 	const by = lerp(238, 226, mv);
 	if (aL5 > 0.02) {
-		const b1 = B.E.badge('Late 2025', lx, by + (1 - aL5) * 12, 'info', { size: 36, alpha: aL5 });
-		if (aP > 0.02) B.E.badge('A New Zealand patient portal', lx + b1.w + 14 + (1 - aP) * 10, by, 'info', { size: 36, alpha: aP });
+		const b1 = B.E.badge('Late 2025', lx, by + (1 - aL5) * 12, 'info', { size: 40, alpha: aL5 });
+		if (aP > 0.02) B.E.badge('An NZ patient portal', lx + b1.w + 14 + (1 - aP) * 10, by, 'info', { size: 40, alpha: aP });
 	}
 
 	// the sign-in form is there from frame 0 with its labels (good thumbnail); the stolen login types in at its words
@@ -59,13 +60,13 @@ window.renderAt = (t) => {
 		c.save(); c.globalAlpha *= aL;
 		S.rrect(X(232), Y(y), 534 * k, 64 * k, 12 * k); c.fillStyle = C.surface2; c.fill();
 		c.lineWidth = 2; c.strokeStyle = C.lineStrong; c.stroke(); c.restore();
-		S.text(label, X(36), Y(y + 45), { size: Math.round(36 * k), color: C.ink2, alpha: aL, bg: C.surface });
+		S.text(label, X(36), Y(y + 45), { size: Math.round(40 * k), color: C.ink2, alpha: aL, bg: C.surface });
 	};
 	field(140, 'User');
 	field(214, 'Password');
 	// example user name types in, then the password dots (0.08 s each)
 	const nU = Math.floor(seg(t, tType, tType + USER.length * 0.025) * USER.length + 1e-6);
-	if (nU > 0) S.text(USER.slice(0, nU), X(250), Y(140 + 45), { kind: 'bodyReg', size: Math.round(36 * k), color: C.ink, alpha: aL, bg: C.surface2, tag: 'user' });
+	if (nU > 0) S.text(USER.slice(0, nU), X(250), Y(140 + 45), { kind: 'bodyReg', size: Math.round(40 * k), color: C.ink, alpha: aL, bg: C.surface2, tag: 'user' });
 	const nDots = Math.floor(seg(t, tLogin, tLogin + 10 * 0.08) * 10 + 1e-6);
 	c.save(); c.globalAlpha *= aL; c.fillStyle = C.ink;
 	for (let i = 0; i < nDots; i++) { c.beginPath(); c.arc(X(268 + i * 30), Y(214 + 32), 9 * k, 0, Math.PI * 2); c.fill(); }
@@ -95,7 +96,7 @@ window.renderAt = (t) => {
 	// --- red path: login -> weakness -> data taken (draws as each step is spoken)
 	const pIn = ease.inOut(seg(t, tWeak + 0.1, tWeak + 0.7));
 	if (pIn > 0) S.trace([[L.x + L.w + 6, ly + 80], [R.x - 40, ly + 80], [R.x - 40, chipCy], [R.x - 6, chipCy]], pIn, { color: B.RED.solid, width: 5, dash: [12, 10] });
-	const pOut = ease.inOut(seg(t, tData - 0.15, tData + 0.3));
+	const pOut = ease.inOut(seg(t, tCnt - 0.45, tCnt));
 	if (pOut > 0) S.trace([[R.x + 60, chipY + CHIP.h + 4], [R.x + 60, CNT.y - 6]], pOut, { color: B.RED.solid, width: 5, dash: [12, 10] });
 
 	const aW = B.enter(t, tWeak, 0.5);
@@ -107,17 +108,17 @@ window.renderAt = (t) => {
 	}
 
 	// --- the count: 99,000+ patients' data taken. The card is sized to its content and arrives complete on "Data on":
-	// the number is on it from the first frame and counts up to 99,000 as that word is spoken; the "+" lands last.
-	const aC = B.enter(t, tData, 0.5);
+	// the true figure 99,000+ is on it from its first frame and scales/fades in with the card on "99,000" (R2: no count-up).
+	const aC = B.enter(t, tCnt, 0.5);
 	if (aC > 0.02) {
 		const y = CNT.y + (1 - aC) * 14;
 		B.card(R.x, y, R.w, CNT.h, { fill: C.surface, stroke: B.RED.bd, alpha: aC });
 		// count without the "+" (number right-aligned so it never shifts)
-		const n = B.count(t, tData, tCount + 0.7, 99000);
 		c.save(); c.font = S.font('display', 140); const wN = c.measureText('99,000').width, wP = c.measureText('+').width; c.restore();
-		const ax = R.x + R.w / 2 - (wN + wP) / 2 + wN, plus = B.enter(t, tCount + 0.7, 0.25);
-		S.text(n, ax, y + 148, { kind: 'display', size: 140, color: B.RED.solid, align: 'right', alpha: aC, bg: C.surface, tag: 'stat' });
-		if (plus > 0.01) S.text('+', ax, y + 148, { kind: 'display', size: 140, color: B.RED.solid, alpha: aC * plus, bg: C.surface, tag: 'stat' });
+		const ax = R.x + R.w / 2 - (wN + wP) / 2 + wN;
+		const sk = 0.92 + 0.08 * aC; c.save(); c.translate(R.x + R.w / 2, y + 100); c.scale(sk, sk); c.translate(-(R.x + R.w / 2), -(y + 100));
+		S.text('99,000', ax, y + 148, { kind: 'display', size: 140, color: B.RED.solid, align: 'right', alpha: aC, bg: C.surface, tag: 'stat' });
+		S.text('+', ax, y + 148, { kind: 'display', size: 140, color: B.RED.solid, alpha: aC, bg: C.surface, tag: 'stat' }); c.restore();
 		S.text('patients’ data taken', R.x + R.w / 2, y + 224, { size: 44, color: C.ink, align: 'center', alpha: aC, bg: C.surface });
 	}
 

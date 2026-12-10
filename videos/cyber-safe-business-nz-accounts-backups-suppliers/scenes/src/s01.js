@@ -13,8 +13,8 @@ window.renderAt = (t) => {
 		const a = B.appear(t, at(w), 0.5), y = 512 + i * 96 + (1 - a) * 14;
 		if (a < 0.02) return;
 		B.card(120, y, 690, 80, { alpha: a, r: 40 });
-		B.num(i + 1, 160, y + 40, 26, null, a);
-		B.text(label, 204, y + 54, { size: 40, color: B.C.ink, alpha: a, bg: '#FFFFFF' });
+		B.num(i + 1, 160, y + 40, 37, null, a); // digit 40 px (gate r5)
+		B.text(label, 214, y + 54, { size: 40, color: B.C.ink, alpha: a, bg: '#FFFFFF' });
 	});
 	// "Attackers want all three": a red label on the lower edge of the photo (desk area, clear of the face)
 	const a4 = B.appear(t, at('Attackers', 1, 0.35), 0.5); // 2 s readable before the 0.5 s fade-out

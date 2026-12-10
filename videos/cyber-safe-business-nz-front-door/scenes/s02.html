@@ -40,7 +40,7 @@ function doorCard(i, a) {
 	B.iconDisc(d.icon, x + CW / 2, CY + 92 + dy, 100, B.RED, a);
 	d.title.forEach((ln, k) => S.text(ln, x + CW / 2, CY + 190 + k * 48 + dy, { size: 44, color: C.ink, align: 'center', alpha: a, bg: C.surface, tag: 'title' }));
 	const y0 = CY + 190 + d.title.length * 48 + 4;
-	d.sub.forEach((ln, k) => S.text(ln, x + CW / 2, y0 + k * 42 + dy, { kind: 'bodyReg', size: 38, color: C.ink2, align: 'center', alpha: a, bg: C.surface, tag: 'sub' }));
+	d.sub.forEach((ln, k) => S.text(ln, x + CW / 2, y0 + k * 42 + dy, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'center', alpha: a, bg: C.surface, tag: 'sub' }));
 }
 
 // identity: who made the list. Big card first (the opening line), then it settles into a strip over the doors.
@@ -70,10 +70,11 @@ const tSettle = tIn[0] - 0.75; // identity card hands over to the strip just bef
 window.renderAt = (t) => {
 	S.begin();
 	B.header(t, 'Protect your business · Lesson 1', 'Three common ways in');
-	B.source(t, 'Own Your Online · Protect against ransomware · checked 10 Dec 2026');
+	B.source(t, 'Own Your Online · Ransomware guide · checked 10 Dec 2026');
 	// the big card leaves completely before the strip comes in, so the same words are never on screen twice
 	const big = B.exit(t, tSettle, 0.3);
-	identityCard(t, big, B.enter(t, tLine, 0.5));
+	// R4: the card is complete (name + what it lists) from the scene start, not a lone name for ~4 s; same sentence
+	identityCard(t, big, 1);
 	identityStrip(B.enter(t, tSettle + 0.25, 0.4));
 	DOORS.forEach((_, i) => doorCard(i, B.enter(t, tIn[i], 0.55)));
 	B.grain(t, 0.04);

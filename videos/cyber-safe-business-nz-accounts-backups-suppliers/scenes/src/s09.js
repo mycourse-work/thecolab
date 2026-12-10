@@ -19,7 +19,7 @@ window.renderAt = (t) => {
 		const y = 400;
 		B.card(120, y, 1680, 150, { alpha: a, fill: B.ST.info.bg, stroke: B.ST.info.bd });
 		B.text("CISA's list of flaws attackers are known to exploit, as at 9 December 2026", 160, y + 60, { size: 40, color: B.ST.info.fg, alpha: a, bg: B.ST.info.bg, maxW: 1600 });
-		B.text('CISA: US Cybersecurity and Infrastructure Security Agency', 160, y + 114, { kind: 'bodyReg', size: 36, color: B.C.ink, alpha: a, bg: B.ST.info.bg });
+		B.text('CISA: US Cybersecurity and Infrastructure Security Agency', 160, y + 116, { kind: 'bodyReg', size: 40, color: B.C.ink, alpha: a, bg: B.ST.info.bg });
 	}
 	// one square per entry for the four products; 7 turn red as "7 linked to ransomware" is spoken
 	// squares and their label "10 flaws on the list." arrive together on "10" (QA r4 m3)
