@@ -27,6 +27,6 @@ g() { echo "$J" | python3 -c "import json,sys;print(json.load(sys.stdin)['$1'])"
 $H ffmpeg -v error -y -i out/mix.wav -af "loudnorm=I=-14:TP=-2.5:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset):linear=true" -ar 44100 music.wav
 $H bash tools/join.sh "out/$NAME" $SCENES
 python3 tools/vtt.py "out/$NAME.vtt"
-$H ffmpeg -v error -y -ss 12 -i "out/$NAME.mp4" -frames:v 1 -q:v 3 "out/$NAME-poster.jpg"
+$H ffmpeg -v error -y -i "out/$NAME.mp4" -frames:v 1 -q:v 3 "out/$NAME-poster.jpg"
 mkdir -p "$MOD" && cp "out/$NAME.mp4" "out/$NAME.vtt" "out/$NAME-poster.jpg" "$MOD/"
 echo "built $NAME: $($H ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$NAME.mp4") s"

@@ -14,8 +14,9 @@ window.renderAt = (t) => {
 		B.card(x, y, 1680, 96 + n * RH, { alpha: A[0] });
 		const cols = [x + 50, x + 250, x + 1060];
 		['TIME', 'WHAT HAPPENED', 'DECISION'].forEach((h, i) => B.text(h, cols[i], y + 62, { size: 40, color: B.C.accent, alpha: A[0], bg: '#FFFFFF' }));
-		B.card(x + 1400, y + 22, 230, 60, { alpha: A[0], fill: B.ST.warn.bg, stroke: B.ST.warn.bd, r: 30 });
-		B.text('Example', x + 1515, y + 66, { size: 40, color: B.ST.warn.fg, align: 'center', alpha: A[0], bg: B.ST.warn.bg });
+		// "Example" chip in the series' fixed spot (as lesson 2 s06, defects r1)
+		const cc = B.getCtx(); cc.save(); cc.font = B.font('body', 40); const bw = cc.measureText('Example').width + 40; cc.restore();
+		B.E.badge('Example', 1800 - bw, 120, 'info', { size: 40, h: 66, alpha: A[0] });
 		const ctx = B.getCtx();
 		rows.forEach(([, tm, what, dec], i) => {
 			const a = A[i];

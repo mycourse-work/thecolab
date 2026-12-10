@@ -51,8 +51,9 @@ function identityCard(t, a, line) {
 	B.card(x, y, w, h, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: a });
 	B.iconDisc('doc', x + 150, y + h / 2, 170, B.BLUE, a); // a plain document (the guide), not a shield (DECISIONS-R4 I)
 	// the name sits centred in the card until its line arrives, then moves up to make room
-	S.text(ID_T, x + 290, y + 190 - 50 * ease.inOut(line), { kind: 'display', size: 72, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
-	if (line > 0.01) S.text(ID_L, x + 290 + (1 - line) * 10, y + 232, { size: 44, color: C.ink, alpha: a * line, bg: B.BLUE.bg, tag: 'id' });
+	// defects r (item 9): the publisher is named once, in the source line; the card carries only what the list is
+	S.text('The most common ways', x + 290, y + 150, { kind: 'display', size: 64, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
+	S.text('ransomware attackers get in', x + 290, y + 230, { kind: 'display', size: 64, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
 }
 function identityStrip(a) {
 	if (a <= 0.01) return;
@@ -65,18 +66,27 @@ function identityStrip(a) {
 
 const tIn = DOORS.map((d) => at(ID, d.cue) - 0.15);
 const tLine = at(ID, 'most') - 0.2;
-const tSettle = tIn[0] - 0.75; // identity card hands over to the strip just before the first door (no gap with only the title)
+const tSettle = tIn[0] - 0.3; // defects r: with no strip, the card cross-fades straight into the first door (no title-only gap) // identity card hands over to the strip just before the first door (no gap with only the title)
 
 window.renderAt = (t) => {
 	S.begin();
 	B.header(t, 'Protect your business · Lesson 1', 'Three common ways in');
 	B.source(t, 'Own Your Online · Ransomware guide · checked 10 Dec 2026');
 	// the big card leaves completely before the strip comes in, so the same words are never on screen twice
-	const big = B.exit(t, tSettle, 0.3);
+	const big = B.exit(t, tSettle, 0.4);
 	// R4: the card is complete (name + what it lists) from the scene start, not a lone name for ~4 s; same sentence
 	identityCard(t, big, 1);
-	identityStrip(B.enter(t, tSettle + 0.25, 0.4));
-	DOORS.forEach((_, i) => doorCard(i, B.enter(t, tIn[i], 0.55)));
+	// (defects r, item 9) no strip over the doors: it repeated the source line's publisher
+	// re-check blocker: while door 1 is alone it stands centred at hero size (x1.4), then eases (0.4 s, ending as it fades in) into
+	// its slot in the row as door 2 arrives on "Weak"; nothing early, nothing dimmed
+	const mv = ease.inOut(seg(t, tIn[1] - 0.25, tIn[1] + 0.15));
+	const HS = 1.4, fx = cx(0) + CW / 2, fy = top(0) + DH[0] / 2; // final centre of door 1
+	const hx = 960, hy = 470; // hero centre: middle of the stage, bottom edge 659 (source band starts 724)
+	const k = HS + (1 - HS) * mv, px = hx + (fx - hx) * mv, py = hy + (fy - hy) * mv;
+	const c0 = B.ctx(); c0.save(); c0.translate(px, py); c0.scale(k, k); c0.translate(-fx, -fy);
+	doorCard(0, B.enter(t, tIn[0], 0.55));
+	c0.restore();
+	DOORS.forEach((_, i) => { if (i > 0) doorCard(i, B.enter(t, tIn[i], 0.55)); });
 	B.grain(t, 0.04);
 	B.finish(t, { D, in: 'full', out: 'header', inD: 0.28 });
 };

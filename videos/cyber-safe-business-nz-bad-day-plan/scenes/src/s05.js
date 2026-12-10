@@ -6,8 +6,8 @@ const img = await B.photo('printed-plan.jpg');
 const rows = [['your', 'IT provider'], ['bank,', 'Bank'], ['website', 'Website host'], ['lawyer,', 'Lawyer'], ['and', 'Insurer (if you have one)']];
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Add a printed contact list', t, 1, 'Own Your Online, Privacy Commissioner · checked 10 Dec 2026');
-	B.photoCard(img, 120, 230, 640, 470, { scale: 1.08 + 0.04 * B.seg(t, 0, D) });
+	B.header('Add a printed contact list', t, 1, 'Own Your Online · Incident response plan · checked 10 Dec 2026' /* page title, FACTS F30 (defects r1) */);
+	B.photoCard(img, 120, 230, 640, 470, { scale: 1 + 0.04 * B.seg(t, 0, D), focusX: 0 });
 	rows.forEach(([w, s], i) => {
 		const a = B.appear(t, i === 0 ? at('list:') - 0.2 : at(w), 0.45), y = 230 // final follow-up R4: row 1 on "list:" (same sentence), in by ~1.2 s
 			 + i * 96 + (1 - a) * 12; // r4 QA N1: rows and photo end by y 700 (shadows clear of y 724)

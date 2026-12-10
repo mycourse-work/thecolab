@@ -4,9 +4,9 @@ const img = await B.photo('phone-approval.jpg');
 const keys = [['staff', 'Staff logins'], ['backups,', 'Backups'], ["provider's", "Your IT provider's access"]];
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Accounts, backups and suppliers', t);
+	B.header('Accounts, backups and suppliers', 99); // title settled from frame 0 (no fade-up on the first scene)
 	B.photoCard(img, 860, 230, 940, 560, { scale: 1 + 0.05 * B.ease.inOut(B.seg(t, 0, D)) });
-	const p0 = 0.75 + 0.25 * B.ease.out(B.seg(t, 0, 0.5));
+	const p0 = 1; // statement at full strength from frame 0 (defects r1, item 8)
 	['Three things hold', 'the keys to', 'your business.'].forEach((ln, i) =>
 		B.text(ln, 120, 300 + i * 76, { kind: 'display', size: 64, color: B.C.ink, alpha: p0, tag: 'hook' }));
 	keys.forEach(([w, label], i) => {

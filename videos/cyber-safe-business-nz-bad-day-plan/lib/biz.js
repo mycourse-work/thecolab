@@ -111,6 +111,8 @@ export function iconDisc(name, cx, cy, d, st = ST.info, alpha = 1) {
 
 export async function photo(name) { return E.loadImage(new URL(`../assets/${name}`, import.meta.url).href); }
 export const photoCard = E.photoCard;
+export { E }; // B.E.badge: the series' fixed "Example" chip (defects r1)
+export const font = S.font;
 export const wrap = S.wrap;
 export const logo = () => { usedLogo = true; }; // the scene wrapper draws the logo on top of the transition fade
 export const begin = S.begin;

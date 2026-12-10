@@ -7,8 +7,8 @@ window.renderAt = (t) => {
 	B.begin();
 	B.header('Notify the Commissioner quickly', t, 2, 'Privacy Commissioner · NotifyUs · checked 10 Dec 2026');
 	const ctx = B.getCtx();
-	const cx = 420, cy = 470, R = 210;
-	const ar = B.appear(t, at('Commissioner'), 0.5);
+	const mv = B.ease.inOut(B.seg(t, at('ideally') - 0.1, at('ideally') + 0.3)), cx = 960 + (420 - 960) * mv, cy = 470, R = 210; // defects r1: ring centred while alone, moves left as the card arrives on "ideally"
+	const ar = B.appear(t, at('The'), 0.5); // on "The Commissioner" (title never alone)
 	const p = B.ease.inOut(B.seg(t, at('ideally'), at('72') + 0.6));
 	if (ar > 0.02) {
 		ctx.save(); ctx.globalAlpha = ar; ctx.lineWidth = 34; ctx.lineCap = 'round';
@@ -18,7 +18,7 @@ window.renderAt = (t) => {
 		B.text('72', cx, cy + 30, { kind: 'display', size: 170, color: B.C.ink, align: 'center', alpha: ar });
 		B.text('hours', cx, cy + 105, { size: 44, color: B.C.ink2, align: 'center', alpha: ar });
 	}
-	const a1 = B.appear(t, at('ideally'), 0.5);
+	const a1 = B.appear(t, at('ideally') + 0.3, 0.5);
 	if (a1 > 0.02) {
 		const y = 230 + (1 - a1) * 14;
 		B.card(800, y, 1000, 250, { alpha: a1 });

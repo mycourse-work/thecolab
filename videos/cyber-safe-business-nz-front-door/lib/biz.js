@@ -155,12 +155,17 @@ export function icon(name, cx, cy, s, col = C.accent) {
 			c.roundRect(-r * 0.42, -r * 0.85, r * 0.84, r * 1.7, 10); c.stroke();
 			c.beginPath(); c.moveTo(-r * 0.12, r * 0.62); c.lineTo(r * 0.12, r * 0.62); c.stroke();
 			break;
+		case 'link': // remote-support tool: two chain links (headset = IT provider only; copied from lesson 3 lib)
+			c.rotate(-Math.PI / 4);
+			c.roundRect(-r * 0.95, -r * 0.3, r * 1.05, r * 0.6, r * 0.3); c.stroke();
+			c.beginPath(); c.roundRect(-r * 0.1, -r * 0.3, r * 1.05, r * 0.6, r * 0.3); c.stroke();
+			break;
 		case 'camera': // security camera
 			c.roundRect(-r * 0.8, -r * 0.45, r * 1.25, r * 0.6, 8); c.stroke();
 			c.beginPath(); c.moveTo(r * 0.45, -r * 0.3); c.lineTo(r * 0.85, -r * 0.45); c.lineTo(r * 0.85, 0); c.lineTo(r * 0.45, -r * 0.05); c.stroke();
 			c.beginPath(); c.moveTo(-r * 0.2, r * 0.15); c.lineTo(-r * 0.2, r * 0.6); c.lineTo(-r * 0.6, r * 0.6); c.stroke();
 			break;
-		case 'headset': // remote support
+		case 'headset': // IT provider only (remote tools use 'link')
 			c.arc(0, 0, r * 0.62, Math.PI, 0); c.stroke();
 			c.beginPath(); c.roundRect(-r * 0.78, -r * 0.05, r * 0.3, r * 0.55, 6); c.roundRect(r * 0.48, -r * 0.05, r * 0.3, r * 0.55, 6); c.stroke();
 			c.beginPath(); c.moveTo(r * 0.63, r * 0.5); c.quadraticCurveTo(r * 0.6, r * 0.85, r * 0.1, r * 0.85); c.stroke();

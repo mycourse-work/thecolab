@@ -89,7 +89,7 @@ window.renderAt = (t) => {
 	S.begin();
 	B.header(t, 'Protect your business · Lesson 1', 'The front door: edge devices');
 	// the doors carried over from s02 are Own Your Online's list; the line changes as they leave and the NCSC's edge devices arrive
-	B.source(t, 'NCSC · Ransomware guide, Edge devices · checked 10 Dec 2026'); // R6: one combined line per scene
+	B.source(t, 'NCSC · Security for edge devices · published 5 Feb 2025'); // defects r: one credit per scene; the scene's facts (edge devices, Five Eyes) are this page; same name as the s01 quote's page
 	// phase 1: the three doors from s02
 	const hi = ease.inOut(seg(t, tHi, tHi + 0.5));
 	const badge = B.enter(t, tBadge, 0.45);
@@ -99,7 +99,6 @@ window.renderAt = (t) => {
 		doorCard(0, dim * (1 - out), -260 * out, 0, 0);
 		doorCard(2, dim * (1 - out), 260 * out, 0, 0);
 		doorCard(1, 1 - out, 0, hi, badge);
-		identityStrip(1 - ease.inOut(seg(t, tHi, tHi + 0.5))); // makes way as the focus moves to the middle door
 	}
 	// phase 2: what the NCSC calls these
 	// the kicker sits mid-stage with the front-door icon while it is alone, then rises as the first tile grows

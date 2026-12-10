@@ -20,7 +20,7 @@ window.renderAt = (t) => {
 	const c = B.ctx();
 	B.header(Math.max(t, 1), 'Protect your business · Lesson 1', 'The front door'); // title at full strength from frame 0
 	// photo: the open front door, slow push 1.00 -> 1.05 (stops nothing is read on it)
-	B.E.photoCard(img, 860, 230, 940, 470, { scale: 1 + 0.05 * ease.inOut(seg(t, 0, D)) });
+	B.E.photoCard(img, 860, 230, 940, 560, { scale: 1 + 0.05 * ease.inOut(seg(t, 0, D)) });
 	// left: the hook line, present from frame 0 (thumbnail), then the NCSC quote, then the lesson promise
 	const p0 = 1; // final follow-up: full strength from frame 0 (thumbnail), no fade-up
 	['Your business has', 'doors onto', 'the internet.'].forEach((ln, i) =>
@@ -35,7 +35,8 @@ window.renderAt = (t) => {
 		S.text('Unsecured entry points are', 230, y + 118, { kind: 'bodyReg', size: 40, color: C.ink, alpha: q, bg: B.BLUE.bg });
 		S.text('“like leaving the doors open”.', 230, y + 168, { kind: 'bodyReg', size: 40, color: C.ink, alpha: q, bg: B.BLUE.bg });
 	}
-	B.source(t, [[tQIn, SRC_QUOTE], [tQOut + 0.3, null]]);
+	// defects r: no source line on s01 (as in lessons 2-4): the 560 px photo card (230-790, series spec) covers the band.
+	// The quote card names the NCSC; its page (Security for edge devices, 5 Feb 2025) is credited in s03, which uses the same page.
 	// lesson promise: two chips
 	const a1 = B.enter(t, at(ID, 'which') - 0.1, 0.45), a2 = B.enter(t, at(ID, 'tried') - 0.05, 0.45); // same sentence; on "tried" so it holds >= 2 s before the 0.45 s fade-out
 	const chip = (label, x, y, a, st, ic) => {

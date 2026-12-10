@@ -22,7 +22,7 @@ window.renderAt = (t) => {
 	}
 	const a2 = B.appear(t, at('is', 1), 0.6);
 	// opening visual: the sign-in photo fills the quote card's slot until the quote arrives (gate r5: no lone field)
-	if (a2 < 0.98) B.photoCard(img, 120, 390, 1680, 305, { alpha: 1 - a2 });
+	if (a2 < 0.98) B.photoCard(img, 120, 390, 1680, 305, { alpha: 1 - a2, focusY: 0.12 }); // eyes at about the upper third (defects r1)
 	if (a2 > 0.02) {
 		const y = 390 + (1 - a2) * 16;
 		B.card(120, y, 1680, 305, { alpha: a2 });

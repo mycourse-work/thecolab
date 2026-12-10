@@ -23,7 +23,7 @@ window.renderAt = (t) => {
 		B.text('One of the most common incidents', x + 40, yy + 70, { size: 42, color: B.ST.stop.fg, alpha: a2, bg: B.ST.stop.bg });
 	}
 	// photo from the start so the right half is never empty
-	B.photoCard(img, 1000, y, 800, CH, { scale: 1 + 0.03 * B.seg(t, 0, D) });
+	B.photoCard(img, 1000, y, 800, CH, { scale: 1 + 0.03 * B.seg(t, 0, D), focusY: 0 }); // whole head in the crop (defects r1)
 	const a4 = B.appear(t, at('account,'), 0.5); // from "Before paying a changed account": readable for 5 s
 	if (a4 > 0.02) {
 		const yy = yb + (1 - a4) * 12;

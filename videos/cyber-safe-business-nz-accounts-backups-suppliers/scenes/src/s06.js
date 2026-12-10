@@ -9,7 +9,9 @@ window.renderAt = (t) => {
 	cards.forEach((c, i) => {
 		// each account card arrives complete (icon + title + line, QA r4 m2): the everyday card on "anyone", the admin card
 		// on "used only for admin tasks" (holds about 2.7 s)
-		const a = B.appear(t, at(c.wb, 1, i ? 0.15 : 0.3), 0.5), x = 120 + i * 860, y = 262 + (1 - a) * 14;
+		// thin-stage rule (gate r6): alone, the everyday card sits centred; it moves left (0.4 s) as the admin card arrives
+		const tA = at('used', 1, 0.15), mv = B.ease.inOut(B.seg(t, tA - 0.3, tA + 0.1));
+		const a = B.appear(t, at(c.wb, 1, i ? 0.15 : 0.3), 0.5), x = i ? 980 : 550 - 430 * mv, y = 262 + (1 - a) * 14;
 		if (a < 0.02) return;
 		const fill = c.st ? c.st.bg : '#FFFFFF';
 		B.card(x, y, 820, 420, { alpha: a, fill, stroke: c.st ? c.st.bd : B.C.line });

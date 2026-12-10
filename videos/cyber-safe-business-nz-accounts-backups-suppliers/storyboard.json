@@ -1,6 +1,7 @@
 {
   "title": "Accounts, backups and suppliers",
   "moduleId": "cyber-safe-business-nz-accounts-backups-suppliers",
+  "posterAt": "s01:0",
   "chapters": [
     "Logins",
     "Backups",

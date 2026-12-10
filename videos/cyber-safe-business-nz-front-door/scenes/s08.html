@@ -33,7 +33,7 @@ function habitChips(t, active, alphaFor) {
 		x += w + gap;
 	});
 }
-const TILES = [['Firewall', 'firewall'], ['VPN', 'globe'], ['Remote tool', 'headset'], ['Old file server', 'server'], ['Cameras', 'camera']];
+const TILES = [['Firewall', 'firewall'], ['VPN', 'globe'], ['Remote tool', 'link'], ['Old file server', 'server'], ['Cameras', 'camera']];
 const TILE = { y: 414, h: 280, w: 312, gap: 30 }; // tiles 414-694, clear of the source band (from 724)
 const tileX = (i) => 120 + i * (TILE.w + TILE.gap);
 const GREY = { bg: '#ECE9E2', bd: '#CEC8BA', solid: '#8A939D' };
@@ -91,7 +91,7 @@ window.renderAt = (t) => {
 	// Photo and card fade out at the end (the chips carry on into s09).
 	const gone = B.exit(t, D - 0.42, 0.3), mvR = ease.inOut(seg(t, tAsk - 0.5, tAsk + 0.25));
 	const c = B.ctx(); c.save(); c.globalAlpha = gone;
-	B.E.photoCard(img, lerp(560, 1000, mvR), 350, 800, 340, { scale: 1 + 0.05 * ease.inOut(seg(t, 0, D)) }); // ends y 690 (source band from 724)
+	B.E.photoCard(img, lerp(560, 1000, mvR), 350, 800, 340, { scale: 1 + 0.05 * ease.inOut(seg(t, 0, D)), focusX: 1, focusY: 0 }); // gate r6 B1: focusY 0 keeps the photo's top edge, so the man's whole head (crown ~y 35 of 1066) shows; defects r: push anchored on the right edge so the man's face (at the photo's right edge) is not cut further; ends y 690 (source band from 724)
 	c.restore();
 	// the three habits, staggered; habit 1 lights at "First"
 	habitChips(t, lerp(-1, 0, ease.inOut(seg(t, tFirst - 0.1, tFirst + 0.4))), (i) => B.enter(t, tChips + i * 0.2, 0.5));

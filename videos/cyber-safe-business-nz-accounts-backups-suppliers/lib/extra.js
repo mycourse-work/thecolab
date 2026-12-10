@@ -65,8 +65,9 @@ export function photoCard(img, x, y, w, h, o = {}) {
 	if (ir > br) { dh = h; dw = h * ir; }
 	else { dw = w; dh = w / ir; }
 	dw *= scale; dh *= scale;
-	const dx = x + (w - dw) / 2;
-	const dy = y + (h - dh) / 2;
+	// focusX/focusY (0..1, default 0.5 = centre): which part of the image the crop keeps (object-position)
+	const dx = x + (w - dw) * (o.focusX ?? 0.5);
+	const dy = y + (h - dh) * (o.focusY ?? 0.5);
 	ctx.drawImage(img, dx, dy, dw, dh);
 	ctx.restore();
 	ctx.save();

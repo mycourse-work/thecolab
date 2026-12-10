@@ -96,7 +96,7 @@ window.renderAt = (t) => {
 	// --- red path: login -> weakness -> data taken (draws as each step is spoken)
 	const pIn = ease.inOut(seg(t, tWeak + 0.1, tWeak + 0.7));
 	if (pIn > 0) S.trace([[L.x + L.w + 6, ly + 80], [R.x - 40, ly + 80], [R.x - 40, chipCy], [R.x - 6, chipCy]], pIn, { color: B.RED.solid, width: 5, dash: [12, 10] });
-	const pOut = ease.inOut(seg(t, tCnt - 0.45, tCnt));
+	const pOut = ease.inOut(seg(t, tCnt + 0.1, tCnt + 0.5)); // defects r (item 12): draws as the count card lands, never a stub pointing at an empty spot
 	if (pOut > 0) S.trace([[R.x + 60, chipY + CHIP.h + 4], [R.x + 60, CNT.y - 6]], pOut, { color: B.RED.solid, width: 5, dash: [12, 10] });
 
 	const aW = B.enter(t, tWeak, 0.5);

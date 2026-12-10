@@ -15,7 +15,9 @@ window.renderAt = (t) => {
 	B.header('Do this week', t, 4);
 	let y = Y0;
 	ACTS.forEach(([w, [s, sub]], i) => {
-		const H = HS[i], f = B.appear(t, at(w), 0.5), dy = (1 - f) * 14, yy = y;
+		const H = HS[i], f = B.appear(t, at(w) + (i === 1 ? 0.3 : 0), 0.5), dy = (1 - f) * 14;
+		// defects r1 thin stage: row 1 alone sits centred on the stage (y 410), then moves (0.4 s) up to its R7 place as row 2 arrives on "Save"
+		const yy = i ? y : y + 160 * (1 - B.ease.inOut(B.seg(t, at('Save') - 0.1, at('Save') + 0.3)));
 		y += H + GAP;
 		if (f <= 0.02) return;
 		B.card(X, yy + dy, W, H, { alpha: f });

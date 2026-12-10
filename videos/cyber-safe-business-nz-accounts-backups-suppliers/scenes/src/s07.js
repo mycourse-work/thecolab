@@ -8,10 +8,12 @@ window.renderAt = (t) => {
 	B.header('Attackers go after backups', t, 'Own Your Online · Ransomware protection · checked 10 Dec 2026');
 	const ctx = B.getCtx();
 	const y = 420;
-	// photo fills the stage until step 1, then moves right as the caption and step 1 arrive (gate r5)
-	const t1 = at('Ransomware'), m = B.ease.inOut(B.seg(t, t1 - 2.0, t1 + 0.2));
-	B.photoCard(img, 120 + 1170 * m, 232, 1680 - 1170 * m, 456, { scale: 1 + 0.03 * B.seg(t, 0, D) });
-	const p0 = B.appear(t, t1, 0.5);
+	// photo fills the stage until step 1, then dissolves (0.6 s) to its small place on the right as the heading and step 1
+	// arrive on "Ransomware" (gate r6: no empty left; a 1170 px move trips the cut check even at 1.2 s, a dissolve does not)
+	const t1 = at('Ransomware'), m = B.ease.inOut(B.seg(t, t1 - 0.45, t1 + 0.15)), ps = { scale: 1 + 0.03 * B.seg(t, 0, D), focusY: 0.03 }; // eyes near the upper third, not cut (defects r1)
+	if (m < 0.999) B.photoCard(img, 120, 232, 1680, 456, { ...ps, alpha: 1 - m });
+	if (m > 0.001) B.photoCard(img, 1290, 232, 510, 456, { ...ps, alpha: m });
+	const p0 = B.appear(t, t1 + 0.1, 0.5);
 	if (p0 > 0.02) B.text('How a ransomware attack unfolds', 680, 290, { size: 44, color: B.C.ink2, align: 'center', alpha: p0 });
 	steps.forEach(([w, label, st, ic], i) => {
 		const a = B.appear(t, at(w), 0.5), cx = 300 + i * 380, S = B.ST[st];
