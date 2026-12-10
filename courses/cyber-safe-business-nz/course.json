@@ -1,0 +1,17 @@
+{
+  "id": "cyber-safe-business-nz",
+  "title": "Protect your business online",
+  "coverImage": "cover.png",
+  "description": "Free, practical cyber security for New Zealand small and medium businesses, especially those with an outside IT provider. See how attackers actually get in, patch what is being exploited first, protect logins, backups and supplier access, and write a one-page plan for a bad day. Based on publicly available guidance from the NCSC, Own Your Online, the Privacy Commissioner and CISA.",
+  "estimatedDuration": "95 minutes, plus a 2-minute welcome",
+  "welcomePath": "welcome.md",
+  "quizPassingThreshold": 80,
+  "quizMaxAttempts": 10,
+  "quizRevealMode": "immediate",
+  "modules": [
+    "cyber-safe-business-nz-front-door",
+    "cyber-safe-business-nz-patch-what-is-exploited",
+    "cyber-safe-business-nz-accounts-backups-suppliers",
+    "cyber-safe-business-nz-bad-day-plan"
+  ]
+}
