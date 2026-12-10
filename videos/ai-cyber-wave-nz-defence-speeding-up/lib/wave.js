@@ -48,16 +48,21 @@ export function header(eyebrow, chapter, total = 4) {
 // Big serif title, enters with a short rise.
 export function title(str, t, t0 = 0, o = {}) {
 	const size = o.size || 72, x = o.x ?? 120, y = o.y ?? 190, maxW = o.maxW || 1680;
-	const p = appear(t, t0, 0.6);
+	// t0 <= 0: the title is the scene's first visual, so it is fully there on frame 0 (no blank opening frame)
+	const p = t0 <= 0 ? 1 : appear(t, t0, 0.6);
 	const lines = S.wrap(str, 'display', size, maxW);
 	lines.forEach((ln, i) => S.text(ln, x, y + i * size * 1.12 + (1 - p) * 18, { kind: 'display', size, color: o.color || C.ink, alpha: p * (o.alpha ?? 1), bg: o.bg || C.bg, align: o.align, tag: 'headline' }));
 	return y + (lines.length - 1) * size * 1.12;
 }
 
-// Source line, bottom-left above the caption zone: "Source: NCSC NZ, 27 Nov 2026".
+// Source line, bottom-left, fixed position for the whole scene, whole box above y=800 (course SPEC):
+// "Source: NCSC NZ, ..., 27 Nov 2026". Pass an array for two lines (line 2 keeps the same baseline as a
+// one-line source, line 1 sits above it). Content above must end by y~734 (one line) / ~696 (two lines).
+export const SRC_Y = 780;
 export function source(str, t, t0 = 0, o = {}) {
-	const p = appear(t, t0, 0.5);
-	S.text(str, o.x ?? 120, o.y ?? 794, { kind: 'bodyReg', size: 32, color: C.ink2, alpha: p, bg: o.bg || C.bg, tag: 'source', align: o.align });
+	const p = t0 <= 0 ? 1 : appear(t, t0, 0.5);
+	const lines = Array.isArray(str) ? str : [str];
+	lines.forEach((ln, i) => S.text(ln, o.x ?? 120, (o.y ?? SRC_Y) - (lines.length - 1 - i) * 40, { kind: 'bodyReg', size: 32, color: C.ink2, alpha: p, bg: o.bg || C.bg, tag: 'source', align: o.align }));
 }
 
 // Rounded card with optional fill; alpha-aware.

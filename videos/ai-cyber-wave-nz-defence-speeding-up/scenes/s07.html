@@ -6,13 +6,18 @@ const T = W.timing('s07');
 await W.setup();
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
-	S.begin(); W.header('The coming wave · Lesson 3', 3);
+	S.begin(); W.header('The AI wave · Lesson 3', 3);
 	W.title('AI is finding flaws for defenders', t, 0, { size: 64 });
 	const ctx = S.getCtx(), y = 540, x0 = 160, x1 = 1760;
-	const lA = appear(t, 0.3, 0.6), labA = appear(t, T.at('s07b', 0) - 0.2, 0.5);
+	const lA = appear(t, 0.3, 0.6), labA = appear(t, 0.2, 0.5);  // what the timeline is about, from the cut (no bare line)
 	ctx.save(); ctx.globalAlpha = lA; ctx.strokeStyle = C.lineStrong; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + (x1 - x0) * lA, y); ctx.stroke(); ctx.restore();
-	S.text('Google’s Big Sleep agent · SQLite, a widely used database · 2024', x0, 320, { size: 40, color: C.ink2, alpha: labA, kind: 'bodyReg' });
-	const fT = T.w('s07b', 'found'), rT = T.w('s07b', 'release'), xT = T.at('s07c', 0);
+	// subtitle from the cut; each part lights up as it is spoken (2024, Google's Big Sleep agent, SQLite)
+	const hY = T.w('s07b', '2024'), hG = T.w('s07b', 'google'), hS = T.w('s07b', 'sqlite');
+	const hi = (a, b) => appear(t, a - 0.1, 0.35) * (1 - appear(t, b - 0.1, 0.35));
+	const parts = [['Google’s Big Sleep agent', hi(hG, hS)], [' · ', 0], ['SQLite, a widely used database', appear(t, hS - 0.1, 0.35)], [' · ', 0], ['2024', hi(hY, hG)]];
+	const mix = (c1, c2, k) => '#' + [1, 3, 5].map((i) => Math.round(lerp(parseInt(c1.slice(i, i + 2), 16), parseInt(c2.slice(i, i + 2), 16), k)).toString(16).padStart(2, '0')).join('');
+	W.rich(parts.map(([s, h]) => [s, mix(C.ink2, C.accent, h)]), x0, 320, { size: 40, kind: 'bodyReg', alpha: labA });
+	const fT = T.w('s07a', 'find'), rT = T.w('s07b', 'release'), xT = T.at('s07c', 0);
 	const mark = (x, lab, t0, col, up) => {
 		const p = appear(t, t0 - 0.15, 0.45); if (p < 0.02) return;
 		ctx.save(); ctx.globalAlpha = p; ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); ctx.restore();
@@ -21,11 +26,13 @@ window.renderAt = (t) => {
 	const g = ease.out(seg(t, xT, xT + 0.8));
 	if (g > 0) { ctx.save(); ctx.fillStyle = 'rgba(47,111,68,0.16)'; ctx.fillRect(470, y - 34, (1300 - 470) * g, 68); ctx.restore(); }
 	mark(420, 'Flaw found', fT, E.STATUS.warn.fg, true);
+	const bA = appear(t, T.w('s07b', 'found') - 0.1, 0.45);  // FACTS D1: "an AI agent finding ... exploitable"
+	S.text('exploitable, found by an AI agent', 420, y - 118, { size: 34, color: E.STATUS.warn.fg, align: 'center', alpha: bA, kind: 'bodyReg' });
 	mark(1350, 'Official release', rT, C.accent, true);
 	mark(560, 'Fixed the same day', xT, E.STATUS.safe.solid, false);
 	const nA = appear(t, xT + 0.4, 0.5);
 	S.text('Fixed before release: users not affected', 960, 720, { size: 40, color: E.STATUS.safe.fg, align: 'center', alpha: nA });
-	W.source('Source: Google Project Zero, From Naptime to Big Sleep (2024)', t, T.at('s07b', 0));
+	W.source('Source: Google Project Zero, From Naptime to Big Sleep, 1 Nov 2024', t, 0);
 };
 window.__ready = true;
 </script></body></html>

@@ -6,30 +6,32 @@ const T = W.timing('s07');
 await W.setup();
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
-	S.begin(); W.header('The coming wave · Lesson 4', 3);
+	S.begin(); W.header('The AI wave · Lesson 4', 3);
 	W.title('Less exposed, quicker to patch', t, 0, { size: 64 });
 	const ctx = S.getCtx();
 	const iA = appear(t, 0.2, 0.5);
-	W.card(760, 230, 400, 100, { alpha: iA, fill: C.dark, stroke: C.dark });
-	S.text('The internet', 960, 296, { size: 44, color: '#FFFFFF', bg: C.dark, align: 'center', alpha: iA });
+	W.card(760, 224, 400, 96, { alpha: iA, fill: C.dark, stroke: C.dark });
+	S.text('The internet', 960, 288, { size: 44, color: '#FFFFFF', bg: C.dark, align: 'center', alpha: iA });
 	const cutT = T.w('s07a', 'off'), retT = T.w('s07b2', 'retire');
 	const nodes = [['Website', 0, false], ['Email', 1, false], ['Old file server', 2, 'retire'], ['Printer', 3, 'off'], ['Remote access', 4, false]];
 	nodes.forEach(([lab, i, kind]) => {
-		const x = 120 + i * 344, y = 470, w = 300, h = 110, p = appear(t, 0.4 + i * 0.12, 0.45);
+		const x = 120 + i * 344, y = 410, w = 300, h = 110, p = appear(t, 0.4 + i * 0.12, 0.45);
 		const cut = kind === 'off' ? ease.out(seg(t, cutT, cutT + 0.6)) : kind === 'retire' ? ease.out(seg(t, retT - 0.1, retT + 0.5)) : 0;
 		const ret = kind === 'retire' ? ease.out(seg(t, retT - 0.1, retT + 0.5)) : 0;
-		// link to the internet
-		ctx.save(); ctx.globalAlpha = p * (1 - cut * 0.85); ctx.strokeStyle = C.lineStrong; ctx.lineWidth = 4; if (cut > 0) ctx.setLineDash([10, 12]);
-		ctx.beginPath(); ctx.moveTo(x + w / 2, y); ctx.lineTo(960, 330); ctx.stroke(); ctx.restore();
-		const dim = 1 - 0.3 * Math.max(cut, ret);
-		W.card(x, y, w, h, { alpha: p * dim });
-		S.text(lab, x + w / 2, y + 68, { size: 36, color: C.ink, bg: C.surface, align: 'center', alpha: p * dim });
-		if (cut > 0.3 && kind === 'off') E.badge('OFFLINE', x + 70, y + 130, 'info', { size: 30, alpha: cut, solid: true });
-		if (ret > 0.3) E.badge('RETIRE', x + 82, y + 130, 'info', { size: 30, alpha: ret, solid: true });
+		// link to the internet: when cut, the line fades out completely (no stub left behind)
+		const x0 = x + w / 2, x1 = 960, y0 = y, y1 = 320;
+		ctx.save(); ctx.strokeStyle = C.lineStrong; ctx.lineWidth = 4;
+		ctx.globalAlpha = p * (1 - cut); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+		ctx.restore();
+		const off = Math.max(cut, ret);
+		W.card(x, y, w, h, { alpha: p * (1 - 0.25 * off), fill: off > 0.5 ? C.surface2 : undefined });
+		S.text(lab, x + w / 2, y + 68, { size: 36, color: off > 0.5 ? C.ink2 : C.ink, bg: off > 0.5 ? C.surface2 : C.surface, align: 'center', alpha: p });
+		if (cut > 0.3 && kind === 'off') E.badge('OFFLINE', x + 70, y + 126, 'info', { size: 30, alpha: cut, solid: true });
+		if (ret > 0.3) E.badge('RETIRE', x + 82, y + 126, 'info', { size: 30, alpha: ret, solid: true });
 	});
 	const pA = appear(t, T.at('s07b1', 0) - 0.1, 0.5);
-	if (pA > 0.02) W.pill('Critical patches: ideally within 24 to 48 hours', 960 - 420, 672, { size: 38, alpha: pA, fill: C.accent, color: '#FFFFFF' });
-	W.source('Sources: NCSC NZ, plan now for AI disruption (20 Nov 2026); Quarter Three Insights 2026', t, 0.4);
+	if (pA > 0.02) W.pill('Critical patches: ideally within 24 to 48 hours', 960 - 420, 618, { size: 38, alpha: pA, fill: C.accent, color: '#FFFFFF' });
+	W.source(['Sources: NCSC NZ, Businesses need to plan now for AI disruption (20 Nov 2026);', 'NCSC NZ, Quarter Three Cyber Security Insights 2026 (checked 11 Dec 2026)'], t, 0.4);
 };
 window.__ready = true;
 </script></body></html>

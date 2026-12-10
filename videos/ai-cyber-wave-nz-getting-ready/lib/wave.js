@@ -45,19 +45,36 @@ export function header(eyebrow, chapter, total = 4) {
 	}
 }
 
-// Big serif title, enters with a short rise.
+// Big serif title. t0 <= 0: on screen from the first frame (hard cut, no cream flash); else enters with a short rise.
 export function title(str, t, t0 = 0, o = {}) {
 	const size = o.size || 72, x = o.x ?? 120, y = o.y ?? 190, maxW = o.maxW || 1680;
-	const p = appear(t, t0, 0.6);
+	const p = t0 <= 0 ? 1 : appear(t, t0, 0.6);
 	const lines = S.wrap(str, 'display', size, maxW);
 	lines.forEach((ln, i) => S.text(ln, x, y + i * size * 1.12 + (1 - p) * 18, { kind: 'display', size, color: o.color || C.ink, alpha: p * (o.alpha ?? 1), bg: o.bg || C.bg, align: o.align, tag: 'headline' }));
 	return y + (lines.length - 1) * size * 1.12;
 }
 
-// Source line, bottom-left above the caption zone: "Source: NCSC NZ, 27 Nov 2026".
+// Source line, bottom-left above the caption zone, at a FIXED y for the whole scene (never reflowed):
+// "Source: NCSC NZ, ..., 27 Nov 2026". A string = one line (baseline 782, box ~756..790);
+// an array of two strings = two lines (baselines 742 and 782, box ~716..790). Whole box stays above y=800.
+export const SRC_Y = 782;
 export function source(str, t, t0 = 0, o = {}) {
-	const p = appear(t, t0, 0.5);
-	S.text(str, o.x ?? 120, o.y ?? 794, { kind: 'bodyReg', size: 32, color: C.ink2, alpha: p, bg: o.bg || C.bg, tag: 'source', align: o.align });
+	const p = appear(t, t0, 0.5), lines = Array.isArray(str) ? str : [str];
+	lines.forEach((ln, i) => S.text(ln, o.x ?? 120, (o.y ?? SRC_Y) - (lines.length - 1 - i) * 40, { kind: 'bodyReg', size: 32, color: C.ink2, alpha: p, bg: o.bg || C.bg, tag: 'source', align: o.align }));
+}
+
+// Closing card for the last lesson: `cover` fades the scene content out (cream over y 110..700), then `a` fades
+// the card in (centred, logo fully above y=800). Kicker and disclaimer stay visible, so no frame is ever blank.
+export function endCard(a, cover = a) {
+	const ctx = S.getCtx();
+	if (cover > 0.001) { ctx.save(); ctx.globalAlpha = cover; ctx.fillStyle = C.bg; ctx.fillRect(0, 110, 1920, 590); ctx.restore(); }
+	if (a <= 0.001) return;
+	const rise = (1 - a) * 16;
+	S.text('END OF THE COURSE', 960, 250 + rise, { size: 30, color: C.accent, align: 'center', alpha: a, tag: 'eyebrow' });
+	S.text('The AI wave: getting ready', 960, 350 + rise, { kind: 'display', size: 76, color: C.ink, align: 'center', alpha: a, tag: 'headline' });
+	S.text('for faster cyber threats', 960, 436 + rise, { kind: 'display', size: 76, color: C.ink, align: 'center', alpha: a, tag: 'headline' });
+	ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.accent; ctx.fillRect(960 - 110, 480 + rise, 220, 5); ctx.restore();
+	S.logoCentre(960, 590 + rise, 260, a);
 }
 
 // Rounded card with optional fill; alpha-aware.

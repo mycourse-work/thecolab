@@ -6,21 +6,21 @@ const T = W.timing('s09');
 await W.setup();
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
-	S.begin(); W.header('The coming wave · Lesson 3', 3);
-	W.title('Early results, reported by the people running them', t, T.at('s09a', 0) - 0.3, { size: 64 });
+	S.begin(); W.header('The AI wave · Lesson 3', 3);
+	W.title('Early results, reported by the people running them', t, 0, { size: 64 });
 	const rT = T.w('s09a', 'reported');
 	[['Google: a report on its own tool', 0], ['DARPA: a contest on planted flaws', 1]].forEach(([lab, i]) => {
-		const p = appear(t, rT - 0.1 + i * 0.3, 0.45);
+		const p = appear(t, T.at('s09a', 0) + i * 0.3, 0.45);
 		if (p > 0.02) W.pill(lab, 120 + i * 840, 300, { size: 38, alpha: p, fill: C.surface, color: C.ink, stroke: C.lineStrong });
 	});
 	const qA = appear(t, T.at('s09b', 0) - 0.1, 0.5);
 	W.card(120, 410, 1680, 320, { alpha: qA });
 	if (qA > 0.02) {
 		E.badge('GOOGLE PROJECT ZERO · 2024', 170, 440, 'info', { size: 30, alpha: qA });
-		S.text('“we want to reiterate that these are', 170, 580, { kind: 'display', size: 60, color: C.ink, bg: C.surface, alpha: qA });
+		S.text('“...we want to reiterate that these are', 170, 580, { kind: 'display', size: 60, color: C.ink, bg: C.surface, alpha: qA });
 		W.rich([['highly experimental', C.accent], [' results”', C.ink]], 170, 660, { size: 60, alpha: qA, bg: C.surface });
 	}
-	W.source('Sources: Google Project Zero (2024); DARPA AIxCC results (2025)', t, rT);
+	W.source('Sources: Google Project Zero, 1 Nov 2024; DARPA AIxCC results, August 2025', t, 0);
 };
 window.__ready = true;
 </script></body></html>

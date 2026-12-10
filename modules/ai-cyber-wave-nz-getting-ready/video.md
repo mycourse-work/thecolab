@@ -12,7 +12,7 @@ Allow about 3 minutes for the video. A text summary follows it.
 
 Nobody knows exactly how AI will change cyber attacks, but the National Cyber Security Centre (NCSC) says the good news is we know what we need to do. It also warns there may be little warning before disruption, so plan now at three levels.
 
-**Home:** long passphrases in a password manager, two-factor authentication on banking, email and social media, and automatic updates. If someone you know asks for money or help, check with them another way first. Forward scam texts free to 7726, and report cyber incidents to the NCSC online or on 0800 114 115.
+**Home:** long passphrases in a password manager, two-factor authentication on banking, email and social media, and automatic updates. If someone you know asks for money or help, check with them another way first. Forward scam texts free to 7726 (Department of Internal Affairs), and report cyber incidents to the NCSC on 0800 114 115 or online any time at ncsc.govt.nz/report. If someone is in danger, or a crime is happening now, call 111.
 
 **Work:** many AI-enabled attack tools get in with stolen logins, so turn on multi-factor authentication everywhere. Take anything off the internet that does not need to be there, patch critical fixes ideally within 24 to 48 hours, retire old technology, keep a tested offline backup, and print an incident plan with out-of-hours numbers and practise it.
 

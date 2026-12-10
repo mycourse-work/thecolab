@@ -14,7 +14,7 @@ TOTAL=$(python3 -c "import json;print(json.load(open('build/timeline.json'))['to
 [ -s music.wav ] && [ "$(python3 -c "import wave;w=wave.open('music.wav');print(round(w.getnframes()/w.getframerate(),1))")" = "$(python3 -c "print(round($TOTAL,1))")" ] || python3 tools/music.py "$TOTAL" music.wav
 SCENES=$(python3 -c "import json;print(' '.join(json.load(open('build/timeline.json'))['scenes']))")
 TODO=${*:-$SCENES}
-for s in $TODO; do $H node tools/render.mjs "$s"; done
+for s in $TODO; do $H ${NODE:-node} tools/render.mjs "$s"; done  # NODE=/usr/bin/node on hosts where node is a bun shim
 list=build/concat.txt; : > $list
 for s in $SCENES; do echo "file '$PWD/out/scenes/$s.mp4'" >> $list; done
 $H ffmpeg -y -loglevel error -f concat -safe 0 -i $list -c copy build/picture.mp4

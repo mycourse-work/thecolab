@@ -6,42 +6,41 @@ const T = W.timing('s12');
 await W.setup();
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
-	S.begin(); W.header('The coming wave · Lesson 3', 4);
+	S.begin(); W.header('The AI wave · Lesson 3', 4);
 	W.title('Then the check', t, 0, { size: 64 });
 	const ctx = S.getCtx(), nT = T.w('s12a', '466'), cT = T.w('s12a', '247');
-	const ex = T.at('s12b', 0);
-	const top = 1 - 0.0; // bar block (fades down slightly when the example arrives)
-	const dim = 1;
-	const bA = appear(t, T.at('s12a2', 0), 0.5) * dim;
-	S.text('466 pages re-checked by its own checking agents', 120, 300, { size: 40, color: C.ink, alpha: bA });
-	const x0 = 120, wTot = 1680, y = 330, h = 100;
-	const grow = ease.out(seg(t, nT - 0.1, nT + 0.9)), oA = appear(t, 0.3, 0.5);
+	const bA = appear(t, T.at('s12a', 0) - 0.1, 0.5);
+	S.text('466 pages re-checked by its checking agents', 120, 290, { size: 40, color: C.ink, alpha: bA });
+	const x0 = 120, wTot = 1680, y = 315, h = 96;
+	const grow = ease.out(seg(t, nT - 0.1, nT + 0.9)), oA = appear(t, 0.1, 0.4);
 	ctx.save(); ctx.globalAlpha = oA; S.rrect(x0, y, wTot, h, 18); ctx.strokeStyle = C.lineStrong; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
 	ctx.save(); ctx.globalAlpha = bA; S.rrect(x0, y, wTot * Math.max(0.02, grow), h, 18); ctx.fillStyle = C.lineStrong; ctx.fill(); ctx.restore();
+	const gL = appear(t, nT + 0.4, 0.4) * (1 - appear(t, cT - 0.1, 0.4));  // "466 re-checked" while the bar is all grey
+	if (gL > 0.01) S.text('466 re-checked', x0 + 30, y + 64, { size: 44, color: C.ink, bg: C.lineStrong, alpha: gL });
 	const split = ease.inOut(seg(t, cT - 0.1, cT + 0.9));
 	if (split > 0) {
 		const wc = wTot * 247 / 466 * split;
-		ctx.save(); ctx.globalAlpha = dim; S.rrect(x0 + wTot - wc, y, wc, h, 18); ctx.fillStyle = E.STATUS.warn.solid; ctx.fill(); ctx.restore();
-		const lA = appear(t, cT + 0.5, 0.5) * dim;
-		S.text('247 needed a correction', x0 + wTot - 30, y + 66, { size: 44, color: '#FFFFFF', bg: E.STATUS.warn.solid, align: 'right', alpha: lA });
-		S.text('219 confirmed', x0 + 30, y + 66, { size: 44, color: C.ink, bg: C.lineStrong, alpha: lA });
+		ctx.save(); S.rrect(x0 + wTot - wc, y, wc, h, 18); ctx.fillStyle = E.STATUS.warn.solid; ctx.fill(); ctx.restore();
+		const lA = appear(t, cT + 0.5, 0.5);
+		S.text('247 needed a correction', x0 + wTot - 30, y + 64, { size: 44, color: '#FFFFFF', bg: E.STATUS.warn.solid, align: 'right', alpha: lA });
+		S.text('219 confirmed', x0 + 30, y + 64, { size: 44, color: C.ink, bg: C.lineStrong, alpha: lA });
 	}
-	// our own catch
-	const eA = appear(t, ex - 0.1, 0.5);
+	// the error we caught ourselves: card and its draft line arrive together on the sentence
+	const eA = appear(t, T.at('s12b', 0) - 0.1, 0.5);
 	if (eA > 0.02) {
-		W.card(120, 500, 1680, 230, { alpha: eA });
-		E.badge('WE ALSO SPOTTED', 160, 526, 'info', { size: 30, alpha: eA });
-		const dA = appear(t, T.w('s12b', 'draft') - 0.1, 0.45);
+		W.card(120, 450, 1680, 230, { alpha: eA });
+		E.badge('WE CAUGHT ONE OURSELVES', 160, 474, 'info', { size: 30, alpha: eA });
+		const dA = appear(t, T.at('s12b', 0) + 0.2, 0.45);
 		const pre = 'Draft: Exchange Server 2016 extended support ended ';
-		S.text(pre, 160, 650, { size: 42, color: C.ink, bg: C.surface, alpha: dA });
+		S.text(pre, 160, 610, { size: 42, color: C.ink, bg: C.surface, alpha: dA });
 		const px = 160 + W.measure(pre, 'body', 42);
-		S.text('2020', px, 650, { size: 42, color: E.STATUS.stop.solid, bg: C.surface, alpha: dA });
+		S.text('2020', px, 610, { size: 42, color: E.STATUS.stop.solid, bg: C.surface, alpha: dA });
 		const mT = T.w('s12b', 'microsoft');
-		W.strike(px - 4, 650, W.measure('2020', 'body', 42) + 8, 42, ease.out(seg(t, mT - 0.2, mT + 0.3)));
+		W.strike(px - 4, 610, W.measure('2020', 'body', 42) + 8, 42, ease.out(seg(t, mT - 0.2, mT + 0.3)));
 		const mA = appear(t, mT - 0.1, 0.45);
-		W.pill('Microsoft: October 2025', 1290, 520, { size: 38, alpha: mA, fill: E.STATUS.safe.bg, color: E.STATUS.safe.fg, stroke: E.STATUS.safe.bd });
+		W.pill('Microsoft: October 2025', 1265, 468, { size: 38, alpha: mA, fill: E.STATUS.safe.bg, color: E.STATUS.safe.fg, stroke: E.STATUS.safe.bd });
 	}
-	W.source('Sources: TheColab Cyber Defence Commons, 11 Dec 2026; Microsoft Lifecycle, Exchange Server 2016', t, T.at('s12a2', 0));
+	W.source(['Sources: The Colab Cyber Defence Commons, as at 11 Dec 2026;', 'Microsoft Lifecycle, Exchange Server 2016, checked 11 Dec 2026'], t, 0);
 };
 window.__ready = true;
 </script></body></html>

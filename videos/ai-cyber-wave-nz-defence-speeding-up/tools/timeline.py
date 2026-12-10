@@ -63,7 +63,7 @@ order = list(scenes)
 TL, glob, t0 = {}, [], 0.0
 vo = array.array("h", [0] * int(SR * 600))
 for si, sid in enumerate(order):
-    t = LEAD; items = []
+    t = LEAD + EXTRA.get(sid + "_lead", 0); items = []  # optional per-scene longer lead (e.g. a title card before the first clip)
     for ci, (cid, cap, tts) in enumerate(scenes[sid]):
         a = wav_of(cid); s0, s1 = bounds(a)
         al = json.loads((ROOT / f"vo/clips/{cid}.align.json").read_text())["alignment"]

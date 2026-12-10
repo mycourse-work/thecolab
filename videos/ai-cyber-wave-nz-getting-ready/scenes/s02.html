@@ -6,17 +6,17 @@ const T = W.timing('s02');
 const I = await W.setup({ home: '../assets/household-plan.jpg', work: '../assets/business-plan.jpg', comm: '../assets/community-hall.jpg' });
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
-	S.begin(); W.header('The coming wave · Lesson 4', 1);
-	const wA = appear(t, T.at('s02a', 0) - 0.1, 0.5);
-	W.rich([['“there may be ', C.ink], ['little warning', C.accent], [' of disruption before it happens”', C.ink]], 120, 200, { size: 54, alpha: wA });
+	S.begin(); W.header('The AI wave · Lesson 4', 1);
+	const wA = 1; // quote on screen from the first frame (no empty opener)
+	W.rich([['“...there may be ', C.ink], ['little warning', C.accent], [' of disruption before it happens”', C.ink]], 120, 200, { size: 54, alpha: wA });
 	const items = [['Home', I.home, T.w('s02b2', 'home')], ['Work', I.work, T.w('s02b2', 'work')], ['Community', I.comm, T.w('s02b2', 'community')]];
 	items.forEach(([lab, img, t0], i) => {
-		const p = appear(t, T.at('s02b1', 0) - 0.1 + i * 0.25, 0.5), l = appear(t, t0 - 0.2, 0.4), x = 120 + i * 570, y = 270 + (1 - p) * 20;
+		const p = appear(t, 0.5 + i * 0.25, 0.5), l = appear(t, t0 - 0.2, 0.4), x = 120 + i * 570, y = 262 + (1 - p) * 20;
 		if (p < 0.02) return;
-		W.photo(img, x, y, 540, 380, t, T.dur, { alpha: p });
-		S.text(lab, x + 4, 720, { kind: 'display', size: 60, color: C.ink, alpha: l });
+		W.photo(img, x, y, 540, 350, t, T.dur, { alpha: p });
+		S.text(lab, x + 4, 686, { kind: 'display', size: 60, color: C.ink, alpha: l });
 	});
-	W.source('Source: NCSC NZ, Cyber Threat Report 2026 (foreword)', t, T.at('s02a', 0));
+	W.source('Source: NCSC NZ, Cyber Threat Report 2026, foreword (checked 11 Dec 2026)', t, T.at('s02a', 0) - 0.1);
 };
 window.__ready = true;
 </script></body></html>

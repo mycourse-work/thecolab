@@ -1,265 +1,253 @@
 WEBVTT
 
 1
-00:00:00.540 --> 00:00:03.930
+00:00:02.940 --> 00:00:06.330
 Attackers are using AI to move faster.
 
 2
-00:00:04.730 --> 00:00:06.270
+00:00:07.130 --> 00:00:08.670
 Here's the other side:
 
 3
-00:00:06.290 --> 00:00:08.440
+00:00:08.690 --> 00:00:10.840
 defenders are speeding up too.
 
 4
-00:00:09.297 --> 00:00:13.887
+00:00:12.107 --> 00:00:16.617
 In November 2026, New Zealand's NCSC said
 
 5
-00:00:14.707 --> 00:00:17.327
+00:00:17.387 --> 00:00:20.007
 AI-enabled attacks are not necessarily
 
 6
-00:00:17.347 --> 00:00:19.137
+00:00:20.027 --> 00:00:21.817
 more sophisticated.
 
 7
-00:00:19.957 --> 00:00:22.497
+00:00:22.637 --> 00:00:25.177
 What makes them significant is their speed
 
 8
-00:00:22.517 --> 00:00:23.907
+00:00:25.197 --> 00:00:26.587
 and scale.
 
 9
-00:00:24.707 --> 00:00:27.887
+00:00:27.387 --> 00:00:30.567
 Its advice: defenders should use AI to
 
 10
-00:00:27.907 --> 00:00:30.097
+00:00:30.587 --> 00:00:32.777
 compress their own timeline.
 
 11
-00:00:30.930 --> 00:00:33.270
+00:00:33.630 --> 00:00:35.970
 The simplest speed-up is already on your
 
 12
-00:00:33.290 --> 00:00:35.920
+00:00:35.990 --> 00:00:38.620
 phone: automatic updates.
 
 13
-00:00:36.720 --> 00:00:38.380
+00:00:39.420 --> 00:00:41.080
 When a weakness is found,
 
 14
-00:00:38.400 --> 00:00:40.430
+00:00:41.100 --> 00:00:43.130
 developers fix the code
 
 15
-00:00:41.330 --> 00:00:43.680
+00:00:44.030 --> 00:00:46.380
 and send it to you as an update.
 
 16
-00:00:44.583 --> 00:00:48.293
+00:00:48.283 --> 00:00:51.993
 For businesses, the NCSC now says:
 
 17
-00:00:49.153 --> 00:00:52.413
+00:00:52.853 --> 00:00:56.113
 install critical patches ideally within 24
 
 18
-00:00:52.433 --> 00:00:54.303
+00:00:56.133 --> 00:00:58.003
 to 48 hours.
 
 19
-00:00:55.883 --> 00:00:58.233
+00:00:59.583 --> 00:01:01.933
 Next, passkeys.
 
 20
-00:00:59.073 --> 00:01:01.453
+00:01:02.773 --> 00:01:05.153
 A passkey is tied to your account on the
 
 21
-00:01:01.473 --> 00:01:03.503
+00:01:05.173 --> 00:01:07.203
 real website or app,
 
 22
-00:01:04.363 --> 00:01:06.793
+00:01:08.063 --> 00:01:10.493
 and you unlock it like your phone.
 
 23
-00:01:07.583 --> 00:01:09.883
+00:01:11.283 --> 00:01:13.583
 There's no password for a fake site to
 
 24
-00:01:09.903 --> 00:01:10.973
+00:01:13.603 --> 00:01:14.673
 steal.
 
 25
-00:01:11.730 --> 00:01:15.520
+00:01:16.430 --> 00:01:20.220
 The NCSC lists passkeys and multi-factor
 
 26
-00:01:15.610 --> 00:01:16.720
+00:01:20.310 --> 00:01:21.420
 authentication
 
 27
-00:01:17.590 --> 00:01:19.650
+00:01:22.290 --> 00:01:24.350
 among simple tools against common
 
 28
-00:01:19.670 --> 00:01:20.980
+00:01:24.370 --> 00:01:25.680
 cybercrime.
 
 29
-00:01:22.640 --> 00:01:26.350
-AI is also finding flaws for defenders.
+00:01:27.330 --> 00:01:31.200
+Defenders are also using AI to find flaws.
 
 30
-00:01:27.170 --> 00:01:30.670
+00:01:31.990 --> 00:01:35.490
 In 2024, Google said its Big Sleep agent
 
 31
-00:01:30.690 --> 00:01:32.960
+00:01:35.510 --> 00:01:37.780
 found an exploitable flaw
 
 32
-00:01:33.780 --> 00:01:37.000
+00:01:38.600 --> 00:01:41.820
 in SQLite, a widely used database,
 
 33
-00:01:37.020 --> 00:01:38.450
+00:01:41.840 --> 00:01:43.270
 before release.
 
 34
-00:01:39.260 --> 00:01:41.690
+00:01:44.080 --> 00:01:46.510
 It was fixed the same day.
 
 35
-00:01:43.107 --> 00:01:46.687
+00:01:47.907 --> 00:01:51.487
 In 2025, in a US government AI Cyber
 
 36
-00:01:46.707 --> 00:01:47.777
+00:01:51.507 --> 00:01:52.577
 Challenge,
 
 37
-00:01:48.717 --> 00:01:53.017
+00:01:53.517 --> 00:01:57.817
 AI systems found 54 of 63 planted flaws,
 
 38
-00:01:53.037 --> 00:01:55.067
+00:01:57.837 --> 00:01:59.867
 and patched 43.
 
 39
-00:01:55.870 --> 00:01:57.690
+00:02:02.670 --> 00:02:04.490
 These are early results,
 
 40
-00:01:57.710 --> 00:01:59.580
+00:02:04.510 --> 00:02:06.380
 reported by the people running them.
 
 41
-00:02:00.560 --> 00:02:03.340
+00:02:07.360 --> 00:02:10.140
 Google called its own first results highly
 
 42
-00:02:03.360 --> 00:02:04.910
+00:02:10.160 --> 00:02:11.710
 experimental.
 
 43
-00:02:05.697 --> 00:02:08.687
+00:02:12.497 --> 00:02:15.487
 At The Colab, we're testing this idea.
 
 44
-00:02:09.497 --> 00:02:12.037
-A swarm of AI agents reads published
+00:02:15.907 --> 00:02:19.167
+Our AI agents read only published security
 
 45
-00:02:12.057 --> 00:02:14.727
-advisories and security records.
+00:02:19.187 --> 00:02:20.497
+advisories.
 
 46
-00:02:15.547 --> 00:02:18.537
-It never scans anyone's systems.
+00:02:20.977 --> 00:02:24.527
+They never scan or test anyone's systems.
 
 47
-00:02:19.384 --> 00:02:22.284
-By 11 December 2026,
+00:02:25.447 --> 00:02:30.437
+So far, they have drafted 5,801 pages.
 
 48
-00:02:22.304 --> 00:02:26.294
-it had drafted 5,801 pages,
+00:02:32.480 --> 00:02:36.260
+Checking agents re-checked 466 of them,
 
 49
-00:02:27.194 --> 00:02:31.944
-including 3,047 on single vulnerabilities.
+00:02:36.280 --> 00:02:39.470
+and 247 needed a correction.
 
 50
-00:02:32.814 --> 00:02:34.284
-Then the check.
+00:02:39.990 --> 00:02:41.610
+We caught one ourselves:
 
 51
-00:02:35.174 --> 00:02:38.754
-Its own checking agents re-checked 466
-
-52
-00:02:38.774 --> 00:02:41.284
-pages against the publisher's page.
-
-53
-00:02:42.184 --> 00:02:45.494
-247 needed a correction.
-
-54
-00:02:46.364 --> 00:02:48.794
-We also spotted one ourselves:
-
-55
-00:02:49.734 --> 00:02:53.394
+00:02:41.630 --> 00:02:44.930
 a draft said Exchange Server 2016 extended
 
-56
-00:02:53.414 --> 00:02:56.004
+52
+00:02:44.950 --> 00:02:47.380
 support ended in 2020.
 
-57
-00:02:56.864 --> 00:03:00.494
+53
+00:02:48.210 --> 00:02:51.840
 Microsoft says October 2025.
 
-58
-00:03:01.371 --> 00:03:03.671
+54
+00:02:52.703 --> 00:02:55.003
 So AI drafts fast,
 
-59
-00:03:03.691 --> 00:03:06.281
+55
+00:02:55.023 --> 00:02:57.613
 but speed is not accuracy.
 
-60
-00:03:07.111 --> 00:03:09.941
+56
+00:02:58.443 --> 00:03:01.273
 Always check the original source.
 
-61
-00:03:10.784 --> 00:03:13.644
+57
+00:03:02.116 --> 00:03:04.976
 This week: turn on automatic updates on
 
-62
-00:03:13.664 --> 00:03:15.614
+58
+00:03:04.996 --> 00:03:06.946
 your phone and computer.
 
-63
-00:03:16.404 --> 00:03:19.024
+59
+00:03:07.736 --> 00:03:10.356
 Set up a passkey on one important account
 
-64
-00:03:19.044 --> 00:03:20.274
+60
+00:03:10.376 --> 00:03:11.606
 that offers it.
 
-65
-00:03:21.014 --> 00:03:24.034
+61
+00:03:12.346 --> 00:03:15.366
 And at work, ask how fast critical patches
 
-66
-00:03:24.054 --> 00:03:25.044
+62
+00:03:15.386 --> 00:03:16.376
 go on.
+
+63
+00:03:17.183 --> 00:03:19.853
+Next lesson: getting ready.

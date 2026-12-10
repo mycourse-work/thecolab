@@ -1,0 +1,18 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s15');
+await W.setup();
+window.SCENE = { duration: T.dur };
+// end card: next lesson, disclaimer (fixed, on from frame 0), the only logo in the video (fully above y=800)
+window.renderAt = (t) => {
+	S.begin(); W.header('The AI wave · Lesson 3', 4);
+	S.text('NEXT LESSON', 120, 330, { size: 36, color: C.accent, tag: 'next' });
+	S.text('Getting ready', 120, 450, { kind: 'display', size: 110, color: C.ink, tag: 'next' });
+	S.logoCentre(1560, 400, 300, appear(t, 0.2, 0.5));
+	S.text('General information only, not professional security advice.', 120, 690, { size: 36, color: C.ink2, bg: C.bg });
+	S.text('Based on public NCSC NZ and Own Your Online guidance.', 120, 744, { size: 32, color: C.ink2, bg: C.bg });
+};
+window.__ready = true;
+</script></body></html>

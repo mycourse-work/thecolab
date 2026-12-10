@@ -6,18 +6,20 @@ const T = W.timing('s09');
 const I = await W.setup({ comm: '../assets/community-hall.jpg' });
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
-	S.begin(); W.header('The coming wave · Lesson 4', 4);
+	S.begin(); W.header('The AI wave · Lesson 4', 4);
 	W.title('Community: warnings must reach people', t, 0, { size: 64 });
 	W.photo(I.comm, 120, 240, 760, 490, t, T.dur);
-	const wq = appear(t, T.w('s09a', 'warnings') - 0.1, 0.5) * (1 - seg(t, T.at('s09b1', 0) - 0.5, T.at('s09b1', 0) - 0.1));
-	if (wq > 0.02) E.para('Warnings only help when they reach people.', 960, 440, 820, { size: 60, kind: 'display', color: C.ink, bg: C.bg, alpha: wq, lineHeight: 74 });
-	const nT = T.w('s09b1', '26,000'), a = appear(t, T.at('s09b1', 0) - 0.1, 0.5), b = appear(t, nT - 0.1, 0.5);
+	// cross-fade: the principle eases out (drifting up) while the December 2025 figure eases in
+	const xf = ease.inOut(seg(t, T.at('s09b1', 0) - 0.9, T.at('s09b1', 0) - 0.4));
+	const wq = appear(t, T.w('s09a', 'warnings') - 0.1, 0.5) * (1 - xf);
+	if (wq > 0.02) E.para('Warnings only help when they reach people.', 960, 440 - xf * 24, 820, { size: 60, kind: 'display', color: C.ink, bg: C.bg, alpha: wq, lineHeight: 74 });
+	const nT = T.w('s09b1', '26,000'), a = appear(t, T.at('s09b1', 0) - 0.4, 0.6), b = appear(t, nT - 0.1, 0.5);
 	S.text('In December 2025 the NCSC contacted', 960, 330, { size: 40, color: C.ink2, alpha: a, kind: 'bodyReg' });
 	S.text('26,000', 960, 490, { kind: 'display', size: 150, color: C.accent, alpha: b });
 	S.text('New Zealanders', 960, 570, { size: 50, color: C.ink, alpha: b });
 	const c = appear(t, T.at('s09b2', 0) - 0.1, 0.5);
-	E.para('whose logins had been stolen by malware (Lumma Stealer).', 960, 650, 840, { size: 38, color: C.ink, bg: C.bg, alpha: c });
-	W.source('Source: NCSC NZ, Cyber Threat Report 2026, Judgement 3', t, T.at('s09b1', 0));
+	E.para('whose logins had been stolen by malware.', 960, 650, 840, { size: 38, color: C.ink, bg: C.bg, alpha: c });
+	W.source('Source: NCSC NZ, Cyber Threat Report 2026, Judgement 3 (Lumma Stealer; checked 11 Dec 2026)', t, T.at('s09b1', 0) - 0.4);
 };
 window.__ready = true;
 </script></body></html>

@@ -104,8 +104,8 @@
  [
   "s07",
   "s07a",
-  "AI is also finding flaws for defenders.",
-  "A I is also finding flaws for defenders."
+  "Defenders are also using AI to find flaws.",
+  "Defenders are also using A I to find flaws."
  ],
  [
   "s07",
@@ -158,56 +158,32 @@
  [
   "s10",
   "s10b1",
-  "A swarm of AI agents reads published advisories and security records.",
-  "A swarm of A I agents reads published advisories and security records."
+  "Our AI agents read only published security advisories.",
+  "Our A I agents read only published security advisories."
  ],
  [
   "s10",
   "s10b2",
-  "It never scans anyone's systems.",
-  "It never scans anyone's systems."
+  "They never scan or test anyone's systems.",
+  "They never scan or test anyone's systems."
  ],
  [
   "s11",
   "s11a1",
-  "By 11 December 2026, it had drafted 5,801 pages,",
-  "By the eleventh of December, twenty twenty-six, it had drafted five thousand, eight hundred and one pages,"
- ],
- [
-  "s11",
-  "s11a2",
-  "including 3,047 on single vulnerabilities.",
-  "including three thousand and forty-seven on single vulnerabilities."
+  "So far, they have drafted 5,801 pages.",
+  "So far, they have drafted five thousand, eight hundred and one pages."
  ],
  [
   "s12",
   "s12a1",
-  "Then the check.",
-  "Then the check."
- ],
- [
-  "s12",
-  "s12a2",
-  "Its own checking agents re-checked 466 pages against the publisher's page.",
-  "Its own checking agents re-checked four hundred and sixty-six pages against the publisher's page."
- ],
- [
-  "s12",
-  "s12a3",
-  "247 needed a correction.",
-  "Two hundred and forty-seven needed a correction."
+  "Checking agents re-checked 466 of them, and 247 needed a correction.",
+  "Checking agents re-checked four hundred and sixty-six of them, and two hundred and forty-seven needed a correction."
  ],
  [
   "s12",
   "s12b1",
-  "We also spotted one ourselves:",
-  "We also spotted one ourselves:"
- ],
- [
-  "s12",
-  "s12b2",
-  "a draft said Exchange Server 2016 extended support ended in 2020.",
-  "a draft said Exchange Server twenty sixteen extended support ended in twenty twenty."
+  "We caught one ourselves: a draft said Exchange Server 2016 extended support ended in 2020.",
+  "We caught one ourselves: a draft said Exchange Server twenty sixteen extended support ended in twenty twenty."
  ],
  [
   "s12",
@@ -244,5 +220,11 @@
   "s14c",
   "And at work, ask how fast critical patches go on.",
   "And at work, ask how fast critical patches go on."
+ ],
+ [
+  "s15",
+  "s15a",
+  "Next lesson: getting ready.",
+  "Next lesson: getting ready."
  ]
 ]

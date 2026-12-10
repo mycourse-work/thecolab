@@ -80,7 +80,7 @@ description: Pick your actions for home, work and community, then copy a short p
 ## The core habits
 
 No plan stops every attack: the NCSC says "some threats may not be preventable". But these habits come up again and again in NCSC and Own Your Online advice:
-- **Strong logins:** passphrases, a password manager, 2FA or passkeys.
+- **Strong sign-ins:** passphrases, a password manager, 2FA or passkeys.
 - **Fast updates:** automatic at home, critical patches ideally within 24 to 48 hours at work.
 - **Tested backups:** one copy offline, and a test restore.
 - **Check another way:** a call-back or code word before money or passwords change hands.

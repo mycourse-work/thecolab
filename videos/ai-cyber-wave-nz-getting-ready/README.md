@@ -1,6 +1,6 @@
 # ai-cyber-wave-nz-getting-ready video
 
-Run `./build.sh` in this directory (Python 3, Node 22+, Chromium, FFmpeg on PATH). It uses the checked-in narration clips (vo/clips/*.mp3 with ElevenLabs character alignment), builds the timeline and captions from them, synthesises the music bed (tools/music.py, stdlib only), renders each scene (scenes/sNN.html, Canvas 2D at 1920x1080, 30 fps) through headless Chromium, joins and mixes (voice over ducked music, -16 LUFS), and copies ai-cyber-wave-nz-module-4.mp4, .vtt and -poster.jpg into ../../modules/ai-cyber-wave-nz-getting-ready/assets/. `./build.sh s05` re-renders one scene and re-joins.
+Run `./build.sh` in this directory (Python 3, Node 22+, Chromium, FFmpeg on PATH). It uses the checked-in narration clips (vo/clips/*.mp3 with ElevenLabs character alignment), builds the timeline and captions from them, synthesises the music bed (tools/music.py, stdlib only), renders each scene (scenes/sNN.html, Canvas 2D at 1920x1080, 30 fps) through headless Chromium, joins and mixes (voice over ducked music, -14 LUFS, true peak under -1.5 dBTP), and copies ai-cyber-wave-nz-module-4.mp4, .vtt and -poster.jpg into ../../modules/ai-cyber-wave-nz-getting-ready/assets/. `./build.sh s05` re-renders one scene and re-joins.
 
 To regenerate narration (needs ElevenLabs access): `python3 tools/gen_vo.py <clipId>`. Script and spoken text: vo/clips.json. Pace: tools/timeline.py and vo/extra_hold.json (pauses only; the voice is never sped up or slowed).
 

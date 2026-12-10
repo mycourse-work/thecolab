@@ -6,7 +6,7 @@ const T = W.timing('s06');
 const I = await W.setup({ work: '../assets/business-plan.jpg' });
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
-	S.begin(); W.header('The coming wave · Lesson 4', 3);
+	S.begin(); W.header('The AI wave · Lesson 4', 3);
 	W.title('Work: stolen logins are the way in', t, 0, { size: 64 });
 	W.photo(I.work, 120, 240, 700, 490, t, T.dur);
 	const qA = appear(t, T.w('s06a1', 'ncsc') - 0.1, 0.5);
@@ -19,9 +19,9 @@ window.renderAt = (t) => {
 	if (mA > 0.02) {
 		W.card(880, 580, 920, 150, { alpha: mA, fill: C.accent, stroke: C.accent });
 		S.text('Multi-factor authentication on', 920, 640, { size: 46, color: '#FFFFFF', bg: C.accent, alpha: mA });
-		S.text('everywhere, starting with email', 920, 700, { size: 40, color: '#FFFFFF', bg: C.accent, alpha: appear(t, T.w('s06b', 'starting') - 0.1, 0.5), kind: 'bodyReg' });
+		S.text('everywhere, starting with email', 920, 700, { size: 40, color: '#FFFFFF', bg: C.accent, alpha: mA, kind: 'bodyReg' });
 	}
-	W.source('Source: NCSC NZ, Businesses and organisations need to plan now for AI disruption', t, T.at('s06a2', 0));
+	W.source('Source: NCSC NZ, Businesses need to plan now for AI disruption (20 Nov 2026)', t, T.w('s06a1', 'ncsc') - 0.1);
 };
 window.__ready = true;
 </script></body></html>
