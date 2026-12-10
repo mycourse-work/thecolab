@@ -1,0 +1,33 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s03: the map of six places (reference scene for this video's structure)
+import { S, at, header, setupSoc, logoTop, glyph, PLACES, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's03', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const t0 = at(SID, 'map'), t1 = at(SID, 'places');           // tiles pop from "map" to "job"
+const COLS = 3, TW = 520, TH = 210, GX = 40, GY = 40, X0 = (1920 - (COLS * TW + (COLS - 1) * GX)) / 2, Y0 = 330;
+window.renderAt = (t) => {
+	S.begin();
+	header(null, 'Six places, each with its own job', t, Math.max(0, at(SID, 'six') - 0.4));
+	const ctx = S.getCtx();
+	PLACES.forEach((p, i) => {
+		const ti = t0 + (i * (t1 - t0)) / (PLACES.length - 1) - 0.2;
+		const a = S.appear(t, ti, 0.5); if (a <= 0) return;
+		const x = X0 + (i % COLS) * (TW + GX), y = Y0 + Math.floor(i / COLS) * (TH + GY) + (1 - a) * 24;
+		ctx.save(); ctx.globalAlpha = a; S.card(x, y, TW, TH, { r: 22 }); ctx.restore();
+		ctx.save(); ctx.globalAlpha = a;
+		ctx.beginPath(); ctx.arc(x + 80, y + TH / 2, 48, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
+		ctx.restore();
+		glyph(p.glyph, x + 80, y + TH / 2, 52, C.accent);
+		const name = p.name, size = S.wrap(name, 'body', 44, TW - 170).length > 1 ? 38 : 44;
+		const lines = S.wrap(name, 'body', size, TW - 170);
+		lines.forEach((ln, k) => S.text(ln, x + 150, y + 78 + k * (size + 4), { size, color: C.ink, alpha: a, bg: C.surface, tag: 'tile' }));
+		S.text(p.job, x + 150, y + 78 + lines.length * (size + 4) + 26, { kind: 'bodyReg', size: 36, color: C.ink2, alpha: a, bg: C.surface, tag: 'tile' });
+	});
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

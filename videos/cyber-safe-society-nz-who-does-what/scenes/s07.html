@@ -1,0 +1,78 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s07: Netsafe. A chat thread (bars only, last bubble angry red) shrinks aside as the Netsafe card slides in.
+import { S, at, header, source, setupSoc, logoTop, glyph, placeStrip, sceneDur, RED } from '../lib/soc.js';
+await setupSoc();
+const SID = 's07', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const tB3 = at(SID, 'threatened') - 0.4;            // angry last bubble
+const tNet = at(SID, 'netsafe') - 0.4;              // title + thread shrinks + card slides in
+const tAppr = at(SID, 'approved') - 0.5;            // approved-agency row
+// chat thread in local coords (TW x TH), drawn big first, then scaled into the left of the stage
+const TW = 760, TH = 480;
+const BIG = { x: 800, y: 290, s: 0.92 }, SMALL = { x: 460, y: 395, s: 0.5 };
+const BUBBLES = [
+	{ w: 430, h: 72, bars: [300], t0: -1 },
+	{ w: 540, h: 100, bars: [440, 260], t0: -1 },
+	{ w: 480, h: 100, bars: [380, 220], t0: tB3, angry: true },
+];
+function thread(t) {
+	const ctx = S.getCtx();
+	S.card(0, 0, TW, TH, { r: 28 });
+	// contact header: grey avatar + name bar (no readable name)
+	ctx.beginPath(); ctx.arc(56, 52, 24, 0, Math.PI * 2); ctx.fillStyle = '#DAD5CA'; ctx.fill();
+	S.rrect(96, 42, 170, 20, 10); ctx.fillStyle = '#DAD5CA'; ctx.fill();
+	ctx.fillStyle = C.line; ctx.fillRect(0, 96, TW, 2);
+	let y = 120;
+	BUBBLES.forEach((b) => {
+		const a = S.appear(t, b.t0, 0.45);
+		if (a > 0) {
+			ctx.save(); ctx.globalAlpha *= a; ctx.translate(0, (1 - a) * 16);
+			S.bubble(40, y, b.w, b.h, { fill: '#ECE8E0' });
+			if (b.angry) {
+				ctx.save(); ctx.lineWidth = 5; ctx.strokeStyle = RED; S.rrect(40, y, b.w, b.h, 22); ctx.stroke(); ctx.restore();
+				glyph('alert', 40 + b.w + 52, y + b.h / 2, 52, RED);
+			}
+			b.bars.forEach((bw, k) => { S.rrect(70, y + 26 + k * 32, bw, 20, 10); ctx.fillStyle = b.angry ? '#E2BDB8' : '#CFC9BD'; ctx.fill(); });
+			ctx.restore();
+		}
+		y += b.h + 34;
+	});
+}
+// Netsafe card
+const KX = 900, KY = 290, KW = 940, KH = 450;
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	placeStrip('netsafe');
+	// the question (eyebrow) is there from frame 0; the answer (title) arrives on "Netsafe"
+	header('Harassed or threatened online?', '', t, -1, { x: 460, maxW: 1380 });
+	header(null, 'Netsafe can help', t, tNet - 0.15, { x: 460, maxW: 1380 });
+	const m = S.ease.inOut(S.seg(t, tNet, tNet + 0.8));
+	const p = { x: S.lerp(BIG.x, SMALL.x, m), y: S.lerp(BIG.y, SMALL.y, m), s: S.lerp(BIG.s, SMALL.s, m) };
+	ctx.save(); ctx.translate(p.x, p.y); ctx.scale(p.s, p.s); thread(t); ctx.restore();
+	const a = S.appear(t, tNet + 0.35, 0.7); if (a > 0) {
+		const x = KX + (1 - a) * 60;
+		ctx.save(); ctx.globalAlpha = a; S.card(x, KY, KW, KH, { r: 26 }); ctx.restore();
+		const row = (g, cy, ai, col = C.accent) => {
+			ctx.save(); ctx.globalAlpha = ai;
+			ctx.beginPath(); ctx.arc(x + 80, cy, 40, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
+			ctx.restore(); ctx.save(); ctx.globalAlpha = ai; glyph(g, x + 80, cy, 44, col); ctx.restore();
+		};
+		const a1 = a, a2 = S.appear(t, tNet + 0.6, 0.6), a3 = S.appear(t, tAppr, 0.6);
+		row('phone', KY + 100, a1);
+		S.text('0508 638 723', x + 150, KY + 100, { kind: 'body', size: 84, color: C.ink, baseline: 'middle', alpha: a1, bg: C.surface, tag: 'number' });
+		row('sms', KY + 210, a2);
+		S.text("Text 'Netsafe' to 4282", x + 150, KY + 212, { kind: 'body', size: 42, color: C.ink, baseline: 'middle', alpha: a2, bg: C.surface, tag: 'row' });
+		ctx.save(); ctx.globalAlpha = a3; ctx.fillStyle = C.line; ctx.fillRect(x + 40, KY + 284, KW - 80, 2); ctx.restore();
+		row('check', KY + 366, a3);
+		S.text('Approved agency,', x + 150, KY + 352, { kind: 'body', size: 38, color: C.accent, alpha: a3, bg: C.surface, tag: 'row' });
+		S.text('Harmful Digital Communications Act 2015', x + 150, KY + 402, { kind: 'bodyReg', size: 36, color: C.ink2, alpha: a3, bg: C.surface, tag: 'row' });
+	}
+	source('Source: victimsinfo.govt.nz (checked 11 Dec 2026)', 1, { x: 460 });
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

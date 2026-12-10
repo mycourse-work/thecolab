@@ -1,0 +1,82 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s10: every report adds to the picture. Seeded dots (pure function of t) fall and stack into an abstract bar pattern.
+import { S, at, header, source, setupSoc, logoTop, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's10', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+
+// mulberry32: deterministic random numbers, same every frame
+function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+
+const HTS = [3, 4, 5, 6, 7, 6, 5, 4, 3, 4, 6, 7, 8, 7, 4, 3, 2, 2, 2, 3, 4, 6, 7, 6, 5, 4];
+const P = 52, R = 19, X0 = (1920 - HTS.length * P) / 2, BASE = 742, TOPY = 300, FALL = 0.55;
+const cx = (c) => X0 + P / 2 + c * P, cy = (k) => BASE - P / 2 - k * P;
+const YC = 17; // column that receives "your report" on top
+
+const tYour = at(SID, 'your'), tPic = at(SID, 'picture'), tHelps = at(SID, 'helps');
+const tA = 0.4, tB = tYour - 1.1;
+
+// build slots and their drop times once (pure data, no time dependence)
+const r = rng(20261210), slots = [];
+HTS.forEach((h, c) => { for (let k = 0; k < h; k++) slots.push({ c, k, key: k + r() * 2.6 }); });
+[...slots].sort((a, b) => a.key - b.key).forEach((s, i, arr) => { s.ts = tA + (i / (arr.length - 1)) * (tB - tA); });
+// within a column, lower dots always land first (no dot falls through another)
+HTS.forEach((h, c) => {
+	const col = slots.filter((s) => s.c === c), ts = col.map((s) => s.ts).sort((a, b) => a - b);
+	col.sort((a, b) => a.k - b.k).forEach((s, i) => (s.ts = ts[i]));
+});
+const YOUR = { c: YC, k: HTS[YC], ts: tYour - 0.75 };
+
+const GREY = [178, 187, 197], BLUE = [116, 172, 206];
+const mix = (a, b, p) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * p)).join(',')})`;
+
+function dotY(s, t) {
+	const p = S.clamp((t - s.ts) / FALL), ty = cy(s.k);
+	let y = S.lerp(TOPY, ty, p * p);
+	if (p >= 1) { const q = S.clamp((t - s.ts - FALL) / 0.22); y = ty - 7 * Math.sin(Math.PI * q) * (1 - q); } // small settle bounce
+	return y;
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	if (t < at(SID, 'every') - 0.3) header(null, 'Why report at all?', t, -1);
+	else header(null, 'Every report adds to the picture', t, at(SID, 'every') - 0.3);
+	const a2 = S.appear(t, tHelps - 0.5, 0.6);
+	S.text('Reports help the NCSC see which scams and attacks hit New Zealanders', 120, 268 + (1 - a2) * 14, { kind: 'bodyReg', size: 36, color: C.ink2, alpha: a2, tag: 'small' });
+
+	// baseline
+	ctx.save(); ctx.fillStyle = C.lineStrong; ctx.fillRect(X0 - 10, BASE + 4, HTS.length * P + 20, 3); ctx.restore();
+
+	const blue = S.ease.inOut(S.seg(t, tPic - 0.3, tPic + 0.5));
+	const col = mix(GREY, BLUE, blue);
+	for (const s of slots) {
+		if (t < s.ts) continue;
+		const al = S.seg(t, s.ts, s.ts + 0.12);
+		ctx.save(); ctx.globalAlpha = al; ctx.beginPath(); ctx.arc(cx(s.c), dotY(s, t), R, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); ctx.restore();
+	}
+	// your report
+	if (t >= YOUR.ts) {
+		const x = cx(YOUR.c), y = dotY(YOUR, t), al = S.seg(t, YOUR.ts, YOUR.ts + 0.12);
+		ctx.save(); ctx.globalAlpha = al;
+		ctx.beginPath(); ctx.arc(x, y, R + 5, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+		ctx.beginPath(); ctx.arc(x, y, R + 1, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
+		ctx.restore();
+	}
+	const la = S.appear(t, tYour - 0.45, 0.5);
+	if (la > 0) {
+		const x = cx(YOUR.c), yTop = cy(YOUR.k) - R - 8, size = 32;
+		ctx.save(); ctx.font = S.font('body', size); const w = ctx.measureText('Your report').width + size * 1.4; ctx.restore();
+		const h = size * 1.9, ly = yTop - 34 - h + (1 - la) * 12;
+		ctx.save(); ctx.globalAlpha = la; ctx.strokeStyle = C.accent; ctx.lineWidth = 3;
+		ctx.beginPath(); ctx.moveTo(x, yTop); ctx.lineTo(x, ly + h); ctx.stroke(); ctx.restore();
+		S.chip('Your report', x - w / 2, ly, { size, fill: C.accent, stroke: C.accent, color: '#FFFFFF', alpha: la });
+	}
+	source('Source: ncsc.govt.nz/report (checked 11 Dec 2026)', a2);
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

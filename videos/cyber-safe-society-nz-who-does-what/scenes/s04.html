@@ -1,0 +1,40 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s04: lost money? call your bank first (strip: bank; photo + step-1 card + chip)
+import { S, at, header, source, setupSoc, logoTop, photo, loadImg, placeStrip, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const img = await loadImg(new URL('../assets/l3-call-bank.png', import.meta.url).href);
+const SID = 's04', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const tTitle = at(SID, 'call') - 0.4, tCard = at(SID, 'as soon') - 0.4, tChip = at(SID, 'your bank', 2) - 0.4;
+const PX = 460, PY = 240, PW = 1380, PH = 460;
+const CHIP = 'Your bank can try to reverse the payment';
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	placeStrip('bank');
+	photo(img, PX, PY, PW, PH, t, D, { fx: 0.7, fy: 0.2, z0: 1.0, z1: 1.05 });
+	header('Lost money?', '', t, -1, { x: PX });
+	header(null, 'Call your bank first', t, tTitle, { x: PX, maxW: 1150 });
+	// step-1 card over the photo's lower-left
+	const a = S.appear(t, tCard, 0.6);
+	if (a > 0) {
+		const cx = PX + 40, cy = PY + PH - 180 + (1 - a) * 20, cw = 600, ch = 136;
+		ctx.save(); ctx.globalAlpha = a; S.card(cx, cy, cw, ch, { r: 22 });
+		ctx.beginPath(); ctx.arc(cx + 72, cy + ch / 2, 46, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
+		ctx.restore();
+		S.text('1', cx + 72, cy + ch / 2 + 2, { kind: 'body', size: 60, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: C.accent, tag: 'step' });
+		S.text('As soon as you can', cx + 140, cy + ch / 2 + 2, { size: 44, color: C.ink, baseline: 'middle', alpha: a, bg: C.surface, tag: 'card' });
+	}
+	// chip under the card, straddling the photo's bottom edge
+	const b = S.appear(t, tChip, 0.5);
+	if (b > 0) {
+		S.chip(CHIP, PX + 40, PY + PH - 28 + (1 - b) * 16, { size: 36, alpha: b, fill: C.accent, stroke: C.accent, color: '#FFFFFF' });
+	}
+	source('Source: Own Your Online, Get help now (checked 11 Dec 2026)', 1, { x: PX });
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

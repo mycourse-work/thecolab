@@ -1,0 +1,97 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s09: the treasurer's trap. Title big from frame 0, settles as an example email arrives; amber flag on
+// "change bank details"; the check flow builds on the right: call a known number, only then pay.
+import { S, at, source, setupSoc, sceneDur, circlesBadge, glyph, AMBER, AMBERSOFT, GREEN } from '../lib/soc.js';
+await setupSoc();
+const SID = 's09', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const ctx = S.getCtx();
+const TITLE = 'The treasurer’s trap';
+const tMail = at(SID, 'message') - 0.5, tMove = tMail - 0.75, tFlag = at(SID, 'change') - 0.4;
+const tStep1 = at(SID, 'number') - 0.5, tStep1Text = at(SID, 'number') - 0.5, tStep2 = at(SID, 'before') - 0.45;
+// email card
+const EX = 120, EY = 280, EW = 770, EH = 432;
+const SUBJ = 'Our bank details have changed', SS = 40;
+// flow
+const FX = 940, FW = 900, S1Y = 360, S1H = 150, S2Y = 576, S2H = 140;
+const easeOut = S.ease.out;
+window.renderAt = (t) => {
+	S.begin();
+	// title: centred and large first, eases into the header spot before the email arrives
+	const m = S.ease.inOut(S.seg(t, tMove, tMove + 0.7));
+	const size = S.lerp(104, 64, m);
+	ctx.save(); ctx.font = S.font('display', size); const tw = ctx.measureText(TITLE).width; ctx.restore();
+	S.text(TITLE, S.lerp(860 - tw / 2, 120, m), S.lerp(500, 196, m), { kind: 'display', size, color: C.ink, tag: 'headline', maxW: 1380 });
+
+	// email (example)
+	const a = S.appear(t, tMail, 0.6);
+	if (a > 0) {
+		ctx.save(); ctx.translate(0, (1 - a) * 24);
+		S.card(EX, EY, EW, EH, { alpha: a, r: 24 });
+		S.chip('Example', EX + 40, EY + 36, { alpha: a, fill: C.surface2, stroke: C.lineStrong, color: C.ink2 });
+		// flag highlight behind the subject row
+		const f = easeOut(S.seg(t, tFlag, tFlag + 0.5));
+		const RX = EX + 24, RY = EY + 146, RW = EW - 48, RH = 124;
+		if (f > 0) {
+			ctx.save(); ctx.globalAlpha = a * f; S.rrect(RX, RY, RW, RH, 16); ctx.fillStyle = AMBERSOFT; ctx.fill();
+			ctx.lineWidth = 4; ctx.strokeStyle = AMBER; ctx.stroke(); ctx.restore();
+		}
+		const bgS = f > 0.5 ? AMBERSOFT : C.surface;
+		S.text('Subject:', EX + 48, EY + 192, { kind: 'bodyReg', size: 30, color: C.ink2, alpha: a, bg: bgS, tag: 'mail' });
+		S.text(SUBJ, EX + 48, EY + 246, { size: SS, color: C.ink, alpha: a, bg: bgS, tag: 'mail', maxW: EW - 96 });
+		// body: grey bars only
+		ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#E8E4DC';
+		[0.86, 0.72, 0.8, 0.5].forEach((w, i) => { S.rrect(EX + 48, EY + 294 + i * 32, (EW - 96) * w, 16, 8); ctx.fill(); });
+		ctx.restore();
+		// "Red flag" tag hanging off the highlight's top-right
+		if (f > 0) {
+			const s = S.lerp(0.9, 1, f);
+			ctx.save(); ctx.globalAlpha = a * f;
+			const label = 'Red flag'; ctx.font = S.font('body', 30); const lw = ctx.measureText(label).width;
+			const TW = lw + 94, TH = 56, TX = RX + RW - TW - 16, TY = RY - TH / 2 - 4;
+			ctx.translate(TX + TW / 2, TY + TH / 2); ctx.scale(s, s); ctx.translate(-(TX + TW / 2), -(TY + TH / 2));
+			S.rrect(TX, TY, TW, TH, TH / 2); ctx.fillStyle = AMBER; ctx.fill();
+			glyph('alert', TX + 34, TY + TH / 2, 30, '#FFFFFF', 3.5);
+			S.text(label, TX + 62, TY + TH / 2 + 1, { size: 30, color: '#FFFFFF', baseline: 'middle', alpha: a * f, bg: AMBER, tag: 'flag' });
+			ctx.restore();
+		}
+		ctx.restore();
+	}
+
+	// flow step 1: phone card on "phone", its words on "number"
+	const p1 = S.appear(t, tStep1, 0.6);
+	if (p1 > 0) {
+		ctx.save(); ctx.translate((1 - p1) * 30, 0);
+		S.card(FX, S1Y, FW, S1H, { alpha: p1, r: 24 });
+		ctx.save(); ctx.globalAlpha = p1; ctx.beginPath(); ctx.arc(FX + 84, S1Y + S1H / 2, 50, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.restore();
+		if (p1 > 0.02) { ctx.save(); ctx.globalAlpha = p1; glyph('phone', FX + 84, S1Y + S1H / 2, 56, C.accent); ctx.restore(); }
+		const q = S.appear(t, tStep1Text, 0.5);
+		if (q > 0) S.text('Call a number you already have', FX + 158, S1Y + S1H / 2 + 2, { size: 44, color: C.ink, baseline: 'middle', alpha: q * p1, bg: C.surface, tag: 'flow', maxW: FW - 180 });
+		ctx.restore();
+		source('Source: Own Your Online, Protect yourself from invoice scams', p1);
+	}
+	// arrow + step 2
+	const ar = easeOut(S.seg(t, tStep2 - 0.25, tStep2 + 0.25));
+	if (ar > 0) {
+		const x = FX + 84, y0 = S1Y + S1H + 10, y1 = S2Y - 12;
+		ctx.save(); ctx.strokeStyle = C.accent; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+		const ye = S.lerp(y0, y1, ar);
+		ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, ye); ctx.stroke();
+		if (ar > 0.6) { ctx.globalAlpha = S.seg(ar, 0.6, 1); ctx.beginPath(); ctx.moveTo(x - 14, ye - 14); ctx.lineTo(x, ye); ctx.lineTo(x + 14, ye - 14); ctx.stroke(); }
+		ctx.restore();
+	}
+	const p2 = S.appear(t, tStep2, 0.6);
+	if (p2 > 0) {
+		ctx.save(); ctx.translate((1 - p2) * 30, 0);
+		S.card(FX, S2Y, FW, S2H, { alpha: p2, r: 24 });
+		ctx.restore();
+		S.tick(FX + 84 + (1 - p2) * 30, S2Y + S2H / 2, 46, S.seg(t, tStep2 + 0.15, tStep2 + 0.55), { fill: GREEN });
+		S.text('Only then pay', FX + 158 + (1 - p2) * 30, S2Y + S2H / 2 + 2, { size: 48, color: C.ink, baseline: 'middle', alpha: p2, bg: C.surface, tag: 'flow' });
+	}
+	circlesBadge('club');
+};
+window.__ready = true;
+</script></body></html>
