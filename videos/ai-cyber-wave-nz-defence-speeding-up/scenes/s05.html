@@ -8,9 +8,9 @@ window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
 	S.begin(); W.header('The coming wave · Lesson 3', 2);
 	W.title('Passkeys: nothing for a fake site to steal', t, 0, { size: 60 });
-	W.photo(I.pk, 120, 240, 700, 510, t, T.dur);
+	W.photo(I.pk, 120, 240, 700, 490, t, T.dur);
 	const ok = E.STATUS.safe, bad = E.STATUS.warn;
-	const aA = appear(t, T.w('s05b', 'tied') - 0.2, 0.5);
+	const aA = appear(t, T.at('s05a', 0) - 0.1, 0.5);
 	if (aA > 0.02) {
 		W.card(880, 240, 920, 240, { alpha: aA, fill: ok.bg, stroke: ok.bd });
 		E.badge('REAL WEBSITE OR APP', 920, 266, 'safe', { size: 30, alpha: aA, solid: true });
@@ -20,12 +20,11 @@ window.renderAt = (t) => {
 	}
 	const bA = appear(t, T.w('s05c', 'fake') - 0.3, 0.5);
 	if (bA > 0.02) {
-		W.card(880, 510, 920, 240, { alpha: bA, fill: bad.bg, stroke: bad.bd });
-		E.badge('LOOK-ALIKE FAKE SITE', 920, 536, 'warn', { size: 30, alpha: bA, solid: true });
-		S.text('Password:', 920, 650, { size: 40, color: bad.fg, bg: bad.bg, alpha: bA });
-		const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha = bA; S.rrect(1130, 606, 380, 64, 12); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = bad.bd; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
-		S.text('nothing to steal', 1150, 650, { size: 38, color: C.ink2, bg: '#FFFFFF', alpha: bA, kind: 'bodyReg' });
-		S.text('No password is ever typed in.', 920, 718, { size: 36, color: bad.fg, bg: bad.bg, alpha: bA, kind: 'bodyReg' });
+		W.card(880, 500, 920, 240, { alpha: bA, fill: bad.bg, stroke: bad.bd });
+		E.badge('LOOK-ALIKE FAKE SITE', 920, 526, 'warn', { size: 30, alpha: bA, solid: true });
+		S.text('Password:', 920, 640, { size: 40, color: bad.fg, bg: bad.bg, alpha: bA });
+		const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha = bA; S.rrect(1130, 596, 380, 64, 12); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = bad.bd; ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
+		S.text('No password to steal: none is ever typed.', 920, 708, { size: 36, color: bad.fg, bg: bad.bg, alpha: bA, kind: 'bodyReg' });
 	}
 	W.source('Source: FIDO Alliance, Passkeys (fidoalliance.org/passkeys)', t, 0.4);
 };

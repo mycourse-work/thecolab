@@ -8,7 +8,7 @@ the matching spoken words). Pace: LEAD before a scene's first clip, GAP between 
 import json, pathlib, re, subprocess, sys, wave, array, difflib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 name = sys.argv[1] if len(sys.argv) > 1 else "video"
-LEAD, GAP, TAIL, LAST_TAIL = 0.55, 1.0, 0.95, 3.2
+LEAD, GAP, TAIL, LAST_TAIL = 0.6, 1.5, 0.9, 3.2
 EXTRA = json.loads((ROOT / "vo/extra_hold.json").read_text()) if (ROOT / "vo/extra_hold.json").exists() else {}
 clips = json.loads((ROOT / "vo/clips.json").read_text())
 B = ROOT / "build"; B.mkdir(exist_ok=True)
@@ -106,6 +106,6 @@ for i, c in enumerate(cues):
     if i + 1 < len(cues): c[1] = min(c[1], cues[i + 1][0] - 0.02)
     if c[1] - c[0] < 0.9 and (i + 1 == len(cues) or cues[i + 1][0] - c[0] > 0.9): c[1] = c[0] + 0.9
 (B / f"{name}.vtt").write_text("WEBVTT\n\n" + "\n\n".join(f"{i+1}\n{ts(a)} --> {ts(b)}\n{t}" for i, (a, b, t) in enumerate(cues)) + "\n")
-nw = sum(len(c[1].split()) for c in clips)
+nw = sum(len(c[2].split()) for c in clips)
 print(f"{len(order)} scenes, total {total:.1f}s, {nw} words, {nw / (total / 60):.1f} wpm overall")
 for sid in order: print(f"  {sid} {TL[sid]['dur']:5.1f}s")

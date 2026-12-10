@@ -1,0 +1,34 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s10');
+await W.setup();
+window.SCENE = { duration: T.dur };
+window.renderAt = (t) => {
+	S.begin(); W.header('The coming wave · Lesson 4', 4);
+	W.title('Pass it on', t, 0, { size: 64 });
+	const ctx = S.getCtx(), sT = T.w('s10a1', 'subscribe'), shT = T.at('s10a2', 0);
+	const aA = appear(t, sT - 0.2, 0.5);
+	W.card(120, 300, 340, 150, { alpha: aA, fill: C.accent, stroke: C.accent });
+	S.text('NCSC alert', 290, 370, { size: 44, color: '#FFFFFF', bg: C.accent, align: 'center', alpha: aA });
+	S.text('by email', 290, 420, { size: 36, color: '#FFFFFF', bg: C.accent, align: 'center', alpha: aA, kind: 'bodyReg' });
+	const yA = appear(t, sT + 0.4, 0.5);
+	const g1 = ease.out(seg(t, sT + 0.2, sT + 0.7));
+	ctx.save(); ctx.strokeStyle = C.accentLine; ctx.lineWidth = 6; ctx.globalAlpha = g1; ctx.beginPath(); ctx.moveTo(460, 375); ctx.lineTo(460 + 70 * g1, 375); ctx.stroke(); ctx.restore();
+	ctx.save(); ctx.globalAlpha = yA; ctx.beginPath(); ctx.arc(600, 375, 70, 0, Math.PI * 2); ctx.fillStyle = C.surface; ctx.fill(); ctx.strokeStyle = C.accent; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
+	S.text('You', 600, 390, { size: 44, color: C.ink, bg: C.surface, align: 'center', alpha: yA });
+	const groups = ['Your club', 'Family', 'Neighbours', 'School committee'];
+	groups.forEach((g, i) => {
+		const t0 = shT + i * 0.2, p = appear(t, t0, 0.45), y = 230 + i * 100;
+		const l = ease.out(seg(t, t0 - 0.2, t0 + 0.3));
+		ctx.save(); ctx.globalAlpha = l; ctx.strokeStyle = C.accentLine; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(670, 375); ctx.lineTo(lerp(670, 760, l), lerp(375, y + 35, l)); ctx.stroke(); ctx.restore();
+		W.pill(g, 760, y, { size: 36, alpha: p });
+	});
+	const c1 = appear(t, T.at('s10b1', 0) - 0.1, 0.5), c2 = appear(t, T.at('s10b2', 0) - 0.1, 0.5);
+	if (c1 > 0.02) { W.card(1200, 230, 600, 190, { alpha: c1 }); E.para('Talk about scams without shame', 1240, 310, 520, { size: 40, color: C.ink, bg: C.surface, alpha: c1, kind: 'body' }); }
+	if (c2 > 0.02) { W.card(1200, 450, 600, 250, { alpha: c2 }); E.para('Help an older relative switch on updates and two-factor', 1240, 530, 520, { size: 40, color: C.ink, bg: C.surface, alpha: c2, kind: 'body' }); }
+	W.source('Source: NCSC NZ, subscribe for updates (ncsc.govt.nz)', t, sT);
+};
+window.__ready = true;
+</script></body></html>

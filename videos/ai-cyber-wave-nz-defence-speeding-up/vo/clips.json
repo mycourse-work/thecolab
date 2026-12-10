@@ -13,9 +13,15 @@
  ],
  [
   "s02",
-  "s02a",
-  "In November 2026, New Zealand's NCSC said AI-enabled attacks are not necessarily more sophisticated.",
-  "In November twenty twenty-six, New Zealand's N C S C said A I enabled attacks are not necessarily more sophisticated."
+  "s02a1",
+  "In November 2026, New Zealand's NCSC said",
+  "In November twenty twenty-six, New Zealand's N C S C said"
+ ],
+ [
+  "s02",
+  "s02a2",
+  "AI-enabled attacks are not necessarily more sophisticated.",
+  "A I-enabled attacks are not necessarily more sophisticated."
  ],
  [
   "s02",
@@ -37,15 +43,27 @@
  ],
  [
   "s03",
-  "s03b",
-  "When a weakness is found, developers fix the code and send it to you as an update.",
-  "When a weakness is found, developers fix the code and send it to you as an update."
+  "s03b1",
+  "When a weakness is found, developers fix the code",
+  "When a weakness is found, developers fix the code"
+ ],
+ [
+  "s03",
+  "s03b2",
+  "and send it to you as an update.",
+  "and send it to you as an update."
  ],
  [
   "s04",
-  "s04a",
-  "For businesses, the NCSC now says: install critical patches ideally within 24 to 48 hours.",
-  "For businesses, the N C S C now says: install critical patches ideally within twenty-four to forty-eight hours."
+  "s04a1",
+  "For businesses, the NCSC now says:",
+  "For businesses, the N C S C now says:"
+ ],
+ [
+  "s04",
+  "s04a2",
+  "install critical patches ideally within 24 to 48 hours.",
+  "install critical patches ideally within twenty-four to forty-eight hours."
  ],
  [
   "s05",
@@ -55,9 +73,15 @@
  ],
  [
   "s05",
-  "s05b",
-  "A passkey is tied to your account on the real website or app, and you unlock it like your phone.",
-  "A passkey is tied to your account on the real website or app, and you unlock it like your phone."
+  "s05b1",
+  "A passkey is tied to your account on the real website or app,",
+  "A passkey is tied to your account on the real website or app,"
+ ],
+ [
+  "s05",
+  "s05b2",
+  "and you unlock it like your phone.",
+  "and you unlock it like your phone."
  ],
  [
   "s05",
@@ -67,9 +91,15 @@
  ],
  [
   "s06",
-  "s06a",
-  "The NCSC lists passkeys and multi-factor authentication among simple tools against common cybercrime.",
-  "The N C S C lists passkeys and multi-factor authentication among simple tools against common cybercrime."
+  "s06a1",
+  "The NCSC lists passkeys and multi-factor authentication",
+  "The N C S C lists passkeys and multi-factor authentication"
+ ],
+ [
+  "s06",
+  "s06a2",
+  "among simple tools against common cybercrime.",
+  "among simple tools against common cybercrime."
  ],
  [
   "s07",
@@ -79,9 +109,15 @@
  ],
  [
   "s07",
-  "s07b",
-  "In 2024, Google said its Big Sleep agent found an exploitable flaw in SQLite, a widely used database, before release.",
-  "In twenty twenty-four, Google said its Big Sleep agent found an exploitable flaw in S Q Lite, a widely used database, before release."
+  "s07b1",
+  "In 2024, Google said its Big Sleep agent found an exploitable flaw",
+  "In twenty twenty-four, Google said its Big Sleep agent found an exploitable flaw"
+ ],
+ [
+  "s07",
+  "s07b2",
+  "in SQLite, a widely used database, before release.",
+  "in S Q Lite, a widely used database, before release."
  ],
  [
   "s07",
@@ -91,9 +127,15 @@
  ],
  [
   "s08",
-  "s08a",
-  "In 2025, in a US government AI Cyber Challenge, AI systems found 54 of 63 planted flaws, and patched 43.",
-  "In twenty twenty-five, in a U S government A I Cyber Challenge, A I systems found fifty-four of sixty-three planted flaws, and patched forty-three."
+  "s08a1",
+  "In 2025, in a US government AI Cyber Challenge,",
+  "In twenty twenty-five, in a U S government A I Cyber Challenge,"
+ ],
+ [
+  "s08",
+  "s08a2",
+  "AI systems found 54 of 63 planted flaws, and patched 43.",
+  "A I systems found fifty-four of sixty-three planted flaws, and patched forty-three."
  ],
  [
   "s09",
@@ -115,33 +157,75 @@
  ],
  [
   "s10",
-  "s10b",
-  "A swarm of AI agents reads published advisories and security records. It never scans anyone's systems.",
-  "A swarm of A I agents reads published advisories and security records. It never scans anyone's systems."
+  "s10b1",
+  "A swarm of AI agents reads published advisories and security records.",
+  "A swarm of A I agents reads published advisories and security records."
+ ],
+ [
+  "s10",
+  "s10b2",
+  "It never scans anyone's systems.",
+  "It never scans anyone's systems."
  ],
  [
   "s11",
-  "s11a",
-  "By 11 December 2026, it had drafted 5,801 pages, including 3,047 on single vulnerabilities.",
-  "By the eleventh of December, twenty twenty-six, it had drafted five thousand, eight hundred and one pages, including three thousand and forty-seven on single vulnerabilities."
+  "s11a1",
+  "By 11 December 2026, it had drafted 5,801 pages,",
+  "By the eleventh of December, twenty twenty-six, it had drafted five thousand, eight hundred and one pages,"
+ ],
+ [
+  "s11",
+  "s11a2",
+  "including 3,047 on single vulnerabilities.",
+  "including three thousand and forty-seven on single vulnerabilities."
  ],
  [
   "s12",
-  "s12a",
-  "Then the check. Its own checking agents re-checked 466 pages against the publisher's page. 247 needed a correction.",
-  "Then the check. Its own checking agents re-checked four hundred and sixty-six pages against the publisher's page. Two hundred and forty-seven needed a correction."
+  "s12a1",
+  "Then the check.",
+  "Then the check."
  ],
  [
   "s12",
-  "s12b",
-  "We also spotted one ourselves: a draft said Exchange Server 2016 extended support ended in 2020. Microsoft says October 2025.",
-  "We also spotted one ourselves: a draft said Exchange Server twenty sixteen extended support ended in twenty twenty. Microsoft says October twenty twenty-five."
+  "s12a2",
+  "Its own checking agents re-checked 466 pages against the publisher's page.",
+  "Its own checking agents re-checked four hundred and sixty-six pages against the publisher's page."
+ ],
+ [
+  "s12",
+  "s12a3",
+  "247 needed a correction.",
+  "Two hundred and forty-seven needed a correction."
+ ],
+ [
+  "s12",
+  "s12b1",
+  "We also spotted one ourselves:",
+  "We also spotted one ourselves:"
+ ],
+ [
+  "s12",
+  "s12b2",
+  "a draft said Exchange Server 2016 extended support ended in 2020.",
+  "a draft said Exchange Server twenty sixteen extended support ended in twenty twenty."
+ ],
+ [
+  "s12",
+  "s12b3",
+  "Microsoft says October 2025.",
+  "Microsoft says October twenty twenty-five."
  ],
  [
   "s13",
-  "s13a",
-  "So AI drafts fast, but speed is not accuracy. Always check the original source.",
-  "So A I drafts fast, but speed is not accuracy. Always check the original source."
+  "s13a1",
+  "So AI drafts fast, but speed is not accuracy.",
+  "So A I drafts fast, but speed is not accuracy."
+ ],
+ [
+  "s13",
+  "s13a2",
+  "Always check the original source.",
+  "Always check the original source."
  ],
  [
   "s14",

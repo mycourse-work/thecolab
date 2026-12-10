@@ -16,8 +16,8 @@ window.renderAt = (t) => {
 		const hot = lab === 'Passkeys' || lab.startsWith('Multi');
 		W.checkRow(lab, pos[i][0], pos[i][1] + 30, t, Math.min(t0, T.w('s06a', 'multi') + 0.9), { size: 46, fill: hot ? C.accent : C.ink2 });
 	});
-	const qA = appear(t, T.w('s06a', 'common') - 0.2, 0.5);
-	S.text('“most common cybercrime could be prevented” with simple actions', 180, 700, { size: 36, color: C.accent, bg: C.surface, alpha: qA, kind: 'bodyReg' });
+	const qA = appear(t, T.at('s06a2', 0) - 0.3, 0.5);
+	S.text('“most common cybercrime could be prevented” with simple actions', 180, 700, { size: 40, color: C.accent, bg: C.surface, alpha: qA, kind: 'bodyReg' });
 	W.source('Source: NCSC NZ, Cyber Threat Report 2026, Judgement 3', t, 0.3);
 };
 window.__ready = true;

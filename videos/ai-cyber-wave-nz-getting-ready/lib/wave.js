@@ -11,14 +11,16 @@ export const CH = ['', '', '', ''];
 // Timing from the measured VO: Q.at('s03b', 4) = scene-local start of word 4 of clip s03b.
 export function timing(sid) {
 	const sc = TL[sid];
-	const clip = (id) => sc.clips.find((c) => c.id === id);
+	// an id matches its own clip and any split parts (s02a -> s02a, s02a1, s02a2 ...)
+	const parts = (id) => { const p = sc.clips.filter((c) => c.id === id || (c.id.startsWith(id) && /^\d+$/.test(c.id.slice(id.length)))); if (!p.length) throw new Error(`no clip ${id}`); return p; };
+	const words = (id) => parts(id).flatMap((c) => c.words);
 	return {
 		dur: sc.dur,
-		at: (id, i = 0) => clip(id).words[Math.min(i, clip(id).words.length - 1)].s,
-		end: (id) => clip(id).end,
+		at: (id, i = 0) => { const ws = words(id); return ws[Math.min(i, ws.length - 1)].s; },
+		end: (id) => { const p = parts(id); return p[p.length - 1].end; },
 		// first word whose text starts with `w` (case-insensitive), searching from word index `from`
 		w: (id, word, from = 0) => {
-			const ws = clip(id).words;
+			const ws = words(id);
 			for (let i = from; i < ws.length; i++) if (ws[i].w.toLowerCase().replace(/[^a-z0-9,]/g, '').startsWith(word.toLowerCase())) return ws[i].s;
 			throw new Error(`word ${word} not in ${id}`);
 		},
@@ -55,7 +57,7 @@ export function title(str, t, t0 = 0, o = {}) {
 // Source line, bottom-left above the caption zone: "Source: NCSC NZ, 27 Nov 2026".
 export function source(str, t, t0 = 0, o = {}) {
 	const p = appear(t, t0, 0.5);
-	S.text(str, o.x ?? 120, o.y ?? 786, { kind: 'bodyReg', size: 28, color: C.ink2, alpha: p, bg: o.bg || C.bg, tag: 'source', align: o.align });
+	S.text(str, o.x ?? 120, o.y ?? 794, { kind: 'bodyReg', size: 32, color: C.ink2, alpha: p, bg: o.bg || C.bg, tag: 'source', align: o.align });
 }
 
 // Rounded card with optional fill; alpha-aware.

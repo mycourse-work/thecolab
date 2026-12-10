@@ -1,0 +1,29 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s14');
+await W.setup();
+window.SCENE = { duration: T.dur };
+window.renderAt = (t) => {
+	S.begin(); W.header('The coming wave · Lesson 3', 4);
+	W.title('Do this week', t, 0, { size: 72 });
+	const rows = [
+		['Turn on automatic updates', 'on your phone and computer', T.at('s14a', 0)],
+		['Set up a passkey', 'on one important account that offers it', T.at('s14b', 0)],
+		['At work, ask how fast', 'critical patches go on', T.at('s14c', 0)],
+	];
+	rows.forEach(([a, b, t0], i) => {
+		const y = 250 + i * 170, p = appear(t, t0 - 0.15, 0.5);
+		if (p < 0.02) return;
+		W.card(120, y + (1 - p) * 14, 1680, 140, { alpha: p });
+		const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha = p; ctx.beginPath(); ctx.arc(200, y + 70, 42, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+		S.text(String(i + 1), 200, y + 72, { kind: 'display', size: 52, color: '#FFFFFF', bg: C.accent, align: 'center', baseline: 'middle', alpha: p });
+		S.text(a, 280, y + 64, { size: 48, color: C.ink, bg: C.surface, alpha: p });
+		S.text(b, 280, y + 116, { size: 38, color: C.ink2, bg: C.surface, alpha: p, kind: 'bodyReg' });
+	});
+	W.source('General information only, not professional security advice. Based on public NCSC NZ guidance.', t, 0.5);
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>

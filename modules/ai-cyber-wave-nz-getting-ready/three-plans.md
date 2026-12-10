@@ -12,6 +12,8 @@ The same report warns that "there may be little warning of disruption before it 
 
 ## Plan 1: home
 
+![A younger man points at a phone held by an older woman with white hair and glasses at a dining table, with cups of tea, a notebook with a handwritten checklist, and a garden visible through a sliding door.](./assets/household-plan.jpg)
+
 Start with Own Your Online's five quick steps:
 
 1. **Strong passwords.** "Try making a passphrase – a random phrase of four or more words – instead of using a password." A password manager can store them for you.
@@ -29,6 +31,8 @@ Then add one habit for an age of convincing fake voices and messages. Own Your O
 - Money lost: contact your bank straight away using the number on your card or the bank's own website.
 
 ## Plan 2: work
+
+![Four people in work clothes stand around a wooden bench in a shed office with garden tools on the wall. One points at a printed sheet on the bench while the others look on.](./assets/business-plan.jpg)
 
 The NCSC's advice of 20 November 2026, "Businesses and organisations need to plan now for AI disruption", lists seven protections. Here they are with a plain question for each one, to ask yourself or your IT provider.
 
@@ -52,6 +56,8 @@ Three details worth knowing:
 A five-person landscaping business in Tauranga uses one shared email login for quotes. After reading the NCSC list, the owner gives each person their own email account with MFA on, asks the IT provider to confirm critical patches go on within 48 hours, and prints a one-page incident plan with the IT provider's after-hours number, the bank's fraud line and the NCSC number. They spend 30 minutes at a team meeting walking through "the email account has been taken over: what do we do?"
 
 ## Plan 3: community
+
+![In a community hall with a wooden floor and a noticeboard, an older man shows his phone to a man in a cap and a young woman over cups of tea and biscuits, while others chat in the background.](./assets/community-hall.jpg)
 
 Cyber security is also a shared job. Warnings only help when they reach people. In December 2025 the NCSC contacted 26,000 New Zealanders to warn them their logins had been stolen by malware called Lumma Stealer (Cyber Threat Report 2026).
 

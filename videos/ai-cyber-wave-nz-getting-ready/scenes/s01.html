@@ -1,0 +1,25 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s01');
+await W.setup();
+window.SCENE = { duration: T.dur };
+window.renderAt = (t) => {
+	S.begin(); W.header('The coming wave · Lesson 4', 1);
+	W.title('Getting ready', t, 0, { size: 96, y: 210 });
+	const qT = T.at('s01a', 0);
+	const qA = appear(t, qT, 0.6);
+	S.text('What will AI do to cyber attacks next?', 120, 340, { size: 48, color: C.ink2, alpha: qA, kind: 'bodyReg' });
+	const cA = appear(t, T.at('s01b2', 0) - 0.3, 0.5);
+	W.card(120, 400, 1680, 300, { alpha: cA });
+	if (cA > 0.02) {
+		E.badge('NCSC NZ · CYBER THREAT REPORT 2026', 170, 430, 'info', { size: 30, alpha: cA });
+		const g = cA;
+		W.rich([['“The good news is ', C.ink], ['we know what we need to do', C.accent], ['”', C.ink]], 170, 610, { size: 66, alpha: g, bg: C.surface });
+	}
+	W.source('Source: NCSC NZ, Cyber Threat Report 2026 (foreword)', t, T.at('s01b2', 0));
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>

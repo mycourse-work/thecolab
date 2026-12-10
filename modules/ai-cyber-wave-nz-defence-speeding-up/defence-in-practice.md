@@ -29,9 +29,13 @@ When a software maker learns of a weakness, it changes the code and ships the fi
 
 ### Worked example (illustrative)
 
+![A café owner with glasses sits at a wooden table in her café, chin on her hand, watching a progress bar on her laptop screen, with a flat white beside it and a small-town main street through the windows.](./assets/cafe-updates.jpg)
+
 A café owner in Whanganui runs the till on a laptop and does the books in an online accounting service. Updates on the laptop were set to "notify me", so they piled up for weeks. She switches them to automatic, and asks her IT provider to confirm in writing how fast critical fixes go on the till's software. Total time: about 20 minutes.
 
 ## 2. Logins that are hard to phish: passkeys
+
+![A woman in a cardigan stands at the kitchen bench of a weatherboard house, pressing her thumb on her phone screen, which shows a fingerprint symbol. An open laptop beside her shows a fingerprint symbol too, and green hills with houses are visible through the window.](./assets/passkey-sign-in.jpg)
 
 Many attacks still start with a stolen login. The NCSC says "AI-assisted attacks often rely on compromised credentials to gain initial entry."
 

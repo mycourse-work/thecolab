@@ -9,9 +9,9 @@ window.renderAt = (t) => {
 	S.begin(); W.header('The coming wave · Lesson 3', 3);
 	W.title('AI is finding flaws for defenders', t, 0, { size: 64 });
 	const ctx = S.getCtx(), y = 540, x0 = 160, x1 = 1760;
-	const lA = appear(t, T.at('s07b', 0) - 0.3, 0.6);
+	const lA = appear(t, 0.3, 0.6), labA = appear(t, T.at('s07b', 0) - 0.2, 0.5);
 	ctx.save(); ctx.globalAlpha = lA; ctx.strokeStyle = C.lineStrong; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + (x1 - x0) * lA, y); ctx.stroke(); ctx.restore();
-	S.text('Google’s Big Sleep agent · SQLite, a widely used database · 2024', x0, 320, { size: 38, color: C.ink2, alpha: lA, kind: 'bodyReg' });
+	S.text('Google’s Big Sleep agent · SQLite, a widely used database · 2024', x0, 320, { size: 40, color: C.ink2, alpha: labA, kind: 'bodyReg' });
 	const fT = T.w('s07b', 'found'), rT = T.w('s07b', 'release'), xT = T.at('s07c', 0);
 	const mark = (x, lab, t0, col, up) => {
 		const p = appear(t, t0 - 0.15, 0.45); if (p < 0.02) return;
@@ -20,11 +20,11 @@ window.renderAt = (t) => {
 	};
 	const g = ease.out(seg(t, xT, xT + 0.8));
 	if (g > 0) { ctx.save(); ctx.fillStyle = 'rgba(47,111,68,0.16)'; ctx.fillRect(470, y - 34, (1300 - 470) * g, 68); ctx.restore(); }
-	mark(420, 'Flaw found', fT, E.STATUS.warn.solid, true);
+	mark(420, 'Flaw found', fT, E.STATUS.warn.fg, true);
 	mark(1350, 'Official release', rT, C.accent, true);
 	mark(560, 'Fixed the same day', xT, E.STATUS.safe.solid, false);
-	const nA = appear(t, xT + 0.9, 0.5);
-	S.text('Fixed before release: users not affected', 960, 730, { size: 40, color: E.STATUS.safe.fg, align: 'center', alpha: nA });
+	const nA = appear(t, xT + 0.4, 0.5);
+	S.text('Fixed before release: users not affected', 960, 720, { size: 40, color: E.STATUS.safe.fg, align: 'center', alpha: nA });
 	W.source('Source: Google Project Zero, From Naptime to Big Sleep (2024)', t, T.at('s07b', 0));
 };
 window.__ready = true;

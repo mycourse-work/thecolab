@@ -12,7 +12,7 @@ window.renderAt = (t) => {
 	W.card(120, 240, 1680, 410, { alpha: cA });
 	if (cA > 0.02) {
 		E.badge('NCSC NZ · 27 NOVEMBER 2026', 170, 270, 'info', { size: 30, alpha: cA });
-		const q1 = appear(t, T.w('s02a', 'ai') - 0.1, 0.5);
+		const q1 = appear(t, T.w('s02a', 'said') - 0.1, 0.5);
 		S.text('“AI-enabled attacks are not necessarily more', 170, 420 + (1 - q1) * 12, { kind: 'display', size: 54, color: C.ink, bg: C.surface, alpha: q1 });
 		S.text('sophisticated than traditional cyber attacks.', 170, 490 + (1 - q1) * 12, { kind: 'display', size: 54, color: C.ink, bg: C.surface, alpha: q1 });
 		const q2 = appear(t, T.at('s02b', 0) - 0.1, 0.5);
@@ -21,7 +21,7 @@ window.renderAt = (t) => {
 		if (u > 0) { const ctx = S.getCtx(); const x0 = 170 + W.measure('What makes them significant is their ', 'display', 54); ctx.save(); ctx.fillStyle = C.accent; ctx.fillRect(x0, 606, (W.measure('speed and scale.', 'display', 54)) * u, 6); ctx.restore(); }
 	}
 	const pA = appear(t, T.at('s02c', 0) - 0.1, 0.5);
-	if (pA > 0.02) W.pill('Advice to defenders: “utilise AI to compress their own defender timeline”', 120, 676, { size: 34, alpha: pA, fill: C.accent, color: '#FFFFFF' });
+	if (pA > 0.02) W.pill('Advice to defenders: “utilise AI to compress their own defender timeline”', 120, 676, { size: 40, alpha: pA, fill: C.accent, color: '#FFFFFF' });
 	W.source('Source: NCSC NZ, Defending against AI-assisted cyber attacks, 27 Nov 2026', t, T.at('s02a', 0));
 };
 window.__ready = true;
