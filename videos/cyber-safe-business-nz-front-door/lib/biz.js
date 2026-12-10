@@ -19,12 +19,37 @@ export const ctx = () => S.getCtx();
 // Frame 0 already shows the header so the first frame is a usable thumbnail.
 export function header(t, eyebrow, title, source, o = {}) {
 	const p = 0.9 + 0.1 * ease.out(seg(t, 0, 0.35));
-	S.text(eyebrow.toUpperCase(), 120, 92, { size: 30, color: C.accent, alpha: p, tag: 'eyebrow' });
+	S.text(eyebrow.toUpperCase(), 120, 92, { size: 30, color: C.accent, tag: 'eyebrow' }); // steady across scenes
 	S.text(title, 120, 172, { kind: 'display', size: o.titleSize || 66, color: C.ink, alpha: p, tag: 'headline', maxW: source ? 1180 : 1680 });
+	_eyebrow = eyebrow;
 	if (source) {
 		const lines = Array.isArray(source) ? source : [source];
-		lines.forEach((ln, i) => S.text(ln, 1800, 88 + i * 34, { kind: 'bodyReg', size: 26, color: C.muted, align: 'right', alpha: p, tag: 'source' }));
+		lines.forEach((ln, i) => S.text(ln, 1800, 72 + i * 40, { kind: 'bodyReg', size: SRC.size, color: SRC.color, align: 'right', alpha: p, tag: 'source' }));
 	}
+}
+// Source lines (course decision 1): >= 34 px, dark slate #34424F, source then date on two right-aligned lines.
+export const SRC = { size: 34, color: '#34424F' };
+let _eyebrow = '';
+
+// Scene-to-scene transitions (course decision 6): a fade through the cream background, split across the
+// boundary (out: last 0.18 s of the outgoing scene, in: first 0.22 s of the incoming one, 0.4 s in total).
+// mode 'full' fades everything except the eyebrow and logo (identical in every scene); 'header' fades only the
+// title + source (for scenes whose content carries straight on into the next); null = no fade.
+export const FADE = { out: 0.18, in: 0.22 };
+export function transition(t, D, fin, fout, inD = FADE.in, outD = FADE.out) {
+	const aIn = fin ? 1 - ease.inOut(seg(t, 0, inD)) : 0;
+	const aOut = fout ? ease.inOut(seg(t, D - outD, D)) : 0;
+	const parts = [[fin, aIn], [fout, aOut]].filter(([m, a]) => m && a > 0.002);
+	if (!parts.length) return;
+	const c = ctx();
+	for (const [m, a] of parts) {
+		c.save(); c.globalAlpha = a; c.fillStyle = C.bg;
+		if (m === 'full') c.fillRect(0, 0, S.W, S.H); else c.fillRect(0, 0, S.W, 205);
+		c.restore();
+	}
+	// the eyebrow is the same in every scene: keep it steady through the fade
+	S.text(_eyebrow.toUpperCase(), 120, 92, { size: 30, color: C.accent, tag: 'eyebrow2' });
+	window.__boxes.pop(); // same box as the header's eyebrow
 }
 
 // Rounded card with soft shadow.
@@ -162,4 +187,5 @@ export function grain(t, amt = 0.05) {
 }
 
 // Standard scene end: logo bottom-right sits under the 800 line, which is fine (decorative, not content).
-export function finish(t) { S.logoCorner(0.9); }
+// o: { D, in: 'full'|'header'|null, out: 'full'|'header'|null, inD, outD (seconds, optional) } -> scene transition fades (see transition()).
+export function finish(t, o = {}) { if (o.D) transition(t, o.D, o.in, o.out, o.inD, o.outD); S.logoCorner(0.9); }

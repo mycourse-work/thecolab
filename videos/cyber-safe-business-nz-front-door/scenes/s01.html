@@ -22,15 +22,16 @@ window.renderAt = (t) => {
 		S.text(ln, 120, 300 + i * 76, { kind: 'display', size: 64, color: C.ink, alpha: p0, tag: 'hook' }));
 	const q = B.enter(t, tQuote - 0.1, 0.5) * B.exit(t, tLook - 0.4);
 	if (q > 0.02) {
-		const y = 520 + (1 - q) * 16;
-		B.card(120, y, 690, 250, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: q });
+		const y = 496 + (1 - q) * 16;
+		B.card(120, y, 690, 294, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: q });
 		S.text('NCSC NZ:', 156, y + 58, { size: 36, color: B.BLUE.fg, alpha: q, bg: B.BLUE.bg });
 		S.text('Unsecured entry points are', 156, y + 120, { kind: 'bodyReg', size: 38, color: C.ink, alpha: q, bg: B.BLUE.bg });
 		S.text('“like leaving the doors open”.', 156, y + 174, { kind: 'bodyReg', size: 38, color: C.ink, alpha: q, bg: B.BLUE.bg });
-		S.text('Security for edge devices, 5 Feb 2025', 156, y + 224, { kind: 'bodyReg', size: 26, color: B.BLUE.fg, alpha: q, bg: B.BLUE.bg });
+		S.text('Source: Security for edge devices', 156, y + 232, { kind: 'bodyReg', size: B.SRC.size, color: B.SRC.color, alpha: q, bg: B.BLUE.bg, tag: 'source' });
+		S.text('published 5 Feb 2025', 156, y + 272, { kind: 'bodyReg', size: B.SRC.size, color: B.SRC.color, alpha: q, bg: B.BLUE.bg, tag: 'source' });
 	}
 	// lesson promise: two chips
-	const a1 = B.enter(t, at(ID, 'which') - 0.1, 0.45), a2 = B.enter(t, at(ID, 'lock') - 0.15, 0.45);
+	const a1 = B.enter(t, at(ID, 'which') - 0.1, 0.45), a2 = B.enter(t, at(ID, 'and how') - 0.5, 0.45);
 	const chip = (label, x, y, a, st, ic) => {
 		if (a <= 0.02) return;
 		B.card(x, y + (1 - a) * 14, 690, 108, { fill: st.bg, stroke: st.bd, alpha: a, r: 54 });
@@ -40,7 +41,7 @@ window.renderAt = (t) => {
 	chip('Which doors get tried', 120, 540, a1, B.AMBER, 'doorOpen');
 	chip('How to lock them', 120, 670, a2, B.GREEN, 'lock');
 	B.grain(t, 0.04);
-	B.finish(t);
+	B.finish(t, { D, in: null, out: 'full', outD: 0.3 }); // 0.3 s out + 0.28 s s02 in; the chip enters 0.5 s early (on "and") to keep its 2 s hold
 };
 window.__ready = true;
 </script></body></html>

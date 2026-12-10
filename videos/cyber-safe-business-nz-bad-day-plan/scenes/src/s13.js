@@ -1,9 +1,9 @@
 const { D, at } = await B.scene('s13');
 const img = await B.photo('practice-run.jpg');
-const steps = [['debrief:', 'Debrief', 'What went well, what to fix'], ['Update', 'Update the plan', 'Add the lessons learned'], ['practise', 'Practise it', 'A scenario every six months']];
+const steps = [['Afterwards,', 'Debrief', 'What went well, what to fix'], ['Update', 'Update the plan', 'Add the lessons learned'], ['practise', 'Practise it', 'A scenario every six months']];
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Learn from it, then practise', t, 3, 'Source: Own Your Online, Create an incident response plan, checked 10 Dec 2026');
+	B.header('Learn from it, then practise', t, 3, 'Source: Own Your Online, Create an incident response plan');
 	B.photoCard(img, 1080, 230, 720, 560, { scale: 1 + 0.04 * B.seg(t, 0, D) });
 	steps.forEach(([w, title, body], i) => {
 		const a = B.appear(t, at(w), 0.5), y = 230 + i * 190 + (1 - a) * 14;

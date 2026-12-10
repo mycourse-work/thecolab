@@ -45,7 +45,7 @@ function doorTile(i, o) {
 	B.card(x, y, TILE.w, th0, { fill: isGrey ? C.surface2 : C.surface, stroke: lock > 0.5 ? B.GREEN.bd : C.line, alpha: a });
 	// doorway: amber while open to the internet, grey once off it, green once locked
 	const st = lock > 0.5 ? B.GREEN : isGrey ? GREY : B.AMBER;
-	const fh = th0 - 88, fw = Math.round(Math.min(150, fh * 0.7)), fx = x + TILE.w / 2 - fw / 2, fy = y + 22;
+	const fh = th0 - 104, fw = Math.round(Math.min(150, fh * 0.7)), fx = x + TILE.w / 2 - fw / 2, fy = y + 22; // leaves stay clear of the label
 	c.save(); c.globalAlpha *= a;
 	c.fillStyle = st.bg; c.fillRect(fx, fy, fw, fh);
 	c.restore();
@@ -62,7 +62,7 @@ function doorTile(i, o) {
 	c.save(); c.globalAlpha *= a;
 	B.icon(ic, fx + fw / 2, fy + fh / 2, Math.round(fw * 0.6), st.solid);
 	c.restore();
-	S.text(label, x + TILE.w / 2, y + th0 - 30, { size: 32, align: 'center', color: isGrey ? C.muted : C.ink, alpha: a, bg: isGrey ? C.surface2 : C.surface, tag: 'tile' });
+	S.text(label, x + TILE.w / 2, y + th0 - 26, { size: 36, align: 'center', color: isGrey ? C.muted : C.ink, alpha: a, bg: isGrey ? C.surface2 : C.surface, tag: 'tile' });
 	if (lock > 0.01) {
 		const s = ease.back(clamp(lock));
 		c.save(); c.translate(x + TILE.w - 40, y + 40); c.scale(s, s);
@@ -76,28 +76,28 @@ function offTag(t, a) {
 	const x0 = tileX(3) + 16, x1 = tileX(4) + TILE.w - 16, cx = (x0 + x1) / 2, c = B.ctx();
 	c.save(); c.globalAlpha *= a; c.strokeStyle = GREY.solid; c.lineWidth = 3;
 	c.beginPath(); c.moveTo(x0, TILE.y - 2); c.lineTo(x0, 408); c.lineTo(x1, 408); c.lineTo(x1, TILE.y - 2); c.stroke(); c.restore();
-	const w = 290;
+	const w = 330;
 	c.save(); c.globalAlpha *= a; S.rrect(cx - w / 2, 344, w, 54, 27); c.fillStyle = '#ECE9E2'; c.fill(); c.lineWidth = 2; c.strokeStyle = GREY.bd; c.stroke(); c.restore();
-	S.text('Off the internet', cx, 372, { size: 30, align: 'center', baseline: 'middle', color: C.ink2, alpha: a, bg: '#ECE9E2', tag: 'off' });
+	S.text('Off the internet', cx, 372, { size: 36, align: 'center', baseline: 'middle', color: C.ink2, alpha: a, bg: '#ECE9E2', tag: 'off' });
 }
 // ---- end shared block ----
 
 window.renderAt = (t) => {
 	S.begin();
 	B.header(t, 'Protect your business · Lesson 1', 'Habit 2: shut the doors you don’t need',
-		['Source: NCSC NZ, Quarter Three Insights 2026']);
+		['Source: NCSC NZ, Quarter Three Insights 2026', 'checked 10 Dec 2026']);
 	// chips carried over from s08 (habit 1 lit), habit 2 lights at "Second"
 	habitChips(t, lerp(0, 1, ease.inOut(seg(t, tSecond - 0.1, tSecond + 0.4))), () => 1);
 	// five example doors, all open to the internet
 	const ex = B.enter(t, tTiles, 0.5);
-	if (ex > 0.02) B.E.badge('Example', 120, 344 + (1 - ex) * 10, 'info', { size: 30, alpha: ex });
+	if (ex > 0.02) B.E.badge('Example', 120, 342 + (1 - ex) * 10, 'info', { size: 36, alpha: ex });
 	for (let i = 0; i < 5; i++) {
 		const sh = i >= 3 ? seg(t, tShut + (i - 3) * 0.15, tShut + (i - 3) * 0.15 + 0.8) : 0;
 		doorTile(i, { a: B.enter(t, tTiles + i * 0.1, 0.5), shut: sh, grey: sh > 0.95 ? 1 : 0 });
 	}
 	offTag(t, B.enter(t, tShut + 0.8, 0.45));
 	B.grain(t, 0.04);
-	B.finish(t);
+	B.finish(t, { D, in: 'header', out: 'header' });
 };
 window.__ready = true;
 </script></body></html>

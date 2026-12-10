@@ -16,7 +16,8 @@ window.renderAt = (t) => {
 		const lines = L.length > 2 ? [L.slice(0, 2).join(' '), L.slice(2).join(' ')] : [label];
 		lines.forEach((ln, k) => B.text(ln, x + 130, 610 + k * 52, { size: 42, color: last ? B.ST.info.fg : B.C.ink, align: 'center', alpha: al, bg: fill }));
 	});
-	const ap = B.appear(t, at('three', 2), 0.6);
-	if (ap > 0.02) B.photoCard(img, 1290, 240 + (1 - ap) * 16, 510, 540, { alpha: ap, scale: 1 + 0.03 * B.seg(t, at('three', 2), D) });
+	const ap = B.appear(t, 0.35, 0.6); // photo from the start: the right of the frame is never empty
+	if (ap > 0.02) B.photoCard(img, 1290, 240 + (1 - ap) * 16, 510, 540, { alpha: ap, scale: 1 + 0.03 * B.seg(t, 0.35, D) });
 	B.logo();
+	B.fadeIO(t, D, 0.2, false);
 };

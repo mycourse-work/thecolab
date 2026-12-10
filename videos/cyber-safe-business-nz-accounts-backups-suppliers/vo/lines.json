@@ -7,7 +7,7 @@
   "clips": [
    {
     "id": "s01a",
-    "caption": "Three things hold the keys to your business: staff log-ins, backups, and your IT provider's access.",
+    "caption": "Three things hold the keys to your business: staff logins, backups, and your IT provider's access.",
     "tts": "Three things hold the keys to your business: staff log-ins, backups, and your I T provider's access.",
     "segments": [
      {
@@ -90,7 +90,7 @@
       "e": 4.51
      },
      {
-      "w": "log-ins,",
+      "w": "logins,",
       "s": 4.59,
       "e": 5.39
      },
@@ -176,7 +176,7 @@
   "clips": [
    {
     "id": "s02a",
-    "caption": "Start with log-ins.",
+    "caption": "Start with logins.",
     "tts": "Start with log-ins.",
     "segments": [
      {
@@ -203,7 +203,7 @@
       "e": 1.08
      },
      {
-      "w": "log-ins.",
+      "w": "logins.",
       "s": 1.16,
       "e": 2.12
      }
@@ -1240,7 +1240,7 @@
   "id": "s09",
   "chapter": 2,
   "start": 100.6667,
-  "dur": 15.9,
+  "dur": 16.8667,
   "clips": [
    {
     "id": "s09a",
@@ -1294,27 +1294,34 @@
    },
    {
     "id": "s09b",
-    "caption": "As at 9 December 2026, CISA's list of exploited flaws held 10 for four well-known backup products, 7 linked to ransomware.",
-    "tts": "As at the ninth of December, twenty twenty-six, C I S A's list of exploited flaws held ten for four well-known backup products, seven linked to ransomware.",
+    "caption": "As at 9 December 2026, the US government's list of exploited flaws held 10 for four well-known backup products, 7 linked to ransomware.",
+    "tts": "As at the ninth of December, twenty twenty-six, the U S government's list of exploited flaws held ten for four well-known backup products, seven linked to ransomware.",
     "segments": [
      {
       "file": [
        0.06,
-       2.75
+       2.81
       ],
       "at": 3.92
      },
      {
       "file": [
-       3.01,
-       10.41
+       3.06,
+       8.63
       ],
-      "at": 7.61
+      "at": 7.67
+     },
+     {
+      "file": [
+       8.93,
+       10.64
+      ],
+      "at": 14.24
      }
     ],
     "speech": [
      3.86,
-     15.24
+     16.19
     ],
     "words": [
      {
@@ -1343,84 +1350,94 @@
       "e": 6.9
      },
      {
-      "w": "CISA's",
-      "s": 7.72,
-      "e": 8.52
+      "w": "the",
+      "s": 7.73,
+      "e": 7.77
+     },
+     {
+      "w": "US",
+      "s": 7.81,
+      "e": 8.05
+     },
+     {
+      "w": "government's",
+      "s": 8.13,
+      "e": 8.61
      },
      {
       "w": "list",
-      "s": 8.64,
-      "e": 8.76
+      "s": 8.73,
+      "e": 8.85
      },
      {
       "w": "of",
-      "s": 8.84,
-      "e": 8.88
+      "s": 8.89,
+      "e": 8.93
      },
      {
       "w": "exploited",
-      "s": 8.92,
-      "e": 9.56
+      "s": 9.01,
+      "e": 9.57
      },
      {
       "w": "flaws",
-      "s": 9.64,
-      "e": 10.04
+      "s": 9.65,
+      "e": 10.13
      },
      {
       "w": "held",
-      "s": 10.12,
-      "e": 10.36
+      "s": 10.29,
+      "e": 10.45
      },
      {
       "w": "10",
-      "s": 10.44,
-      "e": 10.84
+      "s": 10.53,
+      "e": 10.93
      },
      {
       "w": "for",
-      "s": 10.92,
-      "e": 11.16
+      "s": 11.01,
+      "e": 11.25
      },
      {
       "w": "four",
-      "s": 11.24,
-      "e": 11.48
+      "s": 11.33,
+      "e": 11.57
      },
      {
       "w": "well-known",
-      "s": 11.56,
-      "e": 12.04
+      "s": 11.73,
+      "e": 12.21
      },
      {
       "w": "backup",
-      "s": 12.12,
-      "e": 12.44
+      "s": 12.29,
+      "e": 12.61
      },
      {
       "w": "products,",
-      "s": 12.68,
-      "e": 13.4
+      "s": 12.85,
+      "e": 13.57
      },
      {
       "w": "7",
-      "s": 13.48,
-      "e": 13.8
+      "s": 14.35,
+      "e": 14.75
      },
      {
       "w": "linked",
-      "s": 13.96,
-      "e": 14.2
+      "s": 14.91,
+      "e": 15.07
      },
      {
       "w": "to",
-      "s": 14.24,
-      "e": 14.28
+      "s": 15.15,
+      "e": 15.23
      },
      {
       "w": "ransomware.",
-      "s": 14.36,
-      "e": 15.24
+      "s": 15.39,
+      "e": 16.19
      }
     ]
    }
@@ -1429,7 +1446,7 @@
  {
   "id": "s10",
   "chapter": 2,
-  "start": 116.5667,
+  "start": 117.5334,
   "dur": 10.6667,
   "clips": [
    {
@@ -1584,7 +1601,7 @@
  {
   "id": "s11",
   "chapter": 3,
-  "start": 127.2334,
+  "start": 128.2001,
   "dur": 18.8667,
   "clips": [
    {
@@ -1803,7 +1820,7 @@
  {
   "id": "s12",
   "chapter": 3,
-  "start": 146.1001,
+  "start": 147.0668,
   "dur": 19.2667,
   "clips": [
    {
@@ -2082,8 +2099,8 @@
  {
   "id": "s13",
   "chapter": 4,
-  "start": 165.3668,
-  "dur": 21.1667,
+  "start": 166.3335,
+  "dur": 17.8333,
   "clips": [
    {
     "id": "s13a",
@@ -2284,63 +2301,6 @@
       "w": "restore.",
       "s": 14.39,
       "e": 14.99
-     }
-    ]
-   },
-   {
-    "id": "s13d",
-    "caption": "General information, not professional security advice.",
-    "tts": "General information, not professional security advice.",
-    "segments": [
-     {
-      "file": [
-       0,
-       1.15
-      ],
-      "at": 16.07
-     },
-     {
-      "file": [
-       1.42,
-       3.47
-      ],
-      "at": 18.22
-     }
-    ],
-    "speech": [
-     16.07,
-     20.48
-    ],
-    "words": [
-     {
-      "w": "General",
-      "s": 16.07,
-      "e": 16.39
-     },
-     {
-      "w": "information,",
-      "s": 16.47,
-      "e": 17.43
-     },
-     {
-      "w": "not",
-      "s": 18.32,
-      "e": 18.48
-     },
-     {
-      "w": "professional",
-      "s": 18.56,
-      "e": 19.12
-     },
-     {
-      "w": "security",
-      "s": 19.2,
-      "e": 19.6
-     },
-     {
-      "w": "advice.",
-      "s": 19.68,
-      "e": 20.48
      }
     ]
    }

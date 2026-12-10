@@ -21,27 +21,17 @@ const DARK = { solid: C.ink };
 
 // door-shaped outline: big top radius, small bottom radius
 function doorPath(c, x, y, w, h) { c.beginPath(); c.roundRect(x, y, w, h, [56, 56, 14, 14]); }
-// door handle: short vertical bar on the right edge at the icon row (well away from the text)
-function handle(c, x, y, col) { c.beginPath(); c.roundRect(x + CW - 40, y + 80, 10, 56, 5); c.fillStyle = col; c.fill(); }
+// no handle mark: the door shape (round top) carries the metaphor; a bar or dot read as a scrollbar/bullet
 
-// ghost: 0..1 faint outline (only in the short gap between the identity card and the first door)
-function doorCard(i, a, ghost) {
+// each door grows in at its words (no empty placeholder slots before them)
+function doorCard(i, a) {
 	const c = B.ctx(), x = cx(i), d = DOORS[i];
-	const g = ghost * (1 - a);
-	if (g > 0.01) {
-		c.save(); c.globalAlpha = g * 0.6;
-		doorPath(c, x, CY, CW, CH);
-		c.setLineDash([14, 12]); c.lineWidth = 3; c.strokeStyle = C.lineStrong; c.stroke();
-		c.setLineDash([]); handle(c, x, CY, C.lineStrong);
-		c.restore();
-	}
 	if (a <= 0.01) return;
 	const dy = (1 - a) * 16;
 	c.save(); c.globalAlpha = a;
 	c.shadowColor = 'rgba(38,51,65,0.12)'; c.shadowBlur = 24; c.shadowOffsetY = 8;
 	doorPath(c, x, CY, CW, CH); c.fillStyle = C.surface; c.fill();
 	c.shadowColor = 'transparent'; c.lineWidth = 2; c.strokeStyle = C.line; c.stroke();
-	handle(c, x, CY + dy, C.lineStrong);
 	c.restore();
 	B.stepNum(i + 1, x + 58, CY + 54 + dy, 56, DARK, a);
 	B.iconDisc(d.icon, x + CW / 2, CY + 108 + dy, 112, B.RED, a);
@@ -57,7 +47,8 @@ function identityCard(t, a, line) {
 	const x = 260, w = 1400, y = 330, h = 330;
 	B.card(x, y, w, h, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: a });
 	B.iconDisc('shield', x + 150, y + h / 2, 170, B.BLUE, a);
-	S.text(ID_T, x + 290, y + 140, { kind: 'display', size: 72, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
+	// the name sits centred in the card until its line arrives, then moves up to make room
+	S.text(ID_T, x + 290, y + 190 - 50 * ease.inOut(line), { kind: 'display', size: 72, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
 	if (line > 0.01) S.text(ID_L, x + 290 + (1 - line) * 10, y + 232, { size: 44, color: C.ink, alpha: a * line, bg: B.BLUE.bg, tag: 'id' });
 }
 function identityStrip(a) {
@@ -76,13 +67,13 @@ const tSettle = tIn[0] - 1.0; // identity card hands over to the strip just befo
 window.renderAt = (t) => {
 	S.begin();
 	B.header(t, 'Protect your business · Lesson 1', 'Three common ways in', ['Source: Own Your Online (NCSC), ransomware guide', 'checked 10 Dec 2026']);
-	const big = (0.9 + 0.1 * ease.out(seg(t, 0, 0.35))) * B.exit(t, tSettle, 0.4);
+	// the big card leaves completely before the strip comes in, so the same words are never on screen twice
+	const big = B.exit(t, tSettle, 0.3);
 	identityCard(t, big, B.enter(t, tLine, 0.5));
-	identityStrip(B.enter(t, tSettle + 0.2, 0.5));
-	const ghost = B.enter(t, tSettle + 0.2, 0.5);
-	DOORS.forEach((_, i) => doorCard(i, B.enter(t, tIn[i], 0.55), ghost));
+	identityStrip(B.enter(t, tSettle + 0.32, 0.45));
+	DOORS.forEach((_, i) => doorCard(i, B.enter(t, tIn[i], 0.55)));
 	B.grain(t, 0.04);
-	B.finish(t);
+	B.finish(t, { D, in: 'full', out: 'header', inD: 0.28 });
 };
 window.__ready = true;
 </script></body></html>

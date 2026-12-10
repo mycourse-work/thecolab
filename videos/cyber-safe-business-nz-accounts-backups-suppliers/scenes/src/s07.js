@@ -1,11 +1,11 @@
 const { D, at } = await B.scene('s07');
-const steps = [['attackers', 'Break in', 'warn'], ['delete', 'Delete backups', 'stop'], ['lock', 'Lock your files', 'warn']];
+const steps = [['Ransomware', 'Break in', 'warn'], ['delete', 'Delete backups', 'stop'], ['then', 'Lock your files', 'warn']];
 window.renderAt = (t) => {
 	B.begin();
 	B.header('Attackers go after backups', t, 2, 'Source: Own Your Online, ransomware guide, checked 10 Dec 2026');
 	const ctx = B.getCtx();
 	const y = 470;
-	const p0 = B.appear(t, at('backups.'), 0.5);
+	const p0 = B.appear(t, 0.3, 0.5); // the empty path and its label from the start
 	if (p0 > 0.02) {
 		ctx.save(); ctx.globalAlpha = p0; ctx.strokeStyle = B.C.lineStrong; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(380, y); ctx.lineTo(1540, y); ctx.stroke(); ctx.restore();
 		B.text('How a ransomware attack ends', 960, 330, { size: 44, color: B.C.ink2, align: 'center', alpha: p0 });
@@ -20,4 +20,5 @@ window.renderAt = (t) => {
 		B.text(label, cx, y + 192, { size: 50, color: S.fg, align: 'center', alpha: a, bg: S.bg });
 	});
 	B.logo();
+	B.fadeIO(t, D, 0.2, false);
 };

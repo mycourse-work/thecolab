@@ -26,4 +26,5 @@ window.renderAt = (t) => {
 		}
 	}
 	B.logo();
+	B.fadeIO(t, D, 0.2, false);
 };

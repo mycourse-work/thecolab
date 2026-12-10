@@ -91,7 +91,7 @@ For each internet-facing system, the NCSC suggests asking whether it needs to be
 - [ ] Check that every remote login (VPN, remote support, email, admin pages) requires two-factor sign-in, and ask for a date to fix any that don't.
 - [ ] Subscribe to NCSC alerts at ncsc.govt.nz so you hear about the next flaw early.
 
-If something does go wrong, you can report it to the NCSC through its online reporting tool for individuals and small to medium businesses. If you need help using the tool, call 0800 114 115 (free in New Zealand, 7am to 7pm, Monday to Friday). If anyone is in immediate danger or a crime is being committed, call 111.
+If something does go wrong, you can report it to the NCSC through its online reporting tool for individuals and small to medium businesses. If you need help using the tool, call 0800 114 115 (free in New Zealand). You can report online any time. If anyone is in immediate danger or a crime is being committed, call 111.
 
 > **Important:** General information, not professional security advice. Based on publicly available guidance from the NCSC and Own Your Online. Talk to your IT provider before changing systems. TheColab is independent and is not endorsed by the NCSC.
 

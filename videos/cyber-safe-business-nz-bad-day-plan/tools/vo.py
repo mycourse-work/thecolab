@@ -5,7 +5,7 @@
                                         (needs the `eleven` CLI with authorised access; skips clips whose text is unchanged)
   python3 tools/vo.py timeline          vo/clips -> vo/lines.json (word times) + scenes/timing.js (durations, word times)
   python3 tools/vo.py vtt OUT.vtt       captions from the word times (never from the script alone)
-  python3 tools/vo.py mix               lays the clips on music.wav, ducks the bed, writes out/mix.wav (-16 LUFS, -1.5 dBTP)
+  python3 tools/vo.py mix               lays the clips on music.wav, ducks the bed, writes out/mix.wav (-14 LUFS, -2.0 dBTP, two-pass)
 
 storyboard.json holds the spoken text ("clips"). Caption text is what is shown; TTS text is derived with PHRASES
 so acronyms are read letter by letter and numbers are spoken the NZ way.
@@ -30,7 +30,7 @@ PHRASES = [
 
 ]
 MUSIC_GAIN = 0.45  # music bed well under the voice (ducked a further 9 dB while speaking)
-LEAD, GAP, TAIL = 0.45, 1.33, 0.9
+LEAD, GAP, TAIL = 0.30, 1.33, 1.05   # r3: 0.15 s moved from scene lead to tail (same boundary silence, longer last-card hold)
 
 
 def norm(w):
@@ -231,7 +231,7 @@ def vtt(out):
                     j += 1
                 k = last_ok if last_ok == len(ws) else (last_sent or last_punct or last_ok)
                 rest = len(ws) - k
-                if 0 < rest <= 2 and k - i >= 5: k -= (3 - rest)   # no one- or two-word tail cues
+                if 0 < rest <= 3 and k - i >= 6: k -= (4 - rest)   # no one- to three-word tail cues (r3)
                 cues.append({"s": ws[i]["s"], "e": ws[k - 1]["e"], "lines": wrap2([w["w"] for w in ws[i:k]])})
                 i = k
             cues[-1]["e"] += 0.25
@@ -281,7 +281,12 @@ def mix():
     with wave.open(str(pre), "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(m, -1, 1) * 32767).astype("<i2").tobytes())
-    subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(pre), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(SR), str(ROOT / "out" / "mix.wav")], check=True)
+    # two-pass loudnorm to -14 LUFS integrated, true peak -2.0 dBTP (DECISIONS item 10: -14 LUFS, TP <= -1.0)
+    LN = "loudnorm=I=-14:TP=-2.0:LRA=11"   # -2.0 leaves margin for the AAC encode (measured -1.1 dBTP with -1.5)
+    r = subprocess.run([FFMPEG, "-hide_banner", "-nostats", "-i", str(pre), "-af", LN + ":print_format=json", "-f", "null", "-"], capture_output=True, text=True, check=True)
+    js = json.loads(r.stderr[r.stderr.rindex("{"):r.stderr.rindex("}") + 1])
+    LN2 = LN + f":measured_I={js['input_i']}:measured_TP={js['input_tp']}:measured_LRA={js['input_lra']}:measured_thresh={js['input_thresh']}:offset={js['target_offset']}:linear=true"
+    subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(pre), "-af", LN2, "-ar", str(SR), str(ROOT / "out" / "mix.wav")], check=True)
     print("out/mix.wav", round(total, 2), "s")
 
 

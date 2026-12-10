@@ -2,7 +2,7 @@ const { D, at } = await B.scene('s05');
 const img = await B.photo('call-back-check.jpg');
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Check changed bank details', t, 1, 'Source: NCSC MFA and verification guidance, checked 10 Dec 2026', 'Log-ins and payments');
+	B.header('Check changed bank details', t, 1, 'Source: NCSC MFA and verification guidance, checked 10 Dec 2026');
 	// illustrative invoice
 	const x = 120, y = 230;
 	B.card(x, y, 820, 560, {});
@@ -19,10 +19,10 @@ window.renderAt = (t) => {
 		B.card(x + 40, y + 450, 740, 84, { fill: B.ST.stop.bg, stroke: B.ST.stop.bd, alpha: a2, r: 14 });
 		B.text('One of the most common incidents', x + 70, y + 506, { size: 38, color: B.ST.stop.fg, alpha: a2, bg: B.ST.stop.bg });
 	}
-	const a3 = B.appear(t, at('Before'), 0.6);
+	const a3 = B.appear(t, 0.35, 0.6); // photo from the start so the right half is never empty
 	if (a3 > 0.02) {
-		B.photoCard(img, 1000, 230 + (1 - a3) * 16, 800, 400, { alpha: a3, scale: 1 + 0.03 * B.seg(t, at('Before'), D) });
-		const a4 = B.appear(t, at('call'), 0.5);
+		B.photoCard(img, 1000, 230 + (1 - a3) * 16, 800, 400, { alpha: a3, scale: 1 + 0.03 * B.seg(t, 0.35, D) });
+		const a4 = B.appear(t, at('account,'), 0.5); // from "Before paying a changed account": readable for 5 s
 		if (a4 > 0.02) {
 			B.card(1000, 660, 800, 130, { fill: B.ST.safe.bg, stroke: B.ST.safe.bd, alpha: a4 });
 			B.text('Call a number you already have', 1040, 712, { size: 44, color: B.ST.safe.fg, alpha: a4, bg: B.ST.safe.bg });
@@ -30,4 +30,5 @@ window.renderAt = (t) => {
 		}
 	}
 	B.logo();
+	B.fadeIO(t, D, 0.2, false);
 };

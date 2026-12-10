@@ -90,86 +90,86 @@ that let attackers in without logging in.
 The fix was an update.
 
 21
-00:01:32.457 --> 00:01:40.727
-CISA, the US cyber agency, links
+00:01:32.407 --> 00:01:38.807
+The US cyber security agency links
 363 exploited flaws to ransomware.
 
 22
-00:01:41.937 --> 00:01:44.277
+00:01:40.017 --> 00:01:42.357
 Microsoft software has the most.
 
 23
-00:01:45.497 --> 00:01:49.837
+00:01:43.577 --> 00:01:47.917
 Three of the next four make
 firewalls and remote-access gateways.
 
 24
-00:01:51.063 --> 00:01:53.733
+00:01:49.130 --> 00:01:51.800
 A stolen password opens a door too.
 
 25
-00:01:54.923 --> 00:01:59.893
+00:01:52.990 --> 00:01:57.960
 In late 2025, a criminal logged
 in to a New Zealand patient portal
 
 26
-00:01:59.913 --> 00:02:04.693
+00:01:57.980 --> 00:02:02.760
 with a user’s stolen password,
 then used a weakness in the portal.
 
 27
-00:02:05.923 --> 00:02:10.253
+00:02:03.990 --> 00:02:08.320
 Two-factor sign-in was available,
 but not required for everyone.
 
 28
-00:02:11.483 --> 00:02:15.173
+00:02:09.550 --> 00:02:13.240
 Data on more than
 99,000 patients was taken.
 
 29
-00:02:16.437 --> 00:02:21.807
+00:02:14.503 --> 00:02:19.873
 So, three habits. First, know your doors.
 
 30
-00:02:22.997 --> 00:02:27.387
+00:02:21.063 --> 00:02:25.453
 Ask your IT provider which of your
 systems can be reached from the internet.
 
 31
-00:02:28.670 --> 00:02:31.790
+00:02:26.736 --> 00:02:29.856
 Second, shut the doors you don’t need.
 
 32
-00:02:32.990 --> 00:02:37.090
+00:02:31.056 --> 00:02:35.157
 If a system doesn’t need to
 face the internet, take it off.
 
 33
-00:02:38.380 --> 00:02:41.440
+00:02:36.446 --> 00:02:39.506
 Third, lock the doors you keep.
 
 34
-00:02:42.640 --> 00:02:46.100
+00:02:40.706 --> 00:02:44.166
 Keep them updated,
 change default passwords,
 
 35
-00:02:46.340 --> 00:02:49.470
+00:02:44.406 --> 00:02:47.536
 and require two-factor sign-in
 for remote logins.
 
 36
-00:02:50.767 --> 00:02:54.517
+00:02:48.833 --> 00:02:52.583
 This week, ask your
 IT provider for that list.
 
 37
-00:02:55.717 --> 00:02:59.127
+00:02:53.783 --> 00:02:57.193
 Check every remote login
 needs two-factor sign-in.
 
 38
-00:03:00.327 --> 00:03:05.367
+00:02:58.393 --> 00:03:03.433
 And subscribe to NCSC alerts,
 so you hear about the next flaw early.

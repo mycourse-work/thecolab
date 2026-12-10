@@ -1,11 +1,11 @@
 const { D, at } = await B.scene('s10');
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Notify the Privacy Commissioner quickly', t, 2, 'Source: privacy.org.nz, NotifyUs, checked 10 Dec 2026');
+	B.header('Notify the Commissioner quickly', t, 2, 'Source: Office of the Privacy Commissioner, NotifyUs');
 	const ctx = B.getCtx();
 	const cx = 420, cy = 510, R = 230;
 	const p = B.ease.inOut(B.seg(t, at('ideally'), at('72') + 0.6));
-	const ar = B.appear(t, at('expects'), 0.5);
+	const ar = B.appear(t, at('Commissioner'), 0.5);
 	ctx.save(); ctx.globalAlpha = ar; ctx.lineWidth = 34; ctx.lineCap = 'round';
 	ctx.strokeStyle = B.C.line; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
 	if (p > 0) { ctx.strokeStyle = B.C.accent; ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p); ctx.stroke(); }
@@ -21,7 +21,7 @@ window.renderAt = (t) => {
 		B.text('of knowing the breach is notifiable,', 850, 415, { kind: 'bodyReg', size: 38, color: B.C.ink, alpha: a2, bg: '#FFFFFF' });
 		B.text('even if you’re still investigating', 850, 465, { kind: 'bodyReg', size: 38, color: B.C.ink, alpha: a2, bg: '#FFFFFF' });
 	}
-	const a3 = B.appear(t, at('NotifyUs'), 0.5);
+	const a3 = B.appear(t, at('Its'), 0.5);
 	if (a3 > 0.02) {
 		B.card(800, 550, 1000, 200, { alpha: a3, fill: B.ST.info.bg, stroke: B.ST.info.bd });
 		B.text('NotifyUs self-assessment', 850, 630, { size: 50, color: B.ST.info.fg, alpha: a3, bg: B.ST.info.bg });

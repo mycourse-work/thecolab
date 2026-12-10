@@ -8,7 +8,12 @@ import { T } from '../scenes/timing.js';
 export const C = S.C;
 export const ST = E.STATUS;
 export const CH = ['Before', 'On the day', 'Afterwards', 'This week'];
-export const CONTENT_BOTTOM = 790; // keep every content box above this (captions + player controls below)
+export const CONTENT_BOTTOM = 790;
+export const LESSON = 4;
+const FIRST = 's01', FADE = 0.2;
+let usedLogo = false;
+export const SRC = '#34424F'; // source lines (DECISIONS item 1)
+export const CHECKED = 'checked 10 Dec 2026'; // keep every content box above this (captions + player controls below)
 
 const norm = (w) => w.toLowerCase().replace(/[^a-z0-9']/g, '');
 
@@ -17,6 +22,21 @@ export async function scene(id) {
 	const sc = T[id];
 	if (!sc) throw new Error('no timing for ' + id);
 	window.SCENE = { duration: sc.dur };
+	// r3: every scene change is a fade through the cream background (DECISIONS item 6): the last FADE s of each
+	// scene fade to cream and the first FADE s fade up from cream (~0.4 s per change). The first scene has no fade-in.
+	// Scene timing is unchanged, so narration sync is unaffected. The corner logo stays put through the fade.
+	let user = null;
+	const wrapped = (t) => {
+		usedLogo = false;
+		user(t);
+		const k = Math.min(id === FIRST ? 1 : t / FADE, (sc.dur - t) / (id === FIRST ? 0.25 : FADE)); // dark photo -> cream: 0.25 s out
+		if (k < 1) {
+			const ctx = S.getCtx();
+			ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1 - Math.max(0, k); ctx.fillStyle = C.bg; ctx.fillRect(0, 0, S.W, S.H); ctx.restore();
+			if (usedLogo) S.logoCorner();
+		}
+	};
+	Object.defineProperty(window, 'renderAt', { configurable: true, get: () => (user ? wrapped : undefined), set: (fn) => { user = fn; } });
 	const at = (word, n = 1, lead = 0.15) => {
 		let k = 0;
 		for (const [w, s] of sc.words) if (norm(w) === norm(word) && ++k === n) return Math.max(0, s - lead);
@@ -25,10 +45,12 @@ export async function scene(id) {
 	return { D: sc.dur, at, chapter: sc.chapter, words: sc.words };
 }
 
-// header: eyebrow (chapter name), title, chapter pills, source note top-right (26 px)
+// header: eyebrow "LESSON 4 · <CHAPTER>", title, chapter pills, source top-right.
+// Source (DECISIONS item 1): 34 px, #34424F, two right-aligned lines left of the pills: source, then date.
+// source = 'text' (date line 'checked 10 Dec 2026' added) or [line1, line2].
 export function header(title, t, chapter, source, eyebrow) {
 	const p = 0.88 + 0.12 * S.ease.out(S.seg(t, 0, 0.35));
-	S.text((eyebrow || CH[chapter - 1]).toUpperCase(), 120, 80, { size: 30, color: C.accent, alpha: p, tag: 'eyebrow' });
+	S.text(`LESSON ${LESSON} \u00b7 ${eyebrow || CH[chapter - 1]}`.toUpperCase(), 120, 80, { size: 30, color: C.accent, alpha: p, tag: 'eyebrow' });
 	S.text(curly(title), 120, 160, { kind: 'display', size: 64, color: C.ink, alpha: p, tag: 'headline' });
 	const ctx = S.getCtx();
 	for (let i = 0; i < 4; i++) {
@@ -37,7 +59,10 @@ export function header(title, t, chapter, source, eyebrow) {
 		ctx.fillStyle = i === chapter - 1 ? C.accent : C.lineStrong;
 		ctx.fill();
 	}
-	if (source) S.text(curly(source), 1620, 82, { kind: 'bodyReg', size: 26, color: C.muted, align: 'right', alpha: p, tag: 'source' });
+	if (source) {
+		const L = Array.isArray(source) ? source : [source, CHECKED];
+		L.forEach((ln, i) => S.text(curly(ln), 1620, 84 + i * 44, { kind: 'bodyReg', size: 34, color: SRC, align: 'right', alpha: p, tag: 'source' }));
+	}
 }
 
 export const appear = S.appear;
@@ -73,7 +98,7 @@ export function tick(cx, cy, s, p, col = ST.safe.solid) {
 export async function photo(name) { return E.loadImage(new URL(`../assets/${name}`, import.meta.url).href); }
 export const photoCard = E.photoCard;
 export const wrap = S.wrap;
-export const logo = S.logoCorner;
+export const logo = (a) => { usedLogo = true; S.logoCorner(a); };
 export const begin = S.begin;
 export const getCtx = S.getCtx;
 
@@ -83,4 +108,19 @@ export function para(str, x, y, maxW, o = {}) {
 	const lines = S.wrap(str, o.kind || 'bodyReg', size, maxW);
 	lines.forEach((ln, i) => S.text(ln, x, y + i * lh, { kind: o.kind || 'bodyReg', size, color: o.color || C.ink, alpha: o.alpha ?? 1, bg: o.bg, align: o.align }));
 	return y + lines.length * lh;
+}
+
+// empty checkbox (criteria / to-do marker; DECISIONS item 8: no filled ticks)
+export function checkbox(cx, cy, s, alpha = 1, col = C.accent) {
+	const ctx = S.getCtx();
+	ctx.save(); ctx.globalAlpha *= alpha; ctx.lineWidth = Math.max(3, s * 0.09); ctx.strokeStyle = col;
+	ctx.beginPath(); ctx.roundRect(cx - s / 2, cy - s / 2, s, s, s * 0.18); ctx.stroke(); ctx.restore();
+}
+
+// right-pointing arrow marker ("do this")
+export function arrow(cx, cy, s, col, alpha = 1) {
+	const ctx = S.getCtx();
+	ctx.save(); ctx.globalAlpha *= alpha; ctx.strokeStyle = col; ctx.lineWidth = s * 0.16; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+	ctx.beginPath(); ctx.moveTo(cx - s * 0.45, cy); ctx.lineTo(cx + s * 0.4, cy);
+	ctx.moveTo(cx + s * 0.05, cy - s * 0.35); ctx.lineTo(cx + s * 0.45, cy); ctx.lineTo(cx + s * 0.05, cy + s * 0.35); ctx.stroke(); ctx.restore();
 }

@@ -10,7 +10,7 @@ Allow about 3 minutes for the video. A text summary follows it.
 
 ## Text summary
 
-What happens on a bad day depends on what you decided before it. The Office of the Privacy Commissioner notes that some say a breach is a matter of "when", not "if", so write a plan now.
+What happens on a bad day depends on what you decided before it. The Office of the Privacy Commissioner notes that some say a breach is not a matter of "if" but "when", so write a plan now.
 
 **Before.** Own Your Online, the National Cyber Security Centre's (NCSC) public advice site, says an incident response plan should be short, clear, in hard copy and known to staff before they need it. Name who does what: one person leads and makes decisions (ideally not the hands-on technical person), and others investigate, update staff, talk to customers and keep the business running. Keep a printed contact list: your IT provider, bank, website host and lawyer, plus your insurer if you have one.
 

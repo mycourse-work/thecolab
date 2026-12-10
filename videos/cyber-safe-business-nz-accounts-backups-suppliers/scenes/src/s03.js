@@ -1,5 +1,5 @@
 const { D, at } = await B.scene('s03');
-const items = [['email,', 'Email'], ['finance', 'Finance systems'], ['remote', 'Remote access'], ['cloud', 'Cloud services'], ['social', 'Social media'], ['admin', 'Admin accounts']];
+const items = [['first', 'Email'], ['finance', 'Finance systems'], ['remote', 'Remote access'], ['cloud', 'Cloud services'], ['social', 'Social media'], ['media', 'Admin accounts']];
 window.renderAt = (t) => {
 	B.begin();
 	B.header('Turn MFA on first for', t, 1, 'Source: NCSC MFA and verification guidance, checked 10 Dec 2026');
@@ -13,4 +13,5 @@ window.renderAt = (t) => {
 		B.text(label, x + 115, y + 98 + (1 - a) * 14, { size: 52, color: B.C.ink, alpha: a, bg: '#FFFFFF' });
 	});
 	B.logo();
+	B.fadeIO(t, D, 0.2, false);
 };

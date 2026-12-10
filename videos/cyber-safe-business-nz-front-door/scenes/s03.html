@@ -32,7 +32,6 @@ function doorCard(i, a, ox, hi, badge) {
 	c.shadowColor = 'rgba(38,51,65,0.12)'; c.shadowBlur = 24; c.shadowOffsetY = 8;
 	doorPath(c, x, CY, CW, CH); c.fillStyle = fill; c.fill();
 	c.shadowColor = 'transparent'; c.lineWidth = 2 + 2 * hi; c.strokeStyle = stroke; c.stroke();
-	c.beginPath(); c.roundRect(x + CW - 40, CY + 80, 10, 56, 5); c.fillStyle = mix(C.lineStrong, B.BLUE.bd, hi); c.fill(); // handle
 	c.restore();
 	if (badge < 1) B.stepNum(i + 1, x + 58, CY + 54, 56, DARK, a * (1 - badge));
 	if (badge > 0.01) { // tab on the top edge of the door
@@ -97,9 +96,12 @@ window.renderAt = (t) => {
 		identityStrip(1 - ease.inOut(seg(t, tHi, tHi + 0.5))); // makes way as the focus moves to the middle door
 	}
 	// phase 2: what the NCSC calls these
-	const k = B.enter(t, tEdge - 0.1, 0.5);
+	// the kicker sits mid-stage with the front-door icon while it is alone, then rises as the first tile grows
+	const k = B.enter(t, tEdge - 0.1, 0.5), up = ease.inOut(seg(t, tTiles[0] - 0.45, tTiles[0] + 0.25));
 	if (k > 0.01) {
-		S.text('What the NCSC calls edge devices', 960, 296 + (1 - k) * 14, { kind: 'display', size: 60, color: B.BLUE.solid, align: 'center', alpha: k, tag: 'kicker' });
+		const ky = lerp(560, 296, up) + (1 - k) * 14;
+		if (up < 0.99) B.iconDisc('doorOpen', 960, ky - 170, 150, B.BLUE, k * (1 - up));
+		S.text('What the NCSC calls edge devices', 960, ky, { kind: 'display', size: 60, color: B.BLUE.solid, align: 'center', alpha: k, tag: 'kicker' });
 	}
 	TILES.forEach((_, i) => tile(i, B.enter(t, tTiles[i], 0.6)));
 	const f = B.enter(t, tFive, 0.55);
@@ -107,11 +109,11 @@ window.renderAt = (t) => {
 		const y = 640 + (1 - f) * 16;
 		B.card(120, y, 1680, 145, { fill: B.RED.bg, stroke: B.RED.bd, alpha: f });
 		B.iconDisc('bell', 205, y + 72, 96, B.RED, f);
-		S.text('Five Eyes agencies, including NCSC NZ:', 290, y + 58, { size: 36, color: B.RED.fg, alpha: f, bg: B.RED.bg, tag: 'banner' });
+		S.text('NZ’s NCSC and partner cyber security agencies (Five Eyes):', 290, y + 58, { size: 36, color: B.RED.fg, alpha: f, bg: B.RED.bg, tag: 'banner' });
 		S.text('more targeted attacks on edge devices', 290, y + 112, { kind: 'bodyReg', size: 40, color: C.ink, alpha: f, bg: B.RED.bg, tag: 'banner' });
 	}
 	B.grain(t, 0.04);
-	B.finish(t);
+	B.finish(t, { D, in: 'header', out: 'full' });
 };
 window.__ready = true;
 </script></body></html>

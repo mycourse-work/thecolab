@@ -11,20 +11,19 @@ window.SCENE = { duration: D };
 
 const X0 = 170, X1 = 1750, LY = 540, YT = 330, YB = 790;
 const mx = (y, m, d) => X0 + ((y - 2023) * 12 + (m - 1) + (d - 1) / 30) / 48 * (X1 - X0);
-// NCSC NZ alert dates (FACTS F6)
+// NCSC NZ alert dates (FACTS F6): six of them, so labels stay well apart on a phone (alternate above/below)
 const EV = [
 	{ x: mx(2023, 6, 12), date: 'Jun 2023', name: ['FortiGate', 'SSL-VPN'] },
 	{ x: mx(2024, 1, 11), date: 'Jan 2024', name: ['Ivanti', 'VPN gateways'] },
-	{ x: mx(2024, 4, 12), date: 'Apr 2024', name: ['Palo Alto', 'GlobalProtect'] },
 	{ x: mx(2024, 9, 9), date: 'Sep 2024', name: ['SonicWall', 'firewalls'] },
 	{ x: mx(2025, 6, 24), date: 'Jun 2025', name: ['Citrix', 'NetScaler'] },
 	{ x: mx(2025, 12, 23), date: 'Dec 2025', name: ['WatchGuard', 'firewalls'] },
-	{ x: mx(2026, 7, 15), date: 'Jul 2026', name: ['SonicWall', 'SMA1000'] },
 	{ x: mx(2026, 9, 23), date: 'Sep 2026', name: ['Check Point'] },
 ];
-// the line runs at constant speed from "Since" and reaches Dec 2026 by "remote-access",
-// so the last label still has well over 2 s on screen
-const tS = at(ID, 'Since') - 0.1, tE = at(ID, 'remote-access');
+// the line runs at constant speed from "alerts" (the alerts are what the first line is about) and reaches
+// Dec 2026 by "warned", so the full timeline then holds for ~6 s
+const tS = at(ID, 'alerts') - 0.1, tE = at(ID, 'warned');
+const tHead = at(ID, 'NCSC’s') - 0.1, tAbout = at(ID, 'about firewalls') - 0.1;
 const headX = (t) => X0 + (X1 - X0) * seg(t, tS, tE);
 const passT = (x) => tS + (x - X0) / (X1 - X0) * (tE - tS);
 
@@ -35,15 +34,18 @@ window.renderAt = (t) => {
 	// scaffolding from frame 0: a year ruler along the bottom (alternate shading) + faint track
 	for (let i = 0; i < 4; i++) {
 		const x = X0 + i * (X1 - X0) / 4, w = (X1 - X0) / 4, sh = i % 2 === 0 ? '#E6E0D3' : '#EFEBE2';
-		c.save(); S.rrect(x + 3, 738, w - 6, 50, 10); c.fillStyle = sh; c.fill(); c.restore();
-		S.text(String(2023 + i), x + w / 2, 775, { size: 30, color: C.ink2, align: 'center', bg: sh, tag: 'year' });
+		c.save(); S.rrect(x + 3, 742, w - 6, 54, 10); c.fillStyle = sh; c.fill(); c.restore();
+		S.text(String(2023 + i), x + w / 2, 782, { size: 36, color: C.ink2, align: 'center', bg: sh, tag: 'year' });
 	}
 	c.save(); c.strokeStyle = C.lineStrong; c.lineWidth = 3; c.setLineDash([4, 10]); c.lineCap = 'round';
 	c.beginPath(); c.moveTo(X0, LY); c.lineTo(X1, LY); c.stroke(); c.restore();
-	// heading from frame 0 (the opening line is already about the NCSC's alerts)
-	const h = 0.9 + 0.1 * ease.out(seg(t, 0, 0.35));
-	B.iconDisc('bell', 152, 275, 64, B.RED, h);
-	S.text('Alerts about firewalls, VPNs and remote-access gateways', 200, 290, { size: 44, color: C.ink, alpha: h, tag: 'heading' });
+	// heading: "NCSC NZ alerts" at "NCSC's", "about firewalls, VPNs ..." added when those words are spoken
+	const h = B.enter(t, tHead, 0.45), h2 = B.enter(t, tAbout, 0.45);
+	if (h > 0.01) {
+		B.iconDisc('bell', 152, 275, 64, B.RED, h);
+		const w0 = S.text('NCSC NZ alerts', 200, 290, { size: 44, color: C.ink, alpha: h, tag: 'heading' }).w;
+		if (h2 > 0.01) S.text('about firewalls, VPNs and remote-access gateways', 200 + w0 + 13 + (1 - h2) * 10, 290, { size: 44, color: C.ink, alpha: h2, tag: 'heading' });
+	}
 	// the drawn line (constant speed: linear is right for a moving head)
 	const hx = headX(t);
 	if (hx > X0 + 1) {
@@ -63,15 +65,15 @@ window.renderAt = (t) => {
 			c.beginPath(); c.moveTo(e.x, up ? LY - 18 : LY + 18); c.lineTo(e.x, up ? 508 : 576); c.stroke(); c.restore();
 			const dy = (1 - a) * (up ? 12 : -12);
 			const lines = e.name;
-			const top = up ? 494 - lines.length * 48 : 614;
-			S.text(e.date, e.x, top + dy, { size: 36, color: B.RED.fg, align: 'center', alpha: a, tag: 'date' });
-			lines.forEach((ln, k) => S.text(ln, e.x, top + 48 + k * 48 + dy, { size: 40, color: C.ink, align: 'center', alpha: a, tag: 'alert' }));
+			const top = up ? 494 - lines.length * 52 : 620;
+			S.text(e.date, e.x, top + dy, { size: 40, color: B.RED.fg, align: 'center', alpha: a, tag: 'date' });
+			lines.forEach((ln, k) => S.text(ln, e.x, top + 52 + k * 52 + dy, { size: 44, color: C.ink, align: 'center', alpha: a, tag: 'alert' }));
 		}
 		c.save(); c.beginPath(); c.arc(e.x, LY, r, 0, Math.PI * 2); c.fillStyle = B.RED.solid; c.fill();
 		c.lineWidth = 4; c.strokeStyle = C.bg; c.stroke(); c.restore();
 	});
 	B.grain(t, 0.04);
-	B.finish(t);
+	B.finish(t, { D, in: 'full', out: 'full' });
 };
 window.__ready = true;
 </script></body></html>

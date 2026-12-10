@@ -2,7 +2,7 @@
   "title": "Accounts, backups and suppliers",
   "moduleId": "cyber-safe-business-nz-accounts-backups-suppliers",
   "chapters": [
-    "Log-ins",
+    "Logins",
     "Backups",
     "Suppliers",
     "This week"
@@ -13,7 +13,7 @@
       "chapter": 1,
       "visual": "Photo of owner with phone (phone-approval) fills right 60%; three key labels stack on the left as spoken: Staff log-ins / Backups / Your IT provider's access.",
       "clips": [
-        "Three things hold the keys to your business: staff log-ins, backups, and your IT provider's access.",
+        "Three things hold the keys to your business: staff logins, backups, and your IT provider's access.",
         "Attackers want all three."
       ]
     },
@@ -22,7 +22,7 @@
       "chapter": 1,
       "visual": "Big pull quote from NCSC Critical Controls, the words 'most critical control' highlighted; small 'NCSC Critical Control' tag.",
       "clips": [
-        "Start with log-ins.",
+        "Start with logins.",
         "The NCSC says multi-factor authentication, a second check after the password, is the most critical control for preventing unauthorised access."
       ]
     },
@@ -82,7 +82,7 @@
       "visual": "Horizontal bar: backup software 10 entries, 7 ransomware-linked segment; source CISA KEV 2026.12.09.",
       "clips": [
         "Backup software is a target too.",
-        "As at 9 December 2026, CISA's list of exploited flaws held 10 for four well-known backup products, 7 linked to ransomware."
+        "As at 9 December 2026, the US government's list of exploited flaws held 10 for four well-known backup products, 7 linked to ransomware."
       ]
     },
     {
@@ -120,9 +120,11 @@
       "clips": [
         "This week: turn on MFA for email and banking.",
         "Agree a call-back rule for changed bank details.",
-        "Ask your IT provider when they last tested a restore.",
-        "General information, not professional security advice."
+        "Ask your IT provider when they last tested a restore."
       ]
     }
-  ]
+  ],
+  "holds": {
+    "s13": 2.2
+  }
 }

@@ -1,8 +1,8 @@
 const { D, at } = await B.scene('s07');
-const rows = [['times,', '8:15', 'Screens show a payment demand', 'Call IT provider'], ['actions', '8:25', 'Network cables unplugged', 'Lead: office manager'], ['decisions.', '8:40', 'IT provider confirms ransomware', 'Report to the NCSC']];
+const rows = [['record:', '8:15', 'Screens show a payment demand', 'Call IT provider'], ['times,', '8:25', 'Network cables unplugged', 'Lead: office manager'], ['actions', '8:40', 'IT provider confirms ransomware', 'Report to the NCSC']];
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Keep an incident record', t, 2, 'Source: Own Your Online, Create an incident response plan, checked 10 Dec 2026');
+	B.header('Keep an incident record', t, 2, 'Source: Own Your Online, Create an incident response plan');
 	const x = 120, y = 230;
 	B.card(x, y, 1680, 420, {});
 	const cols = [x + 50, x + 250, x + 1060];
@@ -18,7 +18,7 @@ window.renderAt = (t) => {
 		B.text(what, cols[1], ry, { kind: 'bodyReg', size: 38, color: B.C.ink, alpha: a, bg: '#FFFFFF' });
 		B.text(dec, cols[2], ry, { kind: 'bodyReg', size: 38, color: B.C.ink, alpha: a, bg: '#FFFFFF' });
 	});
-	[['insurance', 'Insurance claims'], ['investigations.', 'Investigations']].forEach(([w, s], i) => {
+	[['helps', 'Insurance claims'], ['claims', 'Investigations']].forEach(([w, s], i) => {
 		const a = B.appear(t, at(w), 0.45);
 		if (a < 0.02) return;
 		B.card(120 + i * 560, 690, 520, 100, { alpha: a, fill: B.ST.info.bg, stroke: B.ST.info.bd });

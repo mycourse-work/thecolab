@@ -23,7 +23,7 @@ const ROWS = [
 const BX = 360, PX = 1300 / 117, RY0 = 478, RG = 64, BH = 40; // linear scale: 117 -> 1300 px
 const GREY = '#A9B2BC';
 const tUS = at(ID, 'the US') - 0.2, tStat = at(ID, '363') - 0.15, tMs = at(ID, 'Microsoft') - 0.1;
-const tFour = at(ID, 'next four') - 0.1, tFw = at(ID, 'firewalls') - 0.1;
+const tFour = at(ID, 'Three of the next four') - 0.1, tFw = at(ID, 'firewalls') - 0.1;
 const tSettle = tStat - 0.6; // identity card hands over to a strip just before the 363
 
 // who says so: a big identity card first, then a strip over the chart
@@ -33,25 +33,25 @@ function identityCard(a, us) {
 	B.card(x, y, w, h, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: a });
 	B.iconDisc('shield', x + 150, y + h / 2, 170, B.BLUE, a);
 	S.text('CISA: Known Exploited', x + 290, y + 118, { kind: 'display', size: 64, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
-	S.text('Vulnerabilities catalog', x + 290, y + 196, { kind: 'display', size: 64, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
-	if (us > 0.01) S.text('the US cyber agency', x + 290 + (1 - us) * 10, y + 270, { size: 44, color: C.ink, alpha: a * us, bg: B.BLUE.bg, tag: 'id' });
+	S.text('Vulnerabilities Catalog', x + 290, y + 196, { kind: 'display', size: 64, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
+	if (us > 0.01) S.text('the US cyber security agency', x + 290 + (1 - us) * 10, y + 270, { size: 44, color: C.ink, alpha: a * us, bg: B.BLUE.bg, tag: 'id' });
 }
 function identityStrip(a) {
 	if (a <= 0.01) return;
-	const y = 236 + (1 - a) * 12, lead = 'CISA (US cyber agency):';
+	const y = 236 + (1 - a) * 12, lead = 'CISA (US):';
 	B.iconDisc('shield', 152, y + 28, 60, B.BLUE, a);
 	const c = B.ctx(); c.save(); c.font = S.font('body', 40); const w0 = c.measureText(lead).width; c.restore();
 	S.text(lead, 198, y + 42, { size: 40, color: B.BLUE.fg, alpha: a, tag: 'strip' });
-	S.text('Known Exploited Vulnerabilities catalog', 198 + w0 + 14, y + 42, { kind: 'bodyReg', size: 40, color: C.ink, alpha: a, tag: 'strip' });
+	S.text('Known Exploited Vulnerabilities Catalog', 198 + w0 + 14, y + 42, { kind: 'bodyReg', size: 40, color: C.ink, alpha: a, tag: 'strip' });
 }
 
 window.renderAt = (t) => {
 	S.begin();
 	const c = B.ctx();
-	B.header(t, 'Protect your business · Lesson 1', 'Ransomware uses these doors', ['Source: CISA KEV catalog v2026.12.09', 'as at 9 Dec 2026 (US date)']);
+	B.header(t, 'Protect your business · Lesson 1', 'Ransomware uses these doors', ['Source: CISA KEV Catalog v2026.12.09', 'as at 9 Dec 2026 (US date)']);
 	// who says so (from frame 0: the scene opens on "CISA")
-	identityCard((0.9 + 0.1 * ease.out(seg(t, 0, 0.35))) * B.exit(t, tSettle, 0.4), B.enter(t, tUS, 0.5));
-	identityStrip(B.enter(t, tSettle + 0.2, 0.5));
+	identityCard(B.exit(t, tSettle, 0.3), B.enter(t, tUS, 0.5));
+	identityStrip(B.enter(t, tSettle + 0.32, 0.45)); // strip only after the card has gone (no doubled text)
 	// the big stat
 	const st = B.enter(t, tStat, 0.45);
 	if (st > 0.01) {
@@ -96,7 +96,7 @@ window.renderAt = (t) => {
 		S.text('and remote-access gateways', TX + 160, ty + 124, { size: 42, color: B.BLUE.fg, alpha: fw, bg: B.BLUE.bg, tag: 'tag' });
 	}
 	B.grain(t, 0.04);
-	B.finish(t);
+	B.finish(t, { D, in: 'full', out: 'full' });
 };
 window.__ready = true;
 </script></body></html>

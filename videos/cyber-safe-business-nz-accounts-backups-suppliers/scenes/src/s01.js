@@ -1,7 +1,7 @@
 const { D, at } = await B.scene('s01');
 const img = await B.photo('phone-approval.jpg');
 const keys = [
-	{ w: 'staff', title: 'Staff log-ins', body: 'Email, banking, cloud apps' },
+	{ w: 'staff', title: 'Staff logins', body: 'Email, banking, cloud apps' },
 	{ w: 'backups,', title: 'Backups', body: 'Your way back after an attack' },
 	{ w: "provider's", title: "Your IT provider's access", body: 'Remote tools and admin accounts' },
 ];
@@ -24,4 +24,5 @@ window.renderAt = (t) => {
 		B.text('Attackers want all three', 160, 752, { size: 44, color: B.ST.stop.fg, alpha: a4, bg: B.ST.stop.bg });
 	}
 	B.logo();
+	B.fadeIO(t, D, 0.2, true);
 };

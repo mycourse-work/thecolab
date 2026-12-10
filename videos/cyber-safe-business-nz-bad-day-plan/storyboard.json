@@ -22,7 +22,7 @@
       "chapter": 1,
       "visual": "Pull quote from the Privacy Commissioner: 'not a matter of if ... but when'.",
       "clips": [
-        "The Privacy Commissioner notes that some say a breach is a matter of when, not if.",
+        "The Privacy Commissioner notes some say a breach is not a matter of if, but when.",
         "So write a plan now."
       ]
     },
@@ -72,9 +72,9 @@
     {
       "id": "s08",
       "chapter": 2,
-      "visual": "Report card: NCSC, ncsc.govt.nz/report, 0800 114 115 big; second smaller card: danger -> 111.",
+      "visual": "Report card: NCSC, 0800 114 115 big, or report online any time at ncsc.govt.nz/report; second card: danger -> 111.",
       "clips": [
-        "Report it to the NCSC, online or on 0800 114 115, even if things are under control.",
+        "Report to the NCSC on 0800 114 115, or online any time, even if it's under control.",
         "Your report can help warn other businesses.",
         "If someone is in immediate danger, call 111."
       ]
@@ -124,14 +124,16 @@
     {
       "id": "s14",
       "chapter": 4,
-      "visual": "Do this week: three action cards, disclaimer.",
+      "visual": "Do this week: three numbered action cards; disclaimer shown on screen as text only (not spoken).",
       "clips": [
         "This week: print a one-page plan with roles and phone numbers.",
         "Save the NCSC number in your phone.",
-        "Book a thirty-minute practice run.",
-        "General information, not professional security or legal advice."
+        "Book a thirty-minute practice run."
       ]
     }
   ],
-  "posterAt": "s01:-0.5"
+  "posterAt": "s01:-0.5",
+  "holds": {
+    "s14": 1.6
+  }
 }

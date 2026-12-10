@@ -5,7 +5,7 @@
                                         (needs the `eleven` CLI with authorised access; skips clips whose text is unchanged)
   python3 tools/vo.py timeline          vo/clips -> vo/lines.json (word times) + scenes/timing.js (durations, word times)
   python3 tools/vo.py vtt OUT.vtt       captions from the word times (never from the script alone)
-  python3 tools/vo.py mix               lays the clips on music.wav, ducks the bed, writes out/mix.wav (-16 LUFS, -1.5 dBTP)
+  python3 tools/vo.py mix               lays the clips on music.wav, ducks the bed, writes out/mix.wav (-14 LUFS, -1.0 dBTP)
 
 storyboard.json holds the spoken text ("clips"). Caption text is what is shown; TTS text is derived with PHRASES
 so acronyms are read letter by letter and numbers are spoken the NZ way.
@@ -25,7 +25,7 @@ PHRASES = [
     ("0800 114 115", "oh eight hundred, one one four, one one five"),
     ("9 December 2026", "the ninth of December, twenty twenty-six"),
     ("NCSC's", "N C S C's"), ("NCSC", "N C S C"), ("CISA's", "C I S A's"), ("CISA", "C I S A"),
-    ("MFA", "M F A"), ("IT", "I T"), ("OPC", "O P C"), ("NotifyUs", "Notify Us"),
+    ("MFA", "M F A"), ("IT", "I T"), ("US", "U S"), ("OPC", "O P C"), ("NotifyUs", "Notify Us"),
     ("111", "one one one"), ("72", "seventy-two"), ("21", "twenty-one"), ("10", "ten"), ("9", "nine"), ("7", "seven"),
 
 ]
@@ -281,7 +281,7 @@ def mix():
     with wave.open(str(pre), "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(m, -1, 1) * 32767).astype("<i2").tobytes())
-    subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(pre), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(SR), str(ROOT / "out" / "mix.wav")], check=True)
+    subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(pre), "-af", "loudnorm=I=-14:TP=-2.0:LRA=11,alimiter=limit=0.8:level=false", "-ar", str(SR), str(ROOT / "out" / "mix.wav")], check=True)
     print("out/mix.wav", round(total, 2), "s")
 
 

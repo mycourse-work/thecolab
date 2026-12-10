@@ -162,12 +162,12 @@
  {
   "scene": "s06",
   "id": "s06a",
-  "caption": "CISA, the US cyber agency, links 363 exploited flaws to ransomware.",
-  "tts": "C I S A, the U S cyber agency, links three hundred and sixty-three exploited flaws to ransomware.",
-  "speech_start": 0.01,
-  "speech_end": 7.42,
-  "speech_dur": 7.41,
-  "file_dur": 7.6
+  "caption": "The US cyber security agency links 363 exploited flaws to ransomware.",
+  "tts": "The U S cyber security agency links three hundred and sixty-three exploited flaws to ransomware.",
+  "speech_start": 0.06,
+  "speech_end": 6.25,
+  "speech_dur": 6.19,
+  "file_dur": 6.48
  },
  {
   "scene": "s06",

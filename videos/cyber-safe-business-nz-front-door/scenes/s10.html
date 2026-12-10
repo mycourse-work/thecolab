@@ -51,7 +51,7 @@ function doorTile(i, o) {
 	B.card(x, y, TILE.w, th0, { fill: isGrey ? C.surface2 : C.surface, stroke: lock > 0.5 ? B.GREEN.bd : C.line, alpha: a });
 	// doorway: amber while open to the internet, grey once off it, green once locked
 	const st = lock > 0.5 ? B.GREEN : isGrey ? GREY : B.AMBER;
-	const fh = th0 - 88, fw = Math.round(Math.min(150, fh * 0.7)), fx = x + TILE.w / 2 - fw / 2, fy = y + 22;
+	const fh = th0 - 104, fw = Math.round(Math.min(150, fh * 0.7)), fx = x + TILE.w / 2 - fw / 2, fy = y + 22; // leaves stay clear of the label
 	c.save(); c.globalAlpha *= a;
 	c.fillStyle = st.bg; c.fillRect(fx, fy, fw, fh);
 	c.restore();
@@ -68,7 +68,7 @@ function doorTile(i, o) {
 	c.save(); c.globalAlpha *= a;
 	B.icon(ic, fx + fw / 2, fy + fh / 2, Math.round(fw * 0.6), st.solid);
 	c.restore();
-	S.text(label, x + TILE.w / 2, y + th0 - 30, { size: 32, align: 'center', color: isGrey ? C.muted : C.ink, alpha: a, bg: isGrey ? C.surface2 : C.surface, tag: 'tile' });
+	S.text(label, x + TILE.w / 2, y + th0 - 26, { size: 36, align: 'center', color: isGrey ? C.muted : C.ink, alpha: a, bg: isGrey ? C.surface2 : C.surface, tag: 'tile' });
 	if (lock > 0.01) {
 		const s = ease.back(clamp(lock));
 		c.save(); c.translate(x + TILE.w - 40, y + 40); c.scale(s, s);
@@ -82,19 +82,19 @@ function offTag(t, a) {
 	const x0 = tileX(3) + 16, x1 = tileX(4) + TILE.w - 16, cx = (x0 + x1) / 2, c = B.ctx();
 	c.save(); c.globalAlpha *= a; c.strokeStyle = GREY.solid; c.lineWidth = 3;
 	c.beginPath(); c.moveTo(x0, TILE.y - 2); c.lineTo(x0, 408); c.lineTo(x1, 408); c.lineTo(x1, TILE.y - 2); c.stroke(); c.restore();
-	const w = 290;
+	const w = 330;
 	c.save(); c.globalAlpha *= a; S.rrect(cx - w / 2, 344, w, 54, 27); c.fillStyle = '#ECE9E2'; c.fill(); c.lineWidth = 2; c.strokeStyle = GREY.bd; c.stroke(); c.restore();
-	S.text('Off the internet', cx, 372, { size: 30, align: 'center', baseline: 'middle', color: C.ink2, alpha: a, bg: '#ECE9E2', tag: 'off' });
+	S.text('Off the internet', cx, 372, { size: 36, align: 'center', baseline: 'middle', color: C.ink2, alpha: a, bg: '#ECE9E2', tag: 'off' });
 }
 // ---- end shared block ----
 
 window.renderAt = (t) => {
 	S.begin();
-	B.header(t, 'Protect your business · Lesson 1', 'Habit 3: lock the doors you keep', ['Source: NCSC NZ; Own Your Online']);
+	B.header(t, 'Protect your business · Lesson 1', 'Habit 3: lock the doors you keep', ['Sources: NCSC NZ; Own Your Online', 'checked 10 Dec 2026']);
 	habitChips(t, lerp(1, 2, ease.inOut(seg(t, tThird - 0.1, tThird + 0.4))), () => 1);
 	// tiles as s09 left them; the kept three swing shut and get a lock at "lock"
-	B.E.badge('Example', 120, 344, 'info', { size: 30 });
-	const h = lerp(TILE.h, 220, ease.inOut(seg(t, tShrink, tShrink + 0.9)));
+	B.E.badge('Example', 120, 342, 'info', { size: 36 });
+	const h = lerp(TILE.h, 210, ease.inOut(seg(t, tShrink, tShrink + 0.9)));
 	for (let i = 0; i < 5; i++) {
 		if (i >= 3) { doorTile(i, { h, shut: 1, grey: 1 }); continue; }
 		const t0 = tLock + i * 0.12;
@@ -105,15 +105,15 @@ window.renderAt = (t) => {
 	CHECKS.forEach(([label, t0], i) => {
 		const a = B.enter(t, t0, 0.5);
 		if (a <= 0.02) return;
-		const WS = [480, 490, 662], w = WS[i], x = 120 + WS.slice(0, i).reduce((p, q) => p + q + 24, 0), y = 664 + (1 - a) * 14, hh = 126; // third card wider: its line is longest
+		const WS = [480, 490, 662], w = WS[i], x = 120 + WS.slice(0, i).reduce((p, q) => p + q + 24, 0), y = 646 + (1 - a) * 14, hh = 120; // third card wider: its line is longest
 		B.card(x, y, w, hh, { fill: B.GREEN.bg, stroke: B.GREEN.bd, alpha: a });
-		S.tick(x + 58, y + hh / 2, 30, seg(t, t0 + 0.15, t0 + 0.55), { fill: B.GREEN.solid });
+		B.iconDisc('arrowRight', x + 58, y + hh / 2, 64, B.GREEN, a); // an action to take, not a tick (already done)
 		const lines = S.wrap(label, 'body', 36, w - 130);
 		const y0 = y + hh / 2 + 13 - (lines.length - 1) * 23;
 		lines.forEach((ln, j) => S.text(ln, x + 110, y0 + j * 46, { size: 36, color: B.GREEN.fg, alpha: a, bg: B.GREEN.bg, maxW: w - 130 }));
 	});
 	B.grain(t, 0.04);
-	B.finish(t);
+	B.finish(t, { D, in: 'header', out: 'full' });
 };
 window.__ready = true;
 </script></body></html>

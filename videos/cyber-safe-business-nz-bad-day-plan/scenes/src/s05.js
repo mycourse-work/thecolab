@@ -1,8 +1,8 @@
 const { D, at } = await B.scene('s05');
-const rows = [['provider,', 'IT provider'], ['bank,', 'Bank'], ['website', 'Website host'], ['lawyer,', 'Lawyer'], ['insurer', 'Insurer (if you have one)']];
+const rows = [['your', 'IT provider'], ['bank,', 'Bank'], ['website', 'Website host'], ['lawyer,', 'Lawyer'], ['and', 'Insurer (if you have one)']];
 window.renderAt = (t) => {
 	B.begin();
-	B.header('Add a printed contact list', t, 1, 'Sources: Own Your Online plan guide; OPC breach guidance, checked 10 Dec 2026');
+	B.header('Add a printed contact list', t, 1, 'Sources: Own Your Online; Office of the Privacy Commissioner');
 	B.card(120, 225, 1680, 570, {});
 	B.text('WHO TO CALL', 180, 290, { size: 30, color: B.C.accent, bg: '#FFFFFF' });
 	B.text('Phone', 1240, 290, { size: 30, color: B.C.muted, bg: '#FFFFFF' });
