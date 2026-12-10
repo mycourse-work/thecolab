@@ -11,11 +11,11 @@ window.renderAt = (t) => {
 	// quote card + first quote line from the first spoken words (no empty card); the narration reads the
 	// first sentence only up to "sophisticated", so the screen quote stops there with an ellipsis.
 	const cA = appear(t, T.at('s02a', 0) - 0.2, 0.5);  // card and its first quote line arrive together (r4)
-	W.card(120, 240, 1680, 290, { alpha: cA });
+	const q2 = appear(t, T.at('s02b', 0) - 0.1, 0.5);
+	W.card(120, 240, 1680, 190 + 100 * ease.out(q2), { alpha: cA });  // int r4: card grows with line 2 (never half empty)
 	if (cA > 0.02) {
 		S.text('“', 160, 340, { kind: 'display', size: 120, color: C.accent, bg: C.surface, alpha: cA, tag: 'quote-icon' });
 		S.text('...AI-enabled attacks are not necessarily more sophisticated ...', 250, 360, { kind: 'display', size: 52, color: C.ink, bg: C.surface, alpha: cA });
-		const q2 = appear(t, T.at('s02b', 0) - 0.1, 0.5);
 		W.rich([['What makes them significant is their ', C.ink], ['speed and scale.”', C.accent]], 250, 450 + (1 - q2) * 12, { size: 52, alpha: q2, bg: C.surface });
 		const u = ease.out(seg(t, T.w('s02b', 'speed'), T.w('s02b', 'speed') + 0.8));
 		if (u > 0) { const ctx = S.getCtx(); const x0 = 250 + W.measure('What makes them significant is their ', 'display', 52); ctx.save(); ctx.fillStyle = C.accent; ctx.fillRect(x0, 465, (W.measure('speed and scale.', 'display', 52)) * u, 6); ctx.restore(); }
