@@ -1,0 +1,60 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop, count } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg } = S;
+const SC = 's02', D = dur(SC);
+window.SCENE = { duration: D };
+const tYear = at(SC, 'In the year'), tRecv = at(SC, 'NCSC'), tReports = at(SC, 'reports');
+const tInd = at(SC, 'individuals'), tNum = at(SC, '3,627');
+// stacked bar (s03 redraws this exact geometry at t=0)
+const BX = 120, BY = 520, BW = 1680, BH = 90, TOTAL = 4673;
+const W1 = BW * 3627 / TOTAL, W2 = BW * 671 / TOTAL;
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 1, 'What New Zealand reported in a year');
+	// label and count-up enter together on "NCSC"
+	const pl = pop(t, tYear + 0.2, 0.6);
+	S.text('reports to the NCSC, year to 30 June 2026', 120, 486 + (1 - pl) * 16, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: pl, bg: C.bg });
+	const pn = pop(t, tYear + 0.2, 0.5);
+	if (pn > 0) S.text(count(t, tYear + 0.2, tReports, TOTAL), 112, 395 + (1 - pn) * 20, { kind: 'display', size: 200, color: C.ink, alpha: pn, bg: C.bg });
+	// the bar fills with the total as the number counts, then splits by who reported
+	const pt = ease.out(seg(t, tYear + 0.2, tReports));
+	if (pt > 0) {
+		ctx.save(); S.rrect(BX, BY, BW * pt, BH, 12); ctx.clip();
+		ctx.fillStyle = C.lineStrong; ctx.fillRect(BX, BY, BW, BH);
+		const p1 = ease.out(seg(t, tInd, tInd + 0.9));
+		ctx.fillStyle = C.accent; ctx.fillRect(BX, BY, W1 * p1, BH);
+		const p2 = ease.out(seg(t, tInd + 0.6, tInd + 1.1));
+		ctx.fillStyle = C.ink2; ctx.fillRect(BX + W1, BY, W2 * p2, BH);
+		// hairline dividers between segments
+		ctx.fillStyle = C.bg;
+		if (p1 > 0.98) ctx.fillRect(BX + W1 - 2, BY, 4, BH);
+		if (p2 > 0.98) ctx.fillRect(BX + W1 + W2 - 2, BY, 4, BH);
+		ctx.restore();
+	}
+	// segment labels: Individuals emphasised (left), the two small segments on the right with leader ticks
+	const a1 = pop(t, tInd, 0.5);
+	if (a1 > 0) {
+		S.text('Individuals', 120, 676 + (1 - a1) * 12, { size: 44, color: C.accent, alpha: a1, bg: C.bg });
+		ctx.save(); ctx.font = S.font('body', 44); const w = ctx.measureText('Individuals ').width; ctx.restore();
+		S.text(count(t, tInd, tNum + 0.4, 3627), 120 + w, 676 + (1 - a1) * 12, { kind: 'display', size: 48, color: C.accent, alpha: a1, bg: C.bg });
+	}
+	const a2 = pop(t, tNum + 0.3, 0.5), a3 = pop(t, tNum + 0.5, 0.5);
+	const tickTo = (x, y1, a) => { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.ink2; ctx.fillRect(x - 1.5, BY + BH + 6, 3, y1 - (BY + BH + 6)); ctx.restore(); };
+	if (a2 > 0) {
+		tickTo(BX + W1 + W2 / 2, 640, a2);
+		S.text('Organisations 671', BX + W1 + W2, 676, { size: 36, color: C.ink2, align: 'right', alpha: a2, bg: C.bg });
+	}
+	if (a3 > 0) {
+		tickTo(BX + W1 + W2 + (BW - W1 - W2) / 2, 696, a3);
+		S.text('Not specified 375', 1800, 732, { size: 36, color: C.ink2, align: 'right', alpha: a3, bg: C.bg });
+	}
+	source('Source: NCSC Cyber Threat Report 2026 · checked 11 Dec 2026', t, tYear + 0.3);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

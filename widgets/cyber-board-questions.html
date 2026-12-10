@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions for your next board or committee meeting</title>
+<style>
+  :root { --bg:#F4F1EA; --surface:#FFFFFF; --soft:#FAF8F3; --ink:#263341; --ink2:#465565; --line:#DCD6C8; --accent:#036DA0; --accent-soft:#E4F4FD; --ok:#1F5130; --ok-bg:#E7F3EB; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.4; padding:10px; }
+  .wrap { max-width:560px; margin:0 auto; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  h1 { font-size:1.08rem; line-height:1.25; }
+  .lead { font-size:0.86rem; color:var(--ink2); margin-top:2px; }
+  fieldset { border:0; margin-top:10px; }
+  legend { font-size:0.86rem; font-weight:700; margin-bottom:5px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips label { display:flex; align-items:center; gap:6px; font-size:0.86rem; background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:6px 12px; min-height:38px; cursor:pointer; }
+  .chips input { accent-color:var(--accent); width:16px; height:16px; flex:none; }
+  .chips label:has(input:checked) { background:var(--accent-soft); border-color:var(--accent); }
+  .out { margin-top:10px; background:var(--soft); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:0.86rem; }
+  .out h2 { font-size:0.92rem; margin-bottom:4px; }
+  .out ol { padding-left:20px; }
+  .out li { margin:3px 0; }
+  .src { font-size:0.75rem; color:var(--ink2); margin-top:6px; }
+  .row { display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+  button { font:inherit; font-size:0.92rem; font-weight:700; background:var(--accent); color:#fff; border:0; border-radius:10px; padding:10px 16px; cursor:pointer; min-height:44px; }
+  button:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+  .chips input:focus-visible { outline:none; }
+  .chips label:has(input:focus-visible) { outline:3px solid var(--ink); outline-offset:2px; }
+  .status { font-size:0.84rem; color:var(--ok); }
+  textarea { position:absolute; left:-9999px; }
+  .top-bar { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+  .done-btn { display:none; flex-shrink:0; font-size:0.82rem; padding:6px 12px; min-height:36px; border-radius:8px; }
+  body.focus-mode .done-btn { display:inline-block; }
+  .note { font-size:0.75rem; color:var(--ink2); margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <div>
+      <h1>Questions for your next board or committee meeting</h1>
+      <p class="lead">Pick your group and what it uses. Copy the agenda item into your meeting papers.</p>
+    </div>
+    <button type="button" class="done-btn" id="doneBtn">Done</button>
+  </div>
+
+  <fieldset>
+    <legend>Your group</legend>
+    <div class="chips" id="groups">
+      <label><input type="radio" name="group" value="school" checked> School board</label>
+      <label><input type="radio" name="group" value="club"> Club committee</label>
+      <label><input type="radio" name="group" value="trust"> Charity or trust board</label>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Outside services it uses</legend>
+    <div class="chips" id="services">
+      <label><input type="checkbox" value="records" checked> Records of people</label>
+      <label><input type="checkbox" value="payments"> Payments or bookings</label>
+      <label><input type="checkbox" value="email" checked> Shared email or files</label>
+      <label><input type="checkbox" value="it"> An outside IT helper</label>
+    </div>
+  </fieldset>
+
+  <div class="row">
+    <button type="button" id="copy">Copy agenda item</button>
+    <span class="status" id="status" role="status"></span>
+  </div>
+
+  <div class="out" id="out" aria-live="polite"></div>
+  <textarea id="buf" aria-hidden="true" tabindex="-1"></textarea>
+  <p class="note">Based on publicly available guidance from the NCSC Cyber Threat Report 2026, the Ministry of Education and the Office of the Privacy Commissioner. General information only, not professional security advice.</p>
+</div>
+<script>
+(function () {
+  var out = document.getElementById('out');
+  var statusEl = document.getElementById('status');
+  var NAMES = { records: 'records of people', payments: 'payments or bookings', email: 'shared email or files', it: 'our outside IT helper' };
+  var TITLE = { school: 'the board', club: 'the committee', trust: 'the board' };
+
+  function build() {
+    var g = document.querySelector('input[name="group"]:checked').value;
+    var picked = Array.prototype.slice.call(document.querySelectorAll('#services input:checked')).map(function (i) { return i.value; });
+    var list = picked.filter(function (v) { return v !== 'it'; }).map(function (v) { return NAMES[v]; });
+    var what = list.length ? (list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1] : list[0]) : 'our main online services';
+    var qs = [];
+    qs.push(list.length ? 'Which outside services do we use for ' + what + ', and who looks after each one?' : 'Which outside online services do we use, and who looks after each one?');
+    qs.push('When we sign up a new supplier, do we check its cyber security first?');
+    qs.push('Have we planned what we would do if one of these services was breached or went offline?');
+    qs.push('Is multi-factor authentication turned on for every account that can reach ' + what + '?');
+    qs.push('Does each person have only the access they need?');
+    if (picked.indexOf('email') > -1) qs.push('Does each shared login have its own unique password and two-factor authentication?');
+    if (picked.indexOf('it') > -1) qs.push('Is our IT helper’s remote access to our systems protected with multi-factor authentication?');
+    if (picked.indexOf('records') > -1 || picked.indexOf('payments') > -1) qs.push('If personal information leaked and serious harm had been caused or was likely, who would notify the Privacy Commissioner and the people affected?');
+    if (g === 'school') qs.push('Have we agreed which cyber risks come to the board, and do we see the risk register at each meeting?');
+    else qs.push('How do cyber risks reach ' + TITLE[g] + ', and how often?');
+    return qs;
+  }
+
+  function render() {
+    var qs = build();
+    var h = '<h2>Agenda item: cyber security and our outside services</h2><ol>';
+    qs.forEach(function (q) { h += '<li>' + q.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</li>'; });
+    h += '</ol><p class="src">Questions adapted from NCSC, Ministry of Education and Privacy Commissioner guidance.</p>';
+    out.innerHTML = h;
+    statusEl.textContent = '';
+  }
+
+  function asText() {
+    var qs = build();
+    var t = 'Agenda item: cyber security and our outside services\n\n';
+    qs.forEach(function (q, i) { t += (i + 1) + '. ' + q + '\n'; });
+    t += '\nQuestions adapted from publicly available NCSC, Ministry of Education and Privacy Commissioner guidance. General information only, not professional security advice.';
+    return t;
+  }
+
+  function fallbackCopy(text) {
+    var b = document.getElementById('buf');
+    b.value = text; b.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    b.value = '';
+    document.getElementById('copy').focus();
+    return ok;
+  }
+
+  document.getElementById('copy').addEventListener('click', function () {
+    var text = asText();
+    function done(ok) { statusEl.textContent = ok ? 'Copied. Paste it into your meeting papers.' : 'Copy was blocked here. Select the questions below and copy them.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else { done(fallbackCopy(text)); }
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('input'), function (i) { i.addEventListener('change', render); });
+  document.getElementById('doneBtn').addEventListener('click', function () { window.parent.postMessage({ type: 'widget-focus-exit' }, '*'); });
+  function sendResize() { window.parent.postMessage({ type: 'widget-resize', height: document.documentElement.scrollHeight }, '*'); }
+  window.addEventListener('message', function (event) {
+    var msg = event && event.data;
+    if (!msg || msg.type !== 'widget-mode') return;
+    document.body.classList.toggle('focus-mode', msg.mode === 'focus');
+    sendResize();
+  });
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sendResize).observe(document.body);
+  render();
+  window.parent.postMessage({ type: 'widget-ready' }, '*');
+  setTimeout(sendResize, 60);
+})();
+</script>
+</body>
+</html>

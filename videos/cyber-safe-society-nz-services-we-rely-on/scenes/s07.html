@@ -1,0 +1,55 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg } = S;
+const SC = 's07', D = dur(SC);
+window.SCENE = { duration: D };
+const CH2 = ['Why it matters', 'Shared suppliers', 'What good looks like', 'Where you come in', 'This week'];
+const tQuote = at(SC, 'most common');
+const items = [
+	{ label: 'Multi-factor authentication', t: at(SC, 'multi-factor') },
+	{ label: 'Long, strong passwords', t: at(SC, 'long, strong passwords') },
+	{ label: 'Access only for those who need it', t: at(SC, 'access only') },
+	{ label: 'Patching', t: at(SC, 'and patching') },
+];
+const INFO = E.STATUS.info, SAFE = E.STATUS.safe.solid;
+// quote card (full width), then a 2x2 grid of action tiles
+const QX = 120, QY = 236, QW = 1680, QH = 144;
+const GX = 120, GY = 402, TW = 828, TH = 142, GAPX = 24, GAPY = 20;
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 3, 'Most common cybercrime is preventable', { chapters: CH2 });
+
+	// quote card on "most common"
+	const pq = pop(t, tQuote, 0.6);
+	if (pq > 0) {
+		const y = QY + (1 - pq) * 14;
+		S.card(QX, y, QW, QH, { alpha: pq, fill: INFO.bg, stroke: INFO.bd });
+		ctx.save(); ctx.globalAlpha = pq; ctx.fillStyle = C.accent; S.rrect(QX, y, 8, QH, 4); ctx.fill(); ctx.restore();
+		S.text('Most common cybercrime could be prevented with simple actions', QX + 48, y + 62, { kind: 'bodyReg', size: 40, color: C.ink, alpha: pq, bg: INFO.bg, maxW: 1580 });
+		S.text('NCSC Cyber Threat Report 2026 (paraphrased)', QX + 48, y + 112, { size: 30, color: C.accent, alpha: pq, bg: INFO.bg });
+	}
+
+	// tiles: each enters whole (card, tick and label) on its words
+	items.forEach((it, i) => {
+		const col = i % 2, row = (i / 2) | 0;
+		const x = GX + col * (TW + GAPX), y = GY + row * (TH + GAPY);
+		const p = pop(t, it.t, 0.45);
+		if (p <= 0) return;
+		const dy = (1 - p) * 12;
+		S.card(x, y + dy, TW, TH, { alpha: p, r: 20 });
+		S.tick(x + 70, y + TH / 2 + dy, 30, seg(t, it.t + 0.05, it.t + 0.45), { fill: SAFE });
+		const lines = S.wrap(it.label, 'body', 44, TW - 170);
+		const lh = 54, y0 = y + TH / 2 - ((lines.length - 1) * lh) / 2 + 16 + dy;
+		lines.forEach((ln, k) => S.text(ln, x + 130, y0 + k * lh, { size: 44, color: C.ink, alpha: p, bg: C.surface, maxW: TW - 170 }));
+	});
+	source('Source: NCSC Cyber Threat Report 2026, Judgements 3 and 4 · checked 11 Dec 2026', t);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

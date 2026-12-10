@@ -1,0 +1,83 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg } = S;
+const SC = 's10', D = dur(SC);
+window.SCENE = { duration: D };
+const CH2 = ['Why it matters', 'Shared suppliers', 'What good looks like', 'Where you come in', 'This week'];
+const tKnow = at(SC, 'know how'), tContact = at(SC, 'contact you');
+const steps = [
+	{ label: 'Know how your services contact you', t: tKnow },
+	{ label: 'Change affected passwords', t: at(SC, 'change the affected passwords') },
+	{ label: 'Watch out for phishing', t: at(SC, 'watch out for phishing') },
+];
+const ST = E.STATUS, SAFE = ST.safe.solid;
+// phone (left), green "check it" note beside it, steps (right)
+const PX = 120, PY = 278, PW = 390, PH = 446;
+const NX = 540, NW = 360;
+const SX = 950, SW = 850, SY0 = 300, SGAP = 20;
+
+function screen(ctx, x, y, w, h, t) {
+	const pm = pop(t, tKnow, 0.55);
+	if (pm <= 0) return;
+	const dy = (1 - pm) * 24;
+	// "Example message" tag
+	E.badge('Example message', x + 20, y + 48 + dy, 'warn', { alpha: pm });
+	// incoming text bubble (light grey, tail bottom-left)
+	const bx = x + 16, by = y + 124 + dy, bw = w - 32;
+	const lines = S.wrap('Your details were in a breach. Check here:', 'bodyReg', 36, bw - 44);
+	const lh = 46, bh = 20 + lines.length * lh + 64;
+	ctx.save(); ctx.globalAlpha = pm;
+	S.bubble(bx, by, bw, bh, { fill: '#E9E5DC' });
+	ctx.restore();
+	lines.forEach((ln, k) => S.text(ln, bx + 22, by + 50 + k * lh, { kind: 'bodyReg', size: 36, color: C.ink, alpha: pm, bg: '#E9E5DC', maxW: bw - 44 }));
+	// link bar: grey, no text
+	ctx.save(); ctx.globalAlpha = pm;
+	S.rrect(bx + 22, by + bh - 52, bw - 44, 32, 16); ctx.fillStyle = '#C9C3B6'; ctx.fill();
+	ctx.restore();
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 4, 'After a breach: check, change, watch', { chapters: CH2 });
+
+	// the narration's framing line, on screen from the start
+	const pa = pop(t, 0.2, 0.6);
+	S.text('As a patient, parent or ratepayer', 120, 250 + (1 - pa) * 12, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: pa, bg: C.bg });
+	// phone enters together with its example message on "know how"
+	const pp = pop(t, tKnow, 0.55);
+	if (pp > 0) S.phone(PX, PY + (1 - pp) * 20, PW, PH, (c, x, y, w, h) => screen(c, x, y, w, h, t), { alpha: pp });
+
+	// green note beside the phone
+	const pn = pop(t, tContact, 0.55);
+	if (pn > 0) {
+		const lines = S.wrap('Check it through the official website or number', 'body', 36, NW - 56), lh = 46;
+		const nh = 44 + lines.length * lh, ny = PY + 136 + 140 - nh / 2 + (1 - pn) * 12;
+		S.card(NX, ny, NW, nh, { alpha: pn, fill: ST.safe.bg, stroke: ST.safe.bd });
+		ctx.save(); ctx.globalAlpha = pn; ctx.fillStyle = SAFE; S.rrect(NX, ny, 8, nh, 4); ctx.fill(); ctx.restore();
+		lines.forEach((ln, k) => S.text(ln, NX + 32, ny + 56 + k * lh, { size: 36, color: ST.safe.fg, alpha: pn, bg: ST.safe.bg, maxW: NW - 56 }));
+	}
+
+	// steps with ticks (right)
+	let y = SY0;
+	steps.forEach((it) => {
+		const lines = S.wrap(it.label, 'body', 44, SW - 170), lh = 54, h = 56 + lines.length * lh;
+		const p = pop(t, it.t, 0.5);
+		if (p > 0) {
+			const dy = (1 - p) * 14;
+			S.card(SX, y + dy, SW, h, { alpha: p, r: 20 });
+			S.tick(SX + 66, y + h / 2 + dy, 30, seg(t, it.t + 0.05, it.t + 0.5), { fill: SAFE });
+			const y0 = y + h / 2 - ((lines.length - 1) * lh) / 2 + 16 + dy;
+			lines.forEach((ln, k) => S.text(ln, SX + 124, y0 + k * lh, { size: 44, color: C.ink, alpha: p, bg: C.surface, maxW: SW - 170 }));
+		}
+		y += h + SGAP;
+	});
+	source('Source: Own Your Online · checked 11 Dec 2026', t);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

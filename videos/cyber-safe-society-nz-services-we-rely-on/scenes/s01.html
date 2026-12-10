@@ -1,0 +1,99 @@
+<!doctype html><html><body style="margin:0;background:#1F2B38"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, pop } from '../lib/soc.js';
+await E.setup();
+const img = await E.loadImage('../assets/img/country-town-main-street.jpg');
+const { C, ease, seg, lerp } = S;
+const SC = 's01', D = dur(SC);
+window.SCENE = { duration: D };
+const tTitle = at(SC, 'Many of these services'), tOut = at(SC, 'outside platforms');
+// pins in source-image pixels (1536x1024); stem length in px; label sits above the dot
+const PINS = [
+	{ label: 'Water', ix: 1344, iy: 236, stem: 34, t0: at(SC, 'water') },
+	{ label: 'School', ix: 1290, iy: 372, stem: 52, t0: at(SC, 'school') },
+	{ label: 'Medical centre', ix: 893, iy: 398, stem: 64, t0: at(SC, 'medical centre') },
+	{ label: 'Pharmacy', ix: 630, iy: 392, stem: 52, t0: at(SC, 'pharmacy') },
+];
+// push about a fixed screen point so the pins stay on their spots
+const FX = 1300, FY = 420, HUB = { x: 1290, y: 120 };
+function pin(p, x, y, a) {
+	const ctx = S.getCtx();
+	const pd = ease.out(seg(a, 0, 0.5)), ps = ease.out(seg(a, 0.2, 0.7)), pl = ease.out(seg(a, 0.35, 1));
+	ctx.save();
+	// dot with white ring
+	ctx.globalAlpha = pd;
+	ctx.beginPath(); ctx.arc(x, y, 13 * lerp(0.4, 1, pd), 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+	ctx.beginPath(); ctx.arc(x, y, 7 * lerp(0.4, 1, pd), 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
+	// stem
+	ctx.globalAlpha = ps; ctx.fillStyle = '#FFFFFF';
+	ctx.fillRect(x - 2, y - 13 - p.stem * ps, 4, p.stem * ps);
+	ctx.restore();
+	if (pl <= 0) return;
+	ctx.save(); ctx.font = S.font('body', 36); const w = ctx.measureText(p.label).width + 48; ctx.restore();
+	const h = 64, ly = y - 13 - p.stem - h + (1 - pl) * 12;
+	ctx.save(); ctx.globalAlpha = pl;
+	ctx.shadowColor = 'rgba(20,28,38,0.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+	S.rrect(x - w / 2, ly, w, h, 16); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+	ctx.restore();
+	S.text(p.label, x, ly + h / 2 + 1, { size: 36, color: C.ink, align: 'center', baseline: 'middle', alpha: pl, bg: '#FFFFFF' });
+}
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	// full-bleed photo (cover 1920x1280 at scale 1.25, centred vertically) with a slow push about (FX, FY)
+	const sc = 1.0 + 0.05 * ease.inOut(seg(t, 0, D));
+	const k = 1.25 * sc;
+	const dx = FX + (0 - FX) * sc, dy = FY + (-100 - FY) * sc;
+	ctx.drawImage(img, dx, dy, img.width * k, img.height * k);
+	const P = (ix, iy) => [dx + ix * k, dy + iy * k];
+	// left dark panel for text
+	const g = ctx.createLinearGradient(0, 0, 1000, 0);
+	g.addColorStop(0, 'rgba(24,33,44,0.93)'); g.addColorStop(0.55, 'rgba(24,33,44,0.84)'); g.addColorStop(1, 'rgba(24,33,44,0)');
+	ctx.fillStyle = g; ctx.fillRect(0, 0, 1000, 1080);
+	// "outside platforms and suppliers": thin lines from every pin up to one point outside the town
+	const pts = PINS.map((p) => P(p.ix, p.iy));
+	const pc = ease.inOut(seg(t, tOut, tOut + 1.0));
+	if (pc > 0) {
+		ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 3; ctx.setLineDash([10, 9]); ctx.lineCap = 'round';
+		pts.forEach(([x, y], i) => {
+			const q = ease.inOut(seg(pc * 1.3 - i * 0.1, 0, 1));
+			if (q <= 0) return;
+			ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(lerp(x, HUB.x, q), lerp(y, HUB.y, q)); ctx.stroke();
+		});
+		ctx.restore();
+		const ph = pop(t, tOut + 0.6, 0.5);
+		ctx.save(); ctx.globalAlpha = ph;
+		ctx.beginPath(); ctx.arc(HUB.x, HUB.y, 22, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+		ctx.beginPath(); ctx.arc(HUB.x, HUB.y, 12, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
+		ctx.restore();
+		// hub label, left of the dot, enters with the lines
+		const pl = pop(t, tOut + 0.3, 0.5);
+		if (pl > 0) {
+			ctx.save(); ctx.font = S.font('body', 30); const lw = ctx.measureText('Outside suppliers').width + 40; ctx.restore();
+			const lx = HUB.x - 36 - lw + (1 - pl) * 12, lh = 56;
+			ctx.save(); ctx.globalAlpha = pl;
+			ctx.shadowColor = 'rgba(20,28,38,0.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+			S.rrect(lx, HUB.y - lh / 2, lw, lh, 14); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+			ctx.restore();
+			S.text('Outside suppliers', lx + lw / 2, HUB.y + 1, { size: 30, color: C.ink, align: 'center', baseline: 'middle', alpha: pl, bg: '#FFFFFF' });
+		}
+	}
+	PINS.forEach((p, i) => pin(p, pts[i][0], pts[i][1], seg(t, p.t0, p.t0 + 0.7)));
+	// left text: hook line, then the course title
+	const hookA = pop(t, 0.3, 0.6) * (1 - ease.out(seg(t, tTitle - 0.5, tTitle)));
+	if (hookA > 0.01) {
+		['One ordinary', 'week'].forEach((ln, i) => S.text(ln, 120, 470 + i * 96 + (1 - pop(t, 0.3, 0.6)) * 20, { kind: 'display', size: 80, color: '#FFFFFF', alpha: hookA, bg: C.dark }));
+	}
+	const tA = pop(t, tTitle, 0.6);
+	if (tA > 0.01) {
+		const y = 330 + (1 - tA) * 20;
+		S.text('PROTECT OUR COMMUNITIES', 120, y, { size: 34, color: '#B5DFF6', alpha: tA, bg: C.dark });
+		['The services', 'we rely on'].forEach((ln, i) => S.text(ln, 120, y + 110 + i * 96, { kind: 'display', size: 80, color: '#FFFFFF', alpha: tA, bg: C.dark }));
+		S.text('Lesson 2 · The Colab', 120, y + 290, { size: 40, color: '#E4F4FD', alpha: pop(t, tTitle + 0.4), bg: C.dark });
+	}
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

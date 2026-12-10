@@ -1,0 +1,12 @@
+{
+  "id": "cyber-safe-society-nz-everyones-problem",
+  "title": "Why cyber security is everyone's problem",
+  "description": "See how shared suppliers, borrowed home routers and scams that borrow trust connect your online safety to everyone else's, using what New Zealand's NCSC reported in 2025/26, and why one report protects the next person.",
+  "estimatedDuration": "20 minutes",
+  "tags": ["cyber-security", "community", "ncsc", "scams", "routers", "nz"],
+  "lessons": [
+    {"id": "video", "title": "Why this is everyone's problem video", "type": "content", "markdownPath": "video.md"},
+    {"id": "why-this-is-everyones-problem", "title": "Shared suppliers, borrowed devices and why reporting helps", "type": "content", "markdownPath": "why-this-is-everyones-problem.md"},
+    {"id": "quiz", "title": "Why this is everyone's problem quiz", "type": "quiz", "quizPath": "quiz.json"}
+  ]
+}

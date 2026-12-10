@@ -1,0 +1,93 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop } from '../lib/soc.js';
+await E.setup();
+const img = await E.loadImage('../assets/img/scam-call-kitchen.jpg');
+const { C, ease, seg, clamp } = S;
+const SC = 's08', D = dur(SC);
+window.SCENE = { duration: D };
+const tJul = at(SC, 'July 2026'), tCall = at(SC, 'scam calls'), tPret = at(SC, 'pretending');
+const tNot = at(SC, 'does not generally make unsolicited calls'), tHang = at(SC, 'Hang up');
+const RED = E.STATUS.stop.solid;
+// call card geometry (right column)
+const CX = 1000, CY = 220, CW = 800, CH = 220;
+const AV = { x: CX + 112, y: CY + CH / 2, r: 58 };
+
+function chipRight(label, right, y, a) {
+	const ctx = S.getCtx(); ctx.save(); ctx.font = S.font('body', 30);
+	const w = ctx.measureText(label).width + 42; ctx.restore();
+	S.chip(label, right - w, y, { size: 30, alpha: a });
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 4, 'Scams borrow trust too');
+	chipRight('NCSC alert · 29 July 2026', 1800, 112, pop(t, tJul));
+
+	// left: the photo, slow push (centre crop keeps his face and the phone in frame)
+	const sc = 1.0 + 0.05 * ease.inOut(seg(t, 0, D));
+	E.photoCard(img, 120, 220, 820, 500, { scale: sc, alpha: pop(t, 0, 0.5) });
+
+	// right: incoming call card
+	const pc = pop(t, tCall, 0.55);
+	if (pc > 0) {
+		const dy = (1 - pc) * 18;
+		ctx.save(); ctx.globalAlpha = pc;
+		ctx.shadowColor = 'rgba(38,51,65,0.22)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 12;
+		S.rrect(CX, CY + dy, CW, CH, 36); ctx.fillStyle = C.dark; ctx.fill();
+		ctx.shadowColor = 'transparent';
+		// ringing pulses around the caller avatar, which stop once the call is called out
+		const ring = 1 - ease.out(seg(t, tPret, tPret + 0.4));
+		for (let k = 0; k < 2; k++) {
+			const ph = ((t - tCall) * 0.8 + k * 0.5) % 1;
+			ctx.globalAlpha = pc * ring * (1 - ph) * 0.55;
+			ctx.beginPath(); ctx.arc(AV.x, AV.y + dy, AV.r + 6 + ph * 34, 0, Math.PI * 2);
+			ctx.lineWidth = 3; ctx.strokeStyle = C.accentLine; ctx.stroke();
+		}
+		ctx.globalAlpha = pc;
+		ctx.beginPath(); ctx.arc(AV.x, AV.y + dy, AV.r, 0, Math.PI * 2); ctx.fillStyle = '#34465A'; ctx.fill();
+		ctx.fillStyle = '#8FA3B8';
+		ctx.beginPath(); ctx.arc(AV.x, AV.y + dy - 14, 20, 0, Math.PI * 2); ctx.fill();
+		ctx.save(); ctx.beginPath(); ctx.arc(AV.x, AV.y + dy, AV.r, 0, Math.PI * 2); ctx.clip();
+		ctx.beginPath(); ctx.ellipse(AV.x, AV.y + dy + 44, 38, 30, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+		ctx.restore();
+		S.text('Incoming call', CX + 210, CY + 92 + dy, { size: 36, color: '#B5DFF6', alpha: pc, bg: C.dark });
+		S.text('Says: NCSC', CX + 210, CY + 158 + dy, { size: 48, color: '#FFFFFF', alpha: pc, bg: C.dark });
+	}
+	// stamp-like "Scam" pill on "pretending"
+	const ps = clamp((t - tPret) / 0.35);
+	if (ps > 0) {
+		const s = 1 + 0.35 * (1 - ease.out(ps)), a = ease.out(ps);
+		ctx.save(); ctx.translate(CX + CW - 120, CY + CH / 2); ctx.rotate(-0.1); ctx.scale(s, s);
+		ctx.globalAlpha = a;
+		S.rrect(-82, -38, 164, 76, 38); ctx.fillStyle = RED; ctx.fill();
+		S.rrect(-90, -46, 180, 92, 46); ctx.lineWidth = 3; ctx.strokeStyle = RED; ctx.stroke();
+		ctx.restore();
+		ctx.save(); ctx.translate(CX + CW - 120, CY + CH / 2); ctx.rotate(-0.1); ctx.scale(s, s);
+		S.text('Scam', 0, 2, { size: 40, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: RED });
+		ctx.restore();
+	}
+	// statement card
+	const pn = pop(t, tNot, 0.6);
+	if (pn > 0) {
+		const y = 474 + (1 - pn) * 14;
+		S.card(CX, y, CW, 140, { alpha: pn });
+		ctx.save(); ctx.globalAlpha = pn; ctx.fillStyle = C.accent; S.rrect(CX, y, 8, 140, 4); ctx.fill(); ctx.restore();
+		E.para('The NCSC does not generally make unsolicited calls', CX + 44, y + 60, CW - 88, { size: 38, kind: 'body', color: C.ink, bg: C.surface, alpha: pn, lineHeight: 50 });
+	}
+	// actions
+	// both pills on "Hang up" (0.2 s stagger) so "Report it" holds >= 2 s before the cut
+	const ph = pop(t, tHang, 0.45), pr = pop(t, tHang + 0.2, 0.45);
+	if (ph > 0) E.badge('Hang up', CX, 655 + (1 - ph) * 12, 'safe', { solid: true, size: 36, padX: 34, alpha: ph });
+	if (pr > 0) {
+		ctx.save(); ctx.font = S.font('body', 36); const hw = ctx.measureText('Hang up').width + 68; ctx.restore();
+		E.badge('Report it', CX + hw + 20, 655 + (1 - pr) * 12, 'safe', { solid: true, size: 36, padX: 34, alpha: pr });
+	}
+	source('Source: NCSC alert, 29 July 2026 · checked 11 Dec 2026', t);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

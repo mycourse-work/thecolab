@@ -1,0 +1,144 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg, clamp } = S;
+const SC = 's06', D = dur(SC);
+window.SCENE = { duration: D };
+const tDev = at(SC, 'ordinary devices'), tApr = at(SC, 'April 2026'), tComp = at(SC, 'compromised');
+const tRout = at(SC, 'routers'), tHide = at(SC, 'hide where attacks really come from');
+const RED = E.STATUS.stop.solid;
+
+// a loose street: two rows of six houses; each house has a small router on the ground to its right
+const GA = 392, GB = 602;
+const houses = [];
+[430, 620, 810, 1000, 1190, 1380].forEach((x, i) => houses.push({ x, g: GA, k: 'A' + i, i }));
+[525, 715, 905, 1095, 1285, 1475].forEach((x, i) => houses.push({ x, g: GB, k: 'B' + i, i: i + 6 }));
+const H = Object.fromEntries(houses.map((h) => [h.k, h]));
+const R = (k) => ({ x: H[k].x + 88, y: H[k].g - 12 }); // router centre
+// 7 compromised routers, turned red one by one (left to right), chained into a network
+const red = ['B0', 'A1', 'B2', 'A3', 'A4', 'B4', 'B5'];
+const step = (tRout + 0.3 - tComp) / (red.length - 1);
+const redAt = Object.fromEntries(red.map((k, i) => [k, tComp + i * step]));
+// the hidden route: from the left, hopping through 4 red routers, out to the target
+const TGT = { x: 1630, y: 420, w: 170, h: 76 };
+// routed in a lane above the roofs, dropping into each hop router (all row A, so the drops fall between houses)
+const LANE = 236;
+const hops = ['A1', 'A3', 'A4'];
+const route = [[132, 460], [330, 460], [330, LANE]]; // riser left of the street; the label sits under the line
+for (const k of hops) { const r = R(k); route.push([r.x - 12, LANE], [r.x - 12, r.y - 12], [r.x + 12, r.y - 12], [r.x + 12, LANE]); }
+route.push([TGT.x + TGT.w / 2, LANE], [TGT.x + TGT.w / 2, TGT.y]);
+
+function house(h, a) {
+	const ctx = S.getCtx(), x = h.x - 55, w = 110, top = h.g - 70;
+	ctx.save(); ctx.globalAlpha *= a;
+	ctx.fillStyle = C.surface; ctx.strokeStyle = C.lineStrong; ctx.lineWidth = 2;
+	ctx.beginPath(); ctx.rect(x, top, w, 70); ctx.fill(); ctx.stroke();
+	ctx.beginPath(); ctx.moveTo(x - 10, top + 2); ctx.lineTo(h.x, top - 46); ctx.lineTo(x + w + 10, top + 2); ctx.closePath();
+	ctx.fillStyle = C.heading; ctx.fill();
+	ctx.fillStyle = C.accentSoft; ctx.fillRect(x + 14, top + 16, 26, 22); ctx.fillRect(x + w - 40, top + 16, 26, 22);
+	ctx.fillStyle = C.lineStrong; ctx.fillRect(h.x - 12, top + 34, 24, 36);
+	ctx.restore();
+}
+function router(cx, cy, state, a, s = 1) {
+	// state: 0 grey, 0..1 accent highlight, then red (r 0..1)
+	const ctx = S.getCtx();
+	ctx.save(); ctx.globalAlpha *= a; ctx.translate(cx, cy); ctx.scale(s, s);
+	S.rrect(-26, -11, 52, 22, 6);
+	ctx.fillStyle = state.r > 0 ? mix(C.surface, RED, state.r) : C.surface; ctx.fill();
+	ctx.lineWidth = 2.5; ctx.strokeStyle = state.r > 0 ? mix(C.accent, RED, state.r) : mix(C.lineStrong, C.accent, state.h); ctx.stroke();
+	for (let i = 0; i < 3; i++) {
+		ctx.beginPath(); ctx.arc(-14 + i * 10, 0, 3, 0, Math.PI * 2);
+		ctx.fillStyle = state.r > 0.5 ? '#FFFFFF' : mix(C.lineStrong, C.accent, state.h); ctx.fill();
+	}
+	ctx.restore();
+}
+function mix(a, b, p) {
+	const pa = a.match(/\w\w/g).map((h) => parseInt(h, 16)), pb = b.match(/\w\w/g).map((h) => parseInt(h, 16));
+	return 'rgb(' + pa.map((v, i) => Math.round(v + (pb[i] - v) * clamp(p))).join(',') + ')';
+}
+function chipRight(label, right, y, a) {
+	const ctx = S.getCtx(); ctx.save(); ctx.font = S.font('body', 30);
+	const w = ctx.measureText(label).width + 42; ctx.restore();
+	S.chip(label, right - w, y, { size: 30, alpha: a });
+}
+// partial polyline (p 0..1 of total length); returns the head point
+function polyline(pts, p) {
+	const ctx = S.getCtx(); const L = []; let tot = 0;
+	for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(d); tot += d; }
+	let left = tot * p; ctx.beginPath(); ctx.moveTo(...pts[0]); let head = pts[0];
+	for (let i = 1; i < pts.length && left > 0; i++) {
+		const u = Math.min(1, left / L[i - 1]);
+		head = [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u];
+		ctx.lineTo(...head); left -= L[i - 1];
+	}
+	ctx.stroke(); return head;
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 3, 'Attackers borrow ordinary devices');
+	chipRight('NCSC alert · 24 April 2026', 1800, 112, pop(t, tApr));
+
+	// ground lines
+	const pg = ease.out(seg(t, 0, 0.8));
+	ctx.save(); ctx.strokeStyle = C.line; ctx.lineWidth = 3;
+	for (const g of [GA, GB]) { ctx.beginPath(); ctx.moveTo(340, g); ctx.lineTo(340 + 1260 * pg, g); ctx.stroke(); }
+	ctx.restore();
+	// houses (a quick ripple in from frame 0)
+	for (const h of houses) house(h, pop(t, 0.05 + (h.i % 6) * 0.06 + (h.g === GB ? 0.12 : 0), 0.5));
+
+	// the covert network: thin red links between consecutive red routers (drawn over the street, under the routers)
+	const pr = ease.inOut(seg(t, tHide, tHide + 1.3));
+	const chainA = 1 - 0.6 * ease.out(seg(t, tHide, tHide + 0.6));
+	for (let i = 1; i < red.length; i++) {
+		const p = ease.inOut(seg(t, redAt[red[i]] - 0.05, redAt[red[i]] + 0.35));
+		if (p <= 0) continue;
+		const a = R(red[i - 1]), b = R(red[i]);
+		ctx.save(); ctx.lineCap = 'round';
+		ctx.strokeStyle = C.bg; ctx.lineWidth = 9;
+		ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(a.x + (b.x - a.x) * p, a.y + (b.y - a.y) * p); ctx.stroke();
+		ctx.strokeStyle = RED; ctx.globalAlpha = 0.75 * chainA; ctx.lineWidth = 3.5; ctx.stroke();
+		ctx.restore();
+	}
+	// the hidden route (dashed), drawn on "hide where attacks really come from"
+	if (pr > 0) {
+		ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+		ctx.strokeStyle = C.accent; ctx.lineWidth = 5; ctx.setLineDash([16, 12]); ctx.lineDashOffset = -t * 30;
+		polyline(route, pr);
+		ctx.restore();
+		// origin dot
+		ctx.save(); ctx.globalAlpha = pop(t, tHide, 0.4);
+		ctx.beginPath(); ctx.arc(132, 460, 10, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+	}
+	// routers
+	for (const h of houses) {
+		const r = R(h.k);
+		const hl = ease.out(seg(t, tDev + (h.i % 6) * 0.04, tDev + 0.5 + (h.i % 6) * 0.04));
+		const tr = redAt[h.k];
+		const rp = tr !== undefined ? ease.out(seg(t, tr, tr + 0.35)) : 0;
+		const bump = tr !== undefined ? 1 + 0.25 * Math.sin(Math.PI * seg(t, tr, tr + 0.4)) : 1;
+		router(r.x, r.y, { h: hl, r: rp }, pop(t, 0.3 + (h.i % 6) * 0.06, 0.5), bump);
+	}
+	// target box
+	const pt = pop(t, tHide + 1.0, 0.5);
+	if (pt > 0) {
+		S.card(TGT.x, TGT.y + (1 - pt) * 10, TGT.w, TGT.h, { alpha: pt, stroke: C.ink, r: 14 });
+		S.text('Target', TGT.x + TGT.w / 2, TGT.y + TGT.h / 2 + 2 + (1 - pt) * 10, { size: 36, color: C.ink, align: 'center', baseline: 'middle', alpha: pt, bg: C.surface });
+	}
+	// labels
+	const ps = pop(t, tHide + 0.15, 0.5);
+	S.text('Real source hidden', 120, 512 - (1 - ps) * 8, { size: 36, color: C.ink, alpha: ps, bg: C.bg });
+	const pl = pop(t, tRout, 0.5);
+	if (pl > 0) {
+		router(146, 694, { h: 1, r: 1 }, pl);
+		S.text('Mainly home and small office routers', 196, 708 + (1 - pl) * 10, { size: 40, color: C.ink, alpha: pl, bg: C.bg });
+	}
+	source('Source: NCSC alert, 24 April 2026 · checked 11 Dec 2026', t);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

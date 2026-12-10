@@ -1,0 +1,101 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg, clamp, lerp } = S;
+const SC = 's09', D = dur(SC);
+window.SCENE = { duration: D };
+const tHalf = at(SC, 'Almost half');
+const steps = [
+	{ label: 'Reported', t: at(SC, 'reported link') },
+	{ label: 'Confirmed phishing', t: at(SC, 'confirmed') },
+	{ label: 'Blocked by subscribed providers', t: at(SC, 'block') },
+	{ label: 'Takedown requested', t: at(SC, 'asks the host') },
+];
+// bar (top)
+const BX = 120, BY = 300, BW = 1680, BH = 56, FILL = 0.48;
+// pipeline geometry
+const GAPW = 64, SW = (1680 - 3 * GAPW) / 4, SY = 466, SH = 216;
+steps.forEach((s, i) => { s.x = 120 + i * (SW + GAPW); s.cx = s.x + SW / 2; });
+const tSkel = steps[0].t - 0.6;
+
+function envelope(cx, cy, a, s = 1) {
+	const ctx = S.getCtx();
+	ctx.save(); ctx.globalAlpha *= a; ctx.translate(cx, cy); ctx.scale(s, s);
+	ctx.shadowColor = 'rgba(38,51,65,0.18)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+	S.rrect(-34, -23, 68, 46, 7); ctx.fillStyle = C.surface; ctx.fill();
+	ctx.shadowColor = 'transparent';
+	ctx.lineWidth = 3.5; ctx.strokeStyle = C.accent; ctx.stroke();
+	ctx.beginPath(); ctx.moveTo(-30, -19); ctx.lineTo(0, 4); ctx.lineTo(30, -19); ctx.lineJoin = 'round'; ctx.stroke();
+	ctx.restore();
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 4, 'What happens to a phishing report');
+
+	// almost half: label + bar
+	const pl = pop(t, tHalf, 0.55);
+	S.text('Almost half of reports are about phishing', 120, 268 + (1 - pl) * 10, { size: 40, color: C.ink, alpha: pl, bg: C.bg });
+	const pb = pop(t, tHalf, 0.5), pf = ease.out(seg(t, tHalf + 0.15, tHalf + 1.2));
+	ctx.save(); ctx.globalAlpha = pb;
+	S.rrect(BX, BY, BW, BH, BH / 2); ctx.fillStyle = C.line; ctx.fill();
+	if (pf > 0) { S.rrect(BX, BY, Math.max(BH, BW * FILL * pf), BH, BH / 2); ctx.fillStyle = C.accent; ctx.fill(); }
+	// halfway mark
+	ctx.strokeStyle = C.ink2; ctx.lineWidth = 3; ctx.setLineDash([6, 6]);
+	ctx.beginPath(); ctx.moveTo(BX + BW / 2, BY - 10); ctx.lineTo(BX + BW / 2, BY + BH + 10); ctx.stroke();
+	ctx.restore();
+
+	// pipeline skeleton: dashed slots and arrows, then each step lights on its words
+	const pk = pop(t, tSkel, 0.5);
+	let active = -1;
+	steps.forEach((s, i) => { if (t >= s.t) active = i; });
+	steps.forEach((s, i) => {
+		const lit = pop(t, s.t, 0.45);
+		const next = i + 1 < steps.length ? ease.out(seg(t, steps[i + 1].t, steps[i + 1].t + 0.4)) : 0;
+		const hot = lit * (1 - next); // the current step is solid accent
+		// dimmed step (all four shown from the start of the pipeline), replaced by the lit card on its words
+		const dim = pk * (1 - Math.min(1, lit * 2.5));
+		if (dim > 0.001) {
+			ctx.save(); ctx.globalAlpha = dim;
+			S.rrect(s.x, SY, SW, SH, 26); ctx.fillStyle = C.surface2; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.line; ctx.stroke();
+			ctx.restore();
+			const dl = S.wrap(s.label, 'bodyReg', 38, SW - 60), dlh = 48;
+			const dy0 = SY + SH / 2 + 13 - ((dl.length - 1) * dlh) / 2;
+			dl.forEach((ln, k) => S.text(ln, s.cx, dy0 + k * dlh, { kind: 'bodyReg', size: 38, align: 'center', color: C.muted, bg: C.surface2, alpha: dim, maxW: SW - 40 }));
+		}
+		if (lit > 0) {
+			const dy = (1 - lit) * 10;
+			S.card(s.x, SY + dy, SW, SH, { alpha: lit, r: 26, stroke: C.accentLine });
+			ctx.save(); ctx.globalAlpha = lit * hot; S.rrect(s.x, SY + dy, SW, SH, 26); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+			const onAccent = hot > 0.5;
+			const lines = S.wrap(s.label, 'body', 38, SW - 60), lh = 48;
+			const y0 = SY + SH / 2 + 13 - ((lines.length - 1) * lh) / 2 + dy;
+			lines.forEach((ln, k) => S.text(ln, s.cx, y0 + k * lh, { size: 38, align: 'center', color: onAccent ? '#FFFFFF' : C.accent, bg: onAccent ? C.accent : C.surface, alpha: lit, maxW: SW - 40 }));
+		}
+		// arrow to the next step
+		if (i < steps.length - 1) {
+			const ax = s.x + SW + 14, ay = SY + SH / 2, done = i + 1 <= active;
+			ctx.save(); ctx.globalAlpha = pk; ctx.strokeStyle = done ? C.accent : C.lineStrong; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+			ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + GAPW - 28, ay); ctx.moveTo(ax + GAPW - 42, ay - 13); ctx.lineTo(ax + GAPW - 28, ay); ctx.lineTo(ax + GAPW - 42, ay + 13); ctx.stroke();
+			ctx.restore();
+		}
+	});
+
+	// the report token: appears at the left of the pipeline row, then rides along it
+	if (active >= 0) {
+		const s = steps[active];
+		const from = active === 0 ? { x: steps[0].x + 40, y: SY } : { x: steps[active - 1].cx, y: SY };
+		const u = ease.inOut(seg(t, s.t, s.t + 0.55));
+		const x = lerp(from.x, s.cx, u);
+		const y = lerp(from.y, SY, u) - Math.sin(Math.PI * u) * (active === 0 ? 30 : 60);
+		envelope(x, y, active === 0 ? pop(t, s.t, 0.25) : 1, 1 + 0.12 * Math.sin(Math.PI * u));
+	}
+	source('Source: NCSC, Report an incident page · checked 11 Dec 2026', t);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>
