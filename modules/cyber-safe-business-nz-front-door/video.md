@@ -20,7 +20,7 @@ Three habits close most of the gap: know your doors (ask your IT provider which 
 
 > **Important:** General information, not professional security advice. Based on publicly available guidance from the NCSC and Own Your Online. Talk to your IT provider before changing systems. TheColab is independent and is not endorsed by the NCSC.
 
-## By the end of this module
+## By the end of this lesson
 - Name the internet-facing systems ("front doors") in a typical New Zealand small business.
 - Explain why firewalls and VPNs show up so often in NCSC alerts, and why remote-support tools are a door too.
 - Ask your IT provider for a list of internet-facing systems and check every remote login uses two-factor sign-in.

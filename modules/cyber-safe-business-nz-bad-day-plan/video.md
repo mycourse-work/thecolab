@@ -20,7 +20,7 @@ What happens on a bad day depends on what you decided before it. The Office of t
 
 > **Important:** General information, not professional security or legal advice. Based on publicly available guidance from the NCSC, Own Your Online and the Office of the Privacy Commissioner. TheColab is independent and is not endorsed by the NCSC.
 
-## By the end of this module
+## By the end of this lesson
 - Write a short, printed incident response plan with roles and a contact list.
 - Take the first steps on the day: contain, record, report to the NCSC, and call your bank if money is involved.
 - Decide whether a privacy breach must be notified to the Privacy Commissioner under the Privacy Act 2020.

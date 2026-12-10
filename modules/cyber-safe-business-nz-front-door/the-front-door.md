@@ -54,7 +54,7 @@ Products are named here only because the alerts are about them. Every vendor has
 
 Your IT provider may use a remote-support tool to fix your computers without visiting. That tool can reach every computer it's installed on, which makes it valuable to attackers. In February 2024 the NCSC warned that ScreenConnect version 23.9.7 and earlier had a flaw that let attackers run code without logging in. The fix was to update to 23.9.8 or later.
 
-The US Cybersecurity and Infrastructure Security Agency (CISA) keeps a public list of flaws known to be used in real attacks (more on that list in the next module). For example, as at 9 December 2026, three remote-support tools (ConnectWise ScreenConnect, SimpleHelp and BeyondTrust Remote Support) account for 12 entries, all added since February 2024. CISA marks 6 of the 12 as used in ransomware campaigns.
+The US Cybersecurity and Infrastructure Security Agency (CISA) keeps a public list of flaws known to be used in real attacks (more on that list in the next lesson). For example, as at 9 December 2026, three remote-support tools (ConnectWise ScreenConnect, SimpleHelp and BeyondTrust Remote Support) account for 12 entries, all added since February 2024. CISA marks 6 of the 12 as used in ransomware campaigns.
 
 ### Ransomware groups use these doors
 
@@ -80,7 +80,7 @@ For each internet-facing system, the NCSC suggests asking whether it needs to be
 
 ### 3. Lock the doors you keep
 
-- **Keep them updated.** For critical flaws, the NCSC says to install patches ideally within 24 to 48 hours. The next module covers how.
+- **Keep them updated.** For critical flaws, the NCSC says to install patches ideally within 24 to 48 hours. The next lesson covers how.
 - **Change default passwords.** Own Your Online warns that default logins are "easy to guess or find online". Change them on anything new or factory reset.
 - **Require two-factor sign-in on every remote login**: VPN, remote-support tool, email, cloud admin and website admin.
 - **After an urgent patch, ask your IT provider to check for intruders.** The NCSC advises assuming a system may have been compromised before it was patched, and checking it afterwards.

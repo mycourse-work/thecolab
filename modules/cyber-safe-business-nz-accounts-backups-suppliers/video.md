@@ -20,7 +20,7 @@ Three things hold the keys to most small businesses: staff logins, backups, and 
 
 > **Important:** General information, not professional security advice. Based on publicly available guidance from the NCSC, Own Your Online and CISA. Talk to your IT provider before changing systems. TheColab is independent and is not endorsed by the NCSC.
 
-## By the end of this module
+## By the end of this lesson
 - Decide where to turn on multi-factor authentication first, and which methods the NCSC prefers.
 - Set up a call-back check for changed bank details and separate admin accounts.
 - Explain the 3-2-1-1 backup model and how often to test a restore.
