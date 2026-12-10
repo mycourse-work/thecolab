@@ -1,6 +1,6 @@
 # Habits that beat personal scams
 
-AI does not invent a new kind of scam. It makes the old ones more convincing: better writing, a familiar voice, a face on a video call. The good news is that the habits that beat them do not depend on spotting the fake. They depend on slowing down and checking another way.
+New Zealand's NCSC says AI "doesn't reinvent cybercrime, but it supercharges methods and scale." For scams, that mostly means the old tricks get more convincing: better writing, a familiar voice, a face on a video call. The good news is that the habits that beat them do not depend on spotting the fake. They depend on slowing down and checking another way.
 
 ![An older man in a New Zealand kitchen holds his phone, which shows a voice message waveform, and frowns with one hand on his head.](./assets/voice-message-worry.png)
 
@@ -12,7 +12,7 @@ AI does not invent a new kind of scam. It makes the old ones more convincing: be
 
 **Faces on a video call.** Own Your Online says deepfakes "can even mimic a real person in a live video call". The NCSC describes a case from 2024 where a finance worker in Hong Kong was tricked into transferring US$25 million after a video call with a deepfaked chief financial officer and "some AI-generated employees".
 
-**How common is this in New Zealand?** The NCSC is careful here: "These kinds of events are not yet common here in New Zealand, but as the technology that enables them develops, we may see them happening more often." Scams as a whole are already common. In the year to June 2026, scams and fraud were the largest type of incident in the NCSC's reports (1,566 of 4,304 incidents), and people reported $23.8 million in direct losses, counting only the losses people chose to report.
+**How common is this in New Zealand?** In early 2025 the NCSC was careful: "These kinds of events are not yet common here in New Zealand, but as the technology that enables them develops, we may see them happening more often." Its 2026 report adds that AI-made messages "are moving beyond text-based messages to convincing and personalised audio and video content." Scams as a whole are already common. In the year to June 2026, scams and fraud were the largest type of incident in the NCSC's reports (1,566 of 4,304 incidents). Across all incident types, victims reported $23.8 million in direct losses, including recovery costs (down from $26.9 million the year before), and that counts only losses people chose to report.
 
 ## 2. What still works: the scam needs you to hurry
 
@@ -26,7 +26,7 @@ The FBI's advice is direct: "Create a secret word or phrase with your family to 
 
 - Agree it in person, not by text or email.
 - Pick something that is not on social media: not a pet's name, a street or a birthday.
-- Use it whenever a call, voice note or message asks for money or urgent help. A real family member will know it. A cloned voice will not.
+- Use it whenever a call, voice note or message asks for money or urgent help. A real family member will know it. A scammer almost certainly won't.
 - If someone fails the check, you do not need to argue. Hang up and use Habit 2.
 
 ### Habit 2: hang up and call back on a number you already have
@@ -59,7 +59,7 @@ Jo gets a voice note at 9 pm. It sounds exactly like her son: he has crashed the
 - **Pressure:** money, tonight, phone dying.
 - **The check:** Jo replies, "What's our word?" No answer comes.
 - **The call back:** Jo rings her son's usual number. He is at home watching TV.
-- **The report:** she forwards the sender's number to the NCSC and blocks it.
+- **The report:** Jo reports the sender's number to the NCSC at ncsc.govt.nz/report and blocks it.
 
 She did not need to tell whether the voice was fake. The habits did the work.
 
