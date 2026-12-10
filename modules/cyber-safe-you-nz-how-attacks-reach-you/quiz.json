@@ -1,0 +1,136 @@
+{
+  "type": "quiz",
+  "title": "How attacks reach you quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your phone gets a text: \"Hi Mum, I dropped my phone, this is my new number. Can you help me pay for a new one?\" What should you do first?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Reply to the new number and ask a question only your child would know.",
+          "correct": false,
+          "feedback": "Replying keeps you talking to the scammer. The NCSC's advice is not to respond to the message at all."
+        },
+        {
+          "id": "q1_b",
+          "text": "Call your child on the number you already have for them.",
+          "correct": true,
+          "feedback": "Right. The NCSC advises checking with your family member on their regular number, and not replying to the text."
+        },
+        {
+          "id": "q1_c",
+          "text": "Send a small amount first to see whether the request is real.",
+          "correct": false,
+          "feedback": "Any payment goes to the scammer. If you've already paid, contact your bank straight away."
+        }
+      ],
+      "feedback": "Don't reply. Check with the family member on their usual number, and forward the text free to 7726."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "In the NCSC's report for April to June 2026, which incident category was the most common?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Ransomware",
+          "correct": false,
+          "feedback": "Ransomware is a serious threat, but it wasn't the most reported category that quarter."
+        },
+        {
+          "id": "q2_b",
+          "text": "Denial of service attacks",
+          "correct": false,
+          "feedback": "Not this one. The top two categories were both attacks that ask people to do something."
+        },
+        {
+          "id": "q2_c",
+          "text": "Scams and fraud",
+          "correct": true,
+          "feedback": "Correct. Scams and fraud was the most common category, with 348 incidents, followed by phishing and credential harvesting."
+        }
+      ],
+      "feedback": "Scams and fraud led the April to June 2026 report, followed by phishing and credential harvesting."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A website shows a \"verify you are human\" box. It tells you to copy a command and run it on your computer to continue. What is going on?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "It's a fake check. The NCSC has warned that these pages lead to malware.",
+          "correct": true,
+          "feedback": "Correct. The NCSC's September 2026 alert describes hacked websites showing fake checks that tell visitors to run commands, leading to malware."
+        },
+        {
+          "id": "q3_b",
+          "text": "It's a normal extra check that some websites use for busy pages.",
+          "correct": false,
+          "feedback": "The NCSC lists a page that copies a command for you to run as a sign of this scam. Close the page instead."
+        },
+        {
+          "id": "q3_c",
+          "text": "It's safe as long as the website address looks right.",
+          "correct": false,
+          "feedback": "These fake checks appear on real websites that have been hacked, so a familiar address doesn't make the instruction safe."
+        }
+      ],
+      "feedback": "Don't run commands a web page asks you to run. Close the page."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A caller says they're from the NCSC and asks you to follow their instructions to secure your computer. What does the NCSC say about calls like this?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Follow the instructions, but only while the caller stays on the line.",
+          "correct": false,
+          "feedback": "The NCSC's advice is the opposite: if you pick up, don't follow the caller's instructions."
+        },
+        {
+          "id": "q4_b",
+          "text": "It doesn't generally make unsolicited phone calls, and recommends you don't answer or call back.",
+          "correct": true,
+          "feedback": "Correct. The NCSC warned in July 2026 that scammers were impersonating it by phone."
+        },
+        {
+          "id": "q4_c",
+          "text": "Ask the caller for their staff number, then do what they say.",
+          "correct": false,
+          "feedback": "A scammer can make up a staff number. Don't follow a caller's instructions; contact the organisation through its official channels."
+        }
+      ],
+      "feedback": "Scammers impersonate trusted names, including the NCSC and the Police. Check through official channels you look up yourself."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "An email from \"your bank\" says your account is locked and gives a link to log in. Which response follows Own Your Online's advice?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Use the link, but check the page has a padlock symbol first.",
+          "correct": false,
+          "feedback": "Own Your Online says to use bookmarks or the bank's app instead of links in emails. A fake page can still look convincing."
+        },
+        {
+          "id": "q5_b",
+          "text": "Reply to the email and ask whether it's genuine.",
+          "correct": false,
+          "feedback": "Replying goes to whoever sent it. Check through a route you already trust instead."
+        },
+        {
+          "id": "q5_c",
+          "text": "Ignore the link and open your bank's app or website yourself.",
+          "correct": true,
+          "feedback": "Correct. Own Your Online says a bank should never email you a link to online banking and ask you to log in."
+        }
+      ],
+      "feedback": "Log in through apps or bookmarks you already trust, never through a link in an unexpected message."
+    }
+  ]
+}

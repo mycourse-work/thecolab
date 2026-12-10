@@ -1,0 +1,31 @@
+# How attacks actually reach you
+
+Allow about 4 minutes for the video. A text summary follows it.
+
+<video controls poster="/api/content/cyber-safe-you-nz/@modules/cyber-safe-you-nz-how-attacks-reach-you/assets/cyber-safe-you-nz-how-attacks-reach-you-poster.jpg" playsinline preload="metadata" aria-label="How attacks actually reach you" style="width: 100%; max-width: 800px; border-radius: 12px; margin: 1.5rem auto; display: block;">
+  <source src="./assets/cyber-safe-you-nz-how-attacks-reach-you.mp4" type="video/mp4">
+  <track kind="captions" src="./assets/cyber-safe-you-nz-how-attacks-reach-you.vtt" srclang="en-NZ" label="English (NZ)">
+  Your browser does not support the video element. Read the summary below.
+</video>
+
+## Text summary
+
+A text from your son saying he has dropped his phone and has a new number. A call that shows the real Police headquarters number. Both are scams the National Cyber Security Centre (NCSC) has warned New Zealanders about. Scams like these don't break into your phone. They ask you to open the door.
+
+From April to June 2026, the NCSC responded to 1,129 incident reports. Scams and fraud was the biggest category, followed by phishing, and $2.7 million in direct losses was reported.
+
+Attacks reach you through everyday doors: texts, emails, phone calls, messaging apps and web pages. A message says a parcel is waiting, a toll is unpaid or your account needs action, and the link leads to a page that asks for your login. A caller claims to be your bank, a tech company, the Police or even the NCSC, and some ask for remote access to your computer. In busy-looking investment chat groups, scammers push an app and ask you to turn off the setting that blocks unknown apps. A hacked website can show a fake "verify you are human" check that tells you to copy and run a command, which the NCSC warns leads to malware.
+
+Different doors, same tells: the message wants you to click, log in, pay, install something or change a setting, and it wants you to do it now. It may even use your name, because details from old data breaches make a scam feel real.
+
+So stop, and check another way. Don't use the link or number in the message. Open your bank's app yourself, or call family on their usual number. Your bank will never ask for your password by text or phone. If you've already paid, call your bank straight away.
+
+## Do this week
+
+- Agree a check-back rule with your family.
+- Log in through apps or bookmarks, not links.
+- Forward scam texts, free, to 7726.
+
+General information, not professional security advice. Based on publicly available guidance from the NCSC and Own Your Online.
+
+If the video does not load, read this summary and continue to the next lesson.

@@ -1,0 +1,136 @@
+{
+  "type": "quiz",
+  "title": "Lock your accounts quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Why does Own Your Online treat your email account as one of the most important to protect?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Email accounts are the easiest kind of account to hack.",
+          "correct": false,
+          "feedback": "That isn't the reason given. The risk is what an attacker can do once they're in."
+        },
+        {
+          "id": "q1_b",
+          "text": "Someone in your email can use \"forgot password\" to reset your other accounts and lock you out.",
+          "correct": true,
+          "feedback": "Correct. Reset links usually go to your email, so it opens the way to your other accounts."
+        },
+        {
+          "id": "q1_c",
+          "text": "Email providers don't offer two-factor authentication.",
+          "correct": false,
+          "feedback": "Most email services do offer 2FA. Turning it on is one of this week's actions."
+        }
+      ],
+      "feedback": "Protect your email first, then banking and social media."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which of these is the strongest new password for your email, following Own Your Online's advice?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Your old email password with the number 2 added on the end.",
+          "correct": false,
+          "feedback": "Own Your Online says changing a symbol or number on an old password doesn't count. Use a totally different one."
+        },
+        {
+          "id": "q2_b",
+          "text": "Your dog's name and birth year, with a capital letter and a symbol.",
+          "correct": false,
+          "feedback": "Pet names and dates are easy to find online, especially if you share photos."
+        },
+        {
+          "id": "q2_c",
+          "text": "Four or more random words you haven't used anywhere else.",
+          "correct": true,
+          "feedback": "Correct. A passphrase of four or more random words is easier to remember and stronger, and it must be unique."
+        }
+      ],
+      "feedback": "Long, random and used only once."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "You set up two-factor authentication. Your bank offers an authentication app or text message codes. Which does the NCSC recommend?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "The authentication app, though any 2FA is better than none.",
+          "correct": true,
+          "feedback": "Correct. The NCSC recommends a security key or authentication app where available. Text codes are still much safer than no 2FA."
+        },
+        {
+          "id": "q3_b",
+          "text": "Text message codes, because they work on any phone.",
+          "correct": false,
+          "feedback": "Text codes are better than nothing, but the NCSC says app and security key methods are more secure."
+        },
+        {
+          "id": "q3_c",
+          "text": "Neither, because 2FA makes accounts harder to recover.",
+          "correct": false,
+          "feedback": "2FA is one of the most effective ways to keep accounts secure. Keep recovery codes somewhere safe instead of skipping it."
+        }
+      ],
+      "feedback": "Use the strongest 2FA option you're offered, and start with email."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your phone shows a login code for your social media account, but you weren't trying to log in. What should you do?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Nothing. The code expires on its own, so the account is safe.",
+          "correct": false,
+          "feedback": "The code means someone may already have your password. Own Your Online says to change it."
+        },
+        {
+          "id": "q4_b",
+          "text": "Change that account's password, because someone may have it.",
+          "correct": true,
+          "feedback": "Correct. An unexpected code suggests someone knows your password and is trying to get in."
+        },
+        {
+          "id": "q4_c",
+          "text": "Send the code to the service's help team so they can check it.",
+          "correct": false,
+          "feedback": "Never share login codes. Change the password instead."
+        }
+      ],
+      "feedback": "An unexpected code is a warning that your password may be known. Change it."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A service offers to create a passkey for your account. What is the main security benefit?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "It lets you share one login with your family safely.",
+          "correct": false,
+          "feedback": "Passkeys are tied to your own device and its screen lock. Own Your Online says not to share passwords with anyone."
+        },
+        {
+          "id": "q5_b",
+          "text": "It means you no longer need to update your phone.",
+          "correct": false,
+          "feedback": "Keeping devices updated still matters. Passkeys protect the login, not the device."
+        },
+        {
+          "id": "q5_c",
+          "text": "It resists phishing, because there is no password to steal and reuse.",
+          "correct": true,
+          "feedback": "Correct. The UK's National Cyber Security Centre says passkeys can't be intercepted, reused or stolen like passwords."
+        }
+      ],
+      "feedback": "Use passkeys where offered. Where they aren't, use a password manager plus 2FA."
+    }
+  ]
+}
