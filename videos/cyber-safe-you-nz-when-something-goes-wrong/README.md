@@ -18,7 +18,7 @@ Outputs land in `out/`: `cyber-safe-you-nz-when-something-goes-wrong.mp4`, `.vtt
 - `vo/clips/`: the recorded ElevenLabs `eleven_v4` clips (voice `hp7ETPcMxGdsmsPtJd8I`, stability 0.5, similarity 0.75, normal speed; no speed setting and no atempo) with their character timings (`*.align.json`) from the `with-timestamps` endpoint. To re-voice one line: edit it in `vo/script.json` and run `python3 tools/vo_gen.py --only <clipId>` (needs the `eleven` CLI with an authorised key).
 - `tools/timeline.py`: places the clips (pace comes from silence between short lines and at commas and full stops, never from changing the voice speed), maps caption words to spoken words and writes `vo/lines.json` and `scenes/timing.js`.
 - `scenes/sNN.html`: one scene each. Every card is timed with `cue(sceneId, 'words')`, the moment those words are spoken, so edits to the narration move the visuals with it.
-- `tools/mix.py`: lays the voice over the music bed (`tools/music.py`, generated, stdlib only), ducks the music 9 dB under speech; `build.sh` normalises to -16 LUFS.
+- `tools/mix.py`: lays the voice over the music bed (`tools/music.py`, generated, stdlib only), ducks the music 9 dB under speech; `build.sh` normalises to -14 LUFS (two-pass loudnorm, true peak at or below -1.5 dBTP on the final mp4).
 - `tools/vtt.py`: captions from the word timings (two lines of at most 42 characters, each cue at least 1 s).
 - `tools/qa_frames.py`: frame QA set (a frame every 2 s, settled frame per scene, 390 px phone copies, contact sheets).
 

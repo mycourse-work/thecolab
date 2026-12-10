@@ -9,7 +9,7 @@ import { cue, dur } from '../lib/cue.js';
 await E.setup();
 const ID = 's08', D = dur(ID);
 window.SCENE = { duration: D };
-const tEasy = cue(ID, 'easy win'), tPhone = cue(ID, 'phone'), tComp = cue(ID, 'computer'), tApps = cue(ID, 'apps');
+const tEasy = cue(ID, 'easy win'), tPhone = cue(ID, 'phone'), tComp = cue(ID, 'computer'), tApps = cue(ID, 'apps'), tFind = cue(ID, 'find');
 const ROWS = [
 	{ label: 'Phone or tablet', sub: 'Automatic updates', t: () => tPhone },
 	{ label: 'Computer', sub: 'Automatic updates', t: () => tComp },
@@ -19,20 +19,29 @@ const ROWS = [
 window.renderAt = (t) => {
 	S.begin();
 	K.header('An easy win', 'Turn on automatic updates', t, 3);
-	const aC = S.appear(t, tEasy - 0.2, 0.6);
-	S.card(420, 270 + (1 - aC) * 16, 1080, 480, { r: 28, alpha: aC });
+	const aC = S.appear(t, 0.15, 0.5); // the settings card is the anchor from the start, every toggle off (grey)
+	const dy = (1 - aC) * 16;
+	S.card(420, 250 + dy, 1080, 460, { r: 28, alpha: aC });
+	S.text('Settings', 480, 318 + dy, { kind: 'display', size: 52, color: S.C.ink, alpha: aC, bg: S.C.surface });
+	// "You'll find the option in your device settings" (FACTS L3-04): a chip by the card title, on "find"
+	const aF = S.appear(t, tFind - 0.15, 0.45);
+	if (aF > 0.02) {
+		const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha = aF; ctx.font = S.font('body', 36);
+		const w = ctx.measureText('In your device settings').width + 48;
+		S.rrect(1440 - w, 274 + dy, w, 62, 31); ctx.fillStyle = S.C.accentSoft; ctx.fill(); ctx.restore();
+		S.text('In your device settings', 1440 - w + 24, 306 + dy, { size: 36, color: S.C.accent, baseline: 'middle', alpha: aF, bg: S.C.accentSoft });
+	}
 	ROWS.forEach((r, i) => {
-		const y = 300 + i * 150 + (1 - aC) * 16;
-		const tOn = r.t();
+		const y = 350 + i * 120 + dy;
 		const a = aC;
 		if (a < 0.02) return;
-		if (i) { const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = S.C.line; ctx.fillRect(470, y - 10, 980, 2); ctx.restore(); }
-		S.text(r.label, 480, y + 62, { size: 48, color: S.C.ink, alpha: a, bg: S.C.surface });
-		S.text(r.sub, 480, y + 112, { kind: 'bodyReg', size: 36, color: S.C.ink2, alpha: a, bg: S.C.surface });
-		K.toggle(1300, y + 34, t, tOn, { alpha: a });
+		const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = S.C.line; ctx.fillRect(470, y, 980, 2); ctx.restore();
+		S.text(r.label, 480, y + 56, { size: 44, color: S.C.ink, alpha: a, bg: S.C.surface });
+		S.text(r.sub, 480, y + 100, { kind: 'bodyReg', size: 36, color: S.C.ink2, alpha: a, bg: S.C.surface });
+		K.toggle(1308, y + 24, t, r.t(), { alpha: a });
 	});
-	K.source('Source: Own Your Online (NCSC), “Five quick steps to online security”, checked 10 Dec 2026', t, tEasy);
-	S.logoCorner();
+	K.source('Own Your Online · Five quick steps to online security · checked 10 Dec 2026', t, 0.3);
+	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)
 };
 window.__ready = true;
 </script></body></html>

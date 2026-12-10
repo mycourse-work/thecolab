@@ -10,7 +10,7 @@ await E.setup();
 const img = await E.loadImage('../assets/living-room.png');
 const ID = 's09', D = dur(ID);
 window.SCENE = { duration: D };
-const tR = cue(ID, 'router'), tIsp = cue(ID, 'internet provider'), tOld = cue(ID, 'old'), tPw = cue(ID, 'change');
+const tR = cue(ID, 'router'), tIsp = cue(ID, 'If your internet'), tOld = cue(ID, 'old'), tPw = cue(ID, 'And change') - 0.8; // in the pause after "newer model.", so the action holds >= 3 s before the 0.3 s dip (r3)
 const ITEMS = [
 	{ l1: 'Provider’s router?', l2: 'Ask how they keep it secure', t: () => tIsp },
 	{ l1: 'No more updates?', l2: 'Consider a newer model', t: () => tOld },
@@ -20,20 +20,22 @@ const ITEMS = [
 window.renderAt = (t) => {
 	S.begin();
 	K.header('Your router', 'The box that connects everything', t, 3);
-	// crop of the living-room photo on the router shelf
-	K.photo(img, 120, 270, 700, 490, t, D, { r: 24, from: 2.2, to: 2.3, fx: 0.888, fy: 0.208, px: 0.72, py: 0.45 });
-	const aO = S.appear(t, 0.2, 0.6);
+	// crop of the living-room photo on the router shelf; fades in/out at the scene edges
+	K.photo(img, 120, 250, 700, 460, t, D, { r: 24, from: 2.2, to: 2.3, fx: 0.888, fy: 0.208, px: 0.72, py: 0.45, alpha: K.edge(t, D) });
+	// right: a heading is the anchor from the start; each check arrives whole (card, number, text) on its words
+	const aH = S.appear(t, 0.2, 0.5);
+	S.text('Three checks', 880, 290 + (1 - aH) * 10, { kind: 'display', size: 52, color: S.C.ink, alpha: aH });
 	ITEMS.forEach((it, i) => {
 		const a = S.appear(t, it.t() - 0.15, 0.5);
-		const y = 270 + i * 168;
-		S.card(880, y, 920, 148, { r: 22, alpha: aO });
-		K.numBadge(i + 1, 946, y + 74, 34, aO, a > 0.5 ? S.C.accent : '#5A6776');
 		if (a < 0.02) return;
-		S.text(it.l1, 1010, y + 62, { size: 44, color: S.C.ink, alpha: a, bg: S.C.surface });
-		S.text(it.l2, 1010, y + 114, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: a, bg: S.C.surface });
+		const y = 320 + i * 128 + (1 - a) * 12;
+		S.card(880, y, 920, 118, { r: 22, alpha: a });
+		K.numBadge(i + 1, 946, y + 59, 32, a);
+		S.text(it.l1, 1010, y + 52, { size: 44, color: S.C.ink, alpha: a, bg: S.C.surface });
+		S.text(it.l2, 1010, y + 98, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: a, bg: S.C.surface });
 	});
-	K.source('Source: Own Your Online (NCSC), “Secure your home network”, checked 10 Dec 2026', t, tR);
-	S.logoCorner();
+	K.source('Own Your Online · Secure your home network · checked 10 Dec 2026', t, 0.3);
+	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)
 };
 window.__ready = true;
 </script></body></html>

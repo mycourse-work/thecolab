@@ -1,6 +1,7 @@
 <!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
 <script type="module">
-// s08 do this week: three jobs. The numbers to save appear inside a phone "contacts" card that fills in.
+// s08 do this week: three jobs. The numbers to save appear inside a phone "contacts" card that fills in;
+// then the end-of-course card (this lesson ends the course), disclaimer, summary sources, logo (SPEC 9).
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
 import * as K from '../lib/cyber.js';
@@ -9,38 +10,51 @@ import { cue, dur } from '../lib/cue.js';
 await E.setup();
 const ID = 's08', D = dur(ID);
 window.SCENE = { duration: D };
-const t1 = cue(ID, 'Save your'), t2 = cue(ID, 'Save the'), t3 = cue(ID, 'tell');
+const tJobs = cue(ID, 'three small jobs'), t1 = cue(ID, 'Save your'), t2 = cue(ID, 'Save the'), t3 = cue(ID, 'tell'), tEnd = cue(ID, 'That is the end');
 const CONTACTS = [
-	['My bank', 'official number', () => t1],
-	['NCSC', '0800 114 115', () => t2],
-	['Netsafe', '0508 638 723', () => t2 + 0.6],
+	['My bank', 'official number', () => 0.3], // r2: the phone never shows as an empty shell
+	// r4 (STEER S2): all three entries arrive with the phone (its screen sat two-thirds empty for ~9 s, filling in later)
+	['NCSC', '0800 114 115', () => 0.3],
+	['Netsafe', '0508 638 723', () => 0.3],
 ];
 
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	K.header('Do this week', 'Three small jobs', t, 4);
-	K.actionRow(1, 'Save your bank’s official number', 120, 280, 1040, t, t1 - 0.2, { size: 40 });
-	K.actionRow(2, 'Save the NCSC and Netsafe numbers', 120, 430, 1040, t, t2 - 0.2, { size: 40 });
-	K.actionRow(3, 'Tell one family member where to find them', 120, 580, 1040, t, t3 - 0.2, { size: 40 });
-	// phone contacts card
-	const aP = S.appear(t, 0.3, 0.6);
+	K.header('Do this week', 'Three small jobs', t, 4, { allDone: true }); // closing: all dots done, as lesson 1 s13
+	K.actionRow(1, 'Save your bank’s official number', 120, 236, 1180, t, tJobs - 0.2); // r2: on "three small jobs" (left half was blank 3.4 s)
+	K.actionRow(2, 'Save the NCSC and Netsafe numbers', 120, 376, 1180, t, t2 - 0.2);
+	K.actionRow(3, 'Tell one family member where to find them', 120, 516, 1180, t, t3 - 0.2);
+	// right: phone contacts fill in with the jobs, then give way to the end-of-course card on "That is the end"
+	const aP = S.appear(t, 0.3, 0.6) * (1 - S.appear(t, tEnd - 0.3, 0.4));
 	if (aP > 0.02) {
-		S.phone(1340, 240 + (1 - aP) * 20, 400, 500, (c, x, y, w, h) => {
+		S.phone(1380, 236 + (1 - aP) * 20, 400, 380, (c, x, y, w, h) => {
 			c.fillStyle = '#FFFFFF'; c.fillRect(x, y, w, h);
-			S.text('Contacts', x + 28, y + 90, { size: 40, color: S.C.ink, bg: '#FFFFFF', alpha: aP });
+			S.text('Contacts', x + 28, y + 66, { size: 34, color: S.C.ink, bg: '#FFFFFF', alpha: aP });
 			CONTACTS.forEach(([n, v, tf], i) => {
 				const a = Math.min(aP, S.appear(t, tf(), 0.4));
 				if (a < 0.02) return;
-				const yy = y + 118 + i * 104;
-				c.save(); c.globalAlpha = a; c.fillStyle = S.C.line; c.fillRect(x + 28, yy - 10, w - 56, 2); c.restore();
-				S.text(n, x + 28, yy + 40, { size: 36, color: S.C.ink, bg: '#FFFFFF', alpha: a });
-				S.text(v, x + 28, yy + 84, { kind: 'bodyReg', size: 36, color: S.C.accent, bg: '#FFFFFF', alpha: a });
+				const yy = y + 84 + i * 80; // r4: tighter so the third number ends ~36 px above the screen edge (it was cut off)
+				c.save(); c.globalAlpha = a; c.fillStyle = S.C.line; c.fillRect(x + 28, yy, w - 56, 2); c.restore();
+				S.text(n, x + 28, yy + 34, { size: 30, color: S.C.ink, bg: '#FFFFFF', alpha: a });
+				S.text(v, x + 28, yy + 64, { kind: 'bodyReg', size: 30, color: S.C.accent, bg: '#FFFFFF', alpha: a });
 			});
 		}, { alpha: aP });
 	}
+	const aE = S.appear(t, tEnd - 0.1, 0.5);
+	if (aE > 0.02) {
+		const y = 236 + (1 - aE) * 12;
+		S.card(1360, y, 440, 380, { r: 22, alpha: aE, fill: S.C.accentSoft, stroke: S.C.accentLine });
+		S.text('End of the course', 1400, y + 80, { size: 34, color: S.C.accent, alpha: aE, bg: S.C.accentSoft });
+		S.text('Protect', 1400, y + 170, { kind: 'display', size: 64, color: S.C.ink, alpha: aE, bg: S.C.accentSoft });
+		S.text('yourself online', 1400, y + 250, { kind: 'display', size: 52, color: S.C.ink, alpha: aE, bg: S.C.accentSoft });
+		K.tickCircle(1428, y + 336, 28, t, tEnd + 0.3);
+		S.text('Lesson 4 of 4', 1472, y + 346, { size: 34, color: S.C.ink, alpha: aE, bg: S.C.accentSoft });
+	}
 	K.disclaimer('General information, not professional security advice.', t, 0.8);
-	S.logoCorner();
+	K.source('NCSC, Netsafe, DIA, IDCARE, NZ Police · checked 10 Dec 2026', t, 0.8);
+	S.logoAt(1800, 700, 170, S.appear(t, 0.3, 0.6));
+	K.creamFade(t, D, 0.35, 0); // STEER S6: dip through cream at the scene boundary (no hard cut between same-background scenes)
 };
 window.__ready = true;
 </script></body></html>

@@ -19,12 +19,15 @@ $H python3 tools/mix.py
 mkdir -p out
 list=out/concat.txt; : > "$list"; for s in $SCENES; do echo "file '$PWD/out/scenes/$s.mp4'" >> "$list"; done
 $H ffmpeg -y -v error -f concat -safe 0 -i "$list" -c copy out/picture.mp4
-$H ffmpeg -y -v error -i out/mix-pre.wav -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 out/mix.wav
+# two-pass loudnorm to -14 LUFS integrated, true peak <= -1.5 dBTP (SPEC 11; TP target -2.5 leaves room for AAC overshoot; use ~/.local/bin/ffmpeg, the system 6.1 aac encoder overshoots to 0 dBTP)
+LN="I=-14:TP=-2.5:LRA=11"
+M=$($H ffmpeg -hide_banner -nostats -i out/mix-pre.wav -af "loudnorm=$LN:print_format=json" -f null - 2>&1 | python3 -c 'import sys,json,re;d=json.loads(re.search(r"\{[^{}]*\}",sys.stdin.read(),re.S).group(0));print(":".join(f"measured_{k}={d["input_"+k]}" for k in ("i","tp","lra","thresh"))+":offset="+d["target_offset"])')
+$H ffmpeg -y -v error -i out/mix-pre.wav -af "loudnorm=$LN:$M:linear=true" -ar 48000 out/mix.wav
 PD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/picture.mp4)
 $H ffmpeg -y -v error -i out/picture.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t "$PD" -movflags +faststart "out/$NAME.mp4"
 python3 tools/vtt.py "out/$NAME.vtt"
 POSTER_AT=$(python3 -c 'import json;print(json.load(open("vo/script.json")).get("poster_at",4))')
 $H ffmpeg -y -v error -ss "$POSTER_AT" -i "out/$NAME.mp4" -frames:v 1 -q:v 3 "out/$NAME-poster.jpg"
+ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$NAME.mp4" | xargs printf "out/$NAME.mp4 %ss\n"
 MOD="../../modules/$NAME/assets"
 if [ -d "$MOD" ]; then cp "out/$NAME.mp4" "out/$NAME.vtt" "out/$NAME-poster.jpg" "$MOD/"; echo "copied to $MOD"; fi
-ffprobe -v error -show_entries format=duration -of csv=p=0 "out/$NAME.mp4" | xargs printf "out/$NAME.mp4 %ss\n"

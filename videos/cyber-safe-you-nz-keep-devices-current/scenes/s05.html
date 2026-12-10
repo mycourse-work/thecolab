@@ -5,28 +5,30 @@
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
 import * as K from '../lib/cyber.js';
-import { cue, dur } from '../lib/cue.js';
+import { cue, cueEnd, dur } from '../lib/cue.js';
 
 await E.setup();
 const img = await E.loadImage('../assets/old-router.png');
 const ID = 's05', D = dur(ID);
 window.SCENE = { duration: D };
 const tBB = cue(ID, 'best-before'), tAfter = cue(ID, 'After'), tNot = cue(ID, 'not fixed'),
-	tSev = cue(ID, 'several'), tBlunt = cue(ID, 'blunt'), tStop = cue(ID, 'stop');
+	tSev = cue(ID, 'several'), tBlunt = cue(ID, 'blunt'), tStop = cue(ID, 'stop'), tEnd = cue(ID, 'end of support');
 
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	K.header('End of life', 'Every device has a best-before date', t, 2);
-	// photo left, slow push
-	K.photo(img, 120, 270, 820, 470, t, D, { r: 24, from: 1.0, to: 1.06, fx: 0.42, fy: 0.55 });
-	// best-before tag on the photo
-	const aT = S.appear(t, tBB - 0.1, 0.5);
-	if (aT > 0.02) {
-		const flip = S.ease.inOut(S.seg(t, tNot - 0.1, tNot + 0.3));
-		const fill = flip > 0.5 ? K.RED : S.C.dark;
-		ctx.save(); ctx.globalAlpha = aT; ctx.font = S.font('body', 36); S.rrect(160, 300, ctx.measureText(flip > 0.5 ? 'New problems not fixed' : 'Best before: end of support').width + 60, 84, 42); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
-		S.text(flip > 0.5 ? 'New problems not fixed' : 'Best before: end of support', 190, 344, { size: 36, color: '#FFFFFF', baseline: 'middle', alpha: aT, bg: fill });
+	// photo left, slow push; fades in/out at the scene edges (no hard cut against the cream scenes either side)
+	K.photo(img, 120, 250, 820, 460, t, D, { r: 24, from: 1.0, to: 1.06, fx: 0.42, fy: 0.55, alpha: K.edge(t, D) });
+	// right column, first: the best-before card. r4 (STEER S2): the dark tab and its white "End of support" body arrive
+	// together on "the end of support" (no header without its card); before that only the photo
+	const aB = S.appear(t, tEnd - 0.15, 0.45) * (1 - S.appear(t, tAfter - 0.35, 0.35));
+	if (aB > 0.02) {
+		const dy = (1 - aB) * 12;
+		S.card(1010, 300 + dy, 790, 300, { r: 24, alpha: aB });
+		ctx.save(); ctx.globalAlpha = aB; ctx.fillStyle = S.C.dark; S.rrect(1010, 300 + dy, 790, 96, [24, 24, 0, 0]); ctx.fill(); ctx.restore();
+		S.text('BEST-BEFORE DATE', 1060, 362 + dy, { size: 38, color: '#FFFFFF', alpha: aB, bg: S.C.dark });
+		S.text('End of support', 1060, 520 + dy, { kind: 'display', size: 80, color: S.C.ink, alpha: aB, bg: S.C.surface });
 	}
 	// right column: Own Your Online line, then the CISA quote
 	const aA = S.appear(t, tAfter - 0.1, 0.5) * (1 - S.appear(t, tSev - 0.3, 0.4));
@@ -38,18 +40,19 @@ window.renderAt = (t) => {
 	}
 	const aS = S.appear(t, tSev - 0.1, 0.5);
 	if (aS > 0.02) {
-		S.text('For several old home router', 1010, 330, { size: 40, color: S.C.ink2, alpha: aS });
-		S.text('models in the list, CISA says:', 1010, 384, { size: 40, color: S.C.ink2, alpha: aS });
+		S.text('For several old home router', 1010, 300, { size: 40, color: S.C.ink2, alpha: aS });
+		S.text('models in the list, CISA says:', 1010, 350, { size: 40, color: S.C.ink2, alpha: aS });
 	}
-	K.quote(['“Users should discontinue', 'product utilization.”'], 1010, 418, 790, t, tBlunt - 0.2,
+	K.quote(['“Users should discontinue', 'product utilization.”'], 1010, 376, 790, t, tBlunt - 0.2,
 		{ size: 54 });
-	const aX = S.appear(t, tStop - 0.1, 0.4);
+	const aX = S.appear(t, cueEnd(ID, 'blunt') - 0.3, 0.4); // r4: on the end of "blunt:" (the plain-words reading of the quote), so it holds ~2.6 s
 	if (aX > 0.02) {
-		ctx.save(); ctx.globalAlpha = aX; S.rrect(1010, 664, 600, 76, 38); ctx.fillStyle = K.RED; ctx.fill(); ctx.restore();
-		S.text('In plain words: stop using it', 1040, 704, { size: 40, color: '#FFFFFF', baseline: 'middle', alpha: aX, bg: K.RED });
+		ctx.save(); ctx.globalAlpha = aX; S.rrect(1010, 630, 600, 76, 38); ctx.fillStyle = K.RED; ctx.fill(); ctx.restore();
+		S.text('In plain words: stop using it', 1040, 670, { size: 40, color: '#FFFFFF', baseline: 'middle', alpha: aX, bg: K.RED });
 	}
-	K.source(t < tSev ? 'Source: Own Your Online, “Manage the risks of an older device”, checked 10 Dec 2026' : 'Source: CISA KEV, CVE-2023-33538 (added 16 Jun 2025), catalog checked 10 Dec 2026', t, tAfter);
-	S.logoCorner();
+	if (t < tSev - 0.3) K.source('Own Your Online · Manage the risks of an older device · checked 10 Dec 2026', t, 0.3);
+	else K.source('CISA · KEV entry CVE-2023-33538, added 16 Jun 2025 · checked 10 Dec 2026', t, tSev - 0.3);
+	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)
 };
 window.__ready = true;
 </script></body></html>

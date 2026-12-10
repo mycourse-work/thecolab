@@ -38,6 +38,7 @@ window.renderAt = (t) => {
 	const a3 = S.appear(t, tHere - 0.1, 0.5);
 	if (a3 > 0.02) S.text('What to do, and who to contact in New Zealand', 960, 630, { size: 44, color: '#FFFFFF', align: 'center', alpha: a3, bg: '#1F2B38' });
 	K.grain(t, 0.04);
+	K.creamFade(t, D, 0, 0.45); // photo -> cream title card: soft, not a hard cut (SPEC 7)
 };
 window.__ready = true;
 </script></body></html>

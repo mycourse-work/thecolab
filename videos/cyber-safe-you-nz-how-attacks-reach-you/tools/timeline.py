@@ -23,6 +23,13 @@ MIN_HOLD = {}   # optional per-scene minimum duration, filled from vo/holds.json
 hp = J / "vo" / "holds.json"
 if hp.exists():
     MIN_HOLD = json.loads(hp.read_text())
+# optional per-clip pause overrides (vo/clip_gaps.json), e.g. {"s03a": {"comma": 0.5, "sent": 0.8, "keep": ["thousand,"]}}
+# "comma"/"sent" replace GAP_COMMA/GAP_SENT for the pieces inside that clip; "keep" lists TTS words never split after.
+# No file = old behaviour (backward compatible).
+CLIP_GAPS = {}
+cg = J / "vo" / "clip_gaps.json"
+if cg.exists():
+    CLIP_GAPS = json.loads(cg.read_text())
 
 rows = json.load(open(J / "vo" / "clips.json"))
 CL = J / "vo" / "clips"
@@ -99,6 +106,8 @@ for si, sid in enumerate(scene_ids):
         lastcut = -1
         for k in range(len(tw) - 1):
             last = tw[k][0][-1]
+            if tw[k][0] in CLIP_GAPS.get(cid, {}).get("keep", []):
+                continue
             gap = tw[k + 1][1] - tw[k][2]
             since, remain = k - lastcut, len(tw) - 1 - k
             if last in ".?!:" and gap > 0.06:
@@ -125,6 +134,7 @@ for si, sid in enumerate(scene_ids):
             onset = LEAD
         else:
             g = {"sent": GAP_SENT, "comma": GAP_COMMA, "clip": GAP_CLIP}[p["kind"]]
+            g = CLIP_GAPS.get(p["clip"], {}).get(p["kind"], g) if p["kind"] != "clip" else g
             onset = prev_end + g
         off = onset - first_s  # piece audio offset in scene time
         p["offset"] = off

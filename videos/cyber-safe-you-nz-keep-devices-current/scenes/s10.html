@@ -1,6 +1,7 @@
 <!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
 <script type="module">
-// s10 do this week: three action rows, each ticked as it is said; closing line + disclaimer.
+// s10 do this week (same pattern as lessons 1-2): three numbered actions, each on its words; the
+// "Next lesson" card on the handoff line; disclaimer, dated summary Sources line and logo, all above y 800.
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
 import * as K from '../lib/cyber.js';
@@ -9,21 +10,41 @@ import { cue, dur } from '../lib/cue.js';
 await E.setup();
 const ID = 's10', D = dur(ID);
 window.SCENE = { duration: D };
-const t1 = cue(ID, 'Turn on'), t2 = cue(ID, 'Check'), t3 = cue(ID, 'ask');
 const ROWS = [
-	['Turn on automatic updates', () => t1],
-	['Check your phone and computer still get updates', () => t2],
-	['Ask who keeps your router up to date', () => t3],
+	[['Turn on automatic updates'], cue(ID, 'This week')], // one sentence: "This week: turn on automatic updates"
+	[['Check your phone and computer', 'still get security updates'], cue(ID, 'Check')],
+	[['Ask who keeps your router up to date'], cue(ID, 'ask')],
 ];
+const tNext = cue(ID, 'Next');
 
 window.renderAt = (t) => {
 	S.begin();
-	K.header('Do this week', 'Three small jobs for this week', t, 4);
-	ROWS.forEach(([str, tf], i) => {
-		K.actionRow(i + 1, str, 120, 280 + i * 150, 1680, t, tf() - 0.2, { size: 46 });
+	const ctx = S.getCtx();
+	K.header('Do this week', 'Three things to do this week', t, 4, { allDone: true }); // closing: all dots done, as lesson 1 s13
+	ROWS.forEach(([lines, t0], i) => {
+		const a = S.appear(t, t0 - 0.2, 0.5);
+		if (a < 0.02) return;
+		const y = 236 + i * 146 + (1 - a) * 12;
+		S.card(120, y, 1180, 126, { r: 22, alpha: a });
+		ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(195, y + 63, 38, 0, Math.PI * 2); ctx.fillStyle = S.C.accent; ctx.fill(); ctx.restore();
+		S.text(String(i + 1), 195, y + 65, { kind: 'display', size: 48, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: S.C.accent });
+		if (lines.length === 1) S.text(lines[0], 265, y + 79, { size: 44, color: S.C.ink, alpha: a, bg: S.C.surface });
+		else lines.forEach((ln, k) => S.text(ln, 265, y + 56 + k * 48, { size: 40, color: S.C.ink, alpha: a, bg: S.C.surface }));
 	});
-	K.disclaimer('General information, not professional security advice.', t, 0.8);
-	S.logoCorner();
+	const n = S.appear(t, tNext - 0.15, 0.5);
+	if (n > 0.02) {
+		S.card(1360, 236, 440, 380, { r: 22, alpha: n });
+		ctx.save(); ctx.globalAlpha = n; S.rrect(1360, 236, 440, 380, 22); ctx.fillStyle = S.C.accentSoft; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = S.C.accentLine; ctx.stroke(); ctx.restore();
+		S.text('Next lesson', 1400, 316, { size: 34, color: S.C.accent, alpha: n, bg: S.C.accentSoft });
+		S.text('When', 1400, 390, { kind: 'display', size: 54, color: S.C.ink, alpha: n, bg: S.C.accentSoft });
+		S.text('something', 1400, 450, { kind: 'display', size: 54, color: S.C.ink, alpha: n, bg: S.C.accentSoft });
+		S.text('goes wrong', 1400, 510, { kind: 'display', size: 54, color: S.C.ink, alpha: n, bg: S.C.accentSoft });
+		K.lifebuoy(1580, 566, 32, n); // lesson 4's title-card illustration (no shield icon, STEER S4)
+	}
+	K.disclaimer('General information, not professional security advice.', t, 0.6);
+	K.source('Own Your Online, NCSC, CISA, Microsoft · checked 10 Dec 2026', t, 0.6);
+	K.logo(1630, 700 - 170 * 203 / 600, 170, S.appear(t, 0.6, 0.5));
+	K.creamFade(t, D, 0.3, 0); // STEER S6: dip through cream at the scene boundary (no hard cut)
 };
 window.__ready = true;
 </script></body></html>

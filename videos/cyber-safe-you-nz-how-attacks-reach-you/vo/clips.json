@@ -17,8 +17,8 @@
   "s01",
   1,
   "s01c",
-  "Both are scams the NCSC has warned New Zealanders about.",
-  "Both are scams the N C S C has warned New Zealanders about."
+  "Both are scams New Zealanders have been warned about, by CERT NZ, now part of the NCSC, and by the NCSC.",
+  "Both are scams New Zealanders have been warned about, by cert N Z, now part of the N C S C, and by the N C S C."
  ],
  [
   "s02",
@@ -103,6 +103,13 @@
   "s07b",
   "and ask you to change a setting so unknown apps can install.",
   "and ask you to change a setting so unknown apps can install."
+ ],
+ [
+  "s07",
+  2,
+  "s07c",
+  "That setting is off by default. Leave it off.",
+  "That setting is off by default. Leave it off."
  ],
  [
   "s08",

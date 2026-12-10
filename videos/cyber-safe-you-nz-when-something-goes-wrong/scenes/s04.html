@@ -21,7 +21,7 @@ window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	K.header('Step 3', 'Someone got into an account', t, 3);
-	const x = 200, y0 = 300, gap = 122;
+	const x = 200, y0 = 290, gap = 118;
 	const pLine = S.ease.inOut(S.seg(t, tPw, tOther + 0.6));
 	ctx.save(); ctx.lineWidth = 6; ctx.strokeStyle = S.C.lineStrong; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 + gap * 3 * pLine); ctx.stroke(); ctx.restore();
 	STEPS.forEach(([h, sub, tf], i) => {
@@ -47,8 +47,8 @@ window.renderAt = (t) => {
 			});
 		}, { alpha: aP });
 	}
-	K.source('Source: Own Your Online (NCSC), “Get help now”, checked 10 Dec 2026', t, tPw, { y: 800 });
-	S.logoCorner();
+	K.source('Own Your Online · Get help now · checked 10 Dec 2026', t, tPw);
+	K.creamFade(t, D, 0.35, 0.4); // STEER S6: dip through cream at the scene boundary (no hard cut between same-background scenes)
 };
 window.__ready = true;
 </script></body></html>

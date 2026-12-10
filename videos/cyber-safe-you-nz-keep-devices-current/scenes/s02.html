@@ -10,11 +10,11 @@ import { cue, dur } from '../lib/cue.js';
 await E.setup();
 const ID = 's02', D = dur(ID);
 window.SCENE = { duration: D };
-const tFind = cue(ID, 'finds'), tCode = cue(ID, 'change the code'), tSend = cue(ID, 'send it'),
-	tUpd = cue(ID, 'update', 0), tOYO = cue(ID, 'Own Your Online'), tSooner = cue(ID, 'the sooner'), tLess = cue(ID, 'less time');
+const tFind = cue(ID, 'finds'), tMaker = cue(ID, 'maker'), tCode = cue(ID, 'change the code'), tSend = cue(ID, 'send it'),
+	tUpd = cue(ID, 'update', 0), tOYO = cue(ID, 'Own Your Online'), tSooner = cue(ID, 'the sooner'), tLess = cue(ID, 'less time'), tPuts = cue(ID, 'puts it simply');
 
 const STEPS = [
-	{ label: 'Weakness found', t: () => tFind },
+	{ label: 'Weakness found', t: () => tMaker },
 	{ label: 'Code fixed', t: () => tCode },
 	{ label: 'Update sent', t: () => tSend },
 	{ label: 'You install it', t: () => tUpd + 0.2 },
@@ -26,7 +26,8 @@ window.renderAt = (t) => {
 	K.header('How updates work', 'A fix only helps once it is installed', t, 1);
 	// step track
 	const x0 = 330, x1 = 1590, y = 380;
-	const pTrack = S.ease.inOut(S.seg(t, tFind - 0.2, tUpd + 0.6));
+	const pTrack = S.ease.inOut(S.seg(t, tMaker - 0.1, tUpd + 0.6));
+	// r4 (STEER S2): no faint placeholder track; the line grows from step 1, which lands on "maker" (~0.6 s in)
 	ctx.save(); ctx.lineCap = 'round'; ctx.lineWidth = 8; ctx.strokeStyle = S.C.lineStrong;
 	ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x0 + (x1 - x0) * pTrack, y); ctx.stroke(); ctx.restore();
 	STEPS.forEach((st, i) => {
@@ -35,24 +36,30 @@ window.renderAt = (t) => {
 		const last = i === 3;
 		ctx.save(); ctx.globalAlpha = a;
 		ctx.beginPath(); ctx.arc(px, y, 46, 0, Math.PI * 2); ctx.fillStyle = last ? K.GREEN : S.C.accent; ctx.fill(); ctx.restore();
-		S.text(String(i + 1), px, y + 4, { size: 48, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: last ? K.GREEN : S.C.accent });
+		S.text(String(i + 1), px, y + 3, { kind: 'display', size: 56, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: last ? K.GREEN : S.C.accent });
 		S.text(st.label, px, y + 112 + (1 - a) * 12, { size: 42, color: S.C.ink, align: 'center', alpha: a });
 	});
-	// the window between "update sent" (step 3) and "you install it" (step 4)
-	const wA = S.appear(t, cue(ID, 'attacker') - 0.2, 0.5);
+	// the window between "update sent" (step 3) and "you install it" (step 4), with a bracket over that span;
+	// it lands on "the sooner", the line that explains it
+	const wA = S.appear(t, tSooner - 0.15, 0.5);
 	if (wA > 0.02) {
 		const sx = x0 + ((x1 - x0) * 2) / 3, ex = x1;
 		const w = ex - sx;
 		ctx.save(); ctx.globalAlpha = wA;
-		S.rrect(sx, y - 150, w, 64, 32); ctx.fillStyle = '#FDECEC'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#DC8585'; ctx.stroke();
+		S.rrect(sx, y - 168, w, 64, 32); ctx.fillStyle = '#FDECEC'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#DC8585'; ctx.stroke();
+		// bracket: step 3 to step 4
+		ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = K.RED;
+		ctx.beginPath(); ctx.moveTo(sx, y - 62); ctx.lineTo(sx, y - 82); ctx.lineTo(ex, y - 82); ctx.lineTo(ex, y - 62); ctx.stroke();
+		ctx.beginPath(); ctx.moveTo((sx + ex) / 2, y - 82); ctx.lineTo((sx + ex) / 2, y - 102); ctx.stroke();
 		ctx.restore();
-		S.text('Attacker’s window', (sx + ex) / 2, y - 117, { size: 36, color: '#8E1B1B', align: 'center', baseline: 'middle', alpha: wA, bg: '#FDECEC' });
+		S.text('Attacker’s window', (sx + ex) / 2, y - 135, { size: 36, color: '#8E1B1B', align: 'center', baseline: 'middle', alpha: wA, bg: '#FDECEC' });
 	}
-	// quote (Own Your Online, "Keep up with your updates")
-	K.quote(['“The sooner your system is updated, the less time an attacker', 'has to find and use these weaknesses for their own gain.”'],
-		120, 520, 1680, t, tOYO - 0.1, { size: 48, rule: S.C.accent });
-	K.source('Source: Own Your Online (NCSC), “Keep up with your updates”, checked 10 Dec 2026', t, tOYO);
-	S.logoCorner();
+	// quote (Own Your Online, "Keep up with your updates"), truncated with an ellipsis (FACTS L3-03);
+	// it lands on "puts it simply", just before the narration says it
+	K.quote(['“The sooner your system is updated, the less time an attacker has…”'],
+		120, 520, 1680, t, tPuts - 0.15, { size: 48, rule: S.C.accent });
+	K.source('Own Your Online · Keep up with your updates · checked 10 Dec 2026', t, tOYO);
+	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)
 };
 window.__ready = true;
 </script></body></html>

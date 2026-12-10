@@ -19,7 +19,9 @@ $H python3 tools/mix.py
 mkdir -p out
 list=out/concat.txt; : > "$list"; for s in $SCENES; do echo "file '$PWD/out/scenes/$s.mp4'" >> "$list"; done
 $H ffmpeg -y -v error -f concat -safe 0 -i "$list" -c copy out/picture.mp4
-$H ffmpeg -y -v error -i out/mix-pre.wav -af loudnorm=I=-16:TP=-1.5:LRA=11 -ar 48000 out/mix.wav
+# two-pass loudnorm (SPEC 11): -14 LUFS integrated, true peak target -3.0 dBTP (AAC adds ~0.9 dB; final mp4 must be <= -1.5)
+LN=$($H ffmpeg -hide_banner -nostats -i out/mix-pre.wav -af loudnorm=I=-14:TP=-3.0:LRA=11:print_format=json -f null - 2>&1 | python3 -c 'import sys,json;t=sys.stdin.read();j=json.JSONDecoder().raw_decode(t[t.rindex("{"):])[0];print("measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s"%(j["input_i"],j["input_tp"],j["input_lra"],j["input_thresh"],j["target_offset"]))')
+$H ffmpeg -y -v error -i out/mix-pre.wav -af loudnorm=I=-14:TP=-3.0:LRA=11:$LN:linear=true -ar 48000 out/mix.wav
 PD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/picture.mp4)
 $H ffmpeg -y -v error -i out/picture.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t "$PD" -movflags +faststart "out/$NAME.mp4"
 python3 tools/vtt.py "out/$NAME.vtt"

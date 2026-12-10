@@ -45,20 +45,33 @@ export function header(eyebrow, title, t, ch, o = {}) {
 	const ctx = S.getCtx();
 	ctx.save(); ctx.globalAlpha = a;
 	for (let i = 0; i < CHAPTERS; i++) {
-		const w = i === ch - 1 ? 32 : 14, cx = 1660 + i * 44;
+		// o.allDone: wrap-up scenes show every step as done (all dots filled, none active)
+		const on = o.allDone || i === ch - 1;
+		const w = !o.allDone && i === ch - 1 ? 32 : 14, cx = 1660 + i * 44;
 		ctx.beginPath(); ctx.roundRect(cx - w / 2, 82, w, 12, 6);
-		ctx.fillStyle = i === ch - 1 ? C.accent : C.lineStrong; ctx.fill();
+		ctx.fillStyle = on ? C.accent : C.lineStrong; ctx.fill();
 	}
 	ctx.restore();
 	return y;
 }
 
-// source line, bottom-left above the control-bar zone
-export function source(str, t, t0 = 0.6, x = 120) {
-	S.text(str, x, 782, { kind: 'bodyReg', size: 26, color: '#4F5B69', alpha: ap(t, t0), tag: 'source' });
+// source line, bottom-left (STEER S1, 10 Dec 2026): ONE short line `Publisher · page · date`, 42 px Inter regular,
+// #2B333D on cream (#EDE8E0 on dark, o.dark), baseline y 790 so descenders end <= 800, never wraps (warns if > 1680 px).
+// RESERVED BAND y 735-800: nothing else may enter it; all other content ends at y <= CONTENT_MAX (710).
+export const SRC_Y = 790, SRC_SIZE = 42, SRC_COLOR = '#2B333D', SRC_COLOR_DARK = '#EDE8E0', BAND_TOP = 735, CONTENT_MAX = 710;
+export function source(str, t, t0 = 0.6, x = 120, o = {}) {
+	const ctx = S.getCtx(); ctx.save(); ctx.font = S.font('bodyReg', SRC_SIZE); const w = ctx.measureText(str).width; ctx.restore();
+	if (x + w > 1800) console.warn(`source line too wide (${Math.round(w)} px): ${str}`);
+	S.text(str, x, SRC_Y, { kind: 'bodyReg', size: SRC_SIZE, color: o.dark ? SRC_COLOR_DARK : SRC_COLOR, alpha: ap(t, t0), tag: 'source' });
 }
 
-export function footer() { S.logoCorner(); }
+// content scenes carry no logo (SPEC 3); logo() is used on the title and closing cards only
+export function footer() {}
+// brand logo, right edge at x, bottom edge at y (STEER S1: out of the source band, bottom edge <= 710)
+export function logo(x = 1800, y = 700, w = 170, alpha = 1) {
+	const h = S.logoCentre(-9999, -9999, w, 0);
+	S.logoCentre(x - w / 2, y - h / 2, w, alpha);
+}
 
 // rounded box helper
 export function box(x, y, w, h, o = {}) {
@@ -191,6 +204,27 @@ export function glyph(name, cx, cy, s, col = C.accent, o = {}) {
 		case 'key':
 			ctx.beginPath(); ctx.arc(-r * 0.45, 0, r * 0.35, 0, 7); ctx.stroke();
 			ctx.beginPath(); ctx.moveTo(-r * 0.1, 0); ctx.lineTo(r * 0.9, 0); ctx.moveTo(r * 0.6, 0); ctx.lineTo(r * 0.6, r * 0.3); ctx.moveTo(r * 0.85, 0); ctx.lineTo(r * 0.85, r * 0.25); ctx.stroke();
+			break;
+		case 'leaf': // simple leaf with a midrib (lesson 1 example web page)
+			ctx.beginPath(); ctx.moveTo(-r * 0.8, r * 0.8); ctx.quadraticCurveTo(-r * 0.9, -r * 0.7, r * 0.8, -r * 0.8); ctx.quadraticCurveTo(r * 0.7, r * 0.9, -r * 0.8, r * 0.8); ctx.stroke();
+			ctx.beginPath(); ctx.moveTo(-r * 0.8, r * 0.8); ctx.lineTo(r * 0.35, -r * 0.35); ctx.stroke();
+			break;
+		case 'blocked': // circle with a slash (no entry)
+			ctx.beginPath(); ctx.arc(0, 0, r * 0.78, 0, 7); ctx.stroke();
+			ctx.beginPath(); ctx.moveTo(-r * 0.55, r * 0.55); ctx.lineTo(r * 0.55, -r * 0.55); ctx.stroke();
+			break;
+		case 'fingerprint': // nested ovals, each open at the bottom by a different amount, plus a short core line
+			[[0.2, 0.42], [0.36, 0.22], [0.52, 0.14], [0.68, 0.2], [0.84, 0.3]].forEach(([k, gap]) => {
+				ctx.beginPath(); ctx.ellipse(0, r * 0.05, r * k * 0.78, r * k, 0, Math.PI * (0.5 + gap), Math.PI * (2.5 - gap)); ctx.stroke();
+			});
+			ctx.beginPath(); ctx.moveTo(0, -r * 0.02); ctx.lineTo(0, r * 0.3); ctx.stroke();
+			break;
+		case 'device': // phone with a circular update arrow
+			ctx.beginPath(); ctx.roundRect(-r * 0.5, -r * 0.9, r * 1.0, r * 1.8, r * 0.16); ctx.stroke();
+			ctx.beginPath(); ctx.moveTo(-r * 0.12, r * 0.72); ctx.lineTo(r * 0.12, r * 0.72); ctx.stroke();
+			ctx.beginPath(); ctx.arc(0, -r * 0.05, r * 0.27, -Math.PI * 0.35, Math.PI * 1.35); ctx.stroke();
+			{ const ex = Math.cos(-Math.PI * 0.35) * r * 0.27, ey = -r * 0.05 + Math.sin(-Math.PI * 0.35) * r * 0.27;
+			ctx.beginPath(); ctx.moveTo(ex - r * 0.16, ey - r * 0.04); ctx.lineTo(ex + r * 0.02, ey + r * 0.02); ctx.lineTo(ex + r * 0.04, ey - r * 0.17); ctx.stroke(); }
 			break;
 		case 'remote': // monitor with cursor arrow
 			ctx.beginPath(); ctx.roundRect(-r * 0.9, -r * 0.7, r * 1.8, r * 1.15, r * 0.1); ctx.stroke();

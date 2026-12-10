@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Lay every VO clip at its place from vo/lines.json over music.wav, duck the music 9 dB under speech,
-write out/mix-pre.wav. Loudness is set afterwards in build.sh (ffmpeg loudnorm to -16 LUFS, -1.5 dBTP).
+write out/mix-pre.wav. Loudness is set afterwards in build.sh (two-pass ffmpeg loudnorm to -14 LUFS, true peak <= -1.5 dBTP).
 Run from the video dir: python3 tools/mix.py"""
 import json, os, pathlib, subprocess, numpy as np
 J = pathlib.Path.cwd(); SR = 44100

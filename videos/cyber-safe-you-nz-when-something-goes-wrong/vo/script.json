@@ -1,6 +1,6 @@
 {
  "name": "cyber-safe-you-nz-when-something-goes-wrong",
- "poster_at": 9.0,
+ "poster_at": 31.03,
  "lead": 0.5,
  "gap": 1.45,
  "tail": 1.0,
@@ -22,7 +22,9 @@
   "105.": "one oh five",
   "2026": "twenty twenty-six",
   "2026,": "twenty twenty-six,",
-  "3,627": "three thousand, six hundred and twenty-seven"
+  "3,627": "three thousand, six hundred and twenty-seven",
+  "ncsc.govt.nz/report": "N C S C dot G O V T dot N Z slash report,",
+  "115.": "one one five."
  },
  "keep": [
   "0800 114 115",
@@ -50,6 +52,16 @@
      "id": "s01c",
      "caption": "Here’s what to do, and who to contact in New Zealand.",
      "tts": "Here's what to do, and who to contact in New Zealand."
+    }
+   ]
+  },
+  {
+   "id": "s01t",
+   "clips": [
+    {
+     "id": "s01ta",
+     "caption": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong.",
+     "tts": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong."
     }
    ]
   },
@@ -133,8 +145,8 @@
     },
     {
      "id": "s05c",
-     "caption": "Use the online form, or call 0800 114 115 for help.",
-     "tts": "Use the online form, or call oh eight hundred, one one four, one one five, for help."
+     "caption": "Report online at ncsc.govt.nz/report or call 0800 114 115.",
+     "tts": "Report online at N C S C dot G O V T dot N Z slash report, or call oh eight hundred, one one four, one one five."
     },
     {
      "id": "s05d",
@@ -209,7 +221,8 @@
     {
      "id": "s08b",
      "caption": "Save your bank’s official fraud or contact number in your phone.",
-     "tts": "Save your bank's official fraud or contact number in your phone."
+     "tts": "Save your bank's official fraud or contact number in your phone.",
+     "gap_before": 0.8
     },
     {
      "id": "s08c",
@@ -220,6 +233,11 @@
      "id": "s08d",
      "caption": "And tell one family member where to find them.",
      "tts": "And tell one family member where to find them."
+    },
+    {
+     "id": "s08e",
+     "caption": "That is the end of Protect yourself online.",
+     "tts": "That is the end of Protect yourself online."
     }
    ],
    "tail": 2.6

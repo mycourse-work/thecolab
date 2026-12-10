@@ -2,7 +2,7 @@
 """Build the WebVTT captions from vo/lines.json (word times from the eleven_v4 alignment).
 Run from the video dir: python3 tools/vtt.py out/<name>.vtt
 Captions are the narration word for word; cues <= 2 lines x 42 chars, split at punctuation where possible,
-never inside a protected phrase (script.json "keep"), each cue >= 1.0 s, timed from the spoken words."""
+never inside a protected phrase (script.json "keep"), each cue >= 1.0 s, none held over ~7 s, timed from the spoken words."""
 import json, pathlib, sys
 
 J = pathlib.Path.cwd()
@@ -10,6 +10,7 @@ S = json.loads((J / 'vo/script.json').read_text())
 KEEP = S.get('keep', []) + ['New Zealand']
 lines = json.loads((J / 'vo/lines.json').read_text())
 MAXL = 42
+MAXDUR = 7.0  # frame QA r3: cues of 8.7 / 8.4 s were too long to read as one
 
 
 def splits_keep(words, k):
@@ -47,6 +48,12 @@ for sc in lines:
                     if ws[b - 1]['word'][-1] in ',;:.?!' and b - i >= 3 and not splits_keep([w['word'] for w in ws], b):
                         k = b; break
                 while k > i + 1 and splits_keep([w['word'] for w in ws], k): k -= 1
+            # a cue that would stay up over MAXDUR s splits after the last punctuation that keeps its first part <= 6 s
+            # (e.g. "Online scams and harm: Netsafe," / "on 0508 638 723.")
+            if ws[k - 1]['e'] - ws[i]['s'] > MAXDUR:
+                for b in range(k - 1, i + 1, -1):
+                    if ws[b - 1]['word'][-1] in ',;:.?!' and ws[b - 1]['e'] - ws[i]['s'] <= 6.0 and not splits_keep([w['word'] for w in ws], b):
+                        k = b; break
             chunk = ws[i:k]
             cues.append({'s': chunk[0]['s'], 'e': chunk[-1]['e'], 'w': [w['word'] for w in chunk], 'clip': c['id'], 'last': k == len(ws), 'cap': end_scene - 0.05})
             i = k

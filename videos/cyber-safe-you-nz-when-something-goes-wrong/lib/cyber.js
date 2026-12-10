@@ -7,15 +7,68 @@ import * as E from './extra.js';
 export const { C, ease, seg, appear, clamp, lerp } = S;
 export const RED = '#B91C1C', GREEN = '#2F6F44', AMBER = '#9A4508';
 
-// Scene header: eyebrow + Playfair title + chapter pills (from extra.js), no tiny source line.
+// Scene header = the lesson 1-2 master (lane A lib/cy.js header(), STEER S5): eyebrow Inter 30 px accent at baseline 96,
+// title Playfair 64 px at baseline 172 (+74 per extra line), progress dots x 1660 + i*44, y 82, 12 px high, active 32 wide,
+// others 14. o.allDone (closing): every dot filled, none active. Returns the y just below the title.
 export function header(eyebrow, title, t, ch, o = {}) {
-	return E.sceneHeader(eyebrow, title, t, ch, { titleSize: o.titleSize || 64 });
+	if (eyebrow) S.text(eyebrow.toUpperCase(), 120, 96, { size: 30, color: C.accent, bg: C.bg, tag: 'eyebrow' });
+	let y = 96;
+	if (title) {
+		const size = o.titleSize || 64;
+		const lines = S.wrap(title, 'display', size, o.maxW || 1500);
+		lines.forEach((ln, i) => S.text(ln, 120, 172 + i * (size + 10), { kind: 'display', size, color: C.ink, bg: C.bg, tag: 'headline' }));
+		y = 172 + (lines.length - 1) * (size + 10) + 30;
+	}
+	const ctx = S.getCtx();
+	ctx.save();
+	for (let i = 0; i < 4; i++) {
+		const on = o.allDone || i === ch - 1;
+		const w = !o.allDone && i === ch - 1 ? 32 : 14, cx = 1660 + i * 44;
+		ctx.beginPath(); ctx.roundRect(cx - w / 2, 82, w, 12, 6);
+		ctx.fillStyle = on ? C.accent : C.lineStrong; ctx.fill();
+	}
+	ctx.restore();
+	return y;
 }
 
-// Source + date line, bottom-left of the content stage (y 782). 28 px, muted ink, always on a cream band.
+// Source line (STEER S1, 10 Dec): ONE short line `Publisher · page · date`, 42 px Inter regular, #2B333D on cream /
+// #EDE8E0 on dark, baseline 790 (descenders end <= 800). Reserved band y 735-800: all other content ends at y <= 710.
+export const SRC_Y = 790;
 export function source(str, t, t0 = 0.4, o = {}) {
 	const a = appear(t, t0, 0.5) * (o.alpha ?? 1);
-	S.text(str, o.x ?? 120, o.y ?? 794, { kind: 'bodyReg', size: 28, color: '#4A5664', alpha: a, bg: o.bg || C.bg, tag: 'source' });
+	S.text(str, o.x ?? 120, SRC_Y, { kind: 'bodyReg', size: 42, color: o.dark ? '#EDE8E0' : '#2B333D', align: o.align || 'left', alpha: a, bg: o.bg || (o.dark ? C.dark : C.bg), tag: 'source' });
+}
+
+// Soft transition to/from the cream background at a dark/photo <-> cream scene boundary (SPEC 7).
+// fin = seconds of fade-in from cream at the scene start, fout = seconds of fade-out to cream ending on the last frame.
+export function creamFade(t, d, fin = 0, fout = 0) {
+	const ctx = S.getCtx();
+	let a = 0;
+	if (fin) a = Math.max(a, 1 - seg(t, 0, fin));
+	if (fout) a = Math.max(a, seg(t, d - fout - 1 / 30, d - 1 / 30));
+	if (a <= 0) return;
+	ctx.save(); ctx.globalAlpha = ease.inOut(a); ctx.fillStyle = C.bg; ctx.fillRect(0, 0, 1920, 1080); ctx.restore();
+}
+
+// Lifebuoy ring (title card illustration for "When something goes wrong"): red/white quarters with a rope.
+export function lifebuoy(cx, cy, r, a = 1, spin = 0) {
+	const ctx = S.getCtx();
+	const ri = r * 0.56;
+	ctx.save(); ctx.globalAlpha *= a;
+	ctx.shadowColor = 'rgba(38,51,65,0.16)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+	ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.arc(cx, cy, ri, 0, Math.PI * 2, true); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+	ctx.shadowColor = 'transparent';
+	for (let i = 0; i < 4; i++) {
+		const a0 = spin + i * Math.PI / 2 + Math.PI / 4 - 0.38, a1 = a0 + 0.76;
+		ctx.beginPath(); ctx.arc(cx, cy, r, a0, a1); ctx.arc(cx, cy, ri, a1, a0, true); ctx.closePath(); ctx.fillStyle = RED; ctx.fill();
+	}
+	ctx.lineWidth = 4; ctx.strokeStyle = '#3B4E62';
+	ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+	ctx.beginPath(); ctx.arc(cx, cy, ri, 0, Math.PI * 2); ctx.stroke();
+	// rope loops between the red bands
+	ctx.lineWidth = 7; ctx.strokeStyle = '#C9A86A'; ctx.setLineDash([16, 10]);
+	ctx.beginPath(); ctx.arc(cx, cy, (r + ri) / 2, 0, Math.PI * 2); ctx.stroke();
+	ctx.restore();
 }
 
 // Photo, cover-cropped into a rounded rect, with a slow push (scale 1.00 -> 1.05 across the scene).
@@ -167,22 +220,22 @@ export function numBadge(n, cx, cy, r, a = 1, col = C.accent) {
 	const ctx = S.getCtx();
 	ctx.save(); ctx.globalAlpha *= a;
 	ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); ctx.restore();
-	S.text(String(n), cx, cy + 3, { kind: 'body', size: Math.round(r * 1.1), color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: col, tag: 'num' });
+	S.text(String(n), cx, cy + 2, { kind: 'display', size: Math.round(r * 1.26), color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: col, tag: 'num' });
 }
 
-// "Do this week" row: number badge + one line, enters at t0, ticks at tTick (optional).
+// "Do this week" row, lesson 1 master layout (s13): white card w x 125, badge r 38 at x+75, text 44 px at y+80.
 export function actionRow(n, str, x, y, w, t, t0, o = {}) {
 	const a = appear(t, t0, 0.5);
 	if (a < 0.02) return;
-	const yy = y + (1 - a) * 16;
-	S.card(x, yy, w, 120, { r: 22, alpha: a });
-	numBadge(n, x + 70, yy + 60, 36, a);
-	S.text(str, x + 136, yy + 62, { size: o.size || 44, color: C.ink, baseline: 'middle', alpha: a, bg: C.surface, maxW: w - 170, tag: 'action' });
+	const yy = y + (1 - a) * 12;
+	S.card(x, yy, w, 125, { r: 22, alpha: a });
+	numBadge(n, x + 75, yy + 62, 38, a);
+	S.text(str, x + 145, yy + 80, { size: o.size || 44, color: C.ink, alpha: a, bg: C.surface, maxW: w - 170, tag: 'action' });
 }
 
-// Small disclaimer line (centred), for the closing scene.
-export function disclaimer(str, t, t0) {
-	S.text(str, 960, 786, { kind: 'bodyReg', size: 30, color: '#4A5664', align: 'center', alpha: appear(t, t0, 0.5), bg: C.bg, tag: 'disclaimer' });
+// Disclaimer line for the closing scene (SPEC 9): 30 px #3D4651.
+export function disclaimer(str, t, t0, o = {}) {
+	S.text(str, o.x ?? 120, o.y ?? 700, { kind: 'bodyReg', size: 30, color: '#3D4651', align: o.align || 'left', alpha: appear(t, t0, 0.5), bg: C.bg, tag: 'disclaimer' });
 }
 
 // Light film grain over the whole frame (deterministic per frame).

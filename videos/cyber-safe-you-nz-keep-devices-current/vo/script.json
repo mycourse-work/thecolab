@@ -2,13 +2,11 @@
  "name": "cyber-safe-you-nz-keep-devices-current",
  "poster_at": 9.0,
  "lead": 0.5,
- "gap": 1.45,
+ "gap": 1.5,
  "tail": 1.0,
  "spoken": {
   "ncsc's": "N C S C's",
   "ncsc": "N C S C",
-  "cisa": "C I S A",
-  "cisa's": "C I S A's",
   "esu": "E S U",
   "9": "the ninth of",
   "2026": "twenty twenty-six",
@@ -17,7 +15,9 @@
   "1,821": "one thousand, eight hundred and twenty-one",
   "48": "forty-eight",
   "11": "eleven",
-  "10": "ten"
+  "10": "ten",
+  "wi-fi": "wifi",
+  "us": "U S"
  },
  "keep": [
   "Own Your Online",
@@ -28,7 +28,10 @@
   "Windows 10",
   "Windows 11",
   "best-before date",
-  "end of life"
+  "end of life",
+  "The Colab",
+  "US cyber security agency",
+  "device settings"
  ],
  "scenes": [
   {
@@ -36,8 +39,8 @@
    "clips": [
     {
      "id": "s01a",
-     "caption": "Your phone, your laptop, the wifi router and the storage box on the shelf.",
-     "tts": "Your phone, your laptop, the wifi router and the storage box on the shelf."
+     "caption": "Your phone, your laptop, the Wi-Fi router and the storage box.",
+     "tts": "Your phone, your laptop, the wifi router and the storage box."
     },
     {
      "id": "s01b",
@@ -52,12 +55,22 @@
    ]
   },
   {
+   "id": "s01t",
+   "clips": [
+    {
+     "id": "s01ta",
+     "caption": "This is Protect yourself online, from The Colab: keep your devices current.",
+     "tts": "This is Protect yourself online, from The Colab: keep your devices current."
+    }
+   ]
+  },
+  {
    "id": "s02",
    "clips": [
     {
      "id": "s02a",
-     "caption": "When a maker finds a weakness, they change the code and send it to you as an update.",
-     "tts": "When a maker finds a weakness, they change the code and send it to you as an update."
+     "caption": "When a maker finds a weakness, they change the code and send it as an update.",
+     "tts": "When a maker finds a weakness, they change the code and send it as an update."
     },
     {
      "id": "s02b",
@@ -81,8 +94,8 @@
     },
     {
      "id": "s03b",
-     "caption": "The United States cyber agency, CISA, keeps a list of flaws it knows attackers have used.",
-     "tts": "The United States cyber agency, C I S A, keeps a list of flaws it knows attackers have used."
+     "caption": "The US cyber security agency keeps a list of flaws attackers have used.",
+     "tts": "The U S cyber security agency keeps a list of flaws attackers have used."
     },
     {
      "id": "s03c",
@@ -121,8 +134,8 @@
     },
     {
      "id": "s05c",
-     "caption": "For several old home router models in the list, CISA’s advice is blunt: stop using them.",
-     "tts": "For several old home router models in the list, C I S A's advice is blunt: stop using them."
+     "caption": "For several old home routers in the list, the US cyber security agency’s advice is blunt: stop using them.",
+     "tts": "For several old home routers in the list, the U S cyber security agency's advice is blunt: stop using them."
     }
    ]
   },
@@ -166,8 +179,8 @@
     },
     {
      "id": "s07c",
-     "caption": "Not sure? Search online for your model and “end of life”, or ask the maker.",
-     "tts": "Not sure? Search online for your model and end of life, or ask the maker."
+     "caption": "Not sure? Search your model and “end of life”, or ask the maker.",
+     "tts": "Not sure? Search your model and end of life, or ask the maker."
     }
    ]
   },
@@ -183,6 +196,11 @@
      "id": "s08b",
      "caption": "Turn them on for your phone, your computer and your apps.",
      "tts": "Turn them on for your phone, your computer and your apps."
+    },
+    {
+     "id": "s08c",
+     "caption": "You’ll find the option in your device settings.",
+     "tts": "You'll find the option in your device settings."
     }
    ]
   },
@@ -196,8 +214,8 @@
     },
     {
      "id": "s09b",
-     "caption": "If your internet provider supplied it, ask them how they keep it secure.",
-     "tts": "If your internet provider supplied it, ask them how they keep it secure."
+     "caption": "If your internet provider supplied it, ask how they keep it secure.",
+     "tts": "If your internet provider supplied it, ask how they keep it secure."
     },
     {
      "id": "s09c",
@@ -216,13 +234,8 @@
    "clips": [
     {
      "id": "s10a",
-     "caption": "This week, three small jobs.",
-     "tts": "This week, three small jobs."
-    },
-    {
-     "id": "s10b",
-     "caption": "Turn on automatic updates.",
-     "tts": "Turn on automatic updates."
+     "caption": "This week: turn on automatic updates.",
+     "tts": "This week: turn on automatic updates."
     },
     {
      "id": "s10c",
@@ -233,6 +246,11 @@
      "id": "s10d",
      "caption": "And ask who keeps your router up to date.",
      "tts": "And ask who keeps your router up to date."
+    },
+    {
+     "id": "s10e",
+     "caption": "Next we look at what to do when something goes wrong.",
+     "tts": "Next we look at what to do when something goes wrong."
     }
    ],
    "tail": 2.6
@@ -241,6 +259,6 @@
  "spoken_alt": {
   "9": "nine"
  },
- "comma_pause": 0.7,
- "stop_pause": 1.05
+ "comma_pause": 0.9,
+ "stop_pause": 1.2
 }

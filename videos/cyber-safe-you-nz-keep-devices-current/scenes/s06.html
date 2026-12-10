@@ -11,39 +11,49 @@ await E.setup();
 const ID = 's06', D = dur(ID);
 window.SCENE = { duration: D };
 const tW10 = cue(ID, 'Windows 10'), tEsu = cue(ID, 'ESU', 0), tUntil = cue(ID, 'until'), tRec = cue(ID, 'recommends'),
-	tW11 = cue(ID, 'Windows 11'), tEnrol = cue(ID, 'can’t'), tRep = cue(ID, 'ESU', 1) + 0.3;
+	tW11 = cue(ID, 'Windows 11'), tEnrol = cue(ID, 'can’t'), tRep = cue(ID, 'ESU', 1) - 0.1;
 
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	K.header('Computers', 'Windows 10 has an end date', t, 2);
-	K.timeline([
-		{ x: 0.08, date: 'Oct 2025', label: ['Windows 10', 'support ended'], t0: tW10 - 0.1, color: K.RED, align: 'left' },
-		{ x: 0.5, date: 'Dec 2026', label: ['When we checked'], t0: tEsu - 0.4, color: S.C.ink2 },
-		{ x: 0.92, date: 'Oct 2027', label: ['ESU security', 'updates end'], t0: tUntil, color: K.AMBER, align: 'right' },
-	], 120, 420, 1680, t, tW10 - 0.4, tUntil + 0.6);
-	// ESU band between today and Oct 2027
+	// timeline to scale: Oct 2025 -> Dec 2026 is 14 months, Dec 2026 -> Oct 2027 is 10 months (x 0.08 / 0.57 / 0.92)
+	// ESU band (behind the line) grows from the end of support to Oct 2027 as "runs only until" is said
+	const X = (f) => 120 + 1680 * f, Y = 380;
+	// anchor from 0.2 s ("Computers have end dates too"): a laptop running Windows 10. r4 (STEER S2): no bare track;
+	// the line starts with the 14 Oct 2025 marker on "Windows 10" and grows from there
+	const a0 = S.appear(t, 0.2, 0.5);
+	ctx.save(); ctx.globalAlpha = a0;
+	S.rrect(1500, 560, 230, 120, 12); ctx.fillStyle = S.C.surface; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = S.C.ink2; ctx.stroke();
+	ctx.beginPath(); ctx.moveTo(1470, 688); ctx.lineTo(1760, 688); ctx.lineTo(1748, 702); ctx.lineTo(1482, 702); ctx.closePath(); ctx.fillStyle = S.C.ink2; ctx.fill();
+	ctx.restore();
+	S.text('Windows 10', 1615, 632, { size: 36, color: S.C.ink, align: 'center', alpha: a0, bg: S.C.surface });
 	const aB = S.appear(t, tEsu - 0.1, 0.5);
 	if (aB > 0.02) {
-		const x1 = 120 + 1680 * 0.5 + 40, x2 = 120 + 1680 * 0.92 - 40, w = (x2 - x1) * S.ease.out(S.seg(t, tEsu - 0.1, tUntil + 0.5));
-		ctx.save(); ctx.globalAlpha = aB; S.rrect(x1, 404, w, 32, 16); ctx.fillStyle = '#FEF4E2'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#E2AC55'; ctx.stroke(); ctx.restore();
+		const x1 = X(0.08), x2 = X(0.92), w = (x2 - x1) * S.ease.out(S.seg(t, tEsu - 0.1, tUntil + 0.5));
+		ctx.save(); ctx.globalAlpha = aB; S.rrect(x1, Y - 18, w, 36, 18); ctx.fillStyle = '#FEF4E2'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#E2AC55'; ctx.stroke(); ctx.restore();
 	}
+	K.timeline([
+		{ x: 0.08, date: '14 Oct 2025', label: ['Windows 10', 'support ended'], t0: tW10 - 0.1, color: K.RED, align: 'left' },
+		{ x: 0.57, date: 'Dec 2026', label: ['When we checked'], t0: tEsu - 0.4, color: S.C.ink2 },
+		{ x: 0.92, date: '12 Oct 2027', label: ['Extended Security', 'Updates (ESU) end'], t0: tUntil, color: K.AMBER, align: 'right' },
+	], 120, Y, 1680, t, tW10 - 0.1, tUntil + 0.6);
 	// options
 	const aR = S.appear(t, tRec - 0.1, 0.5);
-	if (aR > 0.02) S.text('Microsoft’s advice', 120, 640, { size: 40, color: S.C.ink2, alpha: aR });
+	if (aR > 0.02) S.text('Microsoft’s advice', 120, 584, { size: 40, color: S.C.ink2, alpha: aR });
 	const OPTS = [['Move to Windows 11', tW11, S.C.accent], ['Or enrol in ESU', tEnrol, K.AMBER], ['Or replace it', tRep, S.C.dark]];
 	let x = 120;
 	OPTS.forEach(([str, t0, col]) => {
 		const a = S.appear(t, t0 - 0.15, 0.45);
 		const c = S.getCtx(); c.save(); c.font = S.font('body', 40); const w = c.measureText(str).width + 64; c.restore();
 		if (a > 0.02) {
-			c.save(); c.globalAlpha = a; S.rrect(x, 672 + (1 - a) * 10, w, 84, 42); c.fillStyle = col; c.fill(); c.restore();
-			S.text(str, x + 32, 716 + (1 - a) * 10, { size: 40, color: '#FFFFFF', baseline: 'middle', alpha: a, bg: col });
+			c.save(); c.globalAlpha = a; S.rrect(x, 608 + (1 - a) * 10, w, 84, 42); c.fillStyle = col; c.fill(); c.restore();
+			S.text(str, x + 32, 652 + (1 - a) * 10, { size: 40, color: '#FFFFFF', baseline: 'middle', alpha: a, bg: col });
 		}
 		x += w + 24;
 	});
-	K.source('Source: Microsoft support and Windows 10 ESU pages, checked 10 Dec 2026', t, tW10);
-	S.logoCorner();
+	K.source('Microsoft · Windows 10 support and ESU pages · checked 10 Dec 2026', t, tW10);
+	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)
 };
 window.__ready = true;
 </script></body></html>

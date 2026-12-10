@@ -129,6 +129,14 @@ export function logoCorner(alpha = 1) {
 	ctx.drawImage(logoImg, W - L.right - L.w, H - L.bottom - h, L.w, h);
 	ctx.restore();
 }
+// brand logo with its bottom-right corner at (right, bottom): title and closing cards only, bottom <= 800 (SPEC 3)
+export function logoAt(right, bottom, w = 170, alpha = 1) {
+	const h = (w * logoImg.height) / logoImg.width;
+	ctx.save(); ctx.globalAlpha = alpha;
+	ctx.drawImage(logoImg, right - w, bottom - h, w, h);
+	ctx.restore();
+	return h;
+}
 // big centred logo (CTA); returns its height
 export function logoCentre(cx, cy, w, alpha = 1, scale = 1) {
 	const h = (w * logoImg.height) / logoImg.width;

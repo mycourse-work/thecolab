@@ -30,6 +30,16 @@
   "file_dur": 3.2
  },
  {
+  "scene": "s01t",
+  "id": "s01ta",
+  "caption": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong.",
+  "tts": "This is Protect yourself online, from The Colab. Lesson four: when something goes wrong.",
+  "speech_start": 0.03,
+  "speech_end": 6.31,
+  "speech_dur": 6.28,
+  "file_dur": 6.48
+ },
+ {
   "scene": "s02",
   "id": "s02a",
   "caption": "First, stop all contact.",
@@ -152,12 +162,12 @@
  {
   "scene": "s05",
   "id": "s05c",
-  "caption": "Use the online form, or call 0800 114 115 for help.",
-  "tts": "Use the online form, or call oh eight hundred, one one four, one one five, for help.",
-  "speech_start": 0.04,
-  "speech_end": 5.74,
-  "speech_dur": 5.7,
-  "file_dur": 5.92
+  "caption": "Report online at ncsc.govt.nz/report or call 0800 114 115.",
+  "tts": "Report online at N C S C dot G O V T dot N Z slash report, or call oh eight hundred, one one four, one one five.",
+  "speech_start": 0.05,
+  "speech_end": 9.62,
+  "speech_dur": 9.57,
+  "file_dur": 9.76
  },
  {
   "scene": "s05",
@@ -298,5 +308,15 @@
   "speech_end": 2.54,
   "speech_dur": 2.47,
   "file_dur": 2.72
+ },
+ {
+  "scene": "s08",
+  "id": "s08e",
+  "caption": "That is the end of Protect yourself online.",
+  "tts": "That is the end of Protect yourself online.",
+  "speech_start": 0.03,
+  "speech_end": 2.72,
+  "speech_dur": 2.69,
+  "file_dur": 2.96
  }
 ]

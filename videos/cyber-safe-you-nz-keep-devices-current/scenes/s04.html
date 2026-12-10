@@ -1,6 +1,6 @@
 <!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
 <script type="module">
-// s04 everyday kit in the list: three bars grow as each kind of device is named.
+// s04 everyday kit in the list: three device icons on "everyday kit"; each row arrives whole on its count.
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
 import * as K from '../lib/cyber.js';
@@ -9,19 +9,60 @@ import { cue, dur } from '../lib/cue.js';
 await E.setup();
 const ID = 's04', D = dur(ID);
 window.SCENE = { duration: D };
-const tR = cue(ID, '48'), tN = cue(ID, '11'), tC = cue(ID, '9');
+const tR = cue(ID, '48'), tN = cue(ID, '11'), tC = cue(ID, 'and', 0) - 0.2; // r3: 0.2 s earlier so Cameras holds >= 2 s before the 0.3 s dip
+const tKit = cue(ID, 'everyday');
+
+// r4: small line icons for the three kinds of kit (same stroke style as E.safetyIcon)
+function kitIcon(name, cx, cy, s, a) {
+	const ctx = S.getCtx(), r = s / 2;
+	ctx.save(); ctx.globalAlpha = a; ctx.translate(cx, cy);
+	ctx.strokeStyle = S.C.accent; ctx.fillStyle = S.C.accent;
+	ctx.lineWidth = Math.max(3.5, s * 0.07); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+	ctx.beginPath();
+	if (name === 'router') {
+		ctx.roundRect(-r * 0.9, r * 0.05, r * 1.8, r * 0.6, r * 0.14); ctx.stroke();
+		ctx.beginPath(); ctx.moveTo(-r * 0.55, r * 0.05); ctx.lineTo(-r * 0.7, -r * 0.8); ctx.moveTo(r * 0.55, r * 0.05); ctx.lineTo(r * 0.7, -r * 0.8); ctx.stroke();
+		ctx.beginPath(); [-0.5, -0.25, 0].forEach((k) => { ctx.moveTo(r * k + r * 0.08, r * 0.35); ctx.arc(r * k, r * 0.35, r * 0.08, 0, Math.PI * 2); }); ctx.fill();
+	} else if (name === 'storage') {
+		ctx.roundRect(-r * 0.62, -r * 0.88, r * 1.24, r * 1.76, r * 0.14); ctx.stroke();
+		ctx.beginPath(); ctx.moveTo(-r * 0.3, -r * 0.38); ctx.lineTo(r * 0.3, -r * 0.38); ctx.moveTo(-r * 0.3, r * 0.02); ctx.lineTo(r * 0.3, r * 0.02); ctx.stroke();
+		ctx.beginPath(); ctx.arc(0, r * 0.5, r * 0.1, 0, Math.PI * 2); ctx.fill();
+	} else { // camera
+		ctx.arc(0, -r * 0.2, r * 0.6, 0, Math.PI * 2); ctx.stroke();
+		ctx.beginPath(); ctx.arc(0, -r * 0.2, r * 0.24, 0, Math.PI * 2); ctx.stroke();
+		ctx.beginPath(); ctx.moveTo(0, r * 0.4); ctx.lineTo(0, r * 0.78); ctx.moveTo(-r * 0.45, r * 0.82); ctx.lineTo(r * 0.45, r * 0.82); ctx.stroke();
+	}
+	ctx.restore();
+}
 
 window.renderAt = (t) => {
 	S.begin();
 	K.header('The exploited list', 'Everyday kit is on it too', t, 1);
 	S.text('At least this many entries mention:', 120, 330, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: S.appear(t, 0.3, 0.5) });
-	K.rankBars([
-		{ label: 'Routers', value: 48, t0: tR - 0.15 },
-		{ label: 'Storage boxes', value: 11, t0: tN - 0.15 },
-		{ label: 'Cameras', value: 9, t0: tC - 0.15 },
-	], 120, 400, 1680, t, { rowH: 120, barH: 64, labelW: 520 });
-	K.source('Source: CISA KEV catalog, version 2026.12.09; The Colab count of product names, 10 Dec 2026', t, 0.6);
-	S.logoCorner();
+	// r4 (STEER S2): no row is drawn before its number. On "everyday kit" three device icons appear as a group;
+	// each row (icon + label + bar + number) arrives whole on its spoken count, its icon moving from the group into the row.
+	const ctx = S.getCtx();
+	const ROWS = [['Routers', 48, tR - 0.15, 'router'], ['Storage boxes', 11, tN - 0.15, 'storage'], ['Cameras', 9, tC - 0.15, 'camera']];
+	const x = 210, y = 400, x0 = 640, maxW = 1000;
+	ROWS.forEach(([label, v, t0, ic], i) => {
+		const yy = y + i * 120;
+		// the icon: in the group (centre stage) from "everyday", into its row slot on its count
+		const aI = S.appear(t, tKit - 0.1 + i * 0.15, 0.45);
+		if (aI > 0.02) {
+			const m = S.ease.inOut(S.seg(t, t0 - 0.2, t0 + 0.25)), my = S.ease.out(S.seg(t, t0 - 0.2, t0 + 0.1));
+			const gx = 760 + i * 200, gy = 540;
+			kitIcon(ic, S.lerp(gx, 150, m), S.lerp(gy + (1 - aI) * 12, yy + 32, my), S.lerp(130, 64, m), aI);
+		}
+		const a = S.appear(t, t0 + 0.05, 0.35); // after the icon has landed (no overlap with the label)
+		if (a < 0.02) return;
+		S.text(label, x, yy + 34, { size: 44, color: S.C.ink, baseline: 'middle', alpha: a, tag: 'barlabel' });
+		const p = S.ease.out(S.seg(t, t0, t0 + 0.6));
+		const bw = Math.max(12, maxW * (v / 48) * p);
+		ctx.save(); ctx.globalAlpha = a; S.rrect(x0, yy, bw, 64, 12); ctx.fillStyle = S.C.accent; ctx.fill(); ctx.restore();
+		S.text(String(v), x0 + maxW * (v / 48) + 24, yy + 36, { kind: 'display', size: 60, color: S.C.ink, baseline: 'middle', alpha: a, tag: 'barvalue' });
+	});
+	K.source('CISA · Known Exploited Vulnerabilities · 9 Dec 2026', t, 0.3); // r3: the counts had no source line
+	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)
 };
 window.__ready = true;
 </script></body></html>

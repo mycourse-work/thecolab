@@ -5,52 +5,56 @@
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
 import * as K from '../lib/cyber.js';
-import { cue, dur } from '../lib/cue.js';
+import { cue, cueEnd, dur } from '../lib/cue.js';
 
 await E.setup();
 const img = await E.loadImage('../assets/phone-check.png');
 const ID = 's07', D = dur(ID);
 window.SCENE = { duration: D };
 const tMaker = cue(ID, 'maker'), tKnow = cue(ID, 'Know'), tPlan = cue(ID, 'plan'), tSure = cue(ID, 'Not sure'),
-	tSearch = cue(ID, 'Search'), tAsk = cue(ID, 'ask');
+	tSearch = cue(ID, 'Search'), tAsk = cueEnd(ID, 'life') - 0.15; // r4: as "end of life" finishes, in the pause before "or ask the maker", so it holds ~2.6 s
 
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	K.header('Phones and tablets', 'Know your phone’s best-before date', t, 2);
-	K.photo(img, 1000, 270, 800, 490, t, D, { r: 24, from: 1.0, to: 1.06, fx: 0.62, fy: 0.45 });
+	K.photo(img, 1000, 250, 800, 460, t, D, { r: 24, from: 1.0, to: 1.06, fx: 0.62, fy: 0.45, alpha: K.edge(t, D) });
 	// card 1: the maker sets the date
 	const a1 = S.appear(t, 0.2, 0.5) * (1 - S.appear(t, tSure - 0.3, 0.35));
 	if (a1 > 0.02) {
-		S.card(120, 270 + (1 - a1) * 12, 820, 490, { r: 24, alpha: a1 });
-		S.text('Every phone has an end date', 170, 360, { size: 44, color: S.C.ink, alpha: a1, bg: S.C.surface });
-		S.text('Security updates stop on a date', 170, 420, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: a1, bg: S.C.surface });
-		S.text('set by the maker', 170, 468, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: a1, bg: S.C.surface });
-		const ap = S.appear(t, tKnow - 0.1, 0.5);
+		// r3 (STEER S2): the card is sized to its three lines and never grows; the plan is its own card, complete on "Know"
+		S.card(120, 250 + (1 - a1) * 12, 820, 240, { r: 24, alpha: a1 });
+		S.text('Every phone has an end date', 170, 340, { size: 44, color: S.C.ink, alpha: a1, bg: S.C.surface });
+		S.text('Security updates stop on a date', 170, 400, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: a1, bg: S.C.surface });
+		S.text('set by the maker', 170, 448, { kind: 'bodyReg', size: 38, color: S.C.ink2, alpha: a1, bg: S.C.surface });
+		const ap = S.appear(t, tPlan - 0.25, 0.5); // r4: on "plan" (was "Know", 3.4 s early)
 		if (ap > 0.02) {
-			ctx.save(); ctx.globalAlpha = Math.min(a1, ap); S.rrect(170, 510, 720, 200, 20); ctx.fillStyle = '#E7F3EB'; ctx.fill(); ctx.restore();
-			S.text('Plan to replace it', 210, 590, { kind: 'display', size: 56, color: '#1F5130', alpha: Math.min(a1, ap), bg: '#E7F3EB' });
-			S.text('before updates stop', 210, 662, { kind: 'display', size: 56, color: '#1F5130', alpha: Math.min(a1, ap), bg: '#E7F3EB' });
+			ctx.save(); ctx.globalAlpha = Math.min(a1, ap); S.rrect(120, 510, 820, 196, 24); ctx.fillStyle = '#E7F3EB'; ctx.fill(); ctx.restore();
+			S.text('Plan to replace it', 170, 592, { kind: 'display', size: 56, color: '#1F5130', alpha: Math.min(a1, ap), bg: '#E7F3EB' });
+			S.text('before updates stop', 170, 662, { kind: 'display', size: 56, color: '#1F5130', alpha: Math.min(a1, ap), bg: '#E7F3EB' });
 		}
 	}
-	// card 2: how to check
+	// card 2: how to check. r4 (STEER S2): the card arrives sized to its heading and grows with each item,
+	// so it is never drawn taller than its content
 	const a2 = S.appear(t, tSure - 0.1, 0.5);
 	if (a2 > 0.02) {
-		S.card(120, 270 + (1 - a2) * 12, 820, 490, { r: 24, alpha: a2 });
-		S.text('Not sure?', 170, 360, { kind: 'display', size: 60, color: S.C.ink, alpha: a2, bg: S.C.surface });
-		const b1 = S.appear(t, tSearch - 0.15, 0.45), b2 = S.appear(t, tAsk - 0.15, 0.45);
+		const g1 = S.ease.inOut(S.seg(t, tSearch - 0.2, tSearch + 0.15)), g2 = S.ease.inOut(S.seg(t, tAsk - 0.2, tAsk + 0.15));
+		const h = 150 + 160 * g1 + 150 * g2;
+		S.card(120, 250 + (1 - a2) * 12, 820, h, { r: 24, alpha: a2 });
+		S.text('Not sure?', 170, 340 + (1 - a2) * 12, { kind: 'display', size: 60, color: S.C.ink, alpha: a2, bg: S.C.surface });
+		const b1 = S.appear(t, tSearch - 0.1, 0.4), b2 = S.appear(t, tAsk - 0.1, 0.4);
 		if (b1 > 0.02) {
-			K.numBadge(1, 200, 470, 30, b1);
-			S.text('Search your model +', 250, 462, { size: 40, color: S.C.ink, alpha: b1, bg: S.C.surface });
-			S.text('“end of life”', 250, 516, { size: 40, color: S.C.accent, alpha: b1, bg: S.C.surface });
+			K.numBadge(1, 200, 442, 30, b1);
+			S.text('Search your model +', 250, 456, { size: 40, color: S.C.ink, alpha: b1, bg: S.C.surface });
+			S.text('“end of life”', 250, 510, { size: 40, color: S.C.accent, alpha: b1, bg: S.C.surface });
 		}
 		if (b2 > 0.02) {
 			K.numBadge(2, 200, 600, 30, b2);
 			S.text('Or ask the maker', 250, 614, { size: 40, color: S.C.ink, alpha: b2, bg: S.C.surface });
 		}
 	}
-	K.source('Source: Own Your Online (NCSC), “Manage the risks of an older device”, checked 10 Dec 2026', t, tMaker);
-	S.logoCorner();
+	K.source('Own Your Online · Manage the risks of an older device · checked 10 Dec 2026', t, tMaker);
+	K.creamFade(t, D, 0.3, 0.3); // STEER S6: dip through cream at the scene boundary (no hard cut)
 };
 window.__ready = true;
 </script></body></html>

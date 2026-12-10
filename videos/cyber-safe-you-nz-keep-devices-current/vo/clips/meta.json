@@ -2,12 +2,12 @@
  {
   "scene": "s01",
   "id": "s01a",
-  "caption": "Your phone, your laptop, the wifi router and the storage box on the shelf.",
-  "tts": "Your phone, your laptop, the wifi router and the storage box on the shelf.",
+  "caption": "Your phone, your laptop, the Wi-Fi router and the storage box.",
+  "tts": "Your phone, your laptop, the wifi router and the storage box.",
   "speech_start": 0.07,
-  "speech_end": 4.91,
-  "speech_dur": 4.84,
-  "file_dur": 5.04
+  "speech_end": 4.27,
+  "speech_dur": 4.2,
+  "file_dur": 4.48
  },
  {
   "scene": "s01",
@@ -30,14 +30,24 @@
   "file_dur": 2.4
  },
  {
+  "scene": "s01t",
+  "id": "s01ta",
+  "caption": "This is Protect yourself online, from The Colab: keep your devices current.",
+  "tts": "This is Protect yourself online, from The Colab: keep your devices current.",
+  "speech_start": 0.03,
+  "speech_end": 5.03,
+  "speech_dur": 5.0,
+  "file_dur": 5.2
+ },
+ {
   "scene": "s02",
   "id": "s02a",
-  "caption": "When a maker finds a weakness, they change the code and send it to you as an update.",
-  "tts": "When a maker finds a weakness, they change the code and send it to you as an update.",
+  "caption": "When a maker finds a weakness, they change the code and send it as an update.",
+  "tts": "When a maker finds a weakness, they change the code and send it as an update.",
   "speech_start": 0.07,
-  "speech_end": 4.68,
-  "speech_dur": 4.61,
-  "file_dur": 4.88
+  "speech_end": 4.5,
+  "speech_dur": 4.43,
+  "file_dur": 4.64
  },
  {
   "scene": "s02",
@@ -72,12 +82,12 @@
  {
   "scene": "s03",
   "id": "s03b",
-  "caption": "The United States cyber agency, CISA, keeps a list of flaws it knows attackers have used.",
-  "tts": "The United States cyber agency, C I S A, keeps a list of flaws it knows attackers have used.",
-  "speech_start": 0.06,
-  "speech_end": 6.8,
-  "speech_dur": 6.74,
-  "file_dur": 6.8
+  "caption": "The US cyber security agency keeps a list of flaws attackers have used.",
+  "tts": "The U S cyber security agency keeps a list of flaws attackers have used.",
+  "speech_start": 0.07,
+  "speech_end": 4.64,
+  "speech_dur": 4.57,
+  "file_dur": 4.64
  },
  {
   "scene": "s03",
@@ -132,12 +142,12 @@
  {
   "scene": "s05",
   "id": "s05c",
-  "caption": "For several old home router models in the list, CISA\u2019s advice is blunt: stop using them.",
-  "tts": "For several old home router models in the list, C I S A's advice is blunt: stop using them.",
-  "speech_start": 0.0,
-  "speech_end": 6.51,
-  "speech_dur": 6.51,
-  "file_dur": 6.72
+  "caption": "For several old home routers in the list, the US cyber security agency\u2019s advice is blunt: stop using them.",
+  "tts": "For several old home routers in the list, the U S cyber security agency's advice is blunt: stop using them.",
+  "speech_start": 0.06,
+  "speech_end": 7.23,
+  "speech_dur": 7.17,
+  "file_dur": 7.44
  },
  {
   "scene": "s06",
@@ -202,12 +212,12 @@
  {
   "scene": "s07",
   "id": "s07c",
-  "caption": "Not sure? Search online for your model and \u201cend of life\u201d, or ask the maker.",
-  "tts": "Not sure? Search online for your model and end of life, or ask the maker.",
-  "speech_start": 0.07,
-  "speech_end": 4.9,
-  "speech_dur": 4.83,
-  "file_dur": 5.12
+  "caption": "Not sure? Search your model and \u201cend of life\u201d, or ask the maker.",
+  "tts": "Not sure? Search your model and end of life, or ask the maker.",
+  "speech_start": 0.0,
+  "speech_end": 4.4,
+  "speech_dur": 4.4,
+  "file_dur": 4.56
  },
  {
   "scene": "s08",
@@ -230,6 +240,16 @@
   "file_dur": 3.52
  },
  {
+  "scene": "s08",
+  "id": "s08c",
+  "caption": "You\u2019ll find the option in your device settings.",
+  "tts": "You'll find the option in your device settings.",
+  "speech_start": 0.05,
+  "speech_end": 2.34,
+  "speech_dur": 2.29,
+  "file_dur": 2.48
+ },
+ {
   "scene": "s09",
   "id": "s09a",
   "caption": "Then check your router.",
@@ -242,12 +262,12 @@
  {
   "scene": "s09",
   "id": "s09b",
-  "caption": "If your internet provider supplied it, ask them how they keep it secure.",
-  "tts": "If your internet provider supplied it, ask them how they keep it secure.",
-  "speech_start": 0.06,
-  "speech_end": 4.12,
-  "speech_dur": 4.06,
-  "file_dur": 4.32
+  "caption": "If your internet provider supplied it, ask how they keep it secure.",
+  "tts": "If your internet provider supplied it, ask how they keep it secure.",
+  "speech_start": 0.05,
+  "speech_end": 3.92,
+  "speech_dur": 3.87,
+  "file_dur": 3.92
  },
  {
   "scene": "s09",
@@ -272,22 +292,12 @@
  {
   "scene": "s10",
   "id": "s10a",
-  "caption": "This week, three small jobs.",
-  "tts": "This week, three small jobs.",
-  "speech_start": 0.04,
-  "speech_end": 2.22,
-  "speech_dur": 2.18,
-  "file_dur": 2.4
- },
- {
-  "scene": "s10",
-  "id": "s10b",
-  "caption": "Turn on automatic updates.",
-  "tts": "Turn on automatic updates.",
-  "speech_start": 0.04,
-  "speech_end": 1.97,
-  "speech_dur": 1.93,
-  "file_dur": 2.16
+  "caption": "This week: turn on automatic updates.",
+  "tts": "This week: turn on automatic updates.",
+  "speech_start": 0.02,
+  "speech_end": 3.08,
+  "speech_dur": 3.06,
+  "file_dur": 3.28
  },
  {
   "scene": "s10",
@@ -308,5 +318,15 @@
   "speech_end": 2.47,
   "speech_dur": 2.4,
   "file_dur": 2.64
+ },
+ {
+  "scene": "s10",
+  "id": "s10e",
+  "caption": "Next we look at what to do when something goes wrong.",
+  "tts": "Next we look at what to do when something goes wrong.",
+  "speech_start": 0.03,
+  "speech_end": 2.97,
+  "speech_dur": 2.94,
+  "file_dur": 3.2
  }
 ]
