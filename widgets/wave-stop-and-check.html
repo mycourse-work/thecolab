@@ -18,10 +18,10 @@
   .wrap { max-width: 520px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
   h2 { font-size: 1.12rem; margin-bottom: 2px; }
   .sub { font-size: 0.86rem; color: var(--ink2); margin-bottom: 10px; }
-  fieldset { border: 0; margin-bottom: 10px; }
-  legend { font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
+  fieldset { border: 0; margin-bottom: 8px; }
+  legend { font-weight: 600; font-size: 0.92rem; margin-bottom: 5px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { font: inherit; font-size: 0.88rem; border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 999px; padding: 7px 12px; cursor: pointer; min-height: 36px; }
+  .chip { font: inherit; font-size: 0.88rem; border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 999px; padding: 6px 11px; cursor: pointer; min-height: 34px; }
   .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
   .chip:focus-visible, button:focus-visible { outline: 3px solid #05A5F1; outline-offset: 2px; }
   .verdict { border-radius: 12px; border: 1px solid; padding: 12px; margin-top: 4px; }
@@ -30,21 +30,24 @@
   .verdict.safe { background: var(--safe-bg); border-color: var(--safe-bd); color: var(--safe-fg); }
   .verdict.none { background: var(--soft); border-color: var(--line); color: var(--ink2); }
   .verdict h3 { font-size: 1rem; margin-bottom: 6px; }
-  .verdict ol { padding-left: 20px; font-size: 0.9rem; color: var(--ink); }
+  .verdict ol { padding-left: 20px; font-size: 0.88rem; color: var(--ink); }
   .verdict li { margin-bottom: 4px; }
-  .help { margin-top: 10px; font-size: 0.84rem; color: var(--ink2); background: var(--soft); border-radius: 10px; padding: 8px 10px; }
-  .row { display: flex; gap: 8px; margin-top: 10px; }
+  .help { margin-top: 8px; font-size: 0.84rem; color: var(--ink2); background: var(--soft); border-radius: 10px; padding: 8px 10px; }
+  .row { display: flex; gap: 8px; margin-top: 8px; }
   .btn { font: inherit; font-size: 0.9rem; border-radius: 10px; padding: 9px 14px; border: 1px solid var(--accent); cursor: pointer; min-height: 40px; }
   .primary { background: var(--accent); color: #fff; }
   .ghost { background: #fff; color: var(--accent); }
-  .status { font-size: 0.82rem; color: var(--ink2); min-height: 1.2em; margin-top: 6px; }
+  .status { font-size: 0.82rem; color: var(--ink2); min-height: 0; margin-top: 4px; }
   .foot { font-size: 0.75rem; color: var(--ink2); margin-top: 8px; }
   body.focus-mode { padding: 4px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .done-btn { display: none; flex-shrink: 0; border: 1px solid var(--accent); background: var(--accent); color: #fff; font: inherit; font-size: 0.82rem; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  body.focus-mode .done-btn { display: inline-block; }
 </style>
 </head>
 <body>
 <div class="wrap" role="region" aria-labelledby="t">
-  <h2 id="t">Asked for money? Stop and check</h2>
+  <div class="head"><h2 id="t">Asked for money? Stop and check</h2><button type="button" class="done-btn" id="done">Done</button></div>
   <p class="sub">Pick what fits the message or call you got. You don't need to tell whether a voice or face is fake.</p>
 
   <fieldset>
@@ -136,9 +139,10 @@
         'Don\'t pay, don\'t share codes, don\'t click links in the message yet.',
         how[who]
       ];
-      if (state.flags.has('urgent')) steps.push('Pressure to hurry or keep it secret is a warning sign. A real person can wait while you check.');
-      if (state.flags.has('newnum')) steps.push('A "new number" or "new account" is exactly what you check, using details you already had.');
-      steps.push('If it was a scam, report it to the NCSC (0800 114 115) and forward scam texts free to 7726.');
+      const signs = [];
+      if (state.flags.has('urgent')) signs.push('pressure to hurry or keep it secret');
+      if (state.flags.has('newnum')) signs.push('a new number or account');
+      if (signs.length) steps.push('Warning sign: ' + signs.join(' and ') + '. A real person can wait while you check.');
     } else if (risky && state.check === 'yes') {
       v.className = 'verdict safe'; title = 'You checked. Good habit.';
       steps = [
@@ -167,6 +171,7 @@
       status.textContent = ok ? 'Copied. Paste it into a note or send it to someone you help.' : 'Copy is blocked here. Select the steps above and copy them by hand.';
     }
   });
+  document.getElementById('done').addEventListener('click', () => { window.parent.postMessage({ type: 'widget-focus-exit' }, '*'); });
   document.getElementById('reset').addEventListener('click', () => { state.who = null; state.flags.clear(); state.check = null; sync(); render(); });
 
   window.addEventListener('message', (event) => {

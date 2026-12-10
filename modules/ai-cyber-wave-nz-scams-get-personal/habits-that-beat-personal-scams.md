@@ -57,6 +57,9 @@ The FBI suggests you "limit online content of your image or voice, make social m
 Pick what fits a message or call that asks for money, and get the checking steps. Copy them for yourself or for someone you help.
 
 :::widget wave-stop-and-check
+title: Asked for money? Stop and check
+description: Pick who seems to be asking and what the message wants, and get the checking steps to take before any money moves.
+:::
 
 ## 3. Worked example (illustrative)
 

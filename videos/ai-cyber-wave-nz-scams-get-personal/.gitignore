@@ -1,0 +1,4 @@
+/out/
+/vo/vo.wav
+/vo/clips/*.wav
+*.log
