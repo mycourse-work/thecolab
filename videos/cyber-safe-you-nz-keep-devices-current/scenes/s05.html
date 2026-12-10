@@ -1,0 +1,55 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s05 best-before date: the old router photo with a date label that turns from "updates" to "no fixes";
+// then CISA's blunt wording for several old home router models.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const img = await E.loadImage('../assets/old-router.png');
+const ID = 's05', D = dur(ID);
+window.SCENE = { duration: D };
+const tBB = cue(ID, 'best-before'), tAfter = cue(ID, 'After'), tNot = cue(ID, 'not fixed'),
+	tSev = cue(ID, 'several'), tBlunt = cue(ID, 'blunt'), tStop = cue(ID, 'stop');
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	K.header('End of life', 'Every device has a best-before date', t, 2);
+	// photo left, slow push
+	K.photo(img, 120, 270, 820, 470, t, D, { r: 24, from: 1.0, to: 1.06, fx: 0.42, fy: 0.55 });
+	// best-before tag on the photo
+	const aT = S.appear(t, tBB - 0.1, 0.5);
+	if (aT > 0.02) {
+		const flip = S.ease.inOut(S.seg(t, tNot - 0.1, tNot + 0.3));
+		const fill = flip > 0.5 ? K.RED : S.C.dark;
+		ctx.save(); ctx.globalAlpha = aT; ctx.font = S.font('body', 36); S.rrect(160, 300, ctx.measureText(flip > 0.5 ? 'New problems not fixed' : 'Best before: end of support').width + 60, 84, 42); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+		S.text(flip > 0.5 ? 'New problems not fixed' : 'Best before: end of support', 190, 344, { size: 36, color: '#FFFFFF', baseline: 'middle', alpha: aT, bg: fill });
+	}
+	// right column: Own Your Online line, then the CISA quote
+	const aA = S.appear(t, tAfter - 0.1, 0.5) * (1 - S.appear(t, tSev - 0.3, 0.4));
+	if (aA > 0.02) {
+		S.text('After that date, new', 1010, 380, { kind: 'display', size: 60, color: S.C.ink, alpha: aA });
+		S.text('security problems', 1010, 452, { kind: 'display', size: 60, color: S.C.ink, alpha: aA });
+		S.text('are not fixed.', 1010, 524, { kind: 'display', size: 60, color: S.C.ink, alpha: aA });
+		S.text('Own Your Online (NCSC)', 1010, 600, { size: 36, color: S.C.accent, alpha: aA });
+	}
+	const aS = S.appear(t, tSev - 0.1, 0.5);
+	if (aS > 0.02) {
+		S.text('For several old home router', 1010, 330, { size: 40, color: S.C.ink2, alpha: aS });
+		S.text('models in the list, CISA says:', 1010, 384, { size: 40, color: S.C.ink2, alpha: aS });
+	}
+	K.quote(['“Users should discontinue', 'product utilization.”'], 1010, 418, 790, t, tBlunt - 0.2,
+		{ size: 54 });
+	const aX = S.appear(t, tStop - 0.1, 0.4);
+	if (aX > 0.02) {
+		ctx.save(); ctx.globalAlpha = aX; S.rrect(1010, 664, 600, 76, 38); ctx.fillStyle = K.RED; ctx.fill(); ctx.restore();
+		S.text('In plain words: stop using it', 1040, 704, { size: 40, color: '#FFFFFF', baseline: 'middle', alpha: aX, bg: K.RED });
+	}
+	K.source(t < tSev ? 'Source: Own Your Online, “Manage the risks of an older device”, checked 10 Dec 2026' : 'Source: CISA KEV, CVE-2023-33538 (added 16 Jun 2025), catalog checked 10 Dec 2026', t, tAfter);
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>

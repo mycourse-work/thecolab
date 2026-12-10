@@ -1,0 +1,38 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s08 automatic updates: a settings-style card with three rows whose toggles flip on as each is named.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const ID = 's08', D = dur(ID);
+window.SCENE = { duration: D };
+const tEasy = cue(ID, 'easy win'), tPhone = cue(ID, 'phone'), tComp = cue(ID, 'computer'), tApps = cue(ID, 'apps');
+const ROWS = [
+	{ label: 'Phone or tablet', sub: 'Automatic updates', t: () => tPhone },
+	{ label: 'Computer', sub: 'Automatic updates', t: () => tComp },
+	{ label: 'Apps', sub: 'Update apps automatically', t: () => tApps },
+];
+
+window.renderAt = (t) => {
+	S.begin();
+	K.header('An easy win', 'Turn on automatic updates', t, 3);
+	const aC = S.appear(t, tEasy - 0.2, 0.6);
+	S.card(420, 270 + (1 - aC) * 16, 1080, 480, { r: 28, alpha: aC });
+	ROWS.forEach((r, i) => {
+		const y = 300 + i * 150 + (1 - aC) * 16;
+		const tOn = r.t();
+		const a = aC;
+		if (a < 0.02) return;
+		if (i) { const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = S.C.line; ctx.fillRect(470, y - 10, 980, 2); ctx.restore(); }
+		S.text(r.label, 480, y + 62, { size: 48, color: S.C.ink, alpha: a, bg: S.C.surface });
+		S.text(r.sub, 480, y + 112, { kind: 'bodyReg', size: 36, color: S.C.ink2, alpha: a, bg: S.C.surface });
+		K.toggle(1300, y + 34, t, tOn, { alpha: a });
+	});
+	K.source('Source: Own Your Online (NCSC), “Five quick steps to online security”, checked 10 Dec 2026', t, tEasy);
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>

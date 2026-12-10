@@ -1,0 +1,136 @@
+{
+  "title": "When something goes wrong quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Jo realises she paid a fake invoice by bank transfer an hour ago. What should Jo do first?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Reply to the sender and ask politely for the money back.",
+          "correct": false,
+          "feedback": "Netsafe's first step is to stop all contact: don't respond to any further messages, click links or pay any money."
+        },
+        {
+          "id": "q1_b",
+          "text": "Wait a few days to see whether the payment goes through.",
+          "correct": false,
+          "feedback": "Time matters. Own Your Online says to contact your bank as soon as you can, because the bank can try to reverse the payment."
+        },
+        {
+          "id": "q1_c",
+          "text": "Contact the bank straight away on its official number.",
+          "correct": true,
+          "feedback": "Correct. Contact the bank as soon as you can: it can try to reverse the payment. Then report it to the NCSC."
+        }
+      ],
+      "feedback": "When money is involved, contact your bank first, using its official number or app. Your bank can try to reverse the payment. Then report the incident to the NCSC."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A caller talked Tom into installing a program that lets them control his laptop. He has just hung up. What should he do with the laptop?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Disconnect it from the internet and restart it, then contact his bank.",
+          "correct": true,
+          "feedback": "Correct. Own Your Online says disconnecting and restarting stops further remote access. Contact the bank, then report it to the NCSC."
+        },
+        {
+          "id": "q2_b",
+          "text": "Leave it on so the caller can finish what they started.",
+          "correct": false,
+          "feedback": "Leaving the connection open gives the caller more time on the device. Disconnect it from the internet and restart it."
+        },
+        {
+          "id": "q2_c",
+          "text": "Call back the number the caller gave him to check it was real.",
+          "correct": false,
+          "feedback": "Never use a number a caller gives you. If you are worried a call was real, contact the organisation through its official public number."
+        }
+      ],
+      "feedback": "If someone may have remote access, disconnect the device from the internet and restart it. Then contact your bank and report the incident to the NCSC. Real organisations do not ask for remote access out of the blue."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Sam gets a text saying a parcel is held and asking Sam to pay a fee through a link. Where can Sam report the text?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Call 111, since every scam text is an emergency.",
+          "correct": false,
+          "feedback": "111 is for when someone is in danger or a crime is happening now. A scam text can be forwarded to 7726."
+        },
+        {
+          "id": "q3_b",
+          "text": "Forward it free to 7726, the DIA's scam text short code.",
+          "correct": true,
+          "feedback": "Correct. Forward scam and spam texts free to 7726. If Sam clicked or paid, Sam should also contact the bank and report to the NCSC."
+        },
+        {
+          "id": "q3_c",
+          "text": "Reply STOP to the sender so they take Sam off their list.",
+          "correct": false,
+          "feedback": "Netsafe's advice is to stop all contact and not respond to scam messages. Forward the text to 7726 instead."
+        }
+      ],
+      "feedback": "The Department of Internal Affairs takes scam and spam text reports on 7726, free. Do not reply to the sender or click the link."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "A week after losing money to a scam, someone messages offering to recover it for a small upfront fee. What does Own Your Online advise?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Pay the fee only if they say they work with the Police.",
+          "correct": false,
+          "feedback": "Recovery scammers may pretend to be from a law enforcement agency or a bank's fraud team. Do not send money to anyone who claims they can recover funds."
+        },
+        {
+          "id": "q4_b",
+          "text": "Let them connect to your computer so they can trace the money.",
+          "correct": false,
+          "feedback": "Some recovery scammers ask for remote access. Never allow it. Hang up and call your bank on its publicly listed number."
+        },
+        {
+          "id": "q4_c",
+          "text": "Be very suspicious of anyone other than your bank offering this.",
+          "correct": true,
+          "feedback": "Correct. This is a 'recovery room' scam. Do not send money, and report it to the NCSC."
+        }
+      ],
+      "feedback": "Recovery room scammers look for people who have lost money and charge fees to 'recover' it. Be very suspicious of anyone other than your bank who claims they can recover your funds, and never send them money."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which number should you call for help using the NCSC's online reporting tool?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "0800 114 115, free within New Zealand on weekdays.",
+          "correct": true,
+          "feedback": "Correct. The NCSC's line is 0800 114 115, 7am to 7pm, Monday to Friday. The old 0800 CERT NZ number has changed."
+        },
+        {
+          "id": "q5_b",
+          "text": "0800 CERT NZ, the number scammers also use in calls.",
+          "correct": false,
+          "feedback": "The 0800 CERT NZ number has changed, and scammers have made calls appearing to come from it. Use 0800 114 115."
+        },
+        {
+          "id": "q5_c",
+          "text": "Whatever number appears in the scam message you received.",
+          "correct": false,
+          "feedback": "Never use contact details from a suspicious message. Use the NCSC's published number, 0800 114 115."
+        }
+      ],
+      "feedback": "Report online through the NCSC's reporting tool, or call 0800 114 115 for help with it (free, 7am to 7pm, Monday to Friday). The old 0800 CERT NZ number has changed."
+    }
+  ]
+}

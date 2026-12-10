@@ -1,0 +1,302 @@
+[
+ {
+  "scene": "s01",
+  "id": "s01a",
+  "caption": "A payment you didn\u2019t make. A call that felt wrong. An email account that won\u2019t let you in.",
+  "tts": "A payment you didn't make. A call that felt wrong. An email account that won't let you in.",
+  "speech_start": 0.06,
+  "speech_end": 6.22,
+  "speech_dur": 6.16,
+  "file_dur": 6.4
+ },
+ {
+  "scene": "s01",
+  "id": "s01b",
+  "caption": "When something goes wrong online, calm, quick steps limit the damage.",
+  "tts": "When something goes wrong online, calm, quick steps limit the damage.",
+  "speech_start": 0.03,
+  "speech_end": 4.67,
+  "speech_dur": 4.64,
+  "file_dur": 4.88
+ },
+ {
+  "scene": "s01",
+  "id": "s01c",
+  "caption": "Here\u2019s what to do, and who to contact in New Zealand.",
+  "tts": "Here's what to do, and who to contact in New Zealand.",
+  "speech_start": 0.04,
+  "speech_end": 2.98,
+  "speech_dur": 2.94,
+  "file_dur": 3.2
+ },
+ {
+  "scene": "s02",
+  "id": "s02a",
+  "caption": "First, stop all contact.",
+  "tts": "First, stop all contact.",
+  "speech_start": 0.04,
+  "speech_end": 2.48,
+  "speech_dur": 2.44,
+  "file_dur": 2.48
+ },
+ {
+  "scene": "s02",
+  "id": "s02b",
+  "caption": "Don\u2019t reply, click links or pay any more money.",
+  "tts": "Don't reply, click links or pay any more money.",
+  "speech_start": 0.04,
+  "speech_end": 3.21,
+  "speech_dur": 3.17,
+  "file_dur": 3.44
+ },
+ {
+  "scene": "s02",
+  "id": "s02c",
+  "caption": "If someone has remote access to your device, disconnect it from the internet and restart it.",
+  "tts": "If someone has remote access to your device, disconnect it from the internet and restart it.",
+  "speech_start": 0.05,
+  "speech_end": 5.12,
+  "speech_dur": 5.07,
+  "file_dur": 5.36
+ },
+ {
+  "scene": "s03",
+  "id": "s03a",
+  "caption": "If money or bank details are involved, contact your bank straight away.",
+  "tts": "If money or bank details are involved, contact your bank straight away.",
+  "speech_start": 0.06,
+  "speech_end": 4.35,
+  "speech_dur": 4.29,
+  "file_dur": 4.56
+ },
+ {
+  "scene": "s03",
+  "id": "s03b",
+  "caption": "Your bank can try to reverse a payment, and you can block a card in its app, even after hours.",
+  "tts": "Your bank can try to reverse a payment, and you can block a card in its app, even after hours.",
+  "speech_start": 0.02,
+  "speech_end": 5.6,
+  "speech_dur": 5.58,
+  "file_dur": 5.76
+ },
+ {
+  "scene": "s03",
+  "id": "s03c",
+  "caption": "Use the bank\u2019s official number, not one a caller or message gives you.",
+  "tts": "Use the bank's official number, not one a caller or message gives you.",
+  "speech_start": 0.04,
+  "speech_end": 4.17,
+  "speech_dur": 4.13,
+  "file_dur": 4.32
+ },
+ {
+  "scene": "s03",
+  "id": "s03d",
+  "caption": "And be very suspicious of anyone, other than your bank, who offers to recover lost money.",
+  "tts": "And be very suspicious of anyone, other than your bank, who offers to recover lost money.",
+  "speech_start": 0.07,
+  "speech_end": 5.37,
+  "speech_dur": 5.3,
+  "file_dur": 5.6
+ },
+ {
+  "scene": "s04",
+  "id": "s04a",
+  "caption": "If someone got into an account, change the password now, then turn on two-factor authentication.",
+  "tts": "If someone got into an account, change the password now, then turn on two-factor authentication.",
+  "speech_start": 0.03,
+  "speech_end": 6.4,
+  "speech_dur": 6.37,
+  "file_dur": 6.64
+ },
+ {
+  "scene": "s04",
+  "id": "s04b",
+  "caption": "Locked out? Use the platform\u2019s official recovery steps.",
+  "tts": "Locked out? Use the platform's official recovery steps.",
+  "speech_start": 0.03,
+  "speech_end": 3.78,
+  "speech_dur": 3.75,
+  "file_dur": 3.92
+ },
+ {
+  "scene": "s04",
+  "id": "s04c",
+  "caption": "And change any other account that used the same password.",
+  "tts": "And change any other account that used the same password.",
+  "speech_start": 0.05,
+  "speech_end": 3.23,
+  "speech_dur": 3.18,
+  "file_dur": 3.44
+ },
+ {
+  "scene": "s05",
+  "id": "s05a",
+  "caption": "Keep screenshots of the messages as evidence.",
+  "tts": "Keep screenshots of the messages as evidence.",
+  "speech_start": 0.03,
+  "speech_end": 2.7,
+  "speech_dur": 2.67,
+  "file_dur": 2.88
+ },
+ {
+  "scene": "s05",
+  "id": "s05b",
+  "caption": "Then report it to the NCSC.",
+  "tts": "Then report it to the N C S C.",
+  "speech_start": 0.02,
+  "speech_end": 2.06,
+  "speech_dur": 2.04,
+  "file_dur": 2.24
+ },
+ {
+  "scene": "s05",
+  "id": "s05c",
+  "caption": "Use the online form, or call 0800 114 115 for help.",
+  "tts": "Use the online form, or call oh eight hundred, one one four, one one five, for help.",
+  "speech_start": 0.04,
+  "speech_end": 5.74,
+  "speech_dur": 5.7,
+  "file_dur": 5.92
+ },
+ {
+  "scene": "s05",
+  "id": "s05d",
+  "caption": "Reports give the NCSC a better picture of threats across New Zealand.",
+  "tts": "Reports give the N C S C a better picture of threats across New Zealand.",
+  "speech_start": 0.07,
+  "speech_end": 4.34,
+  "speech_dur": 4.27,
+  "file_dur": 4.56
+ },
+ {
+  "scene": "s06",
+  "id": "s06a",
+  "caption": "Other help depends on what happened.",
+  "tts": "Other help depends on what happened.",
+  "speech_start": 0.04,
+  "speech_end": 2.18,
+  "speech_dur": 2.14,
+  "file_dur": 2.32
+ },
+ {
+  "scene": "s06",
+  "id": "s06b",
+  "caption": "Scam texts: forward them free to 7726.",
+  "tts": "Scam texts: forward them free to seven seven two six.",
+  "speech_start": 0.04,
+  "speech_end": 4.3,
+  "speech_dur": 4.26,
+  "file_dur": 4.48
+ },
+ {
+  "scene": "s06",
+  "id": "s06c",
+  "caption": "Online scams and harm: Netsafe, on 0508 638 723.",
+  "tts": "Online scams and harm: Netsafe, on oh five oh eight, six three eight, seven two three.",
+  "speech_start": 0.02,
+  "speech_end": 7.06,
+  "speech_dur": 7.04,
+  "file_dur": 7.28
+ },
+ {
+  "scene": "s06",
+  "id": "s06d",
+  "caption": "Identity details stolen: IDCARE, on 0800 121 068.",
+  "tts": "Identity details stolen: I D Care, on oh eight hundred, one two one, oh six eight.",
+  "speech_start": 0.02,
+  "speech_end": 6.82,
+  "speech_dur": 6.8,
+  "file_dur": 6.96
+ },
+ {
+  "scene": "s06",
+  "id": "s06e",
+  "caption": "Someone in danger, or a crime happening now: call 111.",
+  "tts": "Someone in danger, or a crime happening now: call one one one.",
+  "speech_start": 0.02,
+  "speech_end": 4.54,
+  "speech_dur": 4.52,
+  "file_dur": 4.72
+ },
+ {
+  "scene": "s06",
+  "id": "s06f",
+  "caption": "To report scams and fraud to Police, go online or call 105.",
+  "tts": "To report scams and fraud to Police, go online or call one oh five.",
+  "speech_start": 0.07,
+  "speech_end": 4.71,
+  "speech_dur": 4.64,
+  "file_dur": 4.88
+ },
+ {
+  "scene": "s07",
+  "id": "s07a",
+  "caption": "Scams can happen to anyone.",
+  "tts": "Scams can happen to anyone.",
+  "speech_start": 0.02,
+  "speech_end": 1.86,
+  "speech_dur": 1.84,
+  "file_dur": 2.08
+ },
+ {
+  "scene": "s07",
+  "id": "s07b",
+  "caption": "In the year to June 2026, individuals made 3,627 reports of online security issues to the NCSC.",
+  "tts": "In the year to June, twenty twenty-six, individuals made three thousand, six hundred and twenty-seven reports of online security issues to the N C S C.",
+  "speech_start": 0.06,
+  "speech_end": 8.94,
+  "speech_dur": 8.88,
+  "file_dur": 9.12
+ },
+ {
+  "scene": "s07",
+  "id": "s07c",
+  "caption": "Netsafe\u2019s advice: don\u2019t be ashamed or embarrassed to seek help, for yourself or for someone you care about.",
+  "tts": "Netsafe's advice: don't be ashamed or embarrassed to seek help, for yourself or for someone you care about.",
+  "speech_start": 0.03,
+  "speech_end": 6.95,
+  "speech_dur": 6.92,
+  "file_dur": 7.2
+ },
+ {
+  "scene": "s08",
+  "id": "s08a",
+  "caption": "This week, three small jobs.",
+  "tts": "This week, three small jobs.",
+  "speech_start": 0.06,
+  "speech_end": 2.19,
+  "speech_dur": 2.13,
+  "file_dur": 2.32
+ },
+ {
+  "scene": "s08",
+  "id": "s08b",
+  "caption": "Save your bank\u2019s official fraud or contact number in your phone.",
+  "tts": "Save your bank's official fraud or contact number in your phone.",
+  "speech_start": 0.01,
+  "speech_end": 3.59,
+  "speech_dur": 3.58,
+  "file_dur": 3.76
+ },
+ {
+  "scene": "s08",
+  "id": "s08c",
+  "caption": "Save the NCSC and Netsafe numbers next to it.",
+  "tts": "Save the N C S C and Netsafe numbers next to it.",
+  "speech_start": 0.03,
+  "speech_end": 3.39,
+  "speech_dur": 3.36,
+  "file_dur": 3.52
+ },
+ {
+  "scene": "s08",
+  "id": "s08d",
+  "caption": "And tell one family member where to find them.",
+  "tts": "And tell one family member where to find them.",
+  "speech_start": 0.07,
+  "speech_end": 2.54,
+  "speech_dur": 2.47,
+  "file_dur": 2.72
+ }
+]

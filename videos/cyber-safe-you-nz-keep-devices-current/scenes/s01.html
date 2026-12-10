@@ -1,0 +1,48 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s01 hook: a real-looking NZ living room; each device lights up as it is named, then the line
+// "Updates are how the fixes reach you" lands as the one focal caption.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const img = await E.loadImage('../assets/living-room.png');
+const ID = 's01', D = dur(ID);
+window.SCENE = { duration: D };
+const tPhone = cue(ID, 'phone'), tLaptop = cue(ID, 'laptop'), tRouter = cue(ID, 'wifi'),
+	tSoft = cue(ID, 'software'), tStore = cue(ID, 'storage'), tFlaws = cue(ID, 'flaws'), tUpd = cue(ID, 'Updates');
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	// full-bleed photo, slow push towards the coffee table; dims as the caption lands
+	const dim = 0.18 + 0.30 * S.ease.out(S.seg(t, tUpd - 0.4, tUpd + 0.4));
+	const map = K.photo(img, 0, 0, 1920, 1080, t, D, { r: 0, from: 1.0, to: 1.06, fx: 0.62, fy: 0.55, dim });
+	const fade = 1 - S.ease.out(S.seg(t, tUpd - 0.4, tUpd + 0.2));
+	let [x, y] = map(990 / 1672, 685 / 941); K.hotspot(x, y, 'Phone', t, tPhone - 0.1, { side: 'above', alpha: fade });
+	[x, y] = map(830 / 1672, 545 / 941); K.hotspot(x, y, 'Laptop', t, tLaptop - 0.1, { side: 'left', alpha: fade });
+	[x, y] = map(1484 / 1672, 196 / 941); K.hotspot(x, y, 'Wifi router', t, tRouter - 0.1, { side: 'left', dx: -40, alpha: fade });
+	[x, y] = map(1410 / 1672, 480 / 941); K.hotspot(x, y, 'Storage box', t, tStore - 0.1, { side: 'left', alpha: fade });
+	// "runs software ... has flaws": a single dark pill top-left, no wall of text
+	const a1 = S.appear(t, tSoft - 0.1, 0.5) * fade;
+	if (a1 > 0.02) {
+		ctx.save(); ctx.globalAlpha = a1; ctx.font = S.font('body', 44); S.rrect(120, 110, ctx.measureText('Every one runs software').width + 96, 96, 48); ctx.fillStyle = 'rgba(31,43,56,0.92)'; ctx.fill(); ctx.restore();
+		S.text('Every one runs software', 168, 160, { size: 44, color: '#FFFFFF', baseline: 'middle', alpha: a1, bg: '#1F2B38' });
+	}
+	const a2 = S.appear(t, tFlaws - 0.1, 0.5) * fade;
+	if (a2 > 0.02) {
+		ctx.save(); ctx.globalAlpha = a2; S.rrect(120, 226, 600, 96, 48); ctx.fillStyle = '#B91C1C'; ctx.fill(); ctx.restore();
+		S.text('Software has flaws', 168, 276, { size: 44, color: '#FFFFFF', baseline: 'middle', alpha: a2, bg: '#B91C1C' });
+	}
+	// payoff line
+	const a3 = S.appear(t, tUpd - 0.05, 0.6);
+	if (a3 > 0.02) {
+		S.text('Updates are how', 960, 470 + (1 - a3) * 20, { kind: 'display', size: 120, color: '#FFFFFF', align: 'center', alpha: a3, bg: '#1F2B38' });
+		S.text('the fixes reach you.', 960, 610 + (1 - a3) * 20, { kind: 'display', size: 120, color: '#FFFFFF', align: 'center', alpha: a3, bg: '#1F2B38' });
+	}
+	K.grain(t, 0.04);
+};
+window.__ready = true;
+</script></body></html>

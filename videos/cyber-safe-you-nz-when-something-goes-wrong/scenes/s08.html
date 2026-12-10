@@ -1,0 +1,46 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s08 do this week: three jobs. The numbers to save appear inside a phone "contacts" card that fills in.
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import * as K from '../lib/cyber.js';
+import { cue, dur } from '../lib/cue.js';
+
+await E.setup();
+const ID = 's08', D = dur(ID);
+window.SCENE = { duration: D };
+const t1 = cue(ID, 'Save your'), t2 = cue(ID, 'Save the'), t3 = cue(ID, 'tell');
+const CONTACTS = [
+	['My bank', 'official number', () => t1],
+	['NCSC', '0800 114 115', () => t2],
+	['Netsafe', '0508 638 723', () => t2 + 0.6],
+];
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	K.header('Do this week', 'Three small jobs', t, 4);
+	K.actionRow(1, 'Save your bank’s official number', 120, 280, 1040, t, t1 - 0.2, { size: 40 });
+	K.actionRow(2, 'Save the NCSC and Netsafe numbers', 120, 430, 1040, t, t2 - 0.2, { size: 40 });
+	K.actionRow(3, 'Tell one family member where to find them', 120, 580, 1040, t, t3 - 0.2, { size: 40 });
+	// phone contacts card
+	const aP = S.appear(t, 0.3, 0.6);
+	if (aP > 0.02) {
+		S.phone(1340, 240 + (1 - aP) * 20, 400, 500, (c, x, y, w, h) => {
+			c.fillStyle = '#FFFFFF'; c.fillRect(x, y, w, h);
+			S.text('Contacts', x + 28, y + 90, { size: 40, color: S.C.ink, bg: '#FFFFFF', alpha: aP });
+			CONTACTS.forEach(([n, v, tf], i) => {
+				const a = Math.min(aP, S.appear(t, tf(), 0.4));
+				if (a < 0.02) return;
+				const yy = y + 118 + i * 104;
+				c.save(); c.globalAlpha = a; c.fillStyle = S.C.line; c.fillRect(x + 28, yy - 10, w - 56, 2); c.restore();
+				S.text(n, x + 28, yy + 40, { size: 36, color: S.C.ink, bg: '#FFFFFF', alpha: a });
+				S.text(v, x + 28, yy + 84, { kind: 'bodyReg', size: 36, color: S.C.accent, bg: '#FFFFFF', alpha: a });
+			});
+		}, { alpha: aP });
+	}
+	K.disclaimer('General information, not professional security advice.', t, 0.8);
+	S.logoCorner();
+};
+window.__ready = true;
+</script></body></html>
