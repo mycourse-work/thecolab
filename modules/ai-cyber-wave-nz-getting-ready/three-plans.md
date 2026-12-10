@@ -22,11 +22,11 @@ Start with Own Your Online's five quick steps:
 4. **Private social media.** Set profiles to "Private" or "Friends only".
 5. **Think before you click.** "A bank will never email you links to online banking and ask you to login."
 
-Then add one habit for an age of convincing fake voices and messages. Own Your Online: "If you receive a message online from someone you know asking for money or help, contact them through another means of communication to verify it's them." If your family agreed a code word in the previous lesson, this is when you use it.
+Then add one habit for an age of convincing fake voices and messages. Own Your Online: "If you receive a message online from someone you know asking for money or help, contact them through another means of communication to verify it's them." If your family agreed a code word or phrase in lesson 2 (Scams get personal), this is when you use it.
 
 **If something goes wrong at home**
 - Scam text: forward it free to **7726** (Department of Internal Affairs).
-- Cyber security incident: report it to the NCSC at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) or call **0800 114 115** (free within New Zealand, 7am to 7pm, Monday to Friday).
+- Cyber security incident: report it to the NCSC online any time at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/), or call **0800 114 115**.
 - A crime in progress or someone in danger: call **111**. To report an online crime that is not an emergency, call Police on **105**.
 - Money lost: contact your bank straight away using the number on your card or the bank's own website.
 

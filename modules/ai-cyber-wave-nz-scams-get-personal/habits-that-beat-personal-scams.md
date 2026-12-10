@@ -75,7 +75,7 @@ She did not need to tell whether the voice was fake. The habits did the work.
 ## 4. If it has already happened
 
 1. **Paid money or gave card details?** Contact your bank as soon as you can. Own Your Online: "Your bank can try to reverse the payment."
-2. **Report it to the NCSC** on [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/business-and-individuals/) or by phone on 0800 114 115.
+2. **Report it to the NCSC** online any time at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/), or call 0800 114 115.
 3. **Scam text?** Forward it free to 7726, the Department of Internal Affairs' spam service.
 4. **Someone in immediate danger, or a crime happening now?** Call 111.
 

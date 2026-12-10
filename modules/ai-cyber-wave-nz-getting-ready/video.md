@@ -25,4 +25,4 @@ Nobody knows exactly how AI will change cyber attacks, but the National Cyber Se
 - Name New Zealand's main reporting routes for scam texts and cyber incidents.
 - Name the core habits that NCSC and Own Your Online guidance keeps returning to.
 
-If the video does not load, read this summary and continue to the next lesson to build your plan.
+If the video does not load, read this summary and continue to the next page to build your plan.

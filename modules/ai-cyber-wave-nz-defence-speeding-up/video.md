@@ -25,4 +25,4 @@ TheColab's own independent experiment, a swarm of AI agents that reads published
 - Switch on automatic updates and set up a passkey.
 - Judge public claims about AI in defence by who made them and what they tested.
 
-If the video does not load, read this summary and continue to the next lesson.
+If the video does not load, read this summary and continue to the next page.
