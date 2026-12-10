@@ -1,0 +1,76 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s06: CISA KEV ransomware-linked flaws. Big count-up stat, then a linear bar chart by vendor;
+// the three firewall / remote-access vendors turn accent and get a tag at "firewalls".
+import * as B from '../lib/biz.js';
+import { TIMING, at } from './timing.js';
+const { S, C, ease, seg, lerp } = B;
+await B.setup();
+const ID = 's06', D = TIMING[ID].dur;
+window.SCENE = { duration: D };
+
+const hex = (h) => h.match(/\w\w/g).map((v) => parseInt(v, 16));
+const mix = (a, b, p) => { const A = hex(a), Bc = hex(b); return '#' + A.map((v, i) => Math.round(lerp(v, Bc[i], p)).toString(16).padStart(2, '0')).join(''); };
+
+// FACTS F8/F9 (KEV catalog 2026.12.09, knownRansomwareCampaignUse = Known)
+const ROWS = [
+	{ name: 'Microsoft', v: 117, edge: false },
+	{ name: 'Fortinet', v: 14, edge: true },
+	{ name: 'SonicWall', v: 13, edge: true },
+	{ name: 'Oracle', v: 13, edge: false },
+	{ name: 'Ivanti', v: 12, edge: true },
+];
+const BX = 360, PX = 1300 / 117, RY0 = 478, RG = 64, BH = 40; // linear scale: 117 -> 1300 px
+const GREY = '#A9B2BC';
+const tCisa = 0.2, tStat = at(ID, '363') - 0.15, tMs = at(ID, 'Microsoft') - 0.1;
+const tFour = at(ID, 'next four') - 0.1, tFw = at(ID, 'firewalls') - 0.1;
+
+window.renderAt = (t) => {
+	S.begin();
+	const c = B.ctx();
+	B.header(t, 'Protect your business · Lesson 1', 'Ransomware uses these doors', ['Source: CISA KEV catalog v2026.12.09', 'as at 9 Dec 2026 (US date)']);
+	// who says so
+	const ci = B.enter(t, tCisa, 0.5);
+	S.text('CISA, the US cyber agency:', 120, 282 + (1 - ci) * 10, { size: 32, color: C.muted, alpha: ci, tag: 'who' });
+	// the big stat
+	const st = B.enter(t, tStat, 0.45);
+	if (st > 0.01) {
+		S.text(B.count(t, tStat, tStat + 1.3, 363), 120, 400 + (1 - st) * 14, { kind: 'display', size: 128, color: B.RED.solid, alpha: st, tag: 'stat' });
+		S.text('exploited flaws linked to ransomware', 390, 384 + (1 - st) * 14, { size: 44, color: C.ink, alpha: st, tag: 'statlabel' });
+	}
+	// axis (scaffolding, from frame 0)
+	c.save(); c.strokeStyle = C.lineStrong; c.lineWidth = 3;
+	c.beginPath(); c.moveTo(BX, RY0 - 32); c.lineTo(BX, RY0 + 4 * RG + 32); c.stroke(); c.restore();
+	// bars
+	const fw = ease.inOut(seg(t, tFw, tFw + 0.45));
+	ROWS.forEach((r, i) => {
+		const t0 = i === 0 ? tMs : tFour + (i - 1) * 0.2, dur = i === 0 ? 1.0 : 0.8;
+		const g = ease.out(seg(t, t0, t0 + dur)), a = B.enter(t, t0, 0.35);
+		if (a <= 0.01) return;
+		const y = RY0 + i * RG, w = r.v * PX * g;
+		const col = r.edge ? mix(GREY, C.accent, fw) : GREY;
+		S.text(r.name, 120, y + 13, { size: 36, color: r.edge ? mix(C.ink, C.accent, fw) : C.ink, alpha: a, tag: 'vendor' });
+		c.save(); c.globalAlpha = a; S.rrect(BX + 2, y - BH / 2, Math.max(w, 1), BH, 8); c.fillStyle = col; c.fill(); c.restore();
+		S.text(String(Math.round(r.v * g)), BX + w + 18, y + 13, { size: 36, color: r.edge ? mix(C.ink, C.accent, fw) : C.ink, alpha: a, tag: 'value' });
+	});
+	// tag for the three firewall / remote-access vendors
+	if (fw > 0.01) {
+		const TX = 1000, TY = 562, TWd = 780, THt = 160, ty = TY + (1 - fw) * 14;
+		c.save(); c.globalAlpha = fw; c.strokeStyle = C.accent; c.lineWidth = 3; c.lineCap = 'round';
+		ROWS.forEach((r, i) => {
+			if (!r.edge) return;
+			const y = RY0 + i * RG, x1 = BX + r.v * PX + 80;
+			c.beginPath(); c.moveTo(x1, y); c.bezierCurveTo(x1 + 180, y, TX - 160, ty + THt / 2, TX, ty + THt / 2); c.stroke();
+			c.beginPath(); c.arc(x1, y, 6, 0, Math.PI * 2); c.fillStyle = C.accent; c.fill();
+		});
+		c.restore();
+		B.card(TX, ty, TWd, THt, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: fw });
+		B.iconDisc('firewall', TX + 80, ty + THt / 2, 100, B.BLUE, fw);
+		S.text('Make firewalls and', TX + 160, ty + 70, { size: 44, color: B.BLUE.fg, alpha: fw, bg: B.BLUE.bg, tag: 'tag' });
+		S.text('remote-access gateways', TX + 160, ty + 124, { size: 44, color: B.BLUE.fg, alpha: fw, bg: B.BLUE.bg, tag: 'tag' });
+	}
+	B.grain(t, 0.04);
+	B.finish(t);
+};
+window.__ready = true;
+</script></body></html>

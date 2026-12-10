@@ -1,0 +1,83 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s04: NCSC NZ's own alerts on a true-scale timeline (Jan 2023 to Dec 2026). The line draws from
+// "Since" and each alert dot pops as the line passes it; labels alternate above and below.
+import * as B from '../lib/biz.js';
+import { TIMING, at } from './timing.js';
+const { S, C, ease, seg, clamp } = B;
+await B.setup();
+const ID = 's04', D = TIMING[ID].dur;
+window.SCENE = { duration: D };
+
+const X0 = 170, X1 = 1750, LY = 540, YT = 330, YB = 790;
+const mx = (y, m, d) => X0 + ((y - 2023) * 12 + (m - 1) + (d - 1) / 30) / 48 * (X1 - X0);
+// NCSC NZ alert dates (FACTS F6)
+const EV = [
+	{ x: mx(2023, 6, 12), date: 'Jun 2023', name: ['FortiGate', 'SSL-VPN'] },
+	{ x: mx(2024, 1, 11), date: 'Jan 2024', name: ['Ivanti', 'VPN gateways'] },
+	{ x: mx(2024, 4, 12), date: 'Apr 2024', name: ['Palo Alto', 'GlobalProtect'] },
+	{ x: mx(2024, 9, 9), date: 'Sep 2024', name: ['SonicWall', 'firewalls'] },
+	{ x: mx(2025, 6, 24), date: 'Jun 2025', name: ['Citrix', 'NetScaler'] },
+	{ x: mx(2025, 12, 23), date: 'Dec 2025', name: ['WatchGuard', 'firewalls'] },
+	{ x: mx(2026, 7, 15), date: 'Jul 2026', name: ['SonicWall', 'SMA1000'] },
+	{ x: mx(2026, 9, 23), date: 'Sep 2026', name: ['Check Point'] },
+];
+// the line runs at constant speed from "Since" and reaches Dec 2026 by "remote-access",
+// so the last label still has well over 2 s on screen
+const tS = at(ID, 'Since') - 0.1, tE = at(ID, 'remote-access');
+const headX = (t) => X0 + (X1 - X0) * seg(t, tS, tE);
+const passT = (x) => tS + (x - X0) / (X1 - X0) * (tE - tS);
+const tHead = at(ID, 'alerts') - 0.2;
+
+window.renderAt = (t) => {
+	S.begin();
+	const c = B.ctx();
+	B.header(t, 'Protect your business · Lesson 1', 'New Zealand’s own alerts', ['Source: NCSC NZ alerts (selection)', 'ncsc.govt.nz/alerts, checked 10 Dec 2026']);
+	// scaffolding from frame 0: year bands + year labels + faint track
+	for (let i = 0; i < 4; i++) {
+		const x = X0 + i * (X1 - X0) / 4, w = (X1 - X0) / 4;
+		if (i % 2 === 0) { c.save(); S.rrect(x, YT, w, YB - YT, 10); c.fillStyle = '#ECE7DC'; c.fill(); c.restore(); }
+		S.text(String(2023 + i), x + w / 2, 772, { size: 30, color: C.muted, align: 'center', bg: i % 2 === 0 ? '#ECE7DC' : C.bg, tag: 'year' });
+	}
+	c.save(); c.strokeStyle = C.lineStrong; c.lineWidth = 3; c.setLineDash([4, 10]); c.lineCap = 'round';
+	c.beginPath(); c.moveTo(X0, LY); c.lineTo(X1, LY); c.stroke(); c.restore();
+	// heading at "alerts"
+	const h = B.enter(t, tHead, 0.5);
+	if (h > 0.01) {
+		const y = 290 + (1 - h) * 14;
+		B.iconDisc('bell', 152, y - 15, 64, B.RED, h);
+		S.text('Alerts about firewalls, VPNs and remote-access gateways', 200, y, { size: 44, color: C.ink, alpha: h, tag: 'heading' });
+	}
+	// the drawn line (constant speed: linear is right for a moving head)
+	const hx = headX(t);
+	if (hx > X0 + 1) {
+		c.save(); c.strokeStyle = C.ink; c.lineWidth = 6; c.lineCap = 'round';
+		c.beginPath(); c.moveTo(X0, LY); c.lineTo(hx, LY); c.stroke();
+		// year ticks the line has passed
+		for (let i = 1; i < 4; i++) { const x = X0 + i * (X1 - X0) / 4; if (hx >= x) { c.beginPath(); c.moveTo(x, LY - 14); c.lineTo(x, LY + 14); c.stroke(); } }
+		c.restore();
+	}
+	// alert dots + labels
+	EV.forEach((e, i) => {
+		const t0 = passT(e.x);
+		const pop = clamp((t - t0) / 0.3);
+		if (pop <= 0) return;
+		const up = i % 2 === 0, a = B.enter(t, t0 + 0.05, 0.45), r = 13 * ease.back(pop);
+		// stem
+		if (a > 0.01) {
+			c.save(); c.globalAlpha = a; c.strokeStyle = B.RED.bd; c.lineWidth = 3;
+			c.beginPath(); c.moveTo(e.x, up ? LY - 18 : LY + 18); c.lineTo(e.x, up ? 506 : 574); c.stroke(); c.restore();
+			const dy = (1 - a) * (up ? 12 : -12);
+			const lines = e.name;
+			const top = up ? 488 - (lines.length - 1) * 44 - 44 : 614;
+			S.text(e.date, e.x, top + dy, { size: 30, color: B.RED.fg, align: 'center', alpha: a, bg: (Math.floor((e.x - X0) / ((X1 - X0) / 4)) % 2 === 0) ? '#ECE7DC' : C.bg, tag: 'date' });
+			lines.forEach((ln, k) => S.text(ln, e.x, top + 44 + k * 44 + dy, { size: 36, color: C.ink, align: 'center', alpha: a, tag: 'alert' }));
+		}
+		c.save(); c.beginPath(); c.arc(e.x, LY, r, 0, Math.PI * 2); c.fillStyle = B.RED.solid; c.fill();
+		c.lineWidth = 4; c.strokeStyle = C.bg; c.stroke(); c.restore();
+	});
+	B.grain(t, 0.04);
+	B.finish(t);
+};
+window.__ready = true;
+</script></body></html>

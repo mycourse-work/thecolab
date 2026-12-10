@@ -1,0 +1,35 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s11 do this week: three numbered actions; empty numbered slots from frame 0, each fills at its words and ticks when said.
+import * as B from '../lib/biz.js';
+import { TIMING, at, endOf } from './timing.js';
+const { S, C, ease, seg } = B;
+await B.setup();
+const ID = 's11', D = TIMING[ID].dur;
+window.SCENE = { duration: D };
+const ACTIONS = [
+	['Ask your IT provider for the list of internet-facing systems', at(ID, 'ask') - 0.1, endOf(ID, 'that list')],
+	['Check every remote login needs two-factor sign-in', at(ID, 'Check') - 0.1, endOf(ID, 'two-factor sign-in')],
+	['Subscribe to NCSC alerts at ncsc.govt.nz', at(ID, 'subscribe') - 0.1, endOf(ID, 'NCSC alerts')],
+];
+const X = 120, W = 1680, H = 146, Y0 = 250, GAP = 24;
+
+window.renderAt = (t) => {
+	S.begin();
+	B.header(t, 'Protect your business · Lesson 1', 'Do this week');
+	ACTIONS.forEach(([label, t0, tDone], i) => {
+		const y = Y0 + i * (H + GAP);
+		const a = B.enter(t, t0, 0.5), done = seg(t, tDone, tDone + 0.45);
+		// empty numbered slot from frame 0 (scaffolding), card fills in at its words, turns green when ticked
+		B.card(X, y, W, H, { fill: C.surface2, stroke: C.line, shadow: false, alpha: 0.9 });
+		if (a > 0.02) B.card(X, y, W, H, { fill: C.surface, stroke: done > 0.5 ? B.GREEN.bd : C.line, alpha: a });
+		B.stepNum(i + 1, X + 76, y + H / 2, 84, a > 0.5 ? B.BLUE : { solid: C.muted }, 1);
+		if (a > 0.02) S.text(label, X + 150 + (1 - a) * 10, y + H / 2 + 1, { size: 42, baseline: 'middle', color: C.ink, alpha: a, bg: C.surface, maxW: W - 320 });
+		S.tick(X + W - 76, y + H / 2, 38, done, { fill: B.GREEN.solid });
+	});
+	S.text('General information, not professional security advice.', X, 780, { kind: 'bodyReg', size: 30, color: C.muted, tag: 'disclaimer' });
+	B.grain(t, 0.04);
+	B.finish(t);
+};
+window.__ready = true;
+</script></body></html>

@@ -1,0 +1,108 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s08 habit 1: the three habits arrive as one chip row (kept through s09-s10); ask which systems face the internet.
+import * as B from '../lib/biz.js';
+import { TIMING, at } from './timing.js';
+const { S, C, ease, seg, clamp, lerp } = B;
+await B.setup();
+const ID = 's08', D = TIMING[ID].dur;
+window.SCENE = { duration: D };
+const img = await B.E.loadImage('../images/comms-cupboard.jpg');
+const tChips = at(ID, 'three habits') - 0.1, tFirst = at(ID, 'First'), tAsk = at(ID, 'Ask') - 0.1;
+
+// ---- shared with s08-s10 (identical block): the three habit chips + the door tiles ----
+const HABITS = ['Know your doors', 'Shut what you don’t need', 'Lock the rest'];
+const CHIP = { y: 240, h: 84, size: 36 };
+// active: fractional index of the active habit (-1 = none yet); alphaFor(i): entrance of chip i
+function habitChips(t, active, alphaFor) {
+	const c = B.ctx();
+	c.save(); c.font = S.font('body', CHIP.size);
+	const ws = HABITS.map((h) => Math.round(c.measureText(h).width) + 122);
+	c.restore();
+	const gap = (1680 - ws.reduce((p, q) => p + q, 0)) / 2;
+	let x = 120;
+	HABITS.forEach((h, i) => {
+		const a = alphaFor(i), w = ws[i];
+		if (a > 0.02) {
+			const k = clamp(1 - Math.abs(active - i)), on = k > 0.5, dy = (1 - a) * 12, cy = CHIP.y + CHIP.h / 2 + dy;
+			B.card(x, CHIP.y + dy, w, CHIP.h, { fill: C.surface, stroke: C.line, alpha: a, r: CHIP.h / 2 });
+			if (k > 0.01) B.card(x, CHIP.y + dy, w, CHIP.h, { fill: B.BLUE.bg, stroke: B.BLUE.solid, lw: 3, alpha: a * k, r: CHIP.h / 2, shadow: false });
+			B.stepNum(i + 1, x + 46, cy, 56, on ? B.BLUE : { solid: C.muted }, a);
+			S.text(h, x + 88, cy + 1, { size: CHIP.size, baseline: 'middle', color: on ? B.BLUE.fg : C.ink2, alpha: a, bg: on ? B.BLUE.bg : C.surface, tag: 'habit' });
+		}
+		x += w + gap;
+	});
+}
+const TILES = [['Firewall', 'firewall'], ['VPN', 'globe'], ['Remote support', 'headset'], ['Old file server', 'server'], ['Camera system', 'camera']];
+const TILE = { y: 420, h: 340, w: 312, gap: 30 }; // s10 eases h down to 220 to make room for its checks
+const tileX = (i) => 120 + i * (TILE.w + TILE.gap);
+const GREY = { bg: '#ECE9E2', bd: '#CEC8BA', solid: '#8A939D' };
+// one door tile. o: h (tile height, default TILE.h), a (entrance), shut 0..1 (door swings closed), grey 0..1 (taken off the internet), lock 0..1 (lock badge)
+function doorTile(i, o) {
+	const c = B.ctx(), [label, ic] = TILES[i];
+	const a = o.a ?? 1, shut = o.shut ?? 0, grey = o.grey ?? 0, lock = o.lock ?? 0;
+	if (a <= 0.02) return;
+	const x = tileX(i), y = TILE.y + (1 - a) * 14, isGrey = grey > 0.5, th0 = o.h ?? TILE.h;
+	B.card(x, y, TILE.w, th0, { fill: isGrey ? C.surface2 : C.surface, stroke: lock > 0.5 ? B.GREEN.bd : C.line, alpha: a });
+	// doorway: amber while open to the internet, grey once off it, green once locked
+	const st = lock > 0.5 ? B.GREEN : isGrey ? GREY : B.AMBER;
+	const fh = th0 - 88, fw = Math.round(Math.min(150, fh * 0.7)), fx = x + TILE.w / 2 - fw / 2, fy = y + 22;
+	c.save(); c.globalAlpha *= a;
+	c.fillStyle = st.bg; c.fillRect(fx, fy, fw, fh);
+	c.restore();
+	// door panel hinged on the left: open = swung out towards us (115 deg), shut = flat in the frame
+	const th = (1 - ease.inOut(shut)) * 2.0, ex = fx + fw * Math.cos(th), grow = -12 * Math.sin(2 * th);
+	c.save(); c.globalAlpha *= a;
+	c.beginPath(); c.moveTo(fx, fy); c.lineTo(ex, fy - grow); c.lineTo(ex, fy + fh + grow); c.lineTo(fx, fy + fh); c.closePath();
+	c.fillStyle = shut > 0.98 ? (lock > 0.5 ? '#D3EBDB' : isGrey ? '#DDD9D0' : C.surface) : C.surface; c.fill();
+	c.lineWidth = 3; c.strokeStyle = st.solid; c.stroke();
+	if (shut > 0.6) { c.beginPath(); c.arc(fx + fw * 0.89, fy + fh * 0.52, 6, 0, Math.PI * 2); c.fillStyle = st.solid; c.fill(); }
+	c.lineWidth = 4; c.strokeStyle = st.solid; c.strokeRect(fx, fy, fw, fh);
+	c.restore();
+	// the device sits in the doorway (and stays readable on the shut door)
+	c.save(); c.globalAlpha *= a;
+	B.icon(ic, fx + fw / 2, fy + fh / 2, Math.round(fw * 0.6), st.solid);
+	c.restore();
+	S.text(label, x + TILE.w / 2, y + th0 - 30, { size: 32, align: 'center', color: isGrey ? C.muted : C.ink, alpha: a, bg: isGrey ? C.surface2 : C.surface, tag: 'tile' });
+	if (lock > 0.01) {
+		const s = ease.back(clamp(lock));
+		c.save(); c.translate(x + TILE.w - 40, y + 40); c.scale(s, s);
+		B.iconDisc('lock', 0, 0, 64, B.GREEN, 1);
+		c.restore();
+	}
+}
+// "Off the internet" tag over the last two tiles, with a bracket down to them
+function offTag(t, a) {
+	if (a <= 0.02) return;
+	const x0 = tileX(3) + 16, x1 = tileX(4) + TILE.w - 16, cx = (x0 + x1) / 2, c = B.ctx();
+	c.save(); c.globalAlpha *= a; c.strokeStyle = GREY.solid; c.lineWidth = 3;
+	c.beginPath(); c.moveTo(x0, TILE.y - 2); c.lineTo(x0, 408); c.lineTo(x1, 408); c.lineTo(x1, TILE.y - 2); c.stroke(); c.restore();
+	const w = 290;
+	c.save(); c.globalAlpha *= a; S.rrect(cx - w / 2, 344, w, 54, 27); c.fillStyle = '#ECE9E2'; c.fill(); c.lineWidth = 2; c.strokeStyle = GREY.bd; c.stroke(); c.restore();
+	S.text('Off the internet', cx, 372, { size: 30, align: 'center', baseline: 'middle', color: C.ink2, alpha: a, bg: '#ECE9E2', tag: 'off' });
+}
+// ---- end shared block ----
+
+window.renderAt = (t) => {
+	S.begin();
+	B.header(t, 'Protect your business · Lesson 1', 'Habit 1: know your doors',
+		['Source: NCSC NZ, Quarter Three Insights 2026', 'Own Your Online']);
+	// photo: someone checking the comms cupboard, slow push
+	B.E.photoCard(img, 1000, 360, 800, 430, { scale: 1 + 0.05 * ease.inOut(seg(t, 0, D)) });
+	// the three habits, staggered; habit 1 lights at "First"
+	habitChips(t, lerp(-1, 0, ease.inOut(seg(t, tFirst - 0.1, tFirst + 0.4))), (i) => B.enter(t, tChips + i * 0.2, 0.5));
+	// the question to ask
+	const q = B.enter(t, tAsk, 0.5);
+	if (q > 0.02) {
+		const x = 120, y = 360 + (1 - q) * 16, w = 820, h = 330;
+		B.card(x, y, w, h, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: q });
+		B.iconDisc('headset', x + 76, y + 76, 92, { bg: '#FFFFFF', bd: B.BLUE.bd, solid: B.BLUE.solid }, q);
+		S.text('Ask your IT provider:', x + 144, y + 92, { size: 44, color: B.BLUE.fg, alpha: q, bg: B.BLUE.bg });
+		['Which of our systems can be', 'reached from the internet?'].forEach((ln, i) =>
+			S.text(ln, x + 40, y + 196 + i * 62, { kind: 'display', size: 48, color: C.ink, alpha: q, bg: B.BLUE.bg, maxW: w - 80 }));
+	}
+	B.grain(t, 0.04);
+	B.finish(t);
+};
+window.__ready = true;
+</script></body></html>
