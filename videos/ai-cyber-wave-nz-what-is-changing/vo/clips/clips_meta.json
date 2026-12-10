@@ -2,30 +2,6 @@
  {
   "scene": "s01",
   "chapter": 1,
-  "id": "s01a",
-  "caption": "In 2018 and 2019, attackers took an average of 63 days to exploit a flaw, in security firm Mandiant\u2019s tracking.",
-  "tts": "In twenty eighteen and twenty nineteen, attackers took an average of sixty-three days to exploit a flaw, in security firm Mandiant's tracking.",
-  "words": 20,
-  "speech_start": 0.05,
-  "speech_end": 8.65,
-  "speech_dur": 8.6,
-  "file_dur": 8.88
- },
- {
-  "scene": "s01",
-  "chapter": 1,
-  "id": "s01b",
-  "caption": "By 2023, that average was five days, leaving out a few extreme cases.",
-  "tts": "By twenty twenty-three, that average was five days, leaving out a few extreme cases.",
-  "words": 13,
-  "speech_start": 0.07,
-  "speech_end": 5.52,
-  "speech_dur": 5.45,
-  "file_dur": 5.68
- },
- {
-  "scene": "s02",
-  "chapter": 1,
   "id": "s02a",
   "caption": "Attacks are getting faster, and AI is starting to speed them up further.",
   "tts": "Attacks are getting faster, and A I is starting to speed them up further.",
@@ -36,7 +12,7 @@
   "file_dur": 4.48
  },
  {
-  "scene": "s02",
+  "scene": "s01",
   "chapter": 1,
   "id": "s02b",
   "caption": "This lesson looks at what the public evidence says.",
@@ -48,16 +24,40 @@
   "file_dur": 2.88
  },
  {
+  "scene": "s02",
+  "chapter": 1,
+  "id": "s01a",
+  "caption": "In 2018 and 2019, attackers took an average of 63 days to exploit a flaw, in security firm Mandiant\u2019s tracking.",
+  "tts": "In twenty eighteen and twenty nineteen, attackers took an average of sixty-three days to exploit a flaw, in security firm Mandiant's tracking.",
+  "words": 20,
+  "speech_start": 0.05,
+  "speech_end": 8.65,
+  "speech_dur": 8.6,
+  "file_dur": 8.88
+ },
+ {
+  "scene": "s02",
+  "chapter": 1,
+  "id": "s01b",
+  "caption": "By 2023, that average was five days, leaving out a few extreme cases.",
+  "tts": "By twenty twenty-three, that average was five days, leaving out a few extreme cases.",
+  "words": 13,
+  "speech_start": 0.07,
+  "speech_end": 5.52,
+  "speech_dur": 5.45,
+  "file_dur": 5.68
+ },
+ {
   "scene": "s03",
   "chapter": 1,
   "id": "s03a",
-  "caption": "The US agency CISA keeps a public list of flaws attackers are known to be using.",
-  "tts": "The U S agency C I S A keeps a public list of flaws attackers are known to be using.",
-  "words": 16,
+  "caption": "The US cyber security agency keeps a public list of flaws attackers are known to be using.",
+  "tts": "The U S cyber security agency keeps a public list of flaws attackers are known to be using.",
+  "words": 17,
   "speech_start": 0.06,
-  "speech_end": 6.12,
-  "speech_dur": 6.06,
-  "file_dur": 6.32
+  "speech_end": 5.48,
+  "speech_dur": 5.42,
+  "file_dur": 5.68
  },
  {
   "scene": "s03",
@@ -99,13 +99,13 @@
   "scene": "s05",
   "chapter": 1,
   "id": "s05a",
-  "caption": "That counts flaws CISA has confirmed and listed, not every attack.",
-  "tts": "That counts flaws C I S A has confirmed and listed, not every attack.",
-  "words": 11,
-  "speech_start": 0.05,
-  "speech_end": 4.89,
-  "speech_dur": 4.84,
-  "file_dur": 5.04
+  "caption": "That counts flaws the US cyber security agency has confirmed and listed, not every attack.",
+  "tts": "That counts flaws the U S cyber security agency has confirmed and listed, not every attack.",
+  "words": 15,
+  "speech_start": 0.06,
+  "speech_end": 5.83,
+  "speech_dur": 5.77,
+  "file_dur": 6.0
  },
  {
   "scene": "s05",
@@ -183,13 +183,13 @@
   "scene": "s08",
   "chapter": 2,
   "id": "s08b",
-  "caption": "It tried about thirty targets and breached a small number.",
-  "tts": "It tried about thirty targets and breached a small number.",
-  "words": 10,
-  "speech_start": 0.05,
-  "speech_end": 3.51,
-  "speech_dur": 3.46,
-  "file_dur": 3.68
+  "caption": "It tried about thirty targets and succeeded in a small number of cases.",
+  "tts": "It tried about thirty targets and succeeded in a small number of cases.",
+  "words": 13,
+  "speech_start": 0.06,
+  "speech_end": 4.62,
+  "speech_dur": 4.56,
+  "file_dur": 4.8
  },
  {
   "scene": "s09",

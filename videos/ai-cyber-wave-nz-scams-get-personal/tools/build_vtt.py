@@ -7,8 +7,10 @@ import json, pathlib, sys
 J = pathlib.Path(sys.argv[1]); OUT = pathlib.Path(sys.argv[2])
 PROTECT = ["New Zealand", "New Zealand’s", "0800 114 115", "Hong Kong", "25 million US dollars", "63 days", "five days",
            "80 to 90 percent", "te reo Māori", "Cyber Security Centre", "two-factor authentication", "9 December",
-           "social media", "machine speed", "family word", "secret family word", "word or phrase", "In 2018 and 2019",
-           "where its own AI tool", "going public", "two-factor authentication for email", "video call", "your family word", "NCSC on", "the NCSC", "video and voice", "spy campaign"]
+           "social media", "machine speed", "family word", "secret family word", "In 2018 and 2019",
+           "where its own AI tool", "going public", "two-factor authentication for email", "video call", "your family word", "the NCSC", "video and voice", "spy campaign"]
+# r5c QA: "word or phrase" and "NCSC on" no longer protected, so cue 41 breaks "...to the NCSC / on 0800 114 115."
+# and cue 48 "Choose your family word / or phrase together." (no orphan); no other cue changes
 WEAK = {"the", "a", "an", "to", "its", "and", "of", "on", "your", "after", "going", "in", "for", "with", "that", "by", "or"}
 L = json.loads((J / "vo" / "lines.json").read_text())
 

@@ -2,15 +2,38 @@
 <script type="module">
 import * as W from "../lib/wave.js";
 const { S, E, C, appear, seg, ease, lerp, clamp } = W;
-const T = W.timing('s13');
+const T = W.timing('s13');   // clips s13b1, s13b2 (takeaway; no new fact, so no source line)
 await W.setup();
 window.SCENE = { duration: T.dur };
+// r5 swarm section, part d (takeaway): headline "AI drafts fast. Checking makes it usable." (second sentence on
+// "checking"), a draft -> check -> original source flow, then the line for the learner's own use of AI.
+const kT = T.w('s13b', 'checking'), sT = T.at('s13b2', 0), oT = T.w('s13b2', 'original');
 window.renderAt = (t) => {
-	S.begin(); W.header('The AI wave · Lesson 3', 4);
-	const a = 1, sT = T.w('s13a', 'speed'), b = appear(t, sT - 0.1, 0.5), cT = T.w('s13a', 'always'), c = appear(t, cT - 0.1, 0.5);
-	S.text('AI drafts fast.', 960, 330, { kind: 'display', size: 110, color: C.ink, align: 'center', alpha: a });
-	S.text('Speed is not accuracy.', 960, 480, { kind: 'display', size: 110, color: E.STATUS.warn.fg, align: 'center', alpha: b });
-	if (c > 0.02) W.pill('Always check the original source', 960 - 360, 600, { size: 44, alpha: c, fill: C.accent, color: '#FFFFFF' });
+	S.begin(); W.header('The AI wave · Lesson 3', 2);
+	// r5c: full headline and the source line on from frame 0 (the scene sums up the swarm example)
+	const hA = appear(t, kT - 0.15, 0.45);
+	W.rich([['AI drafts fast. ', C.ink], ['Checking makes it usable.', C.accent]], 120, 176, { size: 66 });
+	W.source('TheColab · Cyber Defence Commons · as at 11 Dec 2026', t);
+	const Y = 300, H = 200, BW = 500;
+	const card = (x, a, title, sub, hi) => {
+		if (a <= 0.01) return; const y = Y + (1 - a) * 12;
+		W.card(x, y, BW, H, { alpha: a, stroke: hi ? C.accent : C.line });
+		S.text(title, x + 40, y + 90, { kind: 'display', size: 52, color: hi ? C.accent : C.ink, bg: C.surface, alpha: a });
+		S.text(sub, x + 40, y + 154, { size: 40, color: C.ink2, bg: C.surface, alpha: a, kind: 'bodyReg' });
+	};
+	card(120, 1, 'Draft', 'fast, may be wrong', false);
+	W.arrow(632, Y + H / 2, 708, ease.out(seg(t, kT - 0.25, kT + 0.2)));
+	card(710, hA, 'Check', 'against the original', hA > 0.5);
+	const oA = appear(t, sT - 0.45, 0.45);  // r5c: row 1 completes before the row-2 card (reading order)
+	W.arrow(1222, Y + H / 2, 1298, ease.out(seg(t, sT - 0.55, sT - 0.1)));
+	card(1300, oA, 'Original source', 'the publisher’s page', false);
+	// the learner's own use of AI
+	const lA = appear(t, sT, 0.5);
+	if (lA > 0.01) {
+		const y = 580 + (1 - lA) * 12;
+		W.card(120, y, 1680, 150, { alpha: lA, fill: C.accentSoft, stroke: C.accentLine });
+		S.text('Same for your own use of AI: check the original source.', 170, y + 95, { kind: 'display', size: 54, color: C.ink, bg: C.accentSoft, alpha: lA, tag: 'own-use' });
+	}
 };
 window.__ready = true;
 </script></body></html>

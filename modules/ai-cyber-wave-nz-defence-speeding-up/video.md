@@ -16,9 +16,9 @@ The fastest defences are already in your hands. Automatic updates get fixes onto
 
 AI is also finding flaws for defenders. Google reported that its Big Sleep agent found an exploitable flaw in the SQLite database before release, fixed the same day. In DARPA's 2025 AI Cyber Challenge, AI systems found 54 of 63 planted flaws and patched 43. These are early results reported by the people running them.
 
-TheColab's own independent experiment, a swarm of AI agents that reads published advisories and security records, had drafted 5,801 pages by 11 December 2026. Its checking agents re-checked 466 pages against the publisher's own page, and 247 needed a correction. AI drafts fast, but speed is not accuracy: always check the original source. The swarm is not an NCSC service and is not endorsed by any agency.
+TheColab's own independent experiment, a swarm of AI agents that reads only published security advisories and never scans or tests anyone's systems, had drafted 5,801 pages by 11 December 2026. At 1:30 am on 11 December 2026 its checking agents had re-checked 466 pages and marked 247 as needing a correction. No person has reviewed those calls yet. We also caught one error ourselves: a draft said Exchange Server 2016 extended support ended in 2020; Microsoft says October 2025. AI drafts fast, but checking is what makes it usable, and the same goes when you use AI: check the original source. The swarm is not an NCSC service and is not endorsed by any agency.
 
-> **Important:** General information only, not professional security advice.
+> **Important:** General information only, not professional security advice. Based on publicly available guidance from the NCSC and the other publishers listed in the lesson. These organisations have not reviewed or endorsed this course.
 
 ## By the end of this lesson
 - Explain why speed, not sophistication, is the main change the NCSC sees in AI-enabled attacks.

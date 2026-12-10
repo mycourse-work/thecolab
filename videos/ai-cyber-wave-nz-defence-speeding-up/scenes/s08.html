@@ -6,31 +6,37 @@ const T = W.timing('s08');
 await W.setup();
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
-	S.begin(); W.header('The AI wave · Lesson 3', 3);
+	S.begin(); W.header('The AI wave · Lesson 3', 2);
 	W.title('US government AI Cyber Challenge, 2025', t, 0); W.shift();
 	const ctx = S.getCtx(), fT = T.w('s08a', '54'), pT = T.w('s08a', '43');
 	// r4 QA: the full grid of 63 planted flaws arrives within ~1 s of the cut (quick row-by-row fade, no count-up);
 	// fills stay on "54", ticks on "43"
-	const g0 = 0.1, g1 = 0.5;
+	// r5c: before "54" a complete intro card (what the challenge was); on "54" it cross-fades to the grid, which arrives
+	// with all 54 found already filled; the 43 ticks fade in together on "patched". No sweep through other numbers.
+	const tP = T.w('s08a', 'patched');
+	const gA = appear(t, fT - 0.25, 0.4), iA = 1 - gA, tk = appear(t, tP - 0.15, 0.4);
+	if (iA > 0.01) {
+		W.card(120, 240, 860, 300, { alpha: iA });
+		S.text('AI Cyber Challenge final', 170, 340, { kind: 'display', size: 56, color: C.ink, bg: C.surface, alpha: iA });
+		S.text('Run by DARPA, a US government agency', 170, 410, { size: 40, color: C.ink2, bg: C.surface, alpha: iA, kind: 'bodyReg' });
+		S.text('63 flaws planted in prepared code', 170, 476, { size: 40, color: C.ink, bg: C.surface, alpha: iA });
+	}
 	for (let i = 0; i < 63; i++) {
+		if (gA < 0.01) break;
 		const c = i % 9, r = Math.floor(i / 9), x = 190 + c * 76, y = 280 + r * 62;
-		const gA = appear(t, g0 + (g1 - g0) * r / 6, 0.35);
-		if (gA < 0.01) continue;
-		const found = i < 54 && t > fT + i * 0.012, patched = i < 43 && t > pT + i * 0.012;
+		const found = i < 54, patched = i < 43;
 		ctx.save(); ctx.globalAlpha = gA; ctx.beginPath(); ctx.arc(x, y, 26, 0, Math.PI * 2);
 		ctx.fillStyle = found ? C.accent : C.surface; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = found ? C.accent : C.lineStrong; ctx.stroke();
-		if (patched) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 11, y + 1); ctx.lineTo(x - 3, y + 9); ctx.lineTo(x + 12, y - 8); ctx.stroke(); }
+		if (patched && tk > 0.01) { ctx.globalAlpha = gA * tk; ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 11, y + 1); ctx.lineTo(x - 3, y + 9); ctx.lineTo(x + 12, y - 8); ctx.stroke(); }
 		ctx.restore();
 	}
-	const kA = appear(t, fT, 0.5);
-	S.text('63 planted flaws', 164, 718, { size: 36, color: C.ink2, alpha: appear(t, g0, 0.4) * (1 - kA), kind: 'bodyReg' });
-	S.text('63 planted flaws: filled = found, tick = fix made', 164, 718, { size: 36, color: C.ink2, alpha: kA, kind: 'bodyReg' });
-	const a1 = appear(t, fT - 0.1, 0.5), a2 = appear(t, pT - 0.1, 0.5);
-	S.text('54', 1000, 450, { kind: 'display', size: 120, color: C.accent, alpha: a1 });
-	S.text('of 63 found by AI systems', 1000, 520, { size: 42, color: C.ink, alpha: a1 });
-	S.text('43', 1000, 650, { kind: 'display', size: 120, color: C.ink, alpha: a2 });
-	S.text('patched', 1000, 718, { size: 42, color: C.ink, alpha: a2 });
-	W.source("DARPA · AI Cyber Challenge final results · Aug 2025", t);
+	S.text('63 planted flaws: filled = found, tick = patched', 164, 718, { size: 40, color: C.ink2, alpha: gA, kind: 'bodyReg' });
+	const a1 = appear(t, fT - 0.1, 0.5), a2 = appear(t, T.w('s08a', 'patched') - 0.15, 0.5);  // r5: on "patched" (>= 2 s before the cut)
+	S.text('54', 1140, 450, { kind: 'display', size: 120, color: C.accent, alpha: a1 });
+	S.text('of 63 found by AI systems', 1140, 520, { size: 42, color: C.ink, alpha: a1 });
+	S.text('43', 1140, 650, { kind: 'display', size: 120, color: C.ink, alpha: a2 });
+	S.text('patched', 1140, 718, { size: 42, color: C.ink, alpha: a2 });
+	W.source("DARPA · AI Cyber Challenge final results · published Aug 2025", t);
 };
 window.__ready = true;
 </script></body></html>

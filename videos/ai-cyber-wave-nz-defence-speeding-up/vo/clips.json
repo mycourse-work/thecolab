@@ -151,15 +151,9 @@
  ],
  [
   "s10",
-  "s10a",
-  "At The Colab, we're testing this idea.",
-  "At The Colab, we're testing this idea."
- ],
- [
-  "s10",
-  "s10b1",
-  "Our AI agents read only published security advisories.",
-  "Our A I agents read only published security advisories."
+  "s10c",
+  "At TheColab, our AI agents read only published security advisories.",
+  "At The Colab, our A I agents read only published security advisories."
  ],
  [
   "s10",
@@ -168,40 +162,46 @@
   "They never scan or test anyone's systems."
  ],
  [
-  "s11",
+  "s10",
   "s11a1",
-  "So far, they have drafted 5,801 pages.",
-  "So far, they have drafted five thousand, eight hundred and one pages."
+  "By 11 December, they had drafted 5,801 pages.",
+  "By the eleventh of December, they had drafted five thousand, eight hundred and one pages."
  ],
  [
-  "s12",
-  "s12a1",
-  "Checking agents re-checked 466 of them, and 247 needed a correction.",
-  "Checking agents re-checked four hundred and sixty-six of them, and two hundred and forty-seven needed a correction."
- ],
- [
-  "s12",
+  "s11",
   "s12b1",
   "We caught one ourselves: a draft said Exchange Server 2016 extended support ended in 2020.",
   "We caught one ourselves: a draft said Exchange Server twenty sixteen extended support ended in twenty twenty."
  ],
  [
-  "s12",
+  "s11",
   "s12b3",
   "Microsoft says October 2025.",
   "Microsoft says October twenty twenty-five."
  ],
  [
-  "s13",
-  "s13a1",
-  "So AI drafts fast, but speed is not accuracy.",
-  "So A I drafts fast, but speed is not accuracy."
+  "s12",
+  "s12c1",
+  "At 1:30 am on 11 December, checking agents had re-checked 466 pages and marked 247 for correction.",
+  "At one thirty A M on the eleventh of December, checking agents had re-checked four hundred and sixty-six pages, and marked two hundred and forty-seven for correction."
+ ],
+ [
+  "s12",
+  "s12c2",
+  "No person has reviewed those calls yet.",
+  "No person has reviewed those calls yet."
  ],
  [
   "s13",
-  "s13a2",
-  "Always check the original source.",
-  "Always check the original source."
+  "s13b1",
+  "So AI drafts fast, but checking is what makes it usable.",
+  "So A I drafts fast, but checking is what makes it usable."
+ ],
+ [
+  "s13",
+  "s13b2",
+  "The same goes when you use AI: check the original source.",
+  "The same goes when you use A I: check the original source."
  ],
  [
   "s14",

@@ -15,11 +15,10 @@ TOTAL=$(python3 -c "import json;print(json.load(open('build/timeline.json'))['to
 SCENES=$(python3 -c "import json;print(' '.join(json.load(open('build/timeline.json'))['scenes']))")
 TODO=${*:-$SCENES}
 for s in $TODO; do $H ${NODE:-node} tools/render.mjs "$s"; done  # NODE=/usr/bin/node on hosts where node is a bun shim
-list=build/concat.txt; : > $list
-for s in $SCENES; do echo "file '$PWD/out/scenes/$s.mp4'" >> $list; done
-$H ffmpeg -y -loglevel error -f concat -safe 0 -i $list -c copy build/picture.mp4
+# r5: every scene change is a 0.4 s cross-fade starting on the boundary (tools/xjoin.py), scene times unchanged
+$H python3 tools/xjoin.py build/picture.mp4
 $H tools/mix.sh build/picture.mp4 "build/$NAME.mp4"
-$H ffmpeg -y -loglevel error -ss "$(python3 -c "import json;print(json.load(open('build/timeline.json'))['scenes']['s01']['dur']-0.3)")" -i "build/$NAME.mp4" -frames:v 1 -q:v 3 "build/$NAME-poster.jpg"
+$H ffmpeg -y -loglevel error -ss 1.0 -i "build/$NAME.mp4" -frames:v 1 -q:v 3 "build/$NAME-poster.jpg"  # r5: poster = the title card (complete from frame 0)
 dest=../../modules/$MODULE/assets
 cp "build/$NAME.mp4" "build/$NAME.vtt" "build/$NAME-poster.jpg" "$dest/"
 ffprobe -v error -show_entries format=duration -of csv=p=0 "build/$NAME.mp4" | xargs -I{} echo "built $NAME.mp4 {}s -> $dest"

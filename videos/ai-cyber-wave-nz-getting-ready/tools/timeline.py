@@ -8,7 +8,7 @@ the matching spoken words). Pace: LEAD before a scene's first clip, GAP between 
 import json, pathlib, re, subprocess, sys, wave, array, difflib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 name = sys.argv[1] if len(sys.argv) > 1 else "video"
-LEAD, GAP, TAIL, LAST_TAIL = 0.6, 1.5, 0.9, 3.2
+LEAD, GAP, TAIL, LAST_TAIL = 0.4, 1.5, 1.1, 3.2  # r5: lead+tail = 1.5 s max music-only gap at every scene change
 EXTRA = json.loads((ROOT / "vo/extra_hold.json").read_text()) if (ROOT / "vo/extra_hold.json").exists() else {}
 clips = json.loads((ROOT / "vo/clips.json").read_text())
 B = ROOT / "build"; B.mkdir(exist_ok=True)
@@ -63,7 +63,7 @@ order = list(scenes)
 TL, glob, t0 = {}, [], 0.0
 vo = array.array("h", [0] * int(SR * 600))
 for si, sid in enumerate(order):
-    t = LEAD; items = []
+    t = LEAD + EXTRA.get(sid + "_lead", 0); items = []  # optional per-scene longer lead (e.g. a title card before the first clip)
     for ci, (cid, cap, tts) in enumerate(scenes[sid]):
         a = wav_of(cid); s0, s1 = bounds(a)
         al = json.loads((ROOT / f"vo/clips/{cid}.align.json").read_text())["alignment"]

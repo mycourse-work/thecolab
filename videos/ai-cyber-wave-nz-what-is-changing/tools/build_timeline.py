@@ -17,6 +17,7 @@ P_COMMA = cfg.get("comma", 0.42); P_SENT = cfg.get("sentence", 0.85); P_CLIP = c
 LEAD = cfg.get("lead", 0.5); TAIL = cfg.get("tail", 1.0); END_HOLD = cfg.get("end_hold", 2.6)
 SCENE_MIN = cfg.get("scene_min", {})  # optional per-scene minimum durations
 TAIL_EXTRA = cfg.get("tail_extra", {})  # optional extra hold after the last word of a scene (reading time)
+SENT_SCENE = cfg.get("sentence_scene", {})  # r5: optional per-scene sentence pause (where the TTS already leaves a long pause)
 SR = 44100
 
 def norm(w):
@@ -83,7 +84,7 @@ for sid in sorted(by_scene):
             a0 = c["speech_start"] if gi == 0 else (groups[gi - 1][-1]["e"] + g[0]["s"]) / 2
             a1 = c["speech_end"] if gi == len(groups) - 1 else (g[-1]["e"] + groups[gi + 1][0]["s"]) / 2
             if gi:
-                pos += P_SENT if re.search(r"[.:;?!]”?$", groups[gi - 1][-1]["word"]) else P_COMMA
+                pos += SENT_SCENE.get(sid, P_SENT) if re.search(r"[.:;?!]”?$", groups[gi - 1][-1]["word"]) else P_COMMA
             seg = audio[int(a0 * SR):int(a1 * SR)]
             off = pos - a0  # local time = clip time + off
             gw = [{"word": w["word"], "s": round(w["s"] + off, 3), "e": round(w["e"] + off, 3)} for w in g]

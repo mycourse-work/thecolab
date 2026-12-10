@@ -10,7 +10,7 @@ window.renderAt = (t) => {
 	W.title('What New Zealand’s NCSC is seeing', t, 0); W.shift();
 	// quote card + first quote line from the first spoken words (no empty card); the narration reads the
 	// first sentence only up to "sophisticated", so the screen quote stops there with an ellipsis.
-	const cA = appear(t, T.at('s02a', 0) - 0.2, 0.5);  // card and its first quote line arrive together (r4)
+	const cA = 1;  // r5: card and its first quote line on screen from frame 0 (complete frame on both sides of the cross-fade)
 	const q2 = appear(t, T.at('s02b', 0) - 0.1, 0.5);
 	W.card(120, 240, 1680, 190 + 100 * ease.out(q2), { alpha: cA });  // int r4: card grows with line 2 (never half empty)
 	if (cA > 0.02) {
@@ -22,8 +22,8 @@ window.renderAt = (t) => {
 	}
 	// advice: paraphrase as spoken (no quote marks), well clear of the source line
 	const pA = appear(t, T.at('s02c', 0) - 0.1, 0.5);
-	if (pA > 0.02) W.pill('Its advice: defenders should use AI to compress their own timeline', 120, 580, { size: 40, alpha: pA, fill: C.accent, color: '#FFFFFF' });
-	W.source("NCSC NZ · Defending against AI-assisted cyber attacks · 27 Nov 2026", t);
+	if (pA > 0.02) W.pill('Its advice: use AI to fix problems faster', 120, 580, { size: 40, alpha: pA, fill: C.accent, color: '#FFFFFF' });
+	W.source("NCSC NZ · Defending against AI-assisted cyber attacks · published 27 Nov 2026", t);
 };
 window.__ready = true;
 </script></body></html>

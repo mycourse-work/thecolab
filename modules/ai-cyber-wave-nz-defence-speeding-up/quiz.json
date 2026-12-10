@@ -23,7 +23,7 @@
           "id": "q1_c",
           "text": "They only target large government agencies, not households or small firms.",
           "correct": false,
-          "feedback": "The NCSC's advice is written for all New Zealand organisations and says no business is immune."
+          "feedback": "No. The NCSC's 27 November 2026 advice is about AI-assisted attacks in general: it says the NCSC is seeing a rapidly growing number of attacks using AI to increase their speed and scale, and that they often rely on compromised credentials to get in."
         }
       ],
       "feedback": "The NCSC (27 November 2026): \"At present, AI-enabled attacks are not necessarily more sophisticated than traditional cyber attacks. What makes them significant is their speed and scale.\" Its answer is for defenders to compress their own timeline too."
@@ -109,19 +109,19 @@
     {
       "id": "q5",
       "type": "MULTIPLE_CHOICE",
-      "question": "TheColab's Cyber Defence Commons drafted thousands of pages from published advisories. What did its checking agents find, as at 11 December 2026?",
+      "question": "TheColab's Cyber Defence Commons drafted thousands of pages from published advisories. What does this lesson report about its checking, at 1:30 am on 11 December 2026?",
       "answers": [
         {
           "id": "q5_a",
-          "text": "Of 466 pages re-checked against the publisher's own page, 247 needed a correction, so its pages are drafts to verify.",
+          "text": "Its checking agents had re-checked 466 pages and marked 247 as needing a correction, and no person had reviewed those calls yet, so its pages are drafts to verify.",
           "correct": true,
-          "feedback": "Correct. As at 11 December 2026, 247 of the 466 re-checked pages needed a fix, which is why every page tells readers to verify against the vendor's own advisory."
+          "feedback": "Correct. At 1:30 am on 11 December 2026 its checking agents had re-checked 466 pages and marked 247 as needing a correction. No person has reviewed those calls yet, which is why every page tells readers to verify against the vendor's own advisory."
         },
         {
           "id": "q5_b",
           "text": "Every page re-checked so far was correct, so its draft pages can safely be used without checking the original source.",
           "correct": false,
-          "feedback": "No. 247 of the 466 pages re-checked needed a correction."
+          "feedback": "No. At that time its checking agents had marked 247 of the 466 re-checked pages as needing a correction, and no person had reviewed those calls yet."
         },
         {
           "id": "q5_c",
@@ -130,7 +130,7 @@
           "feedback": "No. It reads published advisories and security records and never scans, probes or tests anyone's systems."
         }
       ],
-      "feedback": "AI made drafting fast, but speed is not accuracy: as at 11 December 2026, 247 of 466 re-checked pages needed a correction. Treat any AI summary, including TheColab's, as a lead to confirm with the original publisher."
+      "feedback": "AI made drafting fast, but the checking step is what makes it usable. Treat any AI summary, including TheColab's, as a lead to confirm with the original publisher."
     }
   ]
 }

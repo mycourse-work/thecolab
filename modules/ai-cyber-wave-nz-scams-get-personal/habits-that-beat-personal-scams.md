@@ -12,7 +12,7 @@ New Zealand's NCSC says AI "doesn't reinvent cybercrime, but it supercharges met
 
 **Faces on a video call.** Own Your Online says deepfakes "can even mimic a real person in a live video call". The NCSC describes a case from 2024 where a finance worker in Hong Kong was tricked into transferring US$25 million after a video call with a deepfaked chief financial officer and "some AI-generated employees".
 
-**How common is this in New Zealand?** In early 2025 the NCSC was careful: "These kinds of events are not yet common here in New Zealand, but as the technology that enables them develops, we may see them happening more often." Its 2026 report adds that AI-made messages "are moving beyond text-based messages to convincing and personalised audio and video content." Scams as a whole are already common. In the year to June 2026, scams and fraud were the largest type of incident in the NCSC's reports (1,566 of 4,304 incidents). Across all incident types, victims reported $23.8 million in direct losses, including recovery costs (down from $26.9 million the year before), and that counts only losses people chose to report.
+**How common is this in New Zealand?** In its first-quarter 2025 insights the NCSC was careful: "These kinds of events are not yet common here in New Zealand, but as the technology that enables them develops, we may see them happening more often." Its 2026 report adds that AI-made messages "are moving beyond text-based messages to convincing and personalised audio and video content." Scams as a whole are already common. In the year to June 2026, scams and fraud were the largest type of incident in the NCSC's reports (1,566 of 4,304 incidents). Across all incident types, victims reported $23.8 million in direct losses, including recovery costs (down from $26.9 million the year before), and that counts only losses people chose to report.
 
 ## 2. What still works: the scam needs you to hurry
 
@@ -97,6 +97,6 @@ All checked 11 December 2026 (NZ time).
 - NCSC NZ, [Insights: Deepfakes, seeing isn't always believing](https://www.ncsc.govt.nz/insights-and-research/insights-reports/quarter-one-cyber-security-insights-2025/insights-deepfakes-seeing-isnt-always-believing/) (Quarter one 2025).
 - NCSC NZ, [Cyber Threat Report 2026](https://www.ncsc.govt.nz/insights-and-research/cyber-threat-reports/cyber-threat-report-2026/) (September 2026), Judgement 5 and incident reporting analysis 2025/26.
 - Own Your Online, [Deepfake](https://www.ownyouronline.govt.nz/personal/know-the-risks/common-risks-and-threats/deepfake/), [Get help now](https://www.ownyouronline.govt.nz/personal/get-help-now/) and [Five quick steps to online security](https://www.ownyouronline.govt.nz/personal/get-protected/guides/five-quick-steps-to-online-security/).
-- Department of Internal Affairs, [Report TXT Spam](https://www.dia.govt.nz/Digital-Safety-Report-TXT-Spam).
+- Department of Internal Affairs, [Report TXT Spam](https://www.dia.govt.nz/Spam-Report-TXT-Spam).
 - FBI Internet Crime Complaint Center, [Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud](https://www.ic3.gov/PSA/2024/PSA241203) (3 December 2024).
 - FBI Internet Crime Complaint Center, [Senior US Officials Impersonated in Malicious Messaging Campaign](https://www.ic3.gov/PSA/2025/PSA250515) (15 May 2025).

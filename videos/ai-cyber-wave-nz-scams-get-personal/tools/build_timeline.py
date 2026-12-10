@@ -16,7 +16,8 @@ cfg = json.loads((J / "vo" / "pace.json").read_text()) if (J / "vo" / "pace.json
 P_COMMA = cfg.get("comma", 0.42); P_SENT = cfg.get("sentence", 0.85); P_CLIP = cfg.get("clip", 1.2)
 LEAD = cfg.get("lead", 0.5); TAIL = cfg.get("tail", 1.0); END_HOLD = cfg.get("end_hold", 2.6)
 SCENE_MIN = cfg.get("scene_min", {})  # optional per-scene minimum durations
-TAIL_EXTRA = cfg.get("tail_extra", {})  # optional extra hold after the last word of a scene (reading time)
+TAIL_EXTRA = cfg.get("tail_extra", {})  # optional extra hold after the last word of a scene (reading time; may be negative)
+LEAD_EXTRA = cfg.get("lead_extra", {})  # optional extra lead before a scene's first word (keep tail + lead <= 1.5 s at the join)
 SR = 44100
 
 def norm(w):
@@ -56,6 +57,14 @@ def map_words(cap, tw):
     assert ti == len(tw), f"unused tts words {tw[ti:]} in {cap!r}"
     return out
 
+THR = 32768 * 10 ** (-40 / 20)  # -40 dBFS: the silencedetect threshold used in QA
+def audible(seg):
+    """(first, last) audible time in a piece, 10 ms RMS windows above -40 dBFS"""
+    win = 441; idx = [i for i in range(0, max(len(seg) - win, 1), win)
+                      if (sum(x * x for x in seg[i:i + win]) / win) ** 0.5 > THR]
+    if not idx: return 0.0, len(seg) / SR
+    return idx[0] / SR, (idx[-1] + win) / SR
+
 def read_wav(p):
     with wave.open(str(p)) as w:
         assert w.getframerate() == SR and w.getnchannels() == 1
@@ -66,9 +75,8 @@ by_scene = {}
 for m in meta: by_scene.setdefault(m["scene"], []).append(m)
 pieces_audio = []  # (global_onset_sec, samples)
 for sid in sorted(by_scene):
-    clips = by_scene[sid]; pos = LEAD; pieces = []
+    clips = by_scene[sid]; pos = 0.0; pieces = []; last_end = None  # last_end: scene-local end of the last spoken word
     for ci, c in enumerate(clips):
-        if ci: pos += P_CLIP
         al = json.loads((CL / f"{c['id']}.align.json").read_text())["alignment"]
         words = map_words(c["caption"], tts_words(al))
         audio = read_wav(CL / f"{c['id']}.wav")
@@ -82,15 +90,21 @@ for sid in sorted(by_scene):
         for gi, g in enumerate(groups):
             a0 = c["speech_start"] if gi == 0 else (groups[gi - 1][-1]["e"] + g[0]["s"]) / 2
             a1 = c["speech_end"] if gi == len(groups) - 1 else (g[-1]["e"] + groups[gi + 1][0]["s"]) / 2
-            if gi:
-                pos += P_SENT if re.search(r"[.:;?!]”?$", groups[gi - 1][-1]["word"]) else P_COMMA
+            # r5: pauses are REAL silences: last audible sample (-40 dBFS) of one piece -> first audible sample of the
+            # next, so no pause (also across scene joins: tail + lead) is longer than the pace value (max 1.5 s)
             seg = audio[int(a0 * SR):int(a1 * SR)]
+            au0, au1 = audible(seg)
+            if last_end is None: gap_to = LEAD + LEAD_EXTRA.get(sid, 0)
+            elif gi == 0: gap_to = last_end + P_CLIP
+            else: gap_to = last_end + (P_SENT if re.search(r"[.:;?!]”?$", groups[gi - 1][-1]["word"]) else P_COMMA)
+            pos = gap_to - au0  # piece onset so its first audible sound starts at gap_to
             off = pos - a0  # local time = clip time + off
             gw = [{"word": w["word"], "s": round(w["s"] + off, 3), "e": round(w["e"] + off, 3)} for w in g]
             pieces.append({"clip": c["id"], "onset": round(pos, 3), "dur": round(len(seg) / SR, 3), "words": gw,
                            "src": [round(a0, 3), round(a1, 3)]})
             pieces_audio.append((t + pos, seg))
-            pos += len(seg) / SR
+            last_end = pos + au1  # scene-local end of the last audible sound
+    pos = last_end
     dur = pos + (END_HOLD if sid == sorted(by_scene)[-1] else TAIL) + TAIL_EXTRA.get(sid, 0)
     dur = max(dur, SCENE_MIN.get(sid, 0))
     dur = round(dur * 30) / 30  # whole frames
@@ -104,7 +118,7 @@ n = int(round(total * SR)); mix = array.array("h", bytes(2 * n))
 for g0, seg in pieces_audio:
     i0 = int(round(g0 * SR))
     for k, v in enumerate(seg):
-        if i0 + k < n: mix[i0 + k] = v
+        if 0 <= i0 + k < n: mix[i0 + k] = max(-32768, min(32767, mix[i0 + k] + v))
 with wave.open(str(J / "vo" / "vo.wav"), "w") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(mix.tobytes())
 (J / "vo" / "lines.json").write_text(json.dumps(timeline, indent=1))
@@ -115,8 +129,12 @@ cues = {s["id"]: [[w["word"], w["s"], w["e"]] for w in s["words"]] for s in time
     f"export const WORDS = {json.dumps(cues)};\n")
 # checks
 nw = sum(len(c["caption"].split()) for c in meta)
-gaps = []
-allp = [(s["start"] + p["onset"], s["start"] + p["onset"] + p["dur"]) for s in timeline for p in s["pieces"]]
-for i in range(1, len(allp)): gaps.append(allp[i][0] - allp[i - 1][1])
+# real silences in the narration (-40 dBFS, 10 ms windows), first to last audible sound
+lw = [(sum(x * x for x in mix[i:i + 441]) / 441) ** 0.5 > THR for i in range(0, len(mix) - 441, 441)]
+f0 = lw.index(True); f1 = len(lw) - 1 - lw[::-1].index(True)
+gaps, run = [0.0], 0
+for v in lw[f0:f1 + 1]:
+    run = 0 if v else run + 1
+    gaps.append(run / 100)
 print(f"TOTAL {total:.1f}s ({int(total//60)}:{total%60:04.1f}) words {nw} -> {nw/(total/60):.1f} wpm; max gap {max(gaps):.2f}s")
 for s in timeline: print(f"  {s['id']} start {s['start']:6.1f} dur {s['dur']:5.2f} pieces {len(s['pieces'])}")

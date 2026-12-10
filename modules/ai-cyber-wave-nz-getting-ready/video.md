@@ -18,7 +18,7 @@ Nobody knows exactly how AI will change cyber attacks, but the National Cyber Se
 
 **Community:** warnings only help when they reach people. Subscribe to NCSC email alerts and share the ones that matter, talk about scams without shame, and help an older relative switch on updates and two-factor.
 
-> **Important:** General information only, not professional security advice.
+> **Important:** General information only, not professional security advice. Based on publicly available guidance from the NCSC, Own Your Online and the Department of Internal Affairs. These organisations have not reviewed or endorsed this course.
 
 ## By the end of this lesson
 - Write a short household, workplace and community plan.

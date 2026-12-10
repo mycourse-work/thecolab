@@ -5,33 +5,47 @@ const { S, E, C, appear, seg, ease, lerp, clamp } = W;
 const T = W.timing('s07');
 await W.setup();
 window.SCENE = { duration: T.dur };
+// r5: whole network on screen from frame 0, moved down clear of the source band (internet box page y 300).
+// The printer is the right-most node, so no other link runs above it; its link fades out completely on "off"
+// BEFORE the OFFLINE badge appears (an offline device has no line). The old file server's link goes on "retire".
+// Labels and badges 40 px, pill 44 px (SPEC-r5 8.1). Page coordinates (no shift).
+// One source (SPEC-r5 8.5): Q3 Insights 2026 covers all three points on screen ("Reducing what is exposed to the
+// internet", "Removing legacy systems", critical patches ideally within 24 to 48 hours; FACTS A5).
 window.renderAt = (t) => {
-	S.begin(); W.header('The AI wave · Lesson 4', 3);
-	W.title('Less exposed, quicker to patch', t, 0); W.shift();
+	S.begin(); W.header('The AI wave · Lesson 4', 2);
+	W.title('Less exposed, quicker to patch', t, 0);
+	W.source('NCSC NZ · Cyber Security Insights · published Q3 2026', t);
 	const ctx = S.getCtx();
-	const iA = 1;  // r4: whole network on screen from frame 0
-	W.card(760, 224, 400, 96, { alpha: iA, fill: C.dark, stroke: C.dark });
-	S.text('The internet', 960, 288, { size: 44, color: '#FFFFFF', bg: C.dark, align: 'center', alpha: iA });
+	const IY = 300, IH = 88, NY = 470, NH = 104;
+	W.card(760, IY, 400, IH, { fill: C.dark, stroke: C.dark });
+	S.text('The internet', 960, IY + 60, { size: 44, color: '#FFFFFF', bg: C.dark, align: 'center' });
 	const cutT = T.w('s07a', 'off'), retT = T.w('s07b2', 'retire');
-	const nodes = [['Website', 0, false], ['Email', 1, false], ['Old file server', 2, 'retire'], ['Printer', 3, 'off'], ['Remote access', 4, false]];
-	nodes.forEach(([lab, i, kind]) => {
-		const x = 120 + i * 344, y = 410, w = 300, h = 110, p = 1;
-		const cut = kind === 'off' ? ease.out(seg(t, cutT, cutT + 0.6)) : kind === 'retire' ? ease.out(seg(t, retT - 0.1, retT + 0.5)) : 0;
-		const ret = kind === 'retire' ? ease.out(seg(t, retT - 0.1, retT + 0.5)) : 0;
-		// link to the internet: when cut, the line fades out completely (no stub left behind)
-		const x0 = x + w / 2, x1 = 960, y0 = y, y1 = 320;
-		ctx.save(); ctx.strokeStyle = C.lineStrong; ctx.lineWidth = 4;
-		ctx.globalAlpha = p * (1 - cut); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-		ctx.restore();
-		const off = Math.max(cut, ret);
-		W.card(x, y, w, h, { alpha: p * (1 - 0.25 * off), fill: off > 0.5 ? C.surface2 : undefined });
-		S.text(lab, x + w / 2, y + 68, { size: 36, color: off > 0.5 ? C.ink2 : C.ink, bg: off > 0.5 ? C.surface2 : C.surface, align: 'center', alpha: p });
-		if (cut > 0.3 && kind === 'off') E.badge('OFFLINE', x + 70, y + 126, 'info', { size: 30, alpha: cut, solid: true });
-		if (ret > 0.3) E.badge('RETIRE', x + 82, y + 126, 'info', { size: 30, alpha: ret, solid: true });
+	const nodes = [['Website', false], ['Email', false], ['Remote access', false], ['Old server', 'retire'], ['Printer', 'off']];
+	// r5c: each node sized to its label (40 px padding each side), the spare width shared out as equal gaps
+	const nw = nodes.map(([lab]) => W.measure(lab, 'body', 40) + 80), gap = (1680 - nw.reduce((a, b) => a + b, 0)) / (nodes.length - 1);
+	const nx = nw.map((_, i) => 120 + nw.slice(0, i).reduce((a, b) => a + b, 0) + i * gap);
+	nodes.forEach(([lab, kind], i) => {
+		const w = nw[i], x = nx[i], y = NY, h = NH;
+		const t0 = kind === 'off' ? cutT : kind === 'retire' ? retT : null;
+		const link = t0 == null ? 1 : 1 - ease.inOut(seg(t, t0 - 0.1, t0 + 0.35));   // line gone first
+		const off = t0 == null ? 0 : ease.out(seg(t, t0 + 0.25, t0 + 0.75));          // then the node greys + badge
+		if (link > 0.005) {
+			ctx.save(); ctx.strokeStyle = C.lineStrong; ctx.lineWidth = 4; ctx.globalAlpha = link;
+			ctx.beginPath(); ctx.moveTo(x + w / 2, y); ctx.lineTo(960, IY + IH); ctx.stroke(); ctx.restore();
+		}
+		W.card(x, y, w, h, { fill: off > 0.5 ? C.surface2 : undefined, stroke: off > 0.5 ? C.lineStrong : undefined });
+		S.text(lab, x + w / 2, y + 66, { size: 40, color: off > 0.5 ? C.ink2 : C.ink, bg: off > 0.5 ? C.surface2 : C.surface, align: 'center' });
+		if (off > 0.02) {
+			const lab2 = kind === 'off' ? 'OFFLINE' : 'RETIRE';
+			const bw = W.measure(lab2, 'body', 40) + 40;
+			E.badge(lab2, x + (w - bw) / 2, y + h + 18, 'info', { size: 40, alpha: off, solid: true });
+		}
 	});
 	const pA = appear(t, T.at('s07b1', 0) - 0.1, 0.5);
-	if (pA > 0.02) W.pill('Critical patches: ideally within 24 to 48 hours', 960 - 420, 618, { size: 38, alpha: pA, fill: C.accent, color: '#FFFFFF' });
-	W.source("NCSC NZ · Plan now for AI disruption, 20 Nov 2026 · Q3 Insights 2026", t);
+	if (pA > 0.02) {
+		const label = 'Critical patches: ideally within 24 to 48 hours', pw = W.measure(label, 'body', 44) + 48;
+		W.pill(label, 960 - pw / 2, 700 + (1 - pA) * 10, { size: 44, alpha: pA, fill: C.accent, color: '#FFFFFF' });
+	}
 };
 window.__ready = true;
 </script></body></html>

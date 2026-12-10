@@ -4,7 +4,7 @@ Nobody can say exactly how AI will change cyber attacks over the next few years.
 
 This lesson turns that into three short plans: one for your household, one for your workplace and one for your community. Use the plan builder below to pick your actions and copy your plan.
 
-> **Important:** General information only, not professional security advice. Based on publicly available guidance from the NCSC, Own Your Online and the Department of Internal Affairs.
+> **Important:** General information only, not professional security advice. Based on publicly available guidance from the NCSC, Own Your Online and the Department of Internal Affairs. These organisations have not reviewed or endorsed this course.
 
 ## Why plan now
 
@@ -28,7 +28,7 @@ Then add one habit for an age of convincing fake voices and messages. Own Your O
 - Scam text: forward it free to **7726** (Department of Internal Affairs).
 - Cyber security incident (NCSC): report online at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) or call **0800 114 115**.
 - A crime in progress or someone in danger: call **111**. To report an online crime that is not an emergency, call Police on **105**.
-- Money lost: contact your bank straight away using the number on your card or the bank's own website.
+- Money lost: contact your bank as soon as you can. Own Your Online's [Get help now](https://www.ownyouronline.govt.nz/personal/get-help-now/) page says "Your bank can try to reverse the payment", and advises contacting an organisation "via official channels, such as their public 0800 number", not a number given in the message or call.
 
 ## Plan 2: work
 
@@ -39,10 +39,10 @@ The NCSC's advice of 20 November 2026, "Businesses and organisations need to pla
 | NCSC protection | The question to ask |
 |---|---|
 | 1. Implement multi-factor authentication (MFA) | Is MFA on for every account, starting with email, banking and accounting? |
-| 2. Limit internet-connected devices and systems | What do we have that faces the internet, and does it need to? |
+| 2. Reduce the opportunities for attack by limiting internet-connected devices and systems | What do we have that faces the internet, and does it need to? |
 | 3. Secure your network | Has someone who understands our business set up the network? |
-| 4. Restrict employee access | Does each person only have access to what their job needs? |
-| 5. Keep devices and systems up to date; plan to remove out-of-date technology | How fast do critical patches go on? What are we still running that no longer gets updates? |
+| 4. Restrict employee access to networks and devices | Does each person only have access to what their job needs? |
+| 5. Keep devices and systems up-to-date and plan to remove out-of-date technology | How fast do critical patches go on? What are we still running that no longer gets updates? |
 | 6. Set up logs and monitoring | Would we notice repeated failed logins, and who would see the alert? |
 | 7. Prepare for rapid incident response | Do we have a plan, and have we practised it? |
 
@@ -100,7 +100,7 @@ All checked 11 December 2026 (NZ time).
 - NCSC, [Defending against AI-assisted cyber attacks](https://www.ncsc.govt.nz/protect-your-organisation/defending-against-ai-assisted-cyber-attacks/) (published 27 November 2026)
 - NCSC, [Navigating the new vulnerability landscape](https://www.ncsc.govt.nz/insights-and-research/insights-reports/quarter-three-cyber-security-insights-2026/navigating-the-new-vulnerability-landscape/), Quarter Three Cyber Security Insights 2026
 - NCSC, [Contact us](https://www.ncsc.govt.nz/who-we-are/contact-us/) and [Report](https://www.ncsc.govt.nz/report/)
-- Own Your Online, [Five quick steps to online security](https://www.ownyouronline.govt.nz/personal/get-protected/guides/five-quick-steps-to-online-security/), [Top online security tips for your business](https://www.ownyouronline.govt.nz/business/get-protected/top-online-security-tips-for-your-business/), [Back up your business data](https://www.ownyouronline.govt.nz/business/get-protected/guides/backups-for-your-business/) and [Create an incident response plan](https://www.ownyouronline.govt.nz/business/get-protected/guides/create-an-incident-response-plan/)
+- Own Your Online, [Get help now](https://www.ownyouronline.govt.nz/personal/get-help-now/), [Five quick steps to online security](https://www.ownyouronline.govt.nz/personal/get-protected/guides/five-quick-steps-to-online-security/), [Top online security tips for your business](https://www.ownyouronline.govt.nz/business/get-protected/top-online-security-tips-for-your-business/), [Back up your business data](https://www.ownyouronline.govt.nz/business/get-protected/guides/backups-for-your-business/) and [Create an incident response plan](https://www.ownyouronline.govt.nz/business/get-protected/guides/create-an-incident-response-plan/)
 - Department of Internal Affairs, [Report TXT spam](https://www.dia.govt.nz/Spam-Report-TXT-Spam) and [Report spam](https://www.dia.govt.nz/Spam-Report-Spam)
 
 The landscaping example is illustrative, not a real business.

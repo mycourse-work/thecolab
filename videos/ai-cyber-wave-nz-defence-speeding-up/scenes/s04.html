@@ -6,29 +6,31 @@ const T = W.timing('s04');
 await W.setup();
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
-	S.begin(); W.header('The AI wave · Lesson 3', 2);
+	S.begin(); W.header('The AI wave · Lesson 3', 1);
 	W.title('At work: critical patches, fast', t, 0); W.shift();
-	const x0 = 200, x1 = 1720, hx = (h) => x0 + (x1 - x0) * h / 72, y = 530;
+	// r5: axis, release marker and hour labels complete from the cut; on "ideally within 24 to 48 hours" the 24-48 h
+	// window fills and ONE label "Ideally within 24 to 48 hours of release" arrives with it (highlight = label).
+	const x0 = 200, x1 = 1720, hx = (h) => x0 + (x1 - x0) * h / 72, y = 560;
 	const ctx = S.getCtx();
-	const aA = 1;  // r4: the whole diagram is on screen from the cut (no bare axis, no empty box)
-	ctx.save(); ctx.globalAlpha = aA; ctx.strokeStyle = C.ink2; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+	ctx.save(); ctx.strokeStyle = C.ink2; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
 	for (const h of [0, 12, 24, 36, 48, 60, 72]) { ctx.beginPath(); ctx.moveTo(hx(h), y - 14); ctx.lineTo(hx(h), y + 14); ctx.stroke(); }
 	ctx.restore();
-	for (const h of [0, 24, 48, 72]) S.text(h + ' h', hx(h), y + 66, { size: 38, color: C.ink2, align: 'center', alpha: aA });
-	E.badge('PATCH RELEASED', hx(0) - 20, 262, 'info', { size: 30, alpha: 1 });
-	const bT = T.w('s04a', 'install');
-	const fill = 1;  // bar drawn with its track and labels from frame 0; it pulses on "install"
-	const pulse = Math.sin(Math.PI * seg(t, bT, bT + 0.8)) * 6;
-	ctx.save(); S.rrect(x0, y - 70 - pulse, (hx(48) - x0), 44 + 2 * pulse, 22); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
-	const k = 1, k2 = appear(t, T.w('s04a', '24') - 0.2, 0.5);
-	if (k > 0.02) {
-		// the whole window from release to 48 h is "in time"; dashed marker at 24 h
-		ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = 'rgba(3,109,160,0.10)'; ctx.fillRect(hx(0), 380, hx(48) - hx(0), 180); ctx.strokeStyle = C.accent; ctx.lineWidth = 3; ctx.strokeRect(hx(0), 380, hx(48) - hx(0), 180);
-		ctx.setLineDash([12, 10]); ctx.beginPath(); ctx.moveTo(hx(24), 380); ctx.lineTo(hx(24), 560); ctx.stroke(); ctx.restore();
-		S.text('Ideally within', (hx(0) + hx(48)) / 2, 352, { size: 40, color: C.accent, align: 'center', alpha: k });
-		S.text('24 to 48 hours of release', (hx(0) + hx(48)) / 2, 700, { kind: 'display', size: 60, color: C.ink, align: 'center', alpha: k2 });
+	for (const h of [0, 24, 48, 72]) S.text(h + ' h', hx(h), y + 66, { size: 40, color: C.ink2, align: 'center' });
+	// release marker at 0 h
+	ctx.save(); ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(hx(0), y, 16, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+	E.badge('CRITICAL PATCH RELEASED', hx(0) - 20, 250, 'info', { size: 40, alpha: 1 });
+	ctx.save(); ctx.strokeStyle = C.accentLine; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(hx(0), 322); ctx.lineTo(hx(0), y - 18); ctx.stroke(); ctx.restore();
+	// the window: 24 h to 48 h
+	// r5c: the window and its label are part of the diagram from the cut (no two-thirds-blank axis); on "ideally within"
+	// the window fills and the bar runs along the axis
+	const iT = T.w('s04a', 'ideally'), k = 1, f = ease.inOut(seg(t, iT - 0.15, iT + 0.6));
+	if (k > 0.01) {
+		ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = `rgba(3,109,160,${(0.07 + 0.11 * f).toFixed(3)})`; ctx.fillRect(hx(24), 420, hx(48) - hx(24), 140);
+		ctx.strokeStyle = C.accent; ctx.lineWidth = 3; ctx.strokeRect(hx(24), 420, hx(48) - hx(24), 140);
+		ctx.globalAlpha = k * (0.3 + 0.7 * f); ctx.fillStyle = C.accent; ctx.fillRect(hx(24), y - 8, hx(48) - hx(24), 16); ctx.restore();
+		S.text('Ideally within 24 to 48 hours of release', hx(24), 392, { kind: 'display', size: 54, color: C.ink, alpha: k, tag: 'window-label' });
 	}
-	W.source("NCSC NZ · Q3 Cyber Security Insights 2026 · checked 11 Dec 2026", t);
+	W.source("NCSC NZ · Cyber Security Insights · published Q3 2026", t);
 };
 window.__ready = true;
 </script></body></html>

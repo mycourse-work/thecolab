@@ -1,5 +1,6 @@
 // Render one scene to video, or write stills + a layout check.
 //   node tools/render.mjs scene1                 -> out/scenes/scene1.mp4 (W x H from lib/style.js, 30 fps, H.264)
+//   node tools/render.mjs scene1 --tail 0.4       -> 0.4 s extra frames after the scene end (cross-fade overlap)
 //   node tools/render.mjs scene1 --stills 1,4,7.5 -> out/stills/scene1-t1.png ... + layout report (exit 1 on problems)
 //   --gl swiftshader   for Three.js scenes on thebeast (egl = real GPU on omarchy). Keep ONE mode per video:
 //                      the modes draw different pixels. Default off = --disable-gpu (2D only, fastest).
@@ -13,6 +14,8 @@ const args = process.argv.slice(2);
 const name = args[0];
 if (!name) throw new Error('usage: render.mjs sceneN [--stills t,t,...]');
 const stills = arg(args, '--stills');
+// --tail S: render S extra seconds after the scene end (r5: the next scene cross-fades in over them, see assemble.sh)
+const tail = +arg(args, '--tail', '0');
 const FPS = 30;
 // frame size + vertical text margin come from lib/style.js (W, H, optional CHECK_MARGIN_Y), so 9:16 jobs just re-theme style.js
 const styleSrc = (await import('node:fs')).readFileSync(`${ROOT}/lib/style.js`, 'utf8');
@@ -42,7 +45,7 @@ try {
 		const out = `${ROOT}/out/scenes/${name}.mp4`;
 		const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
 			'-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS), out], { stdio: ['pipe', 'inherit', 'inherit'] });
-		const n = Math.round(dur * FPS);
+		const n = Math.round((dur + tail) * FPS);
 		for (let i = 0; i < n; i++) {
 			const png = await page.frame(i / FPS);
 			if (!ff.stdin.write(png)) await new Promise((r) => ff.stdin.once('drain', r));

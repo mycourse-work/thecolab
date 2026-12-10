@@ -2,44 +2,34 @@
 <script type="module">
 import * as W from "../lib/wave.js";
 const { S, E, C, appear, seg, ease, lerp, clamp } = W;
-const T = W.timing('s12');
+const T = W.timing('s12');   // clips s12c1, s12c2 (FACTS E2, E3; SPEC-r5 7: 01:32 NZDT snapshot, never a share)
 await W.setup();
 window.SCENE = { duration: T.dur };
+// r5 swarm section, part c (counts): a calm three-step flow, neutral colours, equal cards (no proportions, no share):
+// 5,801 drafted -> 466 re-checked -> 247 marked for correction. Labels "At 1:30 am, 11 Dec 2026" and
+// "Not yet reviewed by a person" arrive on their words.
+const aT = T.w('s12c', '130'), rT = T.w('s12c', '466'), mT = T.w('s12c', 'marked'), pT = T.at('s12c2', 0);
 window.renderAt = (t) => {
-	S.begin(); W.header('The AI wave · Lesson 3', 4);
-	W.title('Then the check', t, 0); W.shift();
-	const ctx = S.getCtx(), nT = T.w('s12a', '466'), cT = T.w('s12a', '247');
-	const bA = appear(t, T.at('s12a', 0) - 0.1, 0.5);
-	S.text('466 pages re-checked by its checking agents', 120, 290, { size: 40, color: C.ink, alpha: bA });
-	const x0 = 120, wTot = 1680, y = 315, h = 96;
-	const grow = 1;  // r4: the 466 bar arrives full (track and fill together) with its sentence
-		ctx.save(); ctx.globalAlpha = bA; S.rrect(x0, y, wTot * Math.max(0.02, grow), h, 18); ctx.fillStyle = C.lineStrong; ctx.fill(); ctx.restore();
-	const gL = bA * (1 - appear(t, cT - 0.1, 0.4));  // "466 re-checked" while the bar is all grey
-	if (gL > 0.01) S.text('466 re-checked', x0 + 30, y + 64, { size: 44, color: C.ink, bg: C.lineStrong, alpha: gL });
-	const split = ease.inOut(seg(t, cT - 0.1, cT + 0.9));
-	if (split > 0) {
-		const wc = wTot * 247 / 466 * split;
-		ctx.save(); S.rrect(x0 + wTot - wc, y, wc, h, 18); ctx.fillStyle = E.STATUS.warn.solid; ctx.fill(); ctx.restore();
-		const lA = appear(t, cT + 0.5, 0.5);
-		S.text('247 needed a correction', x0 + wTot - 30, y + 64, { size: 44, color: '#FFFFFF', bg: E.STATUS.warn.solid, align: 'right', alpha: lA });
-		S.text('219 confirmed', x0 + 30, y + 64, { size: 44, color: C.ink, bg: C.lineStrong, alpha: lA });
-	}
-	// the error we caught ourselves: card and its draft line arrive together on the sentence
-	const eA = appear(t, T.at('s12b', 0) - 0.1, 0.5);
-	if (eA > 0.02) {
-		W.card(120, 450, 1680, 230, { alpha: eA });
-		E.badge('WE CAUGHT ONE OURSELVES', 160, 474, 'info', { size: 30, alpha: eA });
-		const dA = appear(t, T.at('s12b', 0) + 0.2, 0.45);
-		const pre = 'Draft: Exchange Server 2016 extended support ended ';
-		S.text(pre, 160, 610, { size: 42, color: C.ink, bg: C.surface, alpha: dA });
-		const px = 160 + W.measure(pre, 'body', 42);
-		S.text('2020', px, 610, { size: 42, color: E.STATUS.stop.solid, bg: C.surface, alpha: dA });
-		const mT = T.w('s12b', 'microsoft');
-		W.strike(px - 4, 610, W.measure('2020', 'body', 42) + 8, 42, ease.out(seg(t, mT - 0.2, mT + 0.3)));
-		const mA = appear(t, mT - 0.1, 0.45);
-		W.pill('Microsoft: October 2025', 1265, 468, { size: 38, alpha: mA, fill: E.STATUS.safe.bg, color: E.STATUS.safe.fg, stroke: E.STATUS.safe.bd });
-	}
-	W.source("The Colab · Cyber Defence Commons · as at 11 Dec 2026", t);
+	S.begin(); W.header('The AI wave · Lesson 3', 2);
+	W.title('Then the checking agents', t, 0);
+	W.source('TheColab · Cyber Defence Commons · as at 11 Dec 2026', t);
+	const tA = appear(t, aT - 0.3, 0.45);
+	W.calmLabel('At 1:30 am, 11 Dec 2026', 120, 296 + (1 - tA) * 10, tA);
+	const Y = 400, H = 230, BW = 500;  // r5b: labels 40 px
+	const step = (x, a, num, lab) => {
+		if (a <= 0.01) return; const y = Y + (1 - a) * 12;
+		W.card(x, y, BW, H, { alpha: a });
+		S.text(num, x + 40, y + 118, { kind: 'display', size: 96, color: C.ink, bg: C.surface, alpha: a, tag: 'count' });
+		S.text(lab, x + 40, y + 184, { size: 40, color: C.ink, bg: C.surface, alpha: a });
+	};
+	step(120, 1, '5,801', 'drafted');
+	const a2 = appear(t, rT - 0.25, 0.45), a3 = appear(t, mT - 0.15, 0.45);
+	W.arrow(628, Y + H / 2, 702, ease.out(seg(t, rT - 0.35, rT + 0.1)));
+	step(710, a2, '466', 're-checked');
+	W.arrow(1218, Y + H / 2, 1292, ease.out(seg(t, mT - 0.25, mT + 0.2)));
+	step(1300, a3, '247', 'marked for correction');
+	const pA = appear(t, pT - 0.15, 0.45);
+	W.calmLabel('Not yet reviewed by a person', 1800 - (W.measure('Not yet reviewed by a person', 'body', 40) + 48), 676 + (1 - pA) * 10, pA);  // right-aligned to the flow
 };
 window.__ready = true;
 </script></body></html>

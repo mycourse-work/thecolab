@@ -3,7 +3,19 @@
   "scene": "s01",
   "chapter": 1,
   "id": "s01a",
-  "caption": "\u201cHi Mum, I dropped my phone. This is my new number.\u201d",
+  "caption": "This lesson: how AI makes scams personal, and the habits that stop them.",
+  "tts": "This lesson: how A I makes scams personal, and the habits that stop them.",
+  "words": 13,
+  "speech_start": 0.06,
+  "speech_end": 5.25,
+  "speech_dur": 5.19,
+  "file_dur": 5.44
+ },
+ {
+  "scene": "s02",
+  "chapter": 1,
+  "id": "s02a",
+  "caption": "“Hi Mum, I dropped my phone. This is my new number.”",
   "tts": "Hi Mum, I dropped my phone. This is my new number.",
   "words": 11,
   "speech_start": 0.03,
@@ -12,9 +24,9 @@
   "file_dur": 3.44
  },
  {
-  "scene": "s01",
+  "scene": "s02",
   "chapter": 1,
-  "id": "s01b",
+  "id": "s02b",
   "caption": "New Zealanders have been getting texts like this since at least 2023.",
   "tts": "New Zealanders have been getting texts like this since at least twenty twenty-three.",
   "words": 12,
@@ -24,9 +36,9 @@
   "file_dur": 4.24
  },
  {
-  "scene": "s02",
+  "scene": "s03",
   "chapter": 1,
-  "id": "s02a",
+  "id": "s03a",
   "caption": "Now imagine a voice message that sounds just like your son.",
   "tts": "Now imagine a voice message that sounds just like your son.",
   "words": 11,
@@ -36,28 +48,16 @@
   "file_dur": 3.6
  },
  {
-  "scene": "s02",
+  "scene": "s03",
   "chapter": 1,
-  "id": "s02b",
-  "caption": "The FBI warns that criminals use AI to fake a loved one\u2019s voice, asking for money.",
+  "id": "s03b",
+  "caption": "The FBI warns that criminals use AI to fake a loved one’s voice, asking for money.",
   "tts": "The F B I warns that criminals use A I to fake a loved one's voice, asking for money.",
   "words": 16,
   "speech_start": 0.09,
   "speech_end": 5.63,
   "speech_dur": 5.54,
   "file_dur": 5.84
- },
- {
-  "scene": "s03",
-  "chapter": 1,
-  "id": "s03a",
-  "caption": "This lesson: how AI makes scams personal, and the habits that stop them.",
-  "tts": "This lesson: how A I makes scams personal, and the habits that stop them.",
-  "words": 13,
-  "speech_start": 0.06,
-  "speech_end": 5.25,
-  "speech_dur": 5.19,
-  "file_dur": 5.44
  },
  {
   "scene": "s04",
@@ -111,7 +111,7 @@
   "scene": "s06",
   "chapter": 2,
   "id": "s06a",
-  "caption": "In 2025, New Zealand\u2019s NCSC said cases like that were not yet common here, but we may see more.",
+  "caption": "In 2025, New Zealand’s NCSC said cases like that were not yet common here, but we may see more.",
   "tts": "In twenty twenty-five, New Zealand's N C S C said cases like that were not yet common here, but we may see more.",
   "words": 19,
   "speech_start": 0.05,
@@ -120,10 +120,10 @@
   "file_dur": 7.44
  },
  {
-  "scene": "s06",
+  "scene": "s06b",
   "chapter": 2,
   "id": "s06b",
-  "caption": "Scams and fraud were the top incident type in the NCSC\u2019s latest report.",
+  "caption": "Scams and fraud were the top incident type in the NCSC’s latest report.",
   "tts": "Scams and fraud were the top incident type in the N C S C's latest report.",
   "words": 13,
   "speech_start": 0.04,

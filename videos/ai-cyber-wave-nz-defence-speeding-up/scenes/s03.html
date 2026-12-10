@@ -6,11 +6,11 @@ const T = W.timing('s03');
 const I = await W.setup({ cafe: '../assets/cafe-updates.jpg' });
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
-	S.begin(); W.header('The AI wave · Lesson 3', 2);
+	S.begin(); W.header('The AI wave · Lesson 3', 1);
 	W.title('Let the fixes in', t, 0); W.shift();
 	W.photo(I.cafe, 120, 240, 760, 480, t, T.dur);
 	// toggle card
-	const tA = appear(t, 0.3, 0.5);
+	const tA = 1;  // r5: on screen from frame 0
 	W.card(940, 240, 860, 120, { alpha: tA });
 	if (tA > 0.02) {
 		S.text('Automatic updates', 990, 316, { size: 46, color: C.ink, bg: C.surface, alpha: tA });
@@ -18,7 +18,7 @@ window.renderAt = (t) => {
 		const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha = tA;
 		S.rrect(1610, 270, 140, 64, 32); ctx.fillStyle = on > 0.5 ? E.STATUS.safe.solid : C.lineStrong; ctx.fill();
 		ctx.beginPath(); ctx.arc(1642 + 76 * on, 302, 26, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
-		S.text(on > 0.5 ? 'ON' : 'OFF', 1590, 316, { size: 36, color: on > 0.5 ? E.STATUS.safe.solid : C.ink2, bg: C.surface, align: 'right', alpha: tA });
+		S.text(on > 0.5 ? 'ON' : 'OFF', 1590, 316, { size: 40, color: on > 0.5 ? E.STATUS.safe.solid : C.ink2, bg: C.surface, align: 'right', alpha: tA });
 	}
 	const steps = [['Weakness found', T.w('s03b', 'weakness')], ['Developers fix the code', T.w('s03b', 'fix')], ['Update sent to your device', T.w('s03b', 'send')]];
 	steps.forEach(([lab, t0], i) => {
@@ -26,7 +26,7 @@ window.renderAt = (t) => {
 		if (p < 0.02) return;
 		const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha = p;
 		ctx.beginPath(); ctx.arc(980, y + 40, 30, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
-		S.text(String(i + 1), 980, y + 41, { size: 36, color: '#FFFFFF', bg: C.accent, align: 'center', baseline: 'middle', alpha: p });
+		S.text(String(i + 1), 980, y + 41, { size: 40, color: '#FFFFFF', bg: C.accent, align: 'center', baseline: 'middle', alpha: p });
 		S.text(lab, 1040, y + 54 + (1 - p) * 8, { size: 42, color: C.ink, alpha: p });
 		if (i < 2) { ctx.save(); ctx.globalAlpha = p; ctx.strokeStyle = C.accentLine; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(980, y + 80); ctx.lineTo(980, y + 120 + 6); ctx.stroke(); ctx.restore(); }
 	});

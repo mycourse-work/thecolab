@@ -2,26 +2,45 @@
 <script type="module">
 import * as W from "../lib/wave.js";
 const { S, E, C, appear, seg, ease, lerp, clamp } = W;
-const T = W.timing('s11');
+const T = W.timing('s11');   // clips s12b1, s12b3 (FACTS E4)
 await W.setup();
 window.SCENE = { duration: T.dur };
+// r5 swarm section, part b (worked example, the focal scene). Both cards are complete from frame 0, so the wrong
+// date is never on screen without its correction (a paused viewer always sees both). On "Microsoft says" the draft
+// line is struck through and an arrow points to the correction; on "October 2025" the extended-support row lights.
+// Month + year only (SPEC-r5 7: the Microsoft page lists 10/14/2020 and 10/15/2025 in PT).
+const mT = T.w('s12b', 'microsoft'), oT = T.w('s12b', 'october');
 window.renderAt = (t) => {
-	S.begin(); W.header('The AI wave · Lesson 3', 4);
-	W.title('What it drafted', t, 0); W.shift();
-	const ctx = S.getCtx(), aT = T.w('s11a', '5,801');
-	// a fan of page sheets that grows from the cut up to the spoken number
-	const n = 3 + Math.floor(9 * ease.out(seg(t, 0, aT + 0.4)));
-	for (let k = 0; k < n; k++) {
-		ctx.save(); ctx.translate(380 + k * 6, 504 - k * 8); ctx.rotate((k - 6) * 0.025);
-		S.rrect(-150, -180, 300, 360, 14); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.stroke();
-		ctx.fillStyle = C.line; for (let l = 0; l < 6; l++) ctx.fillRect(-110, -120 + l * 46, l === 0 ? 150 : 220, 14);
-		ctx.restore();
-	}
-	// r4 QA: no count-up (no transient numbers): 5,801 and its label fade in complete on the spoken number
-	const a1 = appear(t, aT - 0.1, 0.4);
-	S.text('5,801', 800, 440, { kind: 'display', size: 150, color: C.accent, alpha: a1 });
-	S.text('draft pages, as at 11 Dec 2026', 800, 520, { size: 44, color: C.ink, alpha: a1 });
-	W.source("The Colab · Cyber Defence Commons · as at 11 Dec 2026", t);
+	S.begin(); W.header('The AI wave · Lesson 3', 2);
+	W.title('One error we caught ourselves', t, 0);
+	// r5b: one source line per scene = the source of the correction; all text in the cards >= 40 px (the Microsoft
+	// line that sat inside the card is now this band line; the draft card says whose draft it is)
+	W.source('Microsoft · Exchange Server 2016 lifecycle · checked 11 Dec 2026', t);
+	const ctx = S.getCtx(), Y = 296, H = 404;
+	// left: the draft line
+	W.card(120, Y, 760, H);
+	E.badge('DRAFT LINE', 160, Y + 30, 'info', { size: 40 });
+	const lines = S.wrap('Exchange Server 2016 extended support ended 2020', 'display', 54, 680);
+	const sp = ease.inOut(seg(t, mT - 0.1, mT + 0.7));
+	lines.forEach((ln, i) => {
+		const yy = Y + 168 + i * 68;
+		S.text(ln, 160, yy, { kind: 'display', size: 54, color: sp > 0.5 ? C.ink2 : C.ink, bg: C.surface, tag: 'draft' });
+		const lp = clamp(sp * lines.length - i);
+		W.strike(156, yy, W.measure(ln, 'display', 54) + 8, 54, lp, C.ink);
+	});
+	S.text('TheColab draft, as at 11 Dec 2026', 160, Y + H - 34, { size: 40, color: C.ink2, bg: C.surface, kind: 'bodyReg' });
+	// arrow between the cards
+	W.arrow(892, Y + H / 2, 990, ease.out(seg(t, mT, mT + 0.5)));
+	// right: the correction
+	const hx = appear(t, oT - 0.15, 0.5);
+	W.card(1000, Y, 800, H, { stroke: hx > 0.5 ? C.accentLine : C.line });
+	E.badge('CORRECTED', 1040, Y + 30, 'info', { size: 40, solid: true });
+	S.text('Mainstream support ended:', 1040, Y + 160, { size: 40, color: C.ink2, bg: C.surface, kind: 'bodyReg' });
+	S.text('October 2020', 1040, Y + 222, { kind: 'display', size: 54, color: C.ink, bg: C.surface });
+	if (hx > 0.01) { ctx.save(); ctx.globalAlpha = hx; S.rrect(1024, Y + 252, 752, 130, 14); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.restore(); }
+	const bgE = hx > 0.5 ? C.accentSoft : C.surface;
+	S.text('Extended support ended:', 1040, Y + 302, { size: 40, color: C.ink2, bg: bgE, kind: 'bodyReg' });
+	S.text('October 2025', 1040, Y + 364, { kind: 'display', size: 54, color: hx > 0.5 ? C.accent : C.ink, bg: bgE });
 };
 window.__ready = true;
 </script></body></html>

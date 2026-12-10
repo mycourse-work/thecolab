@@ -6,22 +6,23 @@ const T = W.timing('s06');
 const I = await W.setup({ work: '../assets/business-plan.jpg' });
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
-	S.begin(); W.header('The AI wave · Lesson 4', 3);
+	S.begin(); W.header('The AI wave · Lesson 4', 2);
 	W.title('Work: stolen logins are the way in', t, 0); W.shift();
-	W.photo(I.work, 120, 240, 700, 490, t, T.dur);
+	// r5: quote card and MFA banner sized to their content; photo level with the pair (top 240, bottom 660)
+	W.photo(I.work, 120, 240, 700, 420, t, T.dur);
 	const qA = appear(t, T.w('s06a1', 'ncsc') - 0.1, 0.5);
-	W.card(880, 240, 920, 320, { alpha: qA });
+	W.card(880, 240, 920, 250, { alpha: qA });
 	if (qA > 0.02) {
 		// r4: no agency badge on the quote; the source band names it
-		E.para('“Many AI-enabled attack tools obtain initial access through compromised credentials.”', 920, 340, 840, { size: 44, color: C.ink, bg: C.surface, alpha: qA, kind: 'display', lineHeight: 60 });
+		E.para('“Many AI-enabled attack tools obtain initial access through compromised credentials.”', 920, 316, 840, { size: 44, color: C.ink, bg: C.surface, alpha: qA, kind: 'display', lineHeight: 60 });
 	}
 	const mA = appear(t, T.at('s06b', 0) - 0.1, 0.5);
 	if (mA > 0.02) {
-		W.card(880, 580, 920, 150, { alpha: mA, fill: C.accent, stroke: C.accent });
-		S.text('Multi-factor authentication on', 920, 640, { size: 46, color: '#FFFFFF', bg: C.accent, alpha: mA });
-		S.text('everywhere, starting with email', 920, 700, { size: 40, color: '#FFFFFF', bg: C.accent, alpha: mA, kind: 'bodyReg' });
+		W.card(880, 510, 920, 150, { alpha: mA, fill: C.accent, stroke: C.accent });
+		S.text('Multi-factor authentication on', 920, 570, { size: 46, color: '#FFFFFF', bg: C.accent, alpha: mA });
+		S.text('everywhere, starting with email', 920, 630, { size: 40, color: '#FFFFFF', bg: C.accent, alpha: mA, kind: 'bodyReg' });
 	}
-	W.source("NCSC NZ · Businesses need to plan now for AI disruption · 20 Nov 2026", t);
+	W.source("NCSC NZ · Businesses need to plan now for AI disruption · published 20 Nov 2026", t);
 };
 window.__ready = true;
 </script></body></html>

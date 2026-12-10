@@ -36,9 +36,13 @@ export async function setup(images = {}) {
 
 // Header (r4, lesson 1 template): kicker top-left 30 px accent at y 92, progress dots top-right (lesson 1 pills:
 // active 30 x 10, others 12 x 10, 12 px apart, y 70). Content starts below the source band (y >= 270).
-export function header(eyebrow, chapter, total = 4) {
-	S.text(eyebrow.toUpperCase(), 120, 92, { size: 30, color: C.accent, bg: C.bg, tag: 'eyebrow' });
-	const ctx = S.getCtx();
+// r5 (SPEC-r5 3): 3 chapters (L3: ch1 s01-s06, ch2 s07-s13, ch3 s14; L4: ch1 s01-s05, ch2 s06-s08, ch3 s09-s12; end cards have no dots)
+export function header(eyebrow, chapter, total = 3) {
+	S.text(eyebrow.toUpperCase(), 120, 92, { size: 40, color: C.accent, bg: C.bg, tag: 'eyebrow' });
+	progressDots(chapter, total);
+}
+export function progressDots(chapter, total = 3, a = 1) {
+	const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha *= a;
 	const ws = Array.from({ length: total }, (_, i) => (i === chapter - 1 ? 30 : 12));
 	let bx = 1800 - ws.reduce((a, b) => a + b, 0) - 12 * (total - 1);
 	for (let i = 0; i < total; i++) {
@@ -46,6 +50,7 @@ export function header(eyebrow, chapter, total = 4) {
 		ctx.fillStyle = i === chapter - 1 ? C.accent : C.lineStrong; ctx.fill();
 		bx += ws[i] + 12;
 	}
+	ctx.restore();
 }
 
 // Headline (r4, lesson 1 template): Playfair 66 px at baseline y 176, one line, on screen from frame 0.
@@ -91,10 +96,10 @@ export function stepCard(n, title, x, y, w, h, a, o = {}) {
 	ctx.save(); ctx.globalAlpha *= a;
 	ctx.beginPath(); ctx.arc(x + 56, yy + h / 2, 30, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
 	ctx.restore();
-	S.text(String(n), x + 56, yy + h / 2 + 1, { size: 36, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: C.accent });
-	const size = o.size || 40, y0 = o.sub ? yy + h / 2 - 22 : yy + h / 2;
+	S.text(String(n), x + 56, yy + h / 2 + 1, { size: 40, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: C.accent });
+	const size = o.size || 44, y0 = o.sub ? yy + h / 2 - 24 : yy + h / 2;  // r5c: same offsets/weight as lesson 1 (titleUp 24, subDown 28, sub in 'body')  // r5b: title 44 px, sub 40 px (SPEC-r5 8)
 	S.text(title, x + 112, y0, { size, color: C.ink, baseline: 'middle', alpha: a, bg: o.fill || C.surface });
-	if (o.sub) S.text(o.sub, x + 112, yy + h / 2 + 30, { size: 34, color: C.ink2, baseline: 'middle', alpha: a * (o.subA ?? 1), bg: o.fill || C.surface, kind: 'bodyReg' });
+	if (o.sub) S.text(o.sub, x + 112, yy + h / 2 + 28, { size: o.subSize || 40, color: C.ink2, baseline: 'middle', alpha: a * (o.subA ?? 1), bg: o.fill || C.surface });
 }
 
 // Plain bullet row (r4: no tick beside lists that name an agency): small filled dot + label, same alpha.
@@ -105,38 +110,37 @@ export function bulletRow(label, x, y, a, o = {}) {
 	S.text(label, x + 44, y + (1 - a) * 10, { size, color: o.color || C.ink, alpha: a, bg: o.bg || C.surface, kind: o.kind || 'body', tag: 'bullet' });
 }
 
-// Title card (r4, lesson 1 s02 design): kicker, large two-line title, editorial photo on the right.
+// Title card (r5, SPEC-r5 1 = lesson 1 W.TITLE geometry): kicker 30 px accent y 250, title lines y 380 / 510,
+// ONE subtitle line y 600 (40 px ink2, max 840 px, throws if it wraps), photo [1000, 90, 800, 700].
+// No pill, no source line, no logo. a = alpha (1 from frame 0); o.size steps the title down only if it would hit the photo.
 export function titleCard(kicker, l1, l2, img, t, dur, a = 1, o = {}) {
-	if (img) photo(img, 1000, 90, 800, o.photoH || 700, t, dur, { alpha: a });
-	S.text(kicker, 120, 250, { size: 30, color: C.accent, alpha: a, tag: 'eyebrow' });
-	const sz = o.size || 120; // lesson 1 uses 120; a longer second line may step down so it clears the photo
+	if (img) photo(img, 1000, 90, 800, 700, t, dur, { alpha: o.photoA ?? a });
+	S.text(kicker, 120, 250, { size: 40, color: C.accent, alpha: a, tag: 'eyebrow' });
+	const sz = o.size || 120;
+	for (const l of [l1, l2]) if (measure(l, "display", sz) > 840) throw new Error(`title line hits the photo at ${sz} px: ${l} (${Math.round(measure(l, "display", sz))} px > 840: keep 40 px clear of the photo)`);
 	S.text(l1, 120, 380, { kind: 'display', size: sz, color: C.ink, alpha: a, tag: 'hero' });
 	S.text(l2, 120, 510, { kind: 'display', size: sz, color: C.ink, alpha: a, tag: 'hero' });
+	if (o.sub) {
+		// 40 px where it fits 840 px (clear of the photo at x 1000); else the regular weight, then down to 36 px
+		const opts = [['body', 40], ['bodyReg', 40], ['bodyReg', 39], ['bodyReg', 38], ['bodyReg', 37], ['bodyReg', 36]];
+		const f = opts.find(([k, z]) => measure(o.sub, k, z) <= 840);
+		if (!f) throw new Error(`title subtitle wraps: ${o.sub} (${Math.round(measure(o.sub, 'bodyReg', 36))} px at 36)`);
+		window.__subtitle = `${f[0]} ${f[1]} px, ${Math.round(measure(o.sub, f[0], f[1]))} px wide`;
+		S.text(o.sub, 120, 600, { kind: f[0], size: f[1], color: C.ink2, alpha: a, tag: 'subtitle' });
+	}
 }
 
 // Closing card (r4, lesson 1 s14 design): kicker, title, one-line subtitle, logo right, two-line disclaimer.
 // No course kicker or dots. `a` fades the main parts, `d` the disclaimer.
 export function closeCard(kicker, title, sub, disc2, a = 1, sa = a, d = a) {
-	S.text(kicker, 120, 300, { size: 32, color: C.accent, alpha: a, tag: 'eyebrow' });
-	S.text(title, 120, 430, { kind: 'display', size: 110, color: C.ink, alpha: a, tag: 'headline' });
+	S.text(kicker, 120, 300, { size: 40, color: C.accent, alpha: a, tag: 'eyebrow' });  // r5c: 40 px as lesson 1 (ENDC)
+	S.text(title, 120, 430, { kind: 'display', size: 96, color: C.ink, alpha: a, tag: 'headline' });
 	S.text(sub, 120, 540, { size: 40, color: C.ink2, alpha: sa });
-	S.text('General information, not professional security advice.', 120, 690, { size: 36, color: C.ink2, alpha: d });
-	S.text(disc2, 120, 744, { size: 32, color: C.ink2, alpha: d });
+	// r5b: disclaimer 40 px (SPEC-r5 8: no meaningful text under 40 px); throws if line 2 is wider than 1680 px
+	if (measure(disc2, 'body', 40) > 1680) throw new Error(`disclaimer too wide: ${disc2}`);
+	S.text('General information, not professional security advice.', 120, 686, { size: 40, color: C.ink2, alpha: d });
+	S.text(disc2, 120, 746, { size: 40, color: C.ink2, alpha: d });
 	S.logoCentre(1580, 380, 340, a);
-}
-
-// Closing card for the last lesson: `cover` fades the scene content out (cream over y 110..700), then `a` fades
-// the card in (centred, logo fully above y=800). Kicker and disclaimer stay visible, so no frame is ever blank.
-export function endCard(a, cover = a) {
-	const ctx = S.getCtx();
-	if (cover > 0.001) { ctx.save(); ctx.globalAlpha = cover; ctx.fillStyle = C.bg; ctx.fillRect(0, 110, 1920, 590); ctx.restore(); }
-	if (a <= 0.001) return;
-	const rise = (1 - a) * 16;
-	S.text('END OF THE COURSE', 960, 250 + rise, { size: 30, color: C.accent, align: 'center', alpha: a, tag: 'eyebrow' });
-	S.text('The AI wave: getting ready', 960, 350 + rise, { kind: 'display', size: 76, color: C.ink, align: 'center', alpha: a, tag: 'headline' });
-	S.text('for faster cyber threats', 960, 436 + rise, { kind: 'display', size: 76, color: C.ink, align: 'center', alpha: a, tag: 'headline' });
-	ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.accent; ctx.fillRect(960 - 110, 480 + rise, 220, 5); ctx.restore();
-	S.logoCentre(960, 590 + rise, 260, a);
 }
 
 // Rounded card with optional fill; alpha-aware.
@@ -196,3 +200,15 @@ export function strike(x, y, w, size, p, col = '#B91C1C') {
 	ctx.beginPath(); ctx.moveTo(x, y - size * 0.3); ctx.lineTo(x + w * p, y - size * 0.3); ctx.stroke(); ctx.restore();
 }
 export function measure(str, kind, size) { const ctx = S.getCtx(); ctx.save(); ctx.font = S.font(kind, size); const w = ctx.measureText(str).width; ctx.restore(); return w; }
+
+// r5: horizontal flow arrow from x0 to x1 at y, drawn to progress p (0..1), calm accent line + head.
+export function arrow(x0, y, x1, p, o = {}) {
+	if (p <= 0.01) return; const ctx = S.getCtx(), xe = x0 + (x1 - x0) * p;
+	ctx.save(); ctx.globalAlpha *= o.alpha ?? 1; ctx.strokeStyle = o.color || C.accent; ctx.fillStyle = o.color || C.accent; ctx.lineWidth = 5; ctx.lineCap = 'round';
+	ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(xe - 12, y); ctx.stroke();
+	ctx.beginPath(); ctx.moveTo(xe + 4, y); ctx.lineTo(xe - 18, y - 15); ctx.lineTo(xe - 18, y + 15); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+// r5: neutral outlined label (no alarm colour), returns its width.
+export function calmLabel(label, x, y, a = 1, o = {}) {
+	return pill(label, x, y, { size: o.size || 40, alpha: a, fill: o.fill || C.surface, color: o.color || C.ink, stroke: o.stroke || C.lineStrong });
+}

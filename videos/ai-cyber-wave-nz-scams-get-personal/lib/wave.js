@@ -63,7 +63,7 @@ export function header(eyebrow, title, t, ch, nCh = 3, o = {}) {
 
 // ---------- r4 template (SPEC-v2): one layout for all four lessons ----------
 // Lessons 3-4 copy these constants and helpers as they are. All y values are at 1920x1080.
-export const KICKER_SIZE = 30, KICKER_Y = 92;        // course kicker, top-left (header())
+export const KICKER_SIZE = 40, KICKER_Y = 92;        // course kicker, top-left (header()); r5 section 8: no meaningful text under 40 px (same as lessons 1, 3, 4)
 export const HEAD_SIZE = 66, HEAD_Y = 176;           // headline baseline (header())
 export const SOURCE_SIZE = 42;                       // source text px (SPEC-v2 1: at least 42, regular, #263341)
 export const SOURCE_Y = 240;                         // source baseline: text box ~206-250, under the headline
@@ -71,9 +71,12 @@ export const SOURCE_MAXW = 1680;                     // one line only: source() 
 export const BAND_BOTTOM = 270;                      // reserved band = headline bottom .. 20 px under the source box
 export const CONTENT_TOP = 290;                      // scene content (cards, photos, labels incl. shadows) starts here
 // title card (lesson 1 s02): kicker, two-line title, accent pill, subtitle, optional source, photo on the right
-export const TITLE = { kickerY: 250, line1Y: 380, line2Y: 510, size: 120, pillY: 580, pillSize: 36, subY: 712, subSize: 38, subMaxW: 840, sourceY: 776, photo: [1000, 90, 800, 700] };
+// r5 (SPEC-r5 1): no pill, ONE subtitle line at y ~600 (40 px, ink2, max 840 px, must not wrap), no source, all at alpha 1 on frame 0
+export const TITLE = { kickerY: 250, line1Y: 380, line2Y: 510, size: 120, pillY: 580, pillSize: 36, subY: 600, subSize: 40, subMaxW: 840, sourceY: 776, photo: [1000, 90, 800, 700] }; // r5 int: back to the shared lesson 1 geometry (shorter subtitle)
+// r5 steer (SPEC-r5 8.1, no meaningful text under 40 px): the subtitle is 40 px regular (600 weight did not fit), max 900 px (ink ends at x ~1000),
+// so the photo starts at x 1060 (was 1000, 60 px narrower) to keep a 60 px gap
 // end card (lesson 1 s14): kicker, title, subtitle, two-line disclaimer, logo right (no course kicker, no dots)
-export const ENDC = { kickerY: 300, titleY: 430, titleSize: 96, subY: 540, subSize: 40, disc1Y: 690, disc1Size: 36, disc2Y: 744, disc2Size: 32, maxW: 1240, discMaxW: 1680, logo: [1580, 380, 340] };
+export const ENDC = { kickerY: 300, titleY: 430, titleSize: 96, subY: 540, subSize: 40, disc1Y: 690, disc1Size: 40, disc2Y: 750, disc2Size: 40, maxW: 1240, discMaxW: 1680, logo: [1580, 380, 340] };
 export const kicker = (n) => `THE AI WAVE · LESSON ${n}`;
 // alpha for a scene's main visual (card, table, chart frame, photo): on screen from the first frame with the header
 // (85% -> 100% in 0.4 s), so the frames on both sides of every join show a complete scene (SPEC-v2 3 and 6)
@@ -90,14 +93,15 @@ export function source(str, t, o = {}) {
 
 // opening title card (lesson 1 s02 design). o: { pill, pillA, sub, subA, source } (alphas 0..1, timed by the scene)
 export function titleCard(n, line1, line2, t, o = {}) {
-	const a = 0.85 + 0.15 * appear(t, 0, 0.4); // on screen from frame 0 (no cream flash at the join)
+	const a = 1; // r5: fully drawn at alpha 1.0 on frame 0 (the first frame is the poster/thumbnail)
 	S.text(kicker(n), 120, TITLE.kickerY, { size: KICKER_SIZE, color: C.accent, alpha: a, tag: 'eyebrow' });
 	S.text(line1, 120, TITLE.line1Y, { kind: 'display', size: TITLE.size, color: C.ink, alpha: a, tag: 'headline' });
 	S.text(line2, 120, TITLE.line2Y, { kind: 'display', size: TITLE.size, color: C.ink, alpha: a, tag: 'headline' });
 	if (o.pill) pill(o.pill, 120, TITLE.pillY, { alpha: o.pillA ?? 1, size: TITLE.pillSize });
 	if (o.sub) {
-		if (S.wrap(o.sub, 'body', TITLE.subSize, TITLE.subMaxW).length > 1) throw new Error(`title subtitle wraps: ${o.sub}`);
-		para(o.sub, 120, TITLE.subY, TITLE.subMaxW, { size: TITLE.subSize, color: C.ink2, alpha: o.subA ?? 1 });
+		const sz = TITLE.subSize, kind = o.subKind || 'bodyReg';
+		if (S.wrap(o.sub, kind, sz, TITLE.subMaxW).length > 1) throw new Error(`title subtitle wraps: ${o.sub}`);
+		para(o.sub, 120, TITLE.subY, TITLE.subMaxW, { kind, size: sz, color: C.ink2, alpha: o.subA ?? 1 });
 	}
 	if (o.source) source(o.source, t, { y: TITLE.sourceY, maxW: TITLE.subMaxW });
 }
@@ -107,7 +111,8 @@ export function endCard(kick, title, sub, credits, t, o = {}) {
 	const a = 0.85 + 0.15 * appear(t, 0, 0.4); // content from frame 0 (no blank cream frame before the outro)
 	if (S.wrap(title, 'display', ENDC.titleSize, ENDC.maxW).length > 1) throw new Error(`end title wraps: ${title}`);
 	if (S.wrap(credits, 'body', ENDC.disc2Size, ENDC.discMaxW).length > 1) throw new Error(`disclaimer wraps: ${credits}`);
-	S.text(kick, 120, ENDC.kickerY, { size: 32, color: C.accent, alpha: a });
+	if (S.wrap(sub, 'body', ENDC.subSize, ENDC.maxW).length > 1) throw new Error(`end subtitle wraps: ${sub}`); // r5: one line
+	S.text(kick, 120, ENDC.kickerY, { size: 40, color: C.accent, alpha: a }); // r5 steer: >= 40 px
 	S.text(title, 120, ENDC.titleY, { kind: 'display', size: ENDC.titleSize, color: C.ink, alpha: a });
 	// o.subT / o.discT / o.fadeD: optional earlier timing (defaults = lesson 1: sub 0.4 s, disclaimer 0.7 s, 0.5 s fades)
 	para(sub, 120, ENDC.subY, ENDC.maxW, { size: ENDC.subSize, color: C.ink2, alpha: o.subA ?? appear(t, o.subT ?? 0.4, o.fadeD ?? 0.5) }); // before (or with) the disclaimer (reading order)
@@ -150,13 +155,14 @@ export function stepCard(n, title, x, y, w, h, a, o = {}) {
 	ctx.save(); ctx.globalAlpha *= a;
 	ctx.beginPath(); ctx.arc(x + 56, yy + h / 2, 30, 0, Math.PI * 2); ctx.fillStyle = o.badge || C.accent; ctx.fill();
 	ctx.restore();
-	S.text(String(n), x + 56, yy + h / 2 + 1, { size: 36, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: o.badge || C.accent });
+	S.text(String(n), x + 56, yy + h / 2 + 1, { size: 40, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: o.badge || C.accent });
 	const lines = o.lines || S.wrap(title, 'body', o.size || 40, w - 140); // o.lines: hand-set break (no orphan word)
 	const lh = (o.size || 40) * 1.22;
 	// with a sub line the title sits above centre and the sub below it; r4: the sub arrives with the card (subA only to hide)
-	const y0 = o.sub ? yy + h / 2 - 22 : yy + h / 2 - ((lines.length - 1) * lh) / 2;
+	const big = (o.subSize || 34) >= 40; // r5 steer: 40 px sub lines need a little more room
+	const y0 = o.sub ? yy + h / 2 - (big ? 25 : 22) : yy + h / 2 - ((lines.length - 1) * lh) / 2;
 	lines.forEach((ln, i) => S.text(ln, x + 112, y0 + i * lh, { size: o.size || 40, color: C.ink, baseline: 'middle', alpha: a, bg: o.fill || C.surface }));
-	if (o.sub) S.text(o.sub, x + 112, yy + h / 2 + 30, { size: o.subSize || 34, color: C.ink2, baseline: 'middle', alpha: a * (o.subA ?? 1), bg: o.fill || C.surface });
+	if (o.sub) S.text(o.sub, x + 112, yy + h / 2 + (big ? 31 : 30), { size: o.subSize || 34, color: C.ink2, baseline: 'middle', alpha: a * (o.subA ?? 1), bg: o.fill || C.surface });
 }
 
 export function pill(label, x, y, o = {}) {

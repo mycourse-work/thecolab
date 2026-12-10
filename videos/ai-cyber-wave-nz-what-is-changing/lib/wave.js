@@ -63,17 +63,20 @@ export function header(eyebrow, title, t, ch, nCh = 3, o = {}) {
 
 // ---------- r4 template (SPEC-v2): one layout for all four lessons ----------
 // Lessons 3-4 copy these constants and helpers as they are. All y values are at 1920x1080.
-export const KICKER_SIZE = 30, KICKER_Y = 92;        // course kicker, top-left (header())
+export const KICKER_SIZE = 40, KICKER_Y = 92;        // course kicker, top-left (header()); r5 section 8: no meaningful text under 40 px
 export const HEAD_SIZE = 66, HEAD_Y = 176;           // headline baseline (header())
 export const SOURCE_SIZE = 42;                       // source text px (SPEC-v2 1: at least 42, regular, #263341)
 export const SOURCE_Y = 240;                         // source baseline: text box ~206-250, under the headline
 export const SOURCE_MAXW = 1680;                     // one line only: source() throws if the text would wrap
 export const BAND_BOTTOM = 270;                      // reserved band = headline bottom .. 20 px under the source box
 export const CONTENT_TOP = 290;                      // scene content (cards, photos, labels incl. shadows) starts here
-// title card (lesson 1 s02): kicker, two-line title, accent pill, subtitle, optional source, photo on the right
-export const TITLE = { kickerY: 250, line1Y: 380, line2Y: 510, size: 120, pillY: 580, pillSize: 36, subY: 712, subSize: 38, subMaxW: 840, sourceY: 776, photo: [1000, 90, 800, 700] };
+// title card (lesson 1 s01 since r5): kicker, two-line title, accent pill, subtitle, optional source, photo on the right
+// r5 (SPEC-r5 1 + 8): scene 1, frame 0, everything at full opacity; ONE subtitle line at y 600, 40 px ink2, max 840 px
+// (words cut to fit, never shrunk); no pill, no source.
+export const TITLE = { kickerY: 250, line1Y: 380, line2Y: 510, size: 120, pillY: 580, pillSize: 40, subY: 600, subSize: 40, subMaxW: 840, sourceY: 776, photo: [1000, 90, 800, 700] };
 // end card (lesson 1 s14): kicker, title, subtitle, two-line disclaimer, logo right (no course kicker, no dots)
-export const ENDC = { kickerY: 300, titleY: 430, titleSize: 96, subY: 540, subSize: 40, disc1Y: 690, disc1Size: 36, disc2Y: 744, disc2Size: 32, maxW: 1240, discMaxW: 1680, logo: [1580, 380, 340] };
+export const ENDC = { kickerY: 300, titleY: 430, titleSize: 96, subY: 540, subSize: 40, disc1Y: 690, disc1Size: 40, disc2Y: 746, disc2Size: 40, // r5 s8: >= 40 px
+	 maxW: 1240, discMaxW: 1680, logo: [1580, 380, 340] };
 export const kicker = (n) => `THE AI WAVE · LESSON ${n}`;
 // alpha for a scene's main visual (card, table, chart frame, photo): on screen from the first frame with the header
 // (85% -> 100% in 0.4 s), so the frames on both sides of every join show a complete scene (SPEC-v2 3 and 6)
@@ -90,7 +93,7 @@ export function source(str, t, o = {}) {
 
 // opening title card (lesson 1 s02 design). o: { pill, pillA, sub, subA, source } (alphas 0..1, timed by the scene)
 export function titleCard(n, line1, line2, t, o = {}) {
-	const a = 0.85 + 0.15 * appear(t, 0, 0.4); // on screen from frame 0 (no cream flash at the join)
+	const a = 1; // r5: the first frame is the poster/thumbnail, so the title card is complete at full opacity on frame 0
 	S.text(kicker(n), 120, TITLE.kickerY, { size: KICKER_SIZE, color: C.accent, alpha: a, tag: 'eyebrow' });
 	S.text(line1, 120, TITLE.line1Y, { kind: 'display', size: TITLE.size, color: C.ink, alpha: a, tag: 'headline' });
 	S.text(line2, 120, TITLE.line2Y, { kind: 'display', size: TITLE.size, color: C.ink, alpha: a, tag: 'headline' });
@@ -107,8 +110,9 @@ export function endCard(kick, title, sub, credits, t, o = {}) {
 	const a = 0.85 + 0.15 * appear(t, 0, 0.4); // content from frame 0 (no blank cream frame before the outro)
 	if (S.wrap(title, 'display', ENDC.titleSize, ENDC.maxW).length > 1) throw new Error(`end title wraps: ${title}`);
 	if (S.wrap(credits, 'body', ENDC.disc2Size, ENDC.discMaxW).length > 1) throw new Error(`disclaimer wraps: ${credits}`);
-	S.text(kick, 120, ENDC.kickerY, { size: 32, color: C.accent, alpha: a });
+	S.text(kick, 120, ENDC.kickerY, { size: 40, color: C.accent, alpha: a });
 	S.text(title, 120, ENDC.titleY, { kind: 'display', size: ENDC.titleSize, color: C.ink, alpha: a });
+	if (S.wrap(sub, 'body', ENDC.subSize, ENDC.maxW).length > 1) throw new Error(`end subtitle wraps: ${sub}`); // r5: one line
 	para(sub, 120, ENDC.subY, ENDC.maxW, { size: ENDC.subSize, color: C.ink2, alpha: o.subA ?? appear(t, 0.4, 0.5) }); // before the disclaimer (reading order)
 	const d = appear(t, 0.7, 0.5);
 	S.text('General information, not professional security advice.', 120, ENDC.disc1Y, { size: ENDC.disc1Size, color: C.ink2, alpha: d });
@@ -144,18 +148,18 @@ export function photo(img, x, y, w, h, t, D, o = {}) {
 export function stepCard(n, title, x, y, w, h, a, o = {}) {
 	if (a <= 0.01) return;
 	const ctx = S.getCtx();
-	S.card(x, y + (1 - a) * 16, w, h, { alpha: a, fill: o.fill || C.surface, stroke: o.stroke || C.line });
-	const yy = y + (1 - a) * 16;
+	const yy = o.noRise ? y : y + (1 - a) * 16; // r5c: noRise = fade only, the card never sits below its final y
+	S.card(x, yy, w, h, { alpha: a, fill: o.fill || C.surface, stroke: o.stroke || C.line });
 	ctx.save(); ctx.globalAlpha *= a;
 	ctx.beginPath(); ctx.arc(x + 56, yy + h / 2, 30, 0, Math.PI * 2); ctx.fillStyle = o.badge || C.accent; ctx.fill();
 	ctx.restore();
-	S.text(String(n), x + 56, yy + h / 2 + 1, { size: 36, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: o.badge || C.accent });
+	S.text(String(n), x + 56, yy + h / 2 + 1, { size: 40, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: o.badge || C.accent });
 	const lines = o.lines || S.wrap(title, 'body', o.size || 40, w - 140); // o.lines: hand-set break (no orphan word)
 	const lh = (o.size || 40) * 1.22;
 	// with a sub line the title sits above centre and the sub below it; r4: the sub arrives with the card (subA only to hide)
-	const y0 = o.sub ? yy + h / 2 - 22 : yy + h / 2 - ((lines.length - 1) * lh) / 2;
+	const y0 = o.sub ? yy + h / 2 - (o.titleUp ?? 22) : yy + h / 2 - ((lines.length - 1) * lh) / 2; // r5: titleUp/subDown for 44 + 40 px rows
 	lines.forEach((ln, i) => S.text(ln, x + 112, y0 + i * lh, { size: o.size || 40, color: C.ink, baseline: 'middle', alpha: a, bg: o.fill || C.surface }));
-	if (o.sub) S.text(o.sub, x + 112, yy + h / 2 + 30, { size: o.subSize || 34, color: C.ink2, baseline: 'middle', alpha: a * (o.subA ?? 1), bg: o.fill || C.surface });
+	if (o.sub) S.text(o.sub, x + 112, yy + h / 2 + (o.subDown ?? 30), { size: o.subSize || 34, color: C.ink2, baseline: 'middle', alpha: a * (o.subA ?? 1), bg: o.fill || C.surface });
 }
 
 export function pill(label, x, y, o = {}) {

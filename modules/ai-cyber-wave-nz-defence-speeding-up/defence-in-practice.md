@@ -2,7 +2,7 @@
 
 Attackers are using AI, and New Zealand's National Cyber Security Centre (NCSC) is clear that this raises the speed and scale of attacks. This lesson looks at the other side: the ways defence is getting faster, what AI is already doing for defenders, and what it cannot do yet. It ends with three things you can do this week.
 
-> **Important:** General information only, not professional security advice. Based on publicly available guidance from the NCSC and the other publishers listed under Sources.
+> **Important:** General information only, not professional security advice. Based on publicly available guidance from the NCSC and the other publishers listed under Sources. These organisations have not reviewed or endorsed this course.
 
 ## Speed is the new problem, and the new answer
 
@@ -67,17 +67,15 @@ A caution from the NCSC's 20 November 2026 advice: some "AI security tools origi
 
 ## 4. An honest look at our own experiment
 
-TheColab runs an independent experiment called the Cyber Defence Commons: a swarm of AI agents that reads **published security advisories and records** (the US CISA list of exploited vulnerabilities, NCSC alerts, CVE records and software makers' own advisories) and drafts a wiki for New Zealand defenders. It only reads public pages from those publishers. It never scans, probes or tests anyone's systems.
+TheColab runs an independent experiment called the Cyber Defence Commons: a swarm of AI agents that reads **published security advisories and records** (the US CISA list of exploited vulnerabilities, NCSC alerts, CVE records and software makers' own advisories) and drafts a wiki for New Zealand defenders. It only reads public pages from an approved list of security publishers, such as CISA, the NCSC and Own Your Online, OWASP, FIRST, GitHub advisories and the NZISM. It never scans, probes or tests anyone's systems.
 
-As at 11 December 2026 (01:32 NZ time):
-- it had drafted **5,801** pages, including **3,047** pages on single vulnerabilities
-- **466** pages had been re-checked by its own checking agents against the publisher's own page, and **247** of them needed a correction. The agents made those corrections; no person has reviewed them yet.
+By 11 December 2026 it had drafted **5,801** pages, including **3,047** pages on single vulnerabilities. At 1:30 am on 11 December 2026 its checking agents had re-checked **466** pages and marked **247** as needing a correction. No person has reviewed those calls yet. These counts are a snapshot: they change as the checking goes on.
 
 We also found an error ourselves while writing this lesson: a draft page said Exchange Server 2016's extended support ended in 2020. Microsoft's lifecycle page gives the mainstream end date as October 2020 and the extended end date as October 2025.
 
 What this shows:
 - **AI makes drafting fast.** It produced thousands of draft pages.
-- **Speed is not accuracy.** More than half of the pages re-checked by 11 December 2026 (247 of 466) needed a fix.
+- **The checking step is what makes it usable.** A fast draft is only a starting point until it has been checked against the source.
 - **The source still decides.** Every page in the swarm tells readers to verify against the vendor's own advisory. Treat any AI summary, ours included, as a lead to confirm with the original publisher.
 
 All its pages are drafts, and as at 11 December 2026 most had not been re-checked. The swarm is not an NCSC service and is not endorsed by any agency.
