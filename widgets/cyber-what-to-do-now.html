@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What to do now</title>
+<style>
+  :root {
+    --bg: #F4F1EA; --surface: #FFFFFF; --soft: #FAF8F3; --ink: #263341; --ink-2: #465565;
+    --line: #DCD6C8; --accent: #036DA0; --accent-soft: #E4F4FD;
+    --stop-bg: #FDECEC; --stop-fg: #8E1B1B; --stop-bd: #E59898;
+    --warn-bg: #FEF4E2; --warn-fg: #7C3E06; --warn-bd: #E6B15C;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.4; padding: 10px; }
+  .wrap { max-width: 560px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  h1 { font-size: 1.1rem; line-height: 1.25; }
+  .lead { font-size: 0.84rem; color: var(--ink-2); margin-top: 2px; }
+  .done-btn { display: none; flex-shrink: 0; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+  body.focus-mode .done-btn { display: inline-block; }
+  fieldset { border: 0; margin-top: 10px; }
+  legend { font-size: 0.86rem; font-weight: 700; margin-bottom: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 10px; padding: 7px 10px; font: inherit; font-size: 0.86rem; text-align: left; cursor: pointer; }
+  .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .chip.danger[aria-pressed="true"] { border-color: var(--stop-bd); background: var(--stop-bg); color: var(--stop-fg); }
+  .chip:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .out { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  .empty { font-size: 0.86rem; color: var(--ink-2); }
+  ol.steps { padding-left: 0; list-style: none; counter-reset: s; display: grid; gap: 6px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 8px 10px 8px 38px; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; font-size: 0.88rem; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 9px; top: 8px; width: 21px; height: 21px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.76rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  ol.steps li.urgent { background: var(--stop-bg); border-color: var(--stop-bd); }
+  ol.steps li.urgent::before { background: #B91C1C; }
+  ol.steps li.warn { background: var(--warn-bg); border-color: var(--warn-bd); }
+  ol.steps li.warn::before { background: #9A4508; }
+  .who { display: block; font-weight: 700; }
+  .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .btn { border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 10px; padding: 8px 14px; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+  .btn.secondary { background: var(--surface); color: var(--accent); }
+  .status { font-size: 0.82rem; color: var(--ink-2); margin-top: 6px; min-height: 1.1em; }
+  textarea.fallback { width: 100%; min-height: 120px; margin-top: 8px; font: inherit; font-size: 0.82rem; padding: 8px; border: 1px solid var(--line); border-radius: 8px; display: none; }
+  .note { font-size: 0.76rem; color: var(--ink-2); margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>What to do now</h1>
+      <p class="lead">Pick everything that happened. You get the steps in order, with New Zealand contacts.</p>
+    </div>
+    <button type="button" class="done-btn" id="done">Done</button>
+  </div>
+
+  <fieldset>
+    <legend>What happened?</legend>
+    <div class="chips" id="chips">
+      <button type="button" class="chip danger" data-k="danger" aria-pressed="false">Someone is in danger, or a crime is happening now</button>
+      <button type="button" class="chip" data-k="money" aria-pressed="false">I sent money to a scammer</button>
+      <button type="button" class="chip" data-k="card" aria-pressed="false">Someone has my card or bank details</button>
+      <button type="button" class="chip" data-k="remote" aria-pressed="false">Someone had remote access to my device</button>
+      <button type="button" class="chip" data-k="account" aria-pressed="false">Someone got into one of my accounts</button>
+      <button type="button" class="chip" data-k="text" aria-pressed="false">I got a scam text</button>
+      <button type="button" class="chip" data-k="identity" aria-pressed="false">My ID documents or details were stolen</button>
+      <button type="button" class="chip" data-k="breach" aria-pressed="false">An organisation lost my data</button>
+    </div>
+  </fieldset>
+
+  <div class="out" aria-live="polite">
+    <p class="empty" id="empty">Pick one or more above to see your steps.</p>
+    <ol class="steps" id="steps"></ol>
+    <div class="actions" id="actions" hidden>
+      <button type="button" class="btn" id="copy">Copy steps</button>
+      <button type="button" class="btn secondary" id="reset">Start again</button>
+    </div>
+    <p class="status" id="status"></p>
+    <textarea class="fallback" id="fallback" readonly aria-label="Steps to copy"></textarea>
+  </div>
+  <p class="note">General information, not professional advice. Based on NCSC, Own Your Online, Netsafe, DIA, IDCARE, Police and Privacy Commissioner guidance, checked 10 December 2026. Check numbers on the official sites.</p>
+</div>
+<script>
+(function () {
+  // Every step comes from the lesson "What to do, and who to contact in New Zealand" (sources listed there).
+  var STEPS = [
+    { id: 'danger', when: ['danger'], cls: 'urgent', who: 'Police: call 111', text: 'If someone is in danger or a crime is happening now, call 111 first.' },
+    { id: 'stop', when: ['money', 'card', 'remote', 'account', 'text', 'identity'], who: 'Stop all contact', text: 'Do not reply, click links or pay any more money. Block the sender and mark the message as junk.' },
+    { id: 'remote', when: ['remote'], cls: 'urgent', who: 'Your device', text: 'Disconnect the device from the internet and restart it. This stops further remote access.' },
+    { id: 'bank', when: ['money', 'card', 'remote'], cls: 'urgent', who: 'Your bank, now', text: 'Contact your bank as soon as you can, on its official number or app. It can try to reverse a payment. Ask it to cancel or block a card (you can often block a card in the app, even after hours).' },
+    { id: 'account', when: ['account'], who: 'Your account', text: 'If you can still log in, change the password now, then turn on two-factor authentication and disconnect devices that are not yours. If you are locked out, use the platform’s official recovery steps.' },
+    { id: 'reuse', when: ['account', 'breach', 'identity'], who: 'Other accounts', text: 'Change the password on any other account that used the same password.' },
+    { id: 'issuer', when: ['identity'], who: 'The issuing agency', text: 'If your passport or driver licence was used without permission, report it straight away to the agency that issued it. Check your bank statements for transactions you did not make.' },
+    { id: 'idcare', when: ['identity'], who: 'IDCARE: 0800 121 068', text: 'IDCARE helps if your licence, passport, IRD number, or bank or online account details were taken. Call 0800 121 068 or use the Get Help form on idcare.org.' },
+    { id: 'breach', when: ['breach'], who: 'The organisation', text: 'Ask the organisation whether you are affected. Watch for scam emails that use your real name. If you have been harmed, see privacy.org.nz about a complaint.' },
+    { id: 'text', when: ['text'], who: 'DIA: 7726', text: 'Forward the scam text free to 7726. If you clicked a link or paid, also follow the bank and account steps.' },
+    { id: 'evidence', when: ['money', 'card', 'remote', 'account', 'identity'], who: 'Keep evidence', text: 'Take screenshots of the messages, emails and payment details.' },
+    { id: 'ncsc', when: ['money', 'card', 'remote', 'account', 'identity', 'breach', 'text'], who: 'NCSC: ncsc.govt.nz/report', text: 'Report it with the NCSC online reporting tool. For help with the tool, call 0800 114 115 (free, 7am to 7pm, Monday to Friday).' },
+    { id: 'police', when: ['money', 'card', 'remote', 'identity'], who: 'Police: 105', text: 'You can also report a scam or fraud to Police online at 105.police.govt.nz or by calling 105.' },
+    { id: 'netsafe', when: ['money', 'card', 'remote', 'account', 'text'], who: 'Netsafe: 0508 638 723', text: 'For free, confidential advice on online scams and harm: call 0508 638 723, text “Netsafe” to 4282, or email help@netsafe.org.nz (Monday to Friday, 9am to 5pm).' },
+    { id: 'recovery', when: ['money'], cls: 'warn', who: 'Watch out', text: 'Be very suspicious of anyone other than your bank who offers to recover your money. Never pay a “recovery” fee.' }
+  ];
+  var picked = {};
+  var chips = document.querySelectorAll('.chip');
+  var stepsEl = document.getElementById('steps');
+  var emptyEl = document.getElementById('empty');
+  var actions = document.getElementById('actions');
+  var status = document.getElementById('status');
+  var fallback = document.getElementById('fallback');
+
+  function current() {
+    return STEPS.filter(function (s) { return s.when.some(function (k) { return picked[k]; }); });
+  }
+  function render() {
+    var list = current();
+    stepsEl.innerHTML = '';
+    list.forEach(function (s) {
+      var li = document.createElement('li');
+      if (s.cls) li.className = s.cls;
+      var b = document.createElement('span'); b.className = 'who'; b.textContent = s.who;
+      li.appendChild(b); li.appendChild(document.createTextNode(s.text));
+      stepsEl.appendChild(li);
+    });
+    emptyEl.hidden = list.length > 0;
+    actions.hidden = list.length === 0;
+    status.textContent = '';
+    fallback.style.display = 'none';
+    sendResize();
+  }
+  function asText() {
+    return 'What to do now\n' + current().map(function (s, i) { return (i + 1) + '. ' + s.who + ': ' + s.text; }).join('\n') +
+      '\n(General information, not professional advice. Check numbers on the official sites.)';
+  }
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () {
+      var k = c.getAttribute('data-k');
+      picked[k] = !picked[k];
+      c.setAttribute('aria-pressed', picked[k] ? 'true' : 'false');
+      render();
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function () {
+    picked = {};
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+    render();
+  });
+  document.getElementById('copy').addEventListener('click', function () {
+    var txt = asText();
+    function showFallback() {
+      fallback.value = txt; fallback.style.display = 'block'; fallback.focus(); fallback.select();
+      status.textContent = 'Copying is blocked here. The steps are selected below: press and hold (or Ctrl+C) to copy.';
+      sendResize();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { status.textContent = 'Copied. Paste it into a note or a message.'; }, showFallback);
+    } else { showFallback(); }
+  });
+  document.getElementById('done').addEventListener('click', function () {
+    window.parent.postMessage({ type: 'widget-focus-exit' }, '*');
+  });
+  window.addEventListener('message', function (event) {
+    var msg = event && event.data;
+    if (!msg || msg.type !== 'widget-mode') return;
+    document.body.classList.toggle('focus-mode', msg.mode === 'focus');
+    sendResize();
+  });
+  function sendResize() {
+    window.parent.postMessage({ type: 'widget-resize', height: document.documentElement.scrollHeight }, '*');
+  }
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sendResize).observe(document.body);
+  render();
+  window.parent.postMessage({ type: 'widget-ready' }, '*');
+  setTimeout(sendResize, 60);
+})();
+</script>
+</body>
+</html>

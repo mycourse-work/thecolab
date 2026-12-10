@@ -1,0 +1,27 @@
+{
+  "id": "cyber-safe-you-nz-keep-devices-current",
+  "title": "Keep your devices current",
+  "description": "Why updates matter, what CISA's list of exploited flaws shows about routers, storage boxes and cameras, how to spot an end-of-life phone, computer or router, and the few settings that keep the fixes coming.",
+  "estimatedDuration": "20 minutes",
+  "tags": ["updates", "end-of-life", "routers", "windows-10", "nz"],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Keep your devices current video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "updates-and-end-of-life",
+      "title": "Updates, end-of-life devices and your router",
+      "type": "content",
+      "markdownPath": "updates-and-end-of-life.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Keep your devices current quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}
