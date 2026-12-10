@@ -1,0 +1,142 @@
+{
+  "title": "Who does what quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your neighbour typed her card number into a website linked from a parcel text a few minutes ago. What should she do first?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Wait a day to see whether any money actually leaves the account.",
+          "correct": false,
+          "feedback": "Waiting gives the scammer time. Speed matters: contact the bank as soon as you can."
+        },
+        {
+          "id": "q1_b",
+          "text": "Ring her bank on the number from its website or her card, then report it.",
+          "correct": true,
+          "feedback": "Correct. The bank can act on the card and payments fastest. Then report to the NCSC and forward the text to 7726."
+        },
+        {
+          "id": "q1_c",
+          "text": "Reply to the text and ask the sender to cancel the payment.",
+          "correct": false,
+          "feedback": "Replying confirms your number is active and puts you back in touch with the scammer. Call your bank instead."
+        }
+      ],
+      "feedback": "Own Your Online's advice is to contact your bank as soon as you can if money or card details have gone to a scammer, because the bank can try to stop or reverse the payment. Then report to the NCSC and forward the text to 7726."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which number do you forward a scam text message to, for free, in New Zealand?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "7726, the Department of Internal Affairs service",
+          "correct": true,
+          "feedback": "Correct. 7726 is free, and DIA replies asking you to complete the report."
+        },
+        {
+          "id": "q2_b",
+          "text": "111, the emergency line for Police, Fire and Ambulance",
+          "correct": false,
+          "feedback": "111 is for emergencies, when someone is in danger or it is happening now. A scam text goes to 7726."
+        },
+        {
+          "id": "q2_c",
+          "text": "105, the Police non-emergency line",
+          "correct": false,
+          "feedback": "105 is the Police non-emergency line for crimes such as fraud. Scam texts themselves are forwarded to 7726."
+        }
+      ],
+      "feedback": "Forward scam and spam texts free to 7726. The Department of Internal Affairs replies asking you to complete the report. 111 is for emergencies and 105 is for Police non-emergency reports."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_RESPONSE",
+      "question": "A teenager in your family is being threatened online by someone who says they will share private photos. Which organisations are set up to help? Select all that apply.",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Netsafe, the approved agency under the Harmful Digital Communications Act 2015",
+          "correct": true,
+          "feedback": "Correct. Netsafe helps people experiencing online harm, including threats and harassment."
+        },
+        {
+          "id": "q3_b",
+          "text": "NZ Police, on 111 if they feel unsafe right now",
+          "correct": true,
+          "feedback": "Correct. If someone is in danger or it is happening now, call 111."
+        },
+        {
+          "id": "q3_c",
+          "text": "The Department of Internal Affairs 7726 text service",
+          "correct": false,
+          "feedback": "7726 is for forwarding scam and spam text messages, not threats."
+        },
+        {
+          "id": "q3_d",
+          "text": "The Privacy Commissioner's NotifyUs breach tool for organisations",
+          "correct": false,
+          "feedback": "NotifyUs is the tool organisations use to report serious privacy breaches, not a help line for individuals facing threats."
+        }
+      ],
+      "feedback": "Netsafe is the approved agency for harmful digital communications (0508 638 723, or text 'Netsafe' to 4282), and Police deal with threats and crime, on 111 if anyone is in danger. 7726 is for scam texts, and NotifyUs is for organisations reporting privacy breaches."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Someone rings saying they are from the NCSC and need you to move your savings to a 'safe account' today. What is the best response?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Do what they say, because government security agencies often phone people.",
+          "correct": false,
+          "feedback": "The NCSC says it does not generally initiate unsolicited contact by phone. A request to move money is a strong warning sign."
+        },
+        {
+          "id": "q4_b",
+          "text": "Hang up, then check by calling a number you look up yourself, and report it.",
+          "correct": true,
+          "feedback": "Correct. Hang up, check with a number you look up yourself, then report it to the NCSC."
+        },
+        {
+          "id": "q4_c",
+          "text": "Keep them talking while you ask for their staff ID number.",
+          "correct": false,
+          "feedback": "Staying on the line gives the caller more chances to pressure you, and a fake caller can invent an ID. Hang up and check independently."
+        }
+      ],
+      "feedback": "In 2026 the NCSC warned about scam calls using its name and said it does not generally make unsolicited phone calls. Hang up, check using a number you find yourself on the official website, and report the call."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "While booking a hall online, you notice the page shows another person's booking and phone number. What is the right thing to do?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Try a few more bookings to see how much is exposed before telling anyone.",
+          "correct": false,
+          "feedback": "Testing further is not your job and can break the law: accessing a computer system without authorisation is an offence under section 252 of the Crimes Act 1961."
+        },
+        {
+          "id": "q5_b",
+          "text": "Post a screenshot online so the organisation is pushed to fix it quickly.",
+          "correct": false,
+          "feedback": "Publishing it exposes the other person's details further. Report it privately instead."
+        },
+        {
+          "id": "q5_c",
+          "text": "Stop, tell the organisation, or report it to the NCSC to pass on.",
+          "correct": true,
+          "feedback": "Correct. The organisation, or the NCSC on your behalf, can fix it safely. You can ask to stay anonymous."
+        }
+      ],
+      "feedback": "Stop there and report it. Tell the organisation through its published contacts, or use the NCSC's coordinated vulnerability disclosure service, where you can ask to stay anonymous. Accessing a computer system without authorisation is an offence under section 252 of the Crimes Act 1961."
+    }
+  ]
+}
