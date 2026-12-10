@@ -1,0 +1,136 @@
+{
+  "title": "Scams get personal quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your phone gets a voice note that sounds exactly like your daughter. She says she is in trouble and needs money sent tonight. What is the best first step?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Ask for your family's secret word, then hang up and call her back on her usual number.",
+          "correct": true,
+          "feedback": "Correct. The FBI recommends a secret family word or phrase, and the NCSC advises contacting family on their regular number to check."
+        },
+        {
+          "id": "q1_b",
+          "text": "Listen again carefully; if it sounds like her, send the money quickly.",
+          "correct": false,
+          "feedback": "AI voices can sound nearly identical to the real person. Check another way before any money moves."
+        },
+        {
+          "id": "q1_c",
+          "text": "Reply to the voice note asking for her bank details so you can pay directly.",
+          "correct": false,
+          "feedback": "That keeps you talking to whoever sent the message. Use the family word and call back on a number you already have."
+        }
+      ],
+      "feedback": "You don't need to tell whether a voice is fake. A secret word and a call back on a known number do the checking for you."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Why are spelling mistakes a less reliable warning sign than they used to be?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Banks now send messages with deliberate spelling mistakes.",
+          "correct": false,
+          "feedback": "There is no such practice. The change is that AI can write scam messages without errors."
+        },
+        {
+          "id": "q2_b",
+          "text": "AI tools can fix the errors that used to give scams away, copy writing styles and translate messages.",
+          "correct": true,
+          "feedback": "Correct. The FBI says AI can \"correct for human errors that might otherwise serve as warning signs of fraud\", and NCSC NZ lists mimicking writing styles and translation."
+        },
+        {
+          "id": "q2_c",
+          "text": "Spelling mistakes were never a sign of scams.",
+          "correct": false,
+          "feedback": "They often were. The UK NCSC noted the \"spelling and grammatical mistakes that often reveal phishing\"; AI now removes many of them."
+        }
+      ],
+      "feedback": "Judge a message by what it asks you to do (pay, click, share details, hurry), not by how well it is written."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "What does New Zealand's NCSC say about deepfake video and voice scams like the 2024 Hong Kong case?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "They are already the most common scam reported in New Zealand.",
+          "correct": false,
+          "feedback": "No. The NCSC said these events are not yet common here, though scams in general are the largest category reported."
+        },
+        {
+          "id": "q3_b",
+          "text": "They cannot happen in New Zealand because local banks block them.",
+          "correct": false,
+          "feedback": "The NCSC does not say that. It says we may see them more often as the technology develops."
+        },
+        {
+          "id": "q3_c",
+          "text": "They are not yet common in New Zealand, but we may see them more often as the technology develops.",
+          "correct": true,
+          "feedback": "Correct. That is the NCSC's own wording, and it is a good reason to set up checking habits now."
+        }
+      ],
+      "feedback": "Calm and accurate: deepfake payment scams are rare here so far, while scams and fraud overall were the largest type of incident reported to the NCSC in the year to June 2026."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "At work, an email that looks like it is from a regular supplier says their bank account has changed and asks you to pay this week's invoice to the new account. What does the NCSC's advice point to?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Pay it, because the email uses the supplier's real logo and writing style.",
+          "correct": false,
+          "feedback": "AI can copy branding and writing style. Use an agreed check before money moves."
+        },
+        {
+          "id": "q4_b",
+          "text": "Reply to the email to ask whether the change is genuine.",
+          "correct": false,
+          "feedback": "A reply goes to whoever sent the email, who may be the scammer. Check through a separate channel."
+        },
+        {
+          "id": "q4_c",
+          "text": "Check the change by phone on the number already on file, as part of an agreed process, before paying.",
+          "correct": true,
+          "feedback": "Correct. The NCSC advises agreed offline processes for verifying important decisions, such as calling back on a number you trust."
+        }
+      ],
+      "feedback": "A simple team rule helps: every new payee or change of bank details is checked by phone on a known number, and nobody is in trouble for slowing a payment to check."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Someone you help has just paid a scammer by bank transfer. In New Zealand, what should they do first?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Wait a week to see whether the money comes back on its own.",
+          "correct": false,
+          "feedback": "Time matters. The sooner the bank knows, the better its chance of reversing the payment."
+        },
+        {
+          "id": "q5_b",
+          "text": "Contact their bank as soon as they can, then report it to the NCSC.",
+          "correct": true,
+          "feedback": "Correct. Own Your Online says to contact your bank as soon as you can because it can try to reverse the payment, then report to the NCSC (0800 114 115)."
+        },
+        {
+          "id": "q5_c",
+          "text": "Forward the scammer's messages to their friends as a warning.",
+          "correct": false,
+          "feedback": "Warning people is kind, but the bank comes first. Scam texts can be forwarded free to 7726, the Department of Internal Affairs' spam service."
+        }
+      ],
+      "feedback": "Bank first, then the NCSC on 0800 114 115 or ncsc.govt.nz/report. Forward scam texts free to 7726. If anyone is in immediate danger, call 111."
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "title": "What is changing quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "In Mandiant's tracking, what happened to the average time attackers took to exploit a security flaw between 2018 and 2023?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "It stayed about the same, at around two months.",
+          "correct": false,
+          "feedback": "Not quite. Mandiant's average fell from 63 days in 2018 to 2019 to five days in 2023."
+        },
+        {
+          "id": "q1_b",
+          "text": "It rose, because software makers now fix flaws more slowly.",
+          "correct": false,
+          "feedback": "No. The time to exploit fell sharply; Mandiant's figures went from 63 days down to five."
+        },
+        {
+          "id": "q1_c",
+          "text": "It fell from about 63 days to about five days.",
+          "correct": true,
+          "feedback": "Correct. Mandiant reported an average of 63 days in 2018 to 2019 and five days in 2023, while noting the average leaves out unusual cases."
+        }
+      ],
+      "feedback": "Mandiant (Google Cloud, October 2024) reported average time to exploit falling from 63 days (2018 to 2019) to 32 days (2021 to 2022) and five days (2023)."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "CISA's list of known exploited flaws grew from 186 additions in 2024 to 337 in 2026 (to 9 December). Which reading of that is accurate?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "More flaws were confirmed as used in real attacks and added to the list; it is not a count of attacks.",
+          "correct": true,
+          "feedback": "Correct. The catalog lists flaws CISA has confirmed are being exploited. A longer list means more confirmed exploited flaws, not a measured number of attacks."
+        },
+        {
+          "id": "q2_b",
+          "text": "The number of cyber attacks worldwide almost doubled.",
+          "correct": false,
+          "feedback": "The catalog does not count attacks. It lists flaws CISA has confirmed attackers are using."
+        },
+        {
+          "id": "q2_c",
+          "text": "Every year since the list began has added more flaws than the year before.",
+          "correct": false,
+          "feedback": "No. 2023 (187) and 2024 (186) were flat, and 2021 and 2022 included a backlog of older flaws. The rise is in 2025 and 2026."
+        }
+      ],
+      "feedback": "Counted from CISA's catalog data (version 2026.12.09): 187 added in 2023, 186 in 2024, 245 in 2025 and 337 in 2026 to 9 December."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "According to New Zealand's NCSC and other public reports, how are attackers mainly using AI today?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Mainly to invent entirely new kinds of attack that existing defences cannot stop.",
+          "correct": false,
+          "feedback": "The reports describe something less dramatic: AI speeding up and scaling familiar methods such as phishing and exploiting unpatched systems."
+        },
+        {
+          "id": "q3_b",
+          "text": "To make familiar attacks faster and larger: convincing phishing, deepfakes, scouting targets and speed.",
+          "correct": true,
+          "feedback": "Correct. NCSC NZ says AI is used to enhance the speed and scale of attacks, create deepfakes, run targeted phishing and do reconnaissance at scale."
+        },
+        {
+          "id": "q3_c",
+          "text": "Not at all; there is no public evidence that attackers use AI.",
+          "correct": false,
+          "feedback": "There is evidence. NCSC NZ, the UK NCSC, Google and Anthropic have all published reports of attackers using AI."
+        }
+      ],
+      "feedback": "NCSC NZ's 2025 report puts it this way: \"AI doesn't reinvent cybercrime, but it supercharges methods and scale.\""
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which statement about the limits of the evidence is supported by the reports in this module?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Google found AI malware in 2025 that could already break into any device.",
+          "correct": false,
+          "feedback": "The reverse. Google said the malware it found in 2025 did \"not demonstrate an ability to compromise a victim network or device.\""
+        },
+        {
+          "id": "q4_b",
+          "text": "Anthropic's report says the AI tool worked perfectly and never made mistakes.",
+          "correct": false,
+          "feedback": "Anthropic said its tool \"occasionally hallucinated credentials\", which it called an obstacle to fully autonomous attacks."
+        },
+        {
+          "id": "q4_c",
+          "text": "Some AI-driven malware is still experimental, and automated attack tools are fast but noisy.",
+          "correct": true,
+          "feedback": "Correct. Google described early AI malware as experimental, and said automated attack tools currently \"trade stealth for velocity\"."
+        }
+      ],
+      "feedback": "Good reporting includes the limits. Several sources describe early, experimental or error-prone uses of AI alongside the real ones."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "New Zealand's NCSC says the best defence against attacks, by humans or AI, is still effective security controls. Which set of actions fits that advice for a household this week?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Buy a new antivirus product and wait until AI attacks are more common before changing anything else.",
+          "correct": false,
+          "feedback": "The NCSC says the urgency has changed, and no specific product is required. Updates, replacing unsupported devices and two-factor authentication come first."
+        },
+        {
+          "id": "q5_b",
+          "text": "Turn off updates so nothing changes unexpectedly, and use one strong password everywhere.",
+          "correct": false,
+          "feedback": "Both make things worse. Updates close known holes, and reusing one password means one leak opens every account."
+        },
+        {
+          "id": "q5_c",
+          "text": "Turn on automatic updates, replace devices that no longer get updates, and turn on two-factor authentication.",
+          "correct": true,
+          "feedback": "Correct. These close known holes quickly, remove devices that can't be fixed, and protect accounts if a password leaks."
+        }
+      ],
+      "feedback": "NCSC NZ: \"What has changed is the urgency.\" Own Your Online recommends automatic updates and two-factor authentication for banking, email and social media."
+    }
+  ]
+}
