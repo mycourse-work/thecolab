@@ -1,0 +1,125 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s10 habit 3: same chips (habit 3 lights) and the same doors; the kept three swing shut and lock, the two taken off
+// the internet (and their tag) leave, and the three checks stack in their place, each complete at its words.
+import * as B from '../lib/biz.js';
+import { TIMING, at } from './timing.js';
+const { S, C, ease, seg, clamp, lerp } = B;
+await B.setup();
+const ID = 's10', D = TIMING[ID].dur;
+window.SCENE = { duration: D };
+const tThird = at(ID, 'Third'), tLock = at(ID, 'lock') - 0.1;
+const CHECKS = [
+	['Keep them updated', at(ID, 'Keep them updated') - 0.1],
+	['Change default passwords', at(ID, 'change default') - 0.1],
+	['Require two-factor sign-in for remote logins', at(ID, 'require two-factor') - 0.1],
+];
+const tClear = tLock + 1.3; // doors finish locking, then the two shut-off tiles leave to make room for the checks
+
+// ---- shared with s08-s10 (identical block): the three habit chips + the door tiles ----
+const HABITS = ['Know your doors', 'Shut what you don’t need', 'Lock the rest'];
+const CHIP = { y: 240, h: 84, size: 40 };
+// active: fractional index of the active habit (-1 = none yet); alphaFor(i): entrance of chip i
+function habitChips(t, active, alphaFor) {
+	const c = B.ctx();
+	c.save(); c.font = S.font('body', CHIP.size);
+	const ws = HABITS.map((h) => Math.round(c.measureText(h).width) + 122);
+	c.restore();
+	const gap = (1680 - ws.reduce((p, q) => p + q, 0)) / 2;
+	let x = 120;
+	HABITS.forEach((h, i) => {
+		const a = alphaFor(i), w = ws[i];
+		if (a > 0.02) {
+			const k = clamp(1 - Math.abs(active - i)), on = k > 0.5, dy = (1 - a) * 12, cy = CHIP.y + CHIP.h / 2 + dy;
+			B.card(x, CHIP.y + dy, w, CHIP.h, { fill: C.surface, stroke: C.line, alpha: a, r: CHIP.h / 2 });
+			if (k > 0.01) B.card(x, CHIP.y + dy, w, CHIP.h, { fill: B.BLUE.bg, stroke: B.BLUE.solid, lw: 3, alpha: a * k, r: CHIP.h / 2, shadow: false });
+			B.stepNum(i + 1, x + 46, cy, 56, B.BLUE, a); // template numeral (serif, accent circle) on every chip
+			S.text(h, x + 88, cy + 1, { size: CHIP.size, baseline: 'middle', color: on ? B.BLUE.fg : C.ink2, alpha: a, bg: on ? B.BLUE.bg : C.surface, tag: 'habit' });
+		}
+		x += w + gap;
+	});
+}
+const TILES = [['Firewall', 'firewall'], ['VPN', 'globe'], ['Remote tool', 'link'], ['Old file server', 'server'], ['Cameras', 'camera']];
+const TILE = { y: 414, h: 280, w: 312, gap: 30 }; // tiles 414-694, clear of the source band (from 724)
+const tileX = (i) => 120 + i * (TILE.w + TILE.gap);
+const GREY = { bg: '#ECE9E2', bd: '#CEC8BA', solid: '#8A939D' };
+// one door tile. o: h (tile height, default TILE.h), a (entrance), shut 0..1 (door swings closed), grey 0..1 (taken off the internet), lock 0..1 (lock badge)
+function doorTile(i, o) {
+	const c = B.ctx(), [label, ic] = TILES[i];
+	const a = o.a ?? 1, shut = o.shut ?? 0, grey = o.grey ?? 0, lock = o.lock ?? 0;
+	if (a <= 0.02) return;
+	const x = tileX(i), y = TILE.y + (1 - a) * 14, isGrey = grey > 0.5, th0 = o.h ?? TILE.h;
+	B.card(x, y, TILE.w, th0, { fill: isGrey ? C.surface2 : C.surface, stroke: lock > 0.5 ? B.GREEN.bd : C.line, alpha: a });
+	// doorway: amber while open to the internet, grey once off it, green once locked
+	const st = lock > 0.5 ? B.GREEN : isGrey ? GREY : B.AMBER;
+	const fh = th0 - 104, fw = Math.round(Math.min(150, fh * 0.7)), fx = x + TILE.w / 2 - fw / 2, fy = y + 22; // leaves stay clear of the label
+	c.save(); c.globalAlpha *= a;
+	c.fillStyle = st.bg; c.fillRect(fx, fy, fw, fh);
+	c.restore();
+	// door panel hinged on the left: open = swung out towards us (115 deg), shut = flat in the frame
+	const th = (1 - ease.inOut(shut)) * 2.0, ex = fx + fw * Math.cos(th), grow = -12 * Math.sin(2 * th);
+	c.save(); c.globalAlpha *= a;
+	c.beginPath(); c.moveTo(fx, fy); c.lineTo(ex, fy - grow); c.lineTo(ex, fy + fh + grow); c.lineTo(fx, fy + fh); c.closePath();
+	c.fillStyle = shut > 0.98 ? (lock > 0.5 ? '#D3EBDB' : isGrey ? '#DDD9D0' : C.surface) : C.surface; c.fill();
+	c.lineWidth = 3; c.strokeStyle = st.solid; c.stroke();
+	if (shut > 0.6) { c.beginPath(); c.arc(fx + fw * 0.89, fy + fh * 0.52, 6, 0, Math.PI * 2); c.fillStyle = st.solid; c.fill(); }
+	c.lineWidth = 4; c.strokeStyle = st.solid; c.strokeRect(fx, fy, fw, fh);
+	c.restore();
+	// the device sits in the doorway (and stays readable on the shut door)
+	c.save(); c.globalAlpha *= a;
+	B.icon(ic, fx + fw / 2, fy + fh / 2, Math.round(fw * 0.6), st.solid);
+	c.restore();
+	S.text(label, x + TILE.w / 2, y + th0 - 26, { size: 40, align: 'center', color: isGrey ? C.muted : C.ink, alpha: a, bg: isGrey ? C.surface2 : C.surface, tag: 'tile' });
+	if (lock > 0.01) {
+		const s = ease.back(clamp(lock));
+		c.save(); c.translate(x + TILE.w - 40, y + 40); c.scale(s, s);
+		B.iconDisc('lock', 0, 0, 64, B.GREEN, 1);
+		c.restore();
+	}
+}
+// "Off the internet" tag over the last two tiles, with a bracket down to them
+function offTag(t, a) {
+	if (a <= 0.02) return;
+	const x0 = tileX(3) + 16, x1 = tileX(4) + TILE.w - 16, cx = (x0 + x1) / 2, c = B.ctx();
+	c.save(); c.globalAlpha *= a; c.strokeStyle = GREY.solid; c.lineWidth = 3;
+	c.beginPath(); c.moveTo(x0, TILE.y - 2); c.lineTo(x0, 402); c.lineTo(x1, 402); c.lineTo(x1, TILE.y - 2); c.stroke(); c.restore();
+	const w = 330;
+	c.save(); c.globalAlpha *= a; S.rrect(cx - w / 2, 338, w, 54, 27); c.fillStyle = '#ECE9E2'; c.fill(); c.lineWidth = 2; c.strokeStyle = GREY.bd; c.stroke(); c.restore();
+	S.text('Off the internet', cx, 366, { size: 40, align: 'center', baseline: 'middle', color: C.ink2, alpha: a, bg: '#ECE9E2', tag: 'off' });
+}
+// ---- end shared block ----
+
+// check cards: stacked where tiles 4-5 were (x 1146-1800), ending y 694 (source band from 724)
+const CK = { x: 1146, w: 654, ys: [344, 454, 564], hs: [94, 94, 130] };
+
+window.renderAt = (t) => {
+	S.begin();
+	B.header(t, 'Protect your business · Lesson 1', 'Habit 3: lock the doors you keep');
+	// all three checks are on Own Your Online's top tips page (updates, 2FA, default credentials; FACTS F16)
+	B.source(t, 'Own Your Online · Top online security tips · checked 10 Dec 2026');
+	habitChips(t, 2, () => 1); // gate r6 minor: pill 3 highlighted from the scene start, matching the "Habit 3" heading
+	// tiles as s09 left them; the kept three swing shut and get a lock at "lock"
+	{ const cx = B.ctx(); cx.save(); cx.font = S.font('body', 40); const bw = cx.measureText('Example').width + 40; cx.restore(); B.E.badge('Example', 1800 - bw, 120, 'info', { size: 40, h: 66 }); } // defects r (item 12): series fixed spot
+	const off = B.exit(t, tClear, 0.5);
+	for (let i = 0; i < 5; i++) {
+		if (i >= 3) { doorTile(i, { a: off, shut: 1, grey: 1 }); continue; }
+		const t0 = tLock + i * 0.12;
+		doorTile(i, { shut: seg(t, t0, t0 + 0.7), lock: seg(t, t0 + 0.55, t0 + 0.95) });
+	}
+	offTag(t, off);
+	// three checks, each arriving complete (card + icon + words) at its words
+	CHECKS.forEach(([label, t0], i) => {
+		const a = B.enter(t, Math.max(t0, tClear + 0.5), 0.5);
+		if (a <= 0.02) return;
+		const x = CK.x, w = CK.w, hh = CK.hs[i], y = CK.ys[i] + (1 - a) * 14;
+		B.card(x, y, w, hh, { fill: B.GREEN.bg, stroke: B.GREEN.bd, alpha: a });
+		B.iconDisc('arrowRight', x + 54, y + hh / 2, 64, B.GREEN, a); // an action to take, not a tick (already done)
+		const lines = S.wrap(label, 'body', 40, w - 130);
+		const y0 = y + hh / 2 + 14 - (lines.length - 1) * 23;
+		lines.forEach((ln, j) => S.text(ln, x + 106, y0 + j * 46, { size: 40, color: B.GREEN.fg, alpha: a, bg: B.GREEN.bg, maxW: w - 130 }));
+	});
+	B.grain(t, 0.04);
+	B.finish(t, { D, in: 'headerBand', out: 'full' });
+};
+window.__ready = true;
+</script></body></html>

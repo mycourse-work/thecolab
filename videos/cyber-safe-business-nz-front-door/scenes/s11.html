@@ -1,0 +1,47 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s11 do this week (DECISIONS-R4 T4, the closing template for all four lessons): three white rows, each arriving
+// COMPLETE (serif numeral badge, action, empty checkbox) on its words; disclaimer under row 3 from frame 0.
+// Empty checkboxes: these are things to do, not things already done.
+import * as B from '../lib/biz.js';
+import { TIMING, at } from './timing.js';
+const { S, C } = B;
+await B.setup();
+const ID = 's11', D = TIMING[ID].dur;
+window.SCENE = { duration: D };
+// [action, row in]. Row 1 on "This week" (same sentence as its action), so the scene never sits on its title alone.
+const ACTIONS = [
+	['Ask your IT provider for the list of internet-facing systems', at(ID, 'This week') - 0.05],
+	['Check every remote login needs two-factor sign-in', at(ID, 'Check') - 0.1],
+	['Subscribe to NCSC alerts at ncsc.govt.nz', at(ID, 'subscribe') - 0.1],
+];
+const X = 120, W = 1680, H = 140, Y0 = 250, GAP = 20; // R7: row 3 ends y 710
+const DISC_TOP = Y0 + 2 * (H + GAP) + H + 60;          // R7: disclaimer cap top 60 px below row 3 (y 770)
+const DISC_BASE = DISC_TOP + Math.round(36 * 0.727);   // Inter cap height 0.727 em -> baseline y 796
+
+function checkbox(cx, cy, s, a) {
+	const c = B.ctx();
+	c.save(); c.globalAlpha *= a;
+	S.rrect(cx - s / 2, cy - s / 2, s, s, 10); c.fillStyle = '#FFFFFF'; c.fill();
+	c.lineWidth = 4; c.strokeStyle = B.BLUE.solid; c.stroke();
+	c.restore();
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	B.header(t, 'Protect your business · Lesson 1', 'Do this week');
+	ACTIONS.forEach(([label, t0], i) => {
+		const y = Y0 + i * (H + GAP), f = B.enter(t, t0, 0.5);
+		if (f <= 0.02) return;
+		const dy = (1 - f) * 14;
+		B.card(X, y + dy, W, H, { fill: C.surface, stroke: C.line, alpha: f });
+		B.stepNum(i + 1, X + 76, y + H / 2 + dy, 84, B.BLUE, f);
+		checkbox(X + W - 76, y + H / 2 + dy, 56, f);
+		S.text(label, X + 150, y + H / 2 + 1 + dy, { size: 44, baseline: 'middle', color: C.ink, alpha: f, bg: C.surface, maxW: W - 320 });
+	});
+	S.text('General information, not professional security or legal advice.', X, DISC_BASE, { kind: 'bodyReg', size: 36, color: C.ink2, tag: 'disclaimer' });
+	B.grain(t, 0.04);
+	B.finish(t, { D, in: 'full', out: null });
+};
+window.__ready = true;
+</script></body></html>

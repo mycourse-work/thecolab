@@ -1,0 +1,2631 @@
+{
+ "total": 186.8332,
+ "words": 328,
+ "wpm": 105.3,
+ "max_gap": 1.463,
+ "scenes": [
+  {
+   "id": "s01",
+   "start": 0.0,
+   "dur": 15.6333,
+   "clips": [
+    {
+     "id": "s01a",
+     "on": 0.5,
+     "off": 2.9,
+     "caption": "Your business has doors onto the internet."
+    },
+    {
+     "id": "s01b",
+     "on": 4.3,
+     "off": 9.7,
+     "caption": "New Zealand’s NCSC says leaving them unsecured is like leaving the doors open."
+    },
+    {
+     "id": "s01c",
+     "on": 11.1,
+     "off": 14.67,
+     "caption": "Let’s look at which doors get tried, and how to lock them."
+    }
+   ],
+   "segments": [
+    {
+     "clip": "s01a",
+     "src0": 0.0,
+     "src1": 2.64,
+     "dst0": 0.43
+    },
+    {
+     "clip": "s01b",
+     "src0": 0.0,
+     "src1": 5.6,
+     "dst0": 4.2499
+    },
+    {
+     "clip": "s01c",
+     "src0": 0.0,
+     "src1": 2.22,
+     "dst0": 11.0598
+    },
+    {
+     "clip": "s01c",
+     "src0": 2.22,
+     "src1": 3.52,
+     "dst0": 13.6298
+    }
+   ],
+   "words": [
+    {
+     "w": "Your",
+     "s": 0.43,
+     "e": 0.67,
+     "clip": "s01a"
+    },
+    {
+     "w": "business",
+     "s": 0.75,
+     "e": 1.15,
+     "clip": "s01a"
+    },
+    {
+     "w": "has",
+     "s": 1.23,
+     "e": 1.39,
+     "clip": "s01a"
+    },
+    {
+     "w": "doors",
+     "s": 1.47,
+     "e": 1.87,
+     "clip": "s01a"
+    },
+    {
+     "w": "onto",
+     "s": 1.95,
+     "e": 2.19,
+     "clip": "s01a"
+    },
+    {
+     "w": "the",
+     "s": 2.23,
+     "e": 2.27,
+     "clip": "s01a"
+    },
+    {
+     "w": "internet.",
+     "s": 2.35,
+     "e": 2.9,
+     "clip": "s01a"
+    },
+    {
+     "w": "New",
+     "s": 4.25,
+     "e": 4.41,
+     "clip": "s01b"
+    },
+    {
+     "w": "Zealand’s",
+     "s": 4.49,
+     "e": 4.89,
+     "clip": "s01b"
+    },
+    {
+     "w": "NCSC",
+     "s": 4.97,
+     "e": 5.93,
+     "clip": "s01b"
+    },
+    {
+     "w": "says",
+     "s": 6.09,
+     "e": 6.33,
+     "clip": "s01b"
+    },
+    {
+     "w": "leaving",
+     "s": 6.65,
+     "e": 6.89,
+     "clip": "s01b"
+    },
+    {
+     "w": "them",
+     "s": 6.97,
+     "e": 7.13,
+     "clip": "s01b"
+    },
+    {
+     "w": "unsecured",
+     "s": 7.25,
+     "e": 7.93,
+     "clip": "s01b"
+    },
+    {
+     "w": "is",
+     "s": 8.09,
+     "e": 8.17,
+     "clip": "s01b"
+    },
+    {
+     "w": "like",
+     "s": 8.25,
+     "e": 8.41,
+     "clip": "s01b"
+    },
+    {
+     "w": "leaving",
+     "s": 8.49,
+     "e": 8.81,
+     "clip": "s01b"
+    },
+    {
+     "w": "the",
+     "s": 8.85,
+     "e": 8.89,
+     "clip": "s01b"
+    },
+    {
+     "w": "doors",
+     "s": 8.97,
+     "e": 9.29,
+     "clip": "s01b"
+    },
+    {
+     "w": "open.",
+     "s": 9.37,
+     "e": 9.7,
+     "clip": "s01b"
+    },
+    {
+     "w": "Let’s",
+     "s": 11.06,
+     "e": 11.3,
+     "clip": "s01c"
+    },
+    {
+     "w": "look",
+     "s": 11.38,
+     "e": 11.46,
+     "clip": "s01c"
+    },
+    {
+     "w": "at",
+     "s": 11.54,
+     "e": 11.62,
+     "clip": "s01c"
+    },
+    {
+     "w": "which",
+     "s": 11.7,
+     "e": 11.86,
+     "clip": "s01c"
+    },
+    {
+     "w": "doors",
+     "s": 11.94,
+     "e": 12.26,
+     "clip": "s01c"
+    },
+    {
+     "w": "get",
+     "s": 12.38,
+     "e": 12.5,
+     "clip": "s01c"
+    },
+    {
+     "w": "tried,",
+     "s": 12.58,
+     "e": 13.22,
+     "clip": "s01c"
+    },
+    {
+     "w": "and",
+     "s": 13.69,
+     "e": 13.81,
+     "clip": "s01c"
+    },
+    {
+     "w": "how",
+     "s": 13.89,
+     "e": 14.05,
+     "clip": "s01c"
+    },
+    {
+     "w": "to",
+     "s": 14.13,
+     "e": 14.21,
+     "clip": "s01c"
+    },
+    {
+     "w": "lock",
+     "s": 14.29,
+     "e": 14.45,
+     "clip": "s01c"
+    },
+    {
+     "w": "them.",
+     "s": 14.57,
+     "e": 14.67,
+     "clip": "s01c"
+    }
+   ]
+  },
+  {
+   "id": "s02",
+   "start": 15.6333,
+   "dur": 22.1,
+   "clips": [
+    {
+     "id": "s02a",
+     "on": 0.5,
+     "off": 7.33,
+     "caption": "Own Your Online, from the NCSC, lists the most common ways ransomware attackers get in."
+    },
+    {
+     "id": "s02b",
+     "on": 8.73,
+     "off": 10.97,
+     "caption": "Stolen usernames and passwords."
+    },
+    {
+     "id": "s02c",
+     "on": 12.37,
+     "off": 17.52,
+     "caption": "Weak spots in systems open to the internet, like email or remote access."
+    },
+    {
+     "id": "s02d",
+     "on": 18.92,
+     "off": 21.15,
+     "caption": "And malware in email attachments."
+    }
+   ],
+   "segments": [
+    {
+     "clip": "s02a",
+     "src0": 0.0,
+     "src1": 1.32,
+     "dst0": 0.4
+    },
+    {
+     "clip": "s02a",
+     "src0": 1.32,
+     "src1": 2.92,
+     "dst0": 2.07
+    },
+    {
+     "clip": "s02a",
+     "src0": 2.92,
+     "src1": 6.4,
+     "dst0": 4.02
+    },
+    {
+     "clip": "s02b",
+     "src0": 0.0,
+     "src1": 2.48,
+     "dst0": 8.6999
+    },
+    {
+     "clip": "s02c",
+     "src0": 0.0,
+     "src1": 2.7,
+     "dst0": 12.3298
+    },
+    {
+     "clip": "s02c",
+     "src0": 2.7,
+     "src1": 5.04,
+     "dst0": 15.3798
+    },
+    {
+     "clip": "s02d",
+     "src0": 0.0,
+     "src1": 2.48,
+     "dst0": 18.8497
+    }
+   ],
+   "words": [
+    {
+     "w": "Own",
+     "s": 0.4,
+     "e": 0.72,
+     "clip": "s02a"
+    },
+    {
+     "w": "Your",
+     "s": 0.8,
+     "e": 0.88,
+     "clip": "s02a"
+    },
+    {
+     "w": "Online,",
+     "s": 0.96,
+     "e": 1.68,
+     "clip": "s02a"
+    },
+    {
+     "w": "from",
+     "s": 2.11,
+     "e": 2.27,
+     "clip": "s02a"
+    },
+    {
+     "w": "the",
+     "s": 2.31,
+     "e": 2.35,
+     "clip": "s02a"
+    },
+    {
+     "w": "NCSC,",
+     "s": 2.51,
+     "e": 3.47,
+     "clip": "s02a"
+    },
+    {
+     "w": "lists",
+     "s": 4.22,
+     "e": 4.54,
+     "clip": "s02a"
+    },
+    {
+     "w": "the",
+     "s": 4.58,
+     "e": 4.62,
+     "clip": "s02a"
+    },
+    {
+     "w": "most",
+     "s": 4.7,
+     "e": 4.94,
+     "clip": "s02a"
+    },
+    {
+     "w": "common",
+     "s": 5.02,
+     "e": 5.26,
+     "clip": "s02a"
+    },
+    {
+     "w": "ways",
+     "s": 5.34,
+     "e": 5.66,
+     "clip": "s02a"
+    },
+    {
+     "w": "ransomware",
+     "s": 5.74,
+     "e": 6.3,
+     "clip": "s02a"
+    },
+    {
+     "w": "attackers",
+     "s": 6.46,
+     "e": 6.78,
+     "clip": "s02a"
+    },
+    {
+     "w": "get",
+     "s": 6.86,
+     "e": 7.02,
+     "clip": "s02a"
+    },
+    {
+     "w": "in.",
+     "s": 7.1,
+     "e": 7.33,
+     "clip": "s02a"
+    },
+    {
+     "w": "Stolen",
+     "s": 8.7,
+     "e": 9.26,
+     "clip": "s02b"
+    },
+    {
+     "w": "usernames",
+     "s": 9.34,
+     "e": 9.9,
+     "clip": "s02b"
+    },
+    {
+     "w": "and",
+     "s": 9.98,
+     "e": 10.06,
+     "clip": "s02b"
+    },
+    {
+     "w": "passwords.",
+     "s": 10.14,
+     "e": 10.97,
+     "clip": "s02b"
+    },
+    {
+     "w": "Weak",
+     "s": 12.33,
+     "e": 12.57,
+     "clip": "s02c"
+    },
+    {
+     "w": "spots",
+     "s": 12.65,
+     "e": 12.89,
+     "clip": "s02c"
+    },
+    {
+     "w": "in",
+     "s": 12.97,
+     "e": 13.05,
+     "clip": "s02c"
+    },
+    {
+     "w": "systems",
+     "s": 13.13,
+     "e": 13.61,
+     "clip": "s02c"
+    },
+    {
+     "w": "open",
+     "s": 13.77,
+     "e": 14.01,
+     "clip": "s02c"
+    },
+    {
+     "w": "to",
+     "s": 14.05,
+     "e": 14.09,
+     "clip": "s02c"
+    },
+    {
+     "w": "the",
+     "s": 14.17,
+     "e": 14.25,
+     "clip": "s02c"
+    },
+    {
+     "w": "internet,",
+     "s": 14.49,
+     "e": 14.97,
+     "clip": "s02c"
+    },
+    {
+     "w": "like",
+     "s": 15.44,
+     "e": 15.56,
+     "clip": "s02c"
+    },
+    {
+     "w": "email",
+     "s": 15.64,
+     "e": 16.12,
+     "clip": "s02c"
+    },
+    {
+     "w": "or",
+     "s": 16.28,
+     "e": 16.44,
+     "clip": "s02c"
+    },
+    {
+     "w": "remote",
+     "s": 16.52,
+     "e": 16.84,
+     "clip": "s02c"
+    },
+    {
+     "w": "access.",
+     "s": 16.92,
+     "e": 17.52,
+     "clip": "s02c"
+    },
+    {
+     "w": "And",
+     "s": 18.85,
+     "e": 19.09,
+     "clip": "s02d"
+    },
+    {
+     "w": "malware",
+     "s": 19.17,
+     "e": 19.73,
+     "clip": "s02d"
+    },
+    {
+     "w": "in",
+     "s": 19.85,
+     "e": 19.97,
+     "clip": "s02d"
+    },
+    {
+     "w": "email",
+     "s": 20.05,
+     "e": 20.29,
+     "clip": "s02d"
+    },
+    {
+     "w": "attachments.",
+     "s": 20.37,
+     "e": 21.15,
+     "clip": "s02d"
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "start": 37.7333,
+   "dur": 20.9667,
+   "clips": [
+    {
+     "id": "s03a",
+     "on": 0.5,
+     "off": 2.41,
+     "caption": "That middle one is the front door."
+    },
+    {
+     "id": "s03b",
+     "on": 3.81,
+     "off": 12.77,
+     "caption": "The NCSC calls these edge devices: firewalls, routers, VPN gateways and internet-facing servers."
+    },
+    {
+     "id": "s03c",
+     "on": 14.17,
+     "off": 20.01,
+     "caption": "Five Eyes agencies, including New Zealand’s, have seen more targeted attacks on them."
+    }
+   ],
+   "segments": [
+    {
+     "clip": "s03a",
+     "src0": 0.0,
+     "src1": 2.16,
+     "dst0": 0.47
+    },
+    {
+     "clip": "s03b",
+     "src0": 0.0,
+     "src1": 2.92,
+     "dst0": 3.7399
+    },
+    {
+     "clip": "s03b",
+     "src0": 2.92,
+     "src1": 3.88,
+     "dst0": 7.1599
+    },
+    {
+     "clip": "s03b",
+     "src0": 3.88,
+     "src1": 4.76,
+     "dst0": 8.4699
+    },
+    {
+     "clip": "s03b",
+     "src0": 4.76,
+     "src1": 8.0,
+     "dst0": 9.6999
+    },
+    {
+     "clip": "s03c",
+     "src0": 0.0,
+     "src1": 1.56,
+     "dst0": 14.1598
+    },
+    {
+     "clip": "s03c",
+     "src0": 1.56,
+     "src1": 3.08,
+     "dst0": 16.0698
+    },
+    {
+     "clip": "s03c",
+     "src0": 3.08,
+     "src1": 5.36,
+     "dst0": 17.9398
+    }
+   ],
+   "words": [
+    {
+     "w": "That",
+     "s": 0.47,
+     "e": 0.71,
+     "clip": "s03a"
+    },
+    {
+     "w": "middle",
+     "s": 0.79,
+     "e": 1.03,
+     "clip": "s03a"
+    },
+    {
+     "w": "one",
+     "s": 1.11,
+     "e": 1.35,
+     "clip": "s03a"
+    },
+    {
+     "w": "is",
+     "s": 1.51,
+     "e": 1.59,
+     "clip": "s03a"
+    },
+    {
+     "w": "the",
+     "s": 1.67,
+     "e": 1.75,
+     "clip": "s03a"
+    },
+    {
+     "w": "front",
+     "s": 1.83,
+     "e": 1.99,
+     "clip": "s03a"
+    },
+    {
+     "w": "door.",
+     "s": 2.07,
+     "e": 2.41,
+     "clip": "s03a"
+    },
+    {
+     "w": "The",
+     "s": 3.74,
+     "e": 3.9,
+     "clip": "s03b"
+    },
+    {
+     "w": "NCSC",
+     "s": 3.98,
+     "e": 4.62,
+     "clip": "s03b"
+    },
+    {
+     "w": "calls",
+     "s": 4.7,
+     "e": 5.02,
+     "clip": "s03b"
+    },
+    {
+     "w": "these",
+     "s": 5.14,
+     "e": 5.26,
+     "clip": "s03b"
+    },
+    {
+     "w": "edge",
+     "s": 5.34,
+     "e": 5.58,
+     "clip": "s03b"
+    },
+    {
+     "w": "devices:",
+     "s": 5.9,
+     "e": 6.62,
+     "clip": "s03b"
+    },
+    {
+     "w": "firewalls,",
+     "s": 7.2,
+     "e": 8.08,
+     "clip": "s03b"
+    },
+    {
+     "w": "routers,",
+     "s": 8.51,
+     "e": 9.31,
+     "clip": "s03b"
+    },
+    {
+     "w": "VPN",
+     "s": 9.74,
+     "e": 10.14,
+     "clip": "s03b"
+    },
+    {
+     "w": "gateways",
+     "s": 10.22,
+     "e": 10.78,
+     "clip": "s03b"
+    },
+    {
+     "w": "and",
+     "s": 10.94,
+     "e": 11.18,
+     "clip": "s03b"
+    },
+    {
+     "w": "internet-facing",
+     "s": 11.26,
+     "e": 12.06,
+     "clip": "s03b"
+    },
+    {
+     "w": "servers.",
+     "s": 12.22,
+     "e": 12.77,
+     "clip": "s03b"
+    },
+    {
+     "w": "Five",
+     "s": 14.16,
+     "e": 14.48,
+     "clip": "s03c"
+    },
+    {
+     "w": "Eyes",
+     "s": 14.56,
+     "e": 14.8,
+     "clip": "s03c"
+    },
+    {
+     "w": "agencies,",
+     "s": 14.88,
+     "e": 15.68,
+     "clip": "s03c"
+    },
+    {
+     "w": "including",
+     "s": 16.11,
+     "e": 16.59,
+     "clip": "s03c"
+    },
+    {
+     "w": "New",
+     "s": 16.67,
+     "e": 16.75,
+     "clip": "s03c"
+    },
+    {
+     "w": "Zealand’s,",
+     "s": 16.83,
+     "e": 17.55,
+     "clip": "s03c"
+    },
+    {
+     "w": "have",
+     "s": 17.98,
+     "e": 18.14,
+     "clip": "s03c"
+    },
+    {
+     "w": "seen",
+     "s": 18.26,
+     "e": 18.38,
+     "clip": "s03c"
+    },
+    {
+     "w": "more",
+     "s": 18.46,
+     "e": 18.7,
+     "clip": "s03c"
+    },
+    {
+     "w": "targeted",
+     "s": 18.78,
+     "e": 19.18,
+     "clip": "s03c"
+    },
+    {
+     "w": "attacks",
+     "s": 19.42,
+     "e": 19.66,
+     "clip": "s03c"
+    },
+    {
+     "w": "on",
+     "s": 19.74,
+     "e": 19.82,
+     "clip": "s03c"
+    },
+    {
+     "w": "them.",
+     "s": 19.9,
+     "e": 20.01,
+     "clip": "s03c"
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "start": 58.7,
+   "dur": 13.7333,
+   "clips": [
+    {
+     "id": "s04a",
+     "on": 0.5,
+     "off": 3.39,
+     "caption": "You can see it in the NCSC’s own alerts."
+    },
+    {
+     "id": "s04b",
+     "on": 4.79,
+     "off": 12.77,
+     "caption": "Since 2023, it has warned again and again about firewalls, VPNs and remote-access gateways."
+    }
+   ],
+   "segments": [
+    {
+     "clip": "s04a",
+     "src0": 0.0,
+     "src1": 2.96,
+     "dst0": 0.43
+    },
+    {
+     "clip": "s04b",
+     "src0": 0.0,
+     "src1": 1.64,
+     "dst0": 4.7299
+    },
+    {
+     "clip": "s04b",
+     "src0": 1.64,
+     "src1": 4.92,
+     "dst0": 6.7199
+    },
+    {
+     "clip": "s04b",
+     "src0": 4.92,
+     "src1": 7.44,
+     "dst0": 10.3499
+    }
+   ],
+   "words": [
+    {
+     "w": "You",
+     "s": 0.43,
+     "e": 0.59,
+     "clip": "s04a"
+    },
+    {
+     "w": "can",
+     "s": 0.67,
+     "e": 0.75,
+     "clip": "s04a"
+    },
+    {
+     "w": "see",
+     "s": 0.83,
+     "e": 0.99,
+     "clip": "s04a"
+    },
+    {
+     "w": "it",
+     "s": 1.07,
+     "e": 1.15,
+     "clip": "s04a"
+    },
+    {
+     "w": "in",
+     "s": 1.19,
+     "e": 1.23,
+     "clip": "s04a"
+    },
+    {
+     "w": "the",
+     "s": 1.31,
+     "e": 1.39,
+     "clip": "s04a"
+    },
+    {
+     "w": "NCSC’s",
+     "s": 1.47,
+     "e": 2.27,
+     "clip": "s04a"
+    },
+    {
+     "w": "own",
+     "s": 2.35,
+     "e": 2.51,
+     "clip": "s04a"
+    },
+    {
+     "w": "alerts.",
+     "s": 2.59,
+     "e": 3.39,
+     "clip": "s04a"
+    },
+    {
+     "w": "Since",
+     "s": 4.73,
+     "e": 5.05,
+     "clip": "s04b"
+    },
+    {
+     "w": "2023,",
+     "s": 5.13,
+     "e": 6.33,
+     "clip": "s04b"
+    },
+    {
+     "w": "it",
+     "s": 6.76,
+     "e": 6.84,
+     "clip": "s04b"
+    },
+    {
+     "w": "has",
+     "s": 6.92,
+     "e": 7.0,
+     "clip": "s04b"
+    },
+    {
+     "w": "warned",
+     "s": 7.08,
+     "e": 7.32,
+     "clip": "s04b"
+    },
+    {
+     "w": "again",
+     "s": 7.6,
+     "e": 7.88,
+     "clip": "s04b"
+    },
+    {
+     "w": "and",
+     "s": 7.96,
+     "e": 8.04,
+     "clip": "s04b"
+    },
+    {
+     "w": "again",
+     "s": 8.32,
+     "e": 8.6,
+     "clip": "s04b"
+    },
+    {
+     "w": "about",
+     "s": 8.68,
+     "e": 8.92,
+     "clip": "s04b"
+    },
+    {
+     "w": "firewalls,",
+     "s": 9.08,
+     "e": 9.96,
+     "clip": "s04b"
+    },
+    {
+     "w": "VPNs",
+     "s": 10.39,
+     "e": 11.03,
+     "clip": "s04b"
+    },
+    {
+     "w": "and",
+     "s": 11.19,
+     "e": 11.27,
+     "clip": "s04b"
+    },
+    {
+     "w": "remote-access",
+     "s": 11.47,
+     "e": 12.07,
+     "clip": "s04b"
+    },
+    {
+     "w": "gateways.",
+     "s": 12.15,
+     "e": 12.77,
+     "clip": "s04b"
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "start": 72.4333,
+   "dur": 20.1,
+   "clips": [
+    {
+     "id": "s05a",
+     "on": 0.5,
+     "off": 2.99,
+     "caption": "Remote-support tools are doors too."
+    },
+    {
+     "id": "s05b",
+     "on": 4.39,
+     "off": 7.7,
+     "caption": "Your IT provider may use one to look after your computers."
+    },
+    {
+     "id": "s05c",
+     "on": 9.1,
+     "off": 16.27,
+     "caption": "In 2024, New Zealand’s cyber agency warned of a flaw in one that let attackers in without logging in."
+    },
+    {
+     "id": "s05d",
+     "on": 17.67,
+     "off": 19.14,
+     "caption": "The fix was an update."
+    }
+   ],
+   "segments": [
+    {
+     "clip": "s05a",
+     "src0": 0.0,
+     "src1": 2.56,
+     "dst0": 0.43
+    },
+    {
+     "clip": "s05b",
+     "src0": 0.0,
+     "src1": 3.52,
+     "dst0": 4.3099
+    },
+    {
+     "clip": "s05c",
+     "src0": 0.0,
+     "src1": 1.48,
+     "dst0": 9.0398
+    },
+    {
+     "clip": "s05c",
+     "src0": 1.48,
+     "src1": 7.04,
+     "dst0": 10.8698
+    },
+    {
+     "clip": "s05d",
+     "src0": 0.0,
+     "src1": 1.76,
+     "dst0": 17.5997
+    }
+   ],
+   "words": [
+    {
+     "w": "Remote-support",
+     "s": 0.43,
+     "e": 1.23,
+     "clip": "s05a"
+    },
+    {
+     "w": "tools",
+     "s": 1.31,
+     "e": 1.71,
+     "clip": "s05a"
+    },
+    {
+     "w": "are",
+     "s": 1.79,
+     "e": 1.95,
+     "clip": "s05a"
+    },
+    {
+     "w": "doors",
+     "s": 2.15,
+     "e": 2.35,
+     "clip": "s05a"
+    },
+    {
+     "w": "too.",
+     "s": 2.43,
+     "e": 2.99,
+     "clip": "s05a"
+    },
+    {
+     "w": "Your",
+     "s": 4.31,
+     "e": 4.55,
+     "clip": "s05b"
+    },
+    {
+     "w": "IT",
+     "s": 4.63,
+     "e": 4.95,
+     "clip": "s05b"
+    },
+    {
+     "w": "provider",
+     "s": 5.03,
+     "e": 5.43,
+     "clip": "s05b"
+    },
+    {
+     "w": "may",
+     "s": 5.51,
+     "e": 5.67,
+     "clip": "s05b"
+    },
+    {
+     "w": "use",
+     "s": 5.75,
+     "e": 5.99,
+     "clip": "s05b"
+    },
+    {
+     "w": "one",
+     "s": 6.07,
+     "e": 6.23,
+     "clip": "s05b"
+    },
+    {
+     "w": "to",
+     "s": 6.27,
+     "e": 6.31,
+     "clip": "s05b"
+    },
+    {
+     "w": "look",
+     "s": 6.39,
+     "e": 6.47,
+     "clip": "s05b"
+    },
+    {
+     "w": "after",
+     "s": 6.55,
+     "e": 6.79,
+     "clip": "s05b"
+    },
+    {
+     "w": "your",
+     "s": 6.87,
+     "e": 6.95,
+     "clip": "s05b"
+    },
+    {
+     "w": "computers.",
+     "s": 7.15,
+     "e": 7.7,
+     "clip": "s05b"
+    },
+    {
+     "w": "In",
+     "s": 9.04,
+     "e": 9.2,
+     "clip": "s05c"
+    },
+    {
+     "w": "2024,",
+     "s": 9.28,
+     "e": 10.48,
+     "clip": "s05c"
+    },
+    {
+     "w": "New",
+     "s": 10.91,
+     "e": 10.99,
+     "clip": "s05c"
+    },
+    {
+     "w": "Zealand’s",
+     "s": 11.07,
+     "e": 11.47,
+     "clip": "s05c"
+    },
+    {
+     "w": "cyber",
+     "s": 11.59,
+     "e": 11.79,
+     "clip": "s05c"
+    },
+    {
+     "w": "agency",
+     "s": 11.95,
+     "e": 12.43,
+     "clip": "s05c"
+    },
+    {
+     "w": "warned",
+     "s": 12.51,
+     "e": 12.75,
+     "clip": "s05c"
+    },
+    {
+     "w": "of",
+     "s": 12.79,
+     "e": 12.83,
+     "clip": "s05c"
+    },
+    {
+     "w": "a",
+     "s": 12.91,
+     "e": 12.99,
+     "clip": "s05c"
+    },
+    {
+     "w": "flaw",
+     "s": 13.07,
+     "e": 13.39,
+     "clip": "s05c"
+    },
+    {
+     "w": "in",
+     "s": 13.47,
+     "e": 13.55,
+     "clip": "s05c"
+    },
+    {
+     "w": "one",
+     "s": 13.67,
+     "e": 13.79,
+     "clip": "s05c"
+    },
+    {
+     "w": "that",
+     "s": 13.87,
+     "e": 13.95,
+     "clip": "s05c"
+    },
+    {
+     "w": "let",
+     "s": 14.03,
+     "e": 14.19,
+     "clip": "s05c"
+    },
+    {
+     "w": "attackers",
+     "s": 14.39,
+     "e": 14.83,
+     "clip": "s05c"
+    },
+    {
+     "w": "in",
+     "s": 14.91,
+     "e": 15.15,
+     "clip": "s05c"
+    },
+    {
+     "w": "without",
+     "s": 15.23,
+     "e": 15.63,
+     "clip": "s05c"
+    },
+    {
+     "w": "logging",
+     "s": 15.79,
+     "e": 15.95,
+     "clip": "s05c"
+    },
+    {
+     "w": "in.",
+     "s": 16.03,
+     "e": 16.27,
+     "clip": "s05c"
+    },
+    {
+     "w": "The",
+     "s": 17.6,
+     "e": 17.76,
+     "clip": "s05d"
+    },
+    {
+     "w": "fix",
+     "s": 17.84,
+     "e": 18.24,
+     "clip": "s05d"
+    },
+    {
+     "w": "was",
+     "s": 18.32,
+     "e": 18.48,
+     "clip": "s05d"
+    },
+    {
+     "w": "an",
+     "s": 18.52,
+     "e": 18.56,
+     "clip": "s05d"
+    },
+    {
+     "w": "update.",
+     "s": 18.64,
+     "e": 19.14,
+     "clip": "s05d"
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "start": 92.5333,
+   "dur": 16.7333,
+   "clips": [
+    {
+     "id": "s06a",
+     "on": 0.5,
+     "off": 6.69,
+     "caption": "The US cyber security agency links 363 exploited flaws to ransomware."
+    },
+    {
+     "id": "s06b",
+     "on": 8.09,
+     "off": 10.24,
+     "caption": "Microsoft software has the most."
+    },
+    {
+     "id": "s06c",
+     "on": 11.64,
+     "off": 15.8,
+     "caption": "Three of the next four make firewalls and remote-access gateways."
+    }
+   ],
+   "segments": [
+    {
+     "clip": "s06a",
+     "src0": 0.0,
+     "src1": 6.48,
+     "dst0": 0.44
+    },
+    {
+     "clip": "s06b",
+     "src0": 0.0,
+     "src1": 2.32,
+     "dst0": 8.0499
+    },
+    {
+     "clip": "s06c",
+     "src0": 0.0,
+     "src1": 4.32,
+     "dst0": 11.6098
+    }
+   ],
+   "words": [
+    {
+     "w": "The",
+     "s": 0.44,
+     "e": 0.6,
+     "clip": "s06a"
+    },
+    {
+     "w": "US",
+     "s": 0.68,
+     "e": 0.92,
+     "clip": "s06a"
+    },
+    {
+     "w": "cyber",
+     "s": 1.0,
+     "e": 1.24,
+     "clip": "s06a"
+    },
+    {
+     "w": "security",
+     "s": 1.32,
+     "e": 1.8,
+     "clip": "s06a"
+    },
+    {
+     "w": "agency",
+     "s": 1.88,
+     "e": 2.44,
+     "clip": "s06a"
+    },
+    {
+     "w": "links",
+     "s": 2.52,
+     "e": 2.84,
+     "clip": "s06a"
+    },
+    {
+     "w": "363",
+     "s": 2.92,
+     "e": 4.52,
+     "clip": "s06a"
+    },
+    {
+     "w": "exploited",
+     "s": 4.6,
+     "e": 5.24,
+     "clip": "s06a"
+    },
+    {
+     "w": "flaws",
+     "s": 5.4,
+     "e": 5.8,
+     "clip": "s06a"
+    },
+    {
+     "w": "to",
+     "s": 5.88,
+     "e": 5.96,
+     "clip": "s06a"
+    },
+    {
+     "w": "ransomware.",
+     "s": 6.04,
+     "e": 6.69,
+     "clip": "s06a"
+    },
+    {
+     "w": "Microsoft",
+     "s": 8.05,
+     "e": 8.69,
+     "clip": "s06b"
+    },
+    {
+     "w": "software",
+     "s": 8.77,
+     "e": 9.25,
+     "clip": "s06b"
+    },
+    {
+     "w": "has",
+     "s": 9.33,
+     "e": 9.49,
+     "clip": "s06b"
+    },
+    {
+     "w": "the",
+     "s": 9.57,
+     "e": 9.65,
+     "clip": "s06b"
+    },
+    {
+     "w": "most.",
+     "s": 9.73,
+     "e": 10.24,
+     "clip": "s06b"
+    },
+    {
+     "w": "Three",
+     "s": 11.61,
+     "e": 11.93,
+     "clip": "s06c"
+    },
+    {
+     "w": "of",
+     "s": 11.97,
+     "e": 12.01,
+     "clip": "s06c"
+    },
+    {
+     "w": "the",
+     "s": 12.09,
+     "e": 12.13,
+     "clip": "s06c"
+    },
+    {
+     "w": "next",
+     "s": 12.17,
+     "e": 12.41,
+     "clip": "s06c"
+    },
+    {
+     "w": "four",
+     "s": 12.57,
+     "e": 12.89,
+     "clip": "s06c"
+    },
+    {
+     "w": "make",
+     "s": 12.97,
+     "e": 13.21,
+     "clip": "s06c"
+    },
+    {
+     "w": "firewalls",
+     "s": 13.29,
+     "e": 13.93,
+     "clip": "s06c"
+    },
+    {
+     "w": "and",
+     "s": 14.09,
+     "e": 14.17,
+     "clip": "s06c"
+    },
+    {
+     "w": "remote-access",
+     "s": 14.25,
+     "e": 15.05,
+     "clip": "s06c"
+    },
+    {
+     "w": "gateways.",
+     "s": 15.13,
+     "e": 15.8,
+     "clip": "s06c"
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "start": 109.2666,
+   "dur": 25.3333,
+   "clips": [
+    {
+     "id": "s07a",
+     "on": 0.5,
+     "off": 2.95,
+     "caption": "A stolen password opens a door too."
+    },
+    {
+     "id": "s07b",
+     "on": 4.35,
+     "off": 13.91,
+     "caption": "In late 2025, a criminal logged in to a New Zealand patient portal with a user’s stolen password, then used a weakness in the portal."
+    },
+    {
+     "id": "s07c",
+     "on": 15.31,
+     "off": 19.47,
+     "caption": "Two-factor sign-in was available, but not required for everyone."
+    },
+    {
+     "id": "s07d",
+     "on": 20.87,
+     "off": 24.39,
+     "caption": "Data on more than 99,000 patients was taken."
+    }
+   ],
+   "segments": [
+    {
+     "clip": "s07a",
+     "src0": 0.0,
+     "src1": 2.72,
+     "dst0": 0.43
+    },
+    {
+     "clip": "s07b",
+     "src0": 0.0,
+     "src1": 1.88,
+     "dst0": 4.2899
+    },
+    {
+     "clip": "s07b",
+     "src0": 1.88,
+     "src1": 7.08,
+     "dst0": 6.5199
+    },
+    {
+     "clip": "s07b",
+     "src0": 7.08,
+     "src1": 9.12,
+     "dst0": 12.0699
+    },
+    {
+     "clip": "s07c",
+     "src0": 0.0,
+     "src1": 2.2,
+     "dst0": 15.2898
+    },
+    {
+     "clip": "s07c",
+     "src0": 2.2,
+     "src1": 4.0,
+     "dst0": 17.8398
+    },
+    {
+     "clip": "s07d",
+     "src0": 0.0,
+     "src1": 3.76,
+     "dst0": 20.8497
+    }
+   ],
+   "words": [
+    {
+     "w": "A",
+     "s": 0.43,
+     "e": 0.59,
+     "clip": "s07a"
+    },
+    {
+     "w": "stolen",
+     "s": 0.67,
+     "e": 0.99,
+     "clip": "s07a"
+    },
+    {
+     "w": "password",
+     "s": 1.07,
+     "e": 1.71,
+     "clip": "s07a"
+    },
+    {
+     "w": "opens",
+     "s": 1.79,
+     "e": 2.11,
+     "clip": "s07a"
+    },
+    {
+     "w": "a",
+     "s": 2.15,
+     "e": 2.19,
+     "clip": "s07a"
+    },
+    {
+     "w": "door",
+     "s": 2.27,
+     "e": 2.51,
+     "clip": "s07a"
+    },
+    {
+     "w": "too.",
+     "s": 2.59,
+     "e": 2.95,
+     "clip": "s07a"
+    },
+    {
+     "w": "In",
+     "s": 4.29,
+     "e": 4.45,
+     "clip": "s07b"
+    },
+    {
+     "w": "late",
+     "s": 4.53,
+     "e": 4.69,
+     "clip": "s07b"
+    },
+    {
+     "w": "2025,",
+     "s": 4.77,
+     "e": 6.13,
+     "clip": "s07b"
+    },
+    {
+     "w": "a",
+     "s": 6.56,
+     "e": 6.64,
+     "clip": "s07b"
+    },
+    {
+     "w": "criminal",
+     "s": 6.84,
+     "e": 7.04,
+     "clip": "s07b"
+    },
+    {
+     "w": "logged",
+     "s": 7.12,
+     "e": 7.36,
+     "clip": "s07b"
+    },
+    {
+     "w": "in",
+     "s": 7.44,
+     "e": 7.52,
+     "clip": "s07b"
+    },
+    {
+     "w": "to",
+     "s": 7.6,
+     "e": 7.68,
+     "clip": "s07b"
+    },
+    {
+     "w": "a",
+     "s": 7.72,
+     "e": 7.76,
+     "clip": "s07b"
+    },
+    {
+     "w": "New",
+     "s": 7.84,
+     "e": 7.92,
+     "clip": "s07b"
+    },
+    {
+     "w": "Zealand",
+     "s": 8.0,
+     "e": 8.24,
+     "clip": "s07b"
+    },
+    {
+     "w": "patient",
+     "s": 8.4,
+     "e": 8.72,
+     "clip": "s07b"
+    },
+    {
+     "w": "portal",
+     "s": 8.88,
+     "e": 9.2,
+     "clip": "s07b"
+    },
+    {
+     "w": "with",
+     "s": 9.28,
+     "e": 9.44,
+     "clip": "s07b"
+    },
+    {
+     "w": "a",
+     "s": 9.48,
+     "e": 9.52,
+     "clip": "s07b"
+    },
+    {
+     "w": "user’s",
+     "s": 9.6,
+     "e": 10.0,
+     "clip": "s07b"
+    },
+    {
+     "w": "stolen",
+     "s": 10.08,
+     "e": 10.48,
+     "clip": "s07b"
+    },
+    {
+     "w": "password,",
+     "s": 10.56,
+     "e": 11.68,
+     "clip": "s07b"
+    },
+    {
+     "w": "then",
+     "s": 12.11,
+     "e": 12.35,
+     "clip": "s07b"
+    },
+    {
+     "w": "used",
+     "s": 12.51,
+     "e": 12.67,
+     "clip": "s07b"
+    },
+    {
+     "w": "a",
+     "s": 12.75,
+     "e": 12.79,
+     "clip": "s07b"
+    },
+    {
+     "w": "weakness",
+     "s": 12.83,
+     "e": 13.23,
+     "clip": "s07b"
+    },
+    {
+     "w": "in",
+     "s": 13.31,
+     "e": 13.35,
+     "clip": "s07b"
+    },
+    {
+     "w": "the",
+     "s": 13.39,
+     "e": 13.43,
+     "clip": "s07b"
+    },
+    {
+     "w": "portal.",
+     "s": 13.47,
+     "e": 13.91,
+     "clip": "s07b"
+    },
+    {
+     "w": "Two-factor",
+     "s": 15.29,
+     "e": 15.85,
+     "clip": "s07c"
+    },
+    {
+     "w": "sign-in",
+     "s": 15.93,
+     "e": 16.33,
+     "clip": "s07c"
+    },
+    {
+     "w": "was",
+     "s": 16.41,
+     "e": 16.57,
+     "clip": "s07c"
+    },
+    {
+     "w": "available,",
+     "s": 16.65,
+     "e": 17.45,
+     "clip": "s07c"
+    },
+    {
+     "w": "but",
+     "s": 17.88,
+     "e": 17.96,
+     "clip": "s07c"
+    },
+    {
+     "w": "not",
+     "s": 18.04,
+     "e": 18.2,
+     "clip": "s07c"
+    },
+    {
+     "w": "required",
+     "s": 18.28,
+     "e": 18.76,
+     "clip": "s07c"
+    },
+    {
+     "w": "for",
+     "s": 18.84,
+     "e": 18.92,
+     "clip": "s07c"
+    },
+    {
+     "w": "everyone.",
+     "s": 19.0,
+     "e": 19.47,
+     "clip": "s07c"
+    },
+    {
+     "w": "Data",
+     "s": 20.85,
+     "e": 21.25,
+     "clip": "s07d"
+    },
+    {
+     "w": "on",
+     "s": 21.33,
+     "e": 21.41,
+     "clip": "s07d"
+    },
+    {
+     "w": "more",
+     "s": 21.49,
+     "e": 21.65,
+     "clip": "s07d"
+    },
+    {
+     "w": "than",
+     "s": 21.77,
+     "e": 21.89,
+     "clip": "s07d"
+    },
+    {
+     "w": "99,000",
+     "s": 21.97,
+     "e": 23.17,
+     "clip": "s07d"
+    },
+    {
+     "w": "patients",
+     "s": 23.25,
+     "e": 23.73,
+     "clip": "s07d"
+    },
+    {
+     "w": "was",
+     "s": 23.81,
+     "e": 23.89,
+     "clip": "s07d"
+    },
+    {
+     "w": "taken.",
+     "s": 23.97,
+     "e": 24.39,
+     "clip": "s07d"
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "start": 134.5999,
+   "dur": 12.2333,
+   "clips": [
+    {
+     "id": "s08a",
+     "on": 0.5,
+     "off": 5.69,
+     "caption": "So, three habits. First, know your doors."
+    },
+    {
+     "id": "s08b",
+     "on": 7.09,
+     "off": 11.27,
+     "caption": "Ask your IT provider which of your systems can be reached from the internet."
+    }
+   ],
+   "segments": [
+    {
+     "clip": "s08a",
+     "src0": 0.0,
+     "src1": 0.64,
+     "dst0": 0.47
+    },
+    {
+     "clip": "s08a",
+     "src0": 0.64,
+     "src1": 1.74,
+     "dst0": 1.46
+    },
+    {
+     "clip": "s08a",
+     "src0": 1.74,
+     "src1": 2.72,
+     "dst0": 3.16
+    },
+    {
+     "clip": "s08a",
+     "src0": 2.72,
+     "src1": 3.92,
+     "dst0": 4.49
+    },
+    {
+     "clip": "s08b",
+     "src0": 0.0,
+     "src1": 4.4,
+     "dst0": 7.0299
+    }
+   ],
+   "words": [
+    {
+     "w": "So,",
+     "s": 0.47,
+     "e": 1.03,
+     "clip": "s08a"
+    },
+    {
+     "w": "three",
+     "s": 1.54,
+     "e": 1.7,
+     "clip": "s08a"
+    },
+    {
+     "w": "habits.",
+     "s": 1.78,
+     "e": 2.46,
+     "clip": "s08a"
+    },
+    {
+     "w": "First,",
+     "s": 3.26,
+     "e": 4.06,
+     "clip": "s08a"
+    },
+    {
+     "w": "know",
+     "s": 4.57,
+     "e": 4.73,
+     "clip": "s08a"
+    },
+    {
+     "w": "your",
+     "s": 4.81,
+     "e": 4.97,
+     "clip": "s08a"
+    },
+    {
+     "w": "doors.",
+     "s": 5.25,
+     "e": 5.69,
+     "clip": "s08a"
+    },
+    {
+     "w": "Ask",
+     "s": 7.03,
+     "e": 7.35,
+     "clip": "s08b"
+    },
+    {
+     "w": "your",
+     "s": 7.43,
+     "e": 7.51,
+     "clip": "s08b"
+    },
+    {
+     "w": "IT",
+     "s": 7.59,
+     "e": 7.91,
+     "clip": "s08b"
+    },
+    {
+     "w": "provider",
+     "s": 7.99,
+     "e": 8.47,
+     "clip": "s08b"
+    },
+    {
+     "w": "which",
+     "s": 8.71,
+     "e": 8.87,
+     "clip": "s08b"
+    },
+    {
+     "w": "of",
+     "s": 8.95,
+     "e": 9.03,
+     "clip": "s08b"
+    },
+    {
+     "w": "your",
+     "s": 9.11,
+     "e": 9.19,
+     "clip": "s08b"
+    },
+    {
+     "w": "systems",
+     "s": 9.27,
+     "e": 9.75,
+     "clip": "s08b"
+    },
+    {
+     "w": "can",
+     "s": 9.83,
+     "e": 9.91,
+     "clip": "s08b"
+    },
+    {
+     "w": "be",
+     "s": 9.95,
+     "e": 9.99,
+     "clip": "s08b"
+    },
+    {
+     "w": "reached",
+     "s": 10.15,
+     "e": 10.47,
+     "clip": "s08b"
+    },
+    {
+     "w": "from",
+     "s": 10.55,
+     "e": 10.63,
+     "clip": "s08b"
+    },
+    {
+     "w": "the",
+     "s": 10.67,
+     "e": 10.71,
+     "clip": "s08b"
+    },
+    {
+     "w": "internet.",
+     "s": 10.79,
+     "e": 11.27,
+     "clip": "s08b"
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "start": 146.8332,
+   "dur": 9.7,
+   "clips": [
+    {
+     "id": "s09a",
+     "on": 0.5,
+     "off": 3.44,
+     "caption": "Second, shut the doors you don’t need."
+    },
+    {
+     "id": "s09b",
+     "on": 4.84,
+     "off": 8.74,
+     "caption": "If a system doesn’t need to face the internet, take it off."
+    }
+   ],
+   "segments": [
+    {
+     "clip": "s09a",
+     "src0": 0.0,
+     "src1": 0.96,
+     "dst0": 0.47
+    },
+    {
+     "clip": "s09a",
+     "src0": 0.96,
+     "src1": 2.8,
+     "dst0": 1.78
+    },
+    {
+     "clip": "s09b",
+     "src0": 0.0,
+     "src1": 2.78,
+     "dst0": 4.7899
+    },
+    {
+     "clip": "s09b",
+     "src0": 2.78,
+     "src1": 3.6,
+     "dst0": 7.9199
+    }
+   ],
+   "words": [
+    {
+     "w": "Second,",
+     "s": 0.47,
+     "e": 1.35,
+     "clip": "s09a"
+    },
+    {
+     "w": "shut",
+     "s": 1.86,
+     "e": 2.02,
+     "clip": "s09a"
+    },
+    {
+     "w": "the",
+     "s": 2.1,
+     "e": 2.18,
+     "clip": "s09a"
+    },
+    {
+     "w": "doors",
+     "s": 2.26,
+     "e": 2.58,
+     "clip": "s09a"
+    },
+    {
+     "w": "you",
+     "s": 2.66,
+     "e": 2.74,
+     "clip": "s09a"
+    },
+    {
+     "w": "don’t",
+     "s": 2.82,
+     "e": 3.06,
+     "clip": "s09a"
+    },
+    {
+     "w": "need.",
+     "s": 3.14,
+     "e": 3.44,
+     "clip": "s09a"
+    },
+    {
+     "w": "If",
+     "s": 4.79,
+     "e": 4.95,
+     "clip": "s09b"
+    },
+    {
+     "w": "a",
+     "s": 4.99,
+     "e": 5.03,
+     "clip": "s09b"
+    },
+    {
+     "w": "system",
+     "s": 5.11,
+     "e": 5.43,
+     "clip": "s09b"
+    },
+    {
+     "w": "doesn’t",
+     "s": 5.51,
+     "e": 5.83,
+     "clip": "s09b"
+    },
+    {
+     "w": "need",
+     "s": 5.91,
+     "e": 6.15,
+     "clip": "s09b"
+    },
+    {
+     "w": "to",
+     "s": 6.23,
+     "e": 6.31,
+     "clip": "s09b"
+    },
+    {
+     "w": "face",
+     "s": 6.43,
+     "e": 6.55,
+     "clip": "s09b"
+    },
+    {
+     "w": "the",
+     "s": 6.63,
+     "e": 6.71,
+     "clip": "s09b"
+    },
+    {
+     "w": "internet,",
+     "s": 6.95,
+     "e": 7.51,
+     "clip": "s09b"
+    },
+    {
+     "w": "take",
+     "s": 7.98,
+     "e": 8.1,
+     "clip": "s09b"
+    },
+    {
+     "w": "it",
+     "s": 8.14,
+     "e": 8.18,
+     "clip": "s09b"
+    },
+    {
+     "w": "off.",
+     "s": 8.26,
+     "e": 8.74,
+     "clip": "s09b"
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "start": 156.5332,
+   "dur": 12.3667,
+   "clips": [
+    {
+     "id": "s10a",
+     "on": 0.5,
+     "off": 3.39,
+     "caption": "Third, lock the doors you keep."
+    },
+    {
+     "id": "s10b",
+     "on": 4.79,
+     "off": 11.42,
+     "caption": "Keep them updated, change default passwords, and require two-factor sign-in for remote logins."
+    }
+   ],
+   "segments": [
+    {
+     "clip": "s10a",
+     "src0": 0.0,
+     "src1": 1.0,
+     "dst0": 0.48
+    },
+    {
+     "clip": "s10a",
+     "src0": 1.0,
+     "src1": 2.56,
+     "dst0": 1.83
+    },
+    {
+     "clip": "s10b",
+     "src0": 0.0,
+     "src1": 1.4,
+     "dst0": 4.7399
+    },
+    {
+     "clip": "s10b",
+     "src0": 1.4,
+     "src1": 2.98,
+     "dst0": 6.4899
+    },
+    {
+     "clip": "s10b",
+     "src0": 2.98,
+     "src1": 6.16,
+     "dst0": 8.4199
+    }
+   ],
+   "words": [
+    {
+     "w": "Third,",
+     "s": 0.48,
+     "e": 1.44,
+     "clip": "s10a"
+    },
+    {
+     "w": "lock",
+     "s": 1.87,
+     "e": 2.11,
+     "clip": "s10a"
+    },
+    {
+     "w": "the",
+     "s": 2.19,
+     "e": 2.27,
+     "clip": "s10a"
+    },
+    {
+     "w": "doors",
+     "s": 2.35,
+     "e": 2.67,
+     "clip": "s10a"
+    },
+    {
+     "w": "you",
+     "s": 2.75,
+     "e": 2.83,
+     "clip": "s10a"
+    },
+    {
+     "w": "keep.",
+     "s": 3.03,
+     "e": 3.39,
+     "clip": "s10a"
+    },
+    {
+     "w": "Keep",
+     "s": 4.74,
+     "e": 4.98,
+     "clip": "s10b"
+    },
+    {
+     "w": "them",
+     "s": 5.06,
+     "e": 5.14,
+     "clip": "s10b"
+    },
+    {
+     "w": "updated,",
+     "s": 5.42,
+     "e": 6.1,
+     "clip": "s10b"
+    },
+    {
+     "w": "change",
+     "s": 6.53,
+     "e": 6.77,
+     "clip": "s10b"
+    },
+    {
+     "w": "default",
+     "s": 6.85,
+     "e": 7.17,
+     "clip": "s10b"
+    },
+    {
+     "w": "passwords,",
+     "s": 7.25,
+     "e": 8.05,
+     "clip": "s10b"
+    },
+    {
+     "w": "and",
+     "s": 8.44,
+     "e": 8.48,
+     "clip": "s10b"
+    },
+    {
+     "w": "require",
+     "s": 8.56,
+     "e": 9.04,
+     "clip": "s10b"
+    },
+    {
+     "w": "two-factor",
+     "s": 9.12,
+     "e": 9.68,
+     "clip": "s10b"
+    },
+    {
+     "w": "sign-in",
+     "s": 9.76,
+     "e": 10.24,
+     "clip": "s10b"
+    },
+    {
+     "w": "for",
+     "s": 10.32,
+     "e": 10.4,
+     "clip": "s10b"
+    },
+    {
+     "w": "remote",
+     "s": 10.6,
+     "e": 10.8,
+     "clip": "s10b"
+    },
+    {
+     "w": "logins.",
+     "s": 10.88,
+     "e": 11.42,
+     "clip": "s10b"
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "start": 168.8999,
+   "dur": 17.9333,
+   "clips": [
+    {
+     "id": "s11a",
+     "on": 0.5,
+     "off": 4.1,
+     "caption": "This week, ask your IT provider for that list."
+    },
+    {
+     "id": "s11b",
+     "on": 5.5,
+     "off": 8.71,
+     "caption": "Check every remote login needs two-factor sign-in."
+    },
+    {
+     "id": "s11c",
+     "on": 10.11,
+     "off": 14.95,
+     "caption": "And subscribe to NCSC alerts, so you hear about the next flaw early."
+    }
+   ],
+   "segments": [
+    {
+     "clip": "s11a",
+     "src0": 0.0,
+     "src1": 0.92,
+     "dst0": 0.5
+    },
+    {
+     "clip": "s11a",
+     "src0": 0.92,
+     "src1": 3.36,
+     "dst0": 1.77
+    },
+    {
+     "clip": "s11b",
+     "src0": 0.0,
+     "src1": 3.44,
+     "dst0": 5.4499
+    },
+    {
+     "clip": "s11c",
+     "src0": 0.0,
+     "src1": 2.44,
+     "dst0": 10.0598
+    },
+    {
+     "clip": "s11c",
+     "src0": 2.44,
+     "src1": 4.72,
+     "dst0": 12.8498
+    }
+   ],
+   "words": [
+    {
+     "w": "This",
+     "s": 0.5,
+     "e": 0.74,
+     "clip": "s11a"
+    },
+    {
+     "w": "week,",
+     "s": 0.82,
+     "e": 1.38,
+     "clip": "s11a"
+    },
+    {
+     "w": "ask",
+     "s": 1.81,
+     "e": 2.05,
+     "clip": "s11a"
+    },
+    {
+     "w": "your",
+     "s": 2.13,
+     "e": 2.29,
+     "clip": "s11a"
+    },
+    {
+     "w": "IT",
+     "s": 2.37,
+     "e": 2.77,
+     "clip": "s11a"
+    },
+    {
+     "w": "provider",
+     "s": 2.85,
+     "e": 3.25,
+     "clip": "s11a"
+    },
+    {
+     "w": "for",
+     "s": 3.33,
+     "e": 3.41,
+     "clip": "s11a"
+    },
+    {
+     "w": "that",
+     "s": 3.49,
+     "e": 3.57,
+     "clip": "s11a"
+    },
+    {
+     "w": "list.",
+     "s": 3.65,
+     "e": 4.1,
+     "clip": "s11a"
+    },
+    {
+     "w": "Check",
+     "s": 5.45,
+     "e": 5.77,
+     "clip": "s11b"
+    },
+    {
+     "w": "every",
+     "s": 5.93,
+     "e": 6.17,
+     "clip": "s11b"
+    },
+    {
+     "w": "remote",
+     "s": 6.25,
+     "e": 6.57,
+     "clip": "s11b"
+    },
+    {
+     "w": "login",
+     "s": 6.65,
+     "e": 7.13,
+     "clip": "s11b"
+    },
+    {
+     "w": "needs",
+     "s": 7.21,
+     "e": 7.53,
+     "clip": "s11b"
+    },
+    {
+     "w": "two-factor",
+     "s": 7.61,
+     "e": 8.17,
+     "clip": "s11b"
+    },
+    {
+     "w": "sign-in.",
+     "s": 8.25,
+     "e": 8.71,
+     "clip": "s11b"
+    },
+    {
+     "w": "And",
+     "s": 10.06,
+     "e": 10.22,
+     "clip": "s11c"
+    },
+    {
+     "w": "subscribe",
+     "s": 10.5,
+     "e": 10.78,
+     "clip": "s11c"
+    },
+    {
+     "w": "to",
+     "s": 10.86,
+     "e": 10.94,
+     "clip": "s11c"
+    },
+    {
+     "w": "NCSC",
+     "s": 11.02,
+     "e": 11.74,
+     "clip": "s11c"
+    },
+    {
+     "w": "alerts,",
+     "s": 12.02,
+     "e": 12.46,
+     "clip": "s11c"
+    },
+    {
+     "w": "so",
+     "s": 12.89,
+     "e": 13.05,
+     "clip": "s11c"
+    },
+    {
+     "w": "you",
+     "s": 13.13,
+     "e": 13.21,
+     "clip": "s11c"
+    },
+    {
+     "w": "hear",
+     "s": 13.29,
+     "e": 13.37,
+     "clip": "s11c"
+    },
+    {
+     "w": "about",
+     "s": 13.45,
+     "e": 13.69,
+     "clip": "s11c"
+    },
+    {
+     "w": "the",
+     "s": 13.73,
+     "e": 13.77,
+     "clip": "s11c"
+    },
+    {
+     "w": "next",
+     "s": 13.85,
+     "e": 14.09,
+     "clip": "s11c"
+    },
+    {
+     "w": "flaw",
+     "s": 14.17,
+     "e": 14.49,
+     "clip": "s11c"
+    },
+    {
+     "w": "early.",
+     "s": 14.57,
+     "e": 14.95,
+     "clip": "s11c"
+    }
+   ]
+  }
+ ]
+}

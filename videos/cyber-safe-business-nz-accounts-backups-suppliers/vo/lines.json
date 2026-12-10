@@ -1,0 +1,2309 @@
+[
+ {
+  "id": "s01",
+  "chapter": 1,
+  "start": 0.0,
+  "dur": 13.8667,
+  "clips": [
+   {
+    "id": "s01a",
+    "caption": "Three things hold the keys to your business: staff logins, backups, and your IT provider's access.",
+    "tts": "Three things hold the keys to your business: staff log-ins, backups, and your I T provider's access.",
+    "segments": [
+     {
+      "file": [
+       0.01,
+       2.29
+      ],
+      "at": 0.45
+     },
+     {
+      "file": [
+       2.64,
+       3.7
+      ],
+      "at": 4.11
+     },
+     {
+      "file": [
+       3.95,
+       4.67
+      ],
+      "at": 6.17
+     },
+     {
+      "file": [
+       4.83,
+       6.85
+      ],
+      "at": 7.89
+     }
+    ],
+    "speech": [
+     0.44,
+     10.1
+    ],
+    "words": [
+     {
+      "w": "Three",
+      "s": 0.44,
+      "e": 0.76
+     },
+     {
+      "w": "things",
+      "s": 0.84,
+      "e": 1.16
+     },
+     {
+      "w": "hold",
+      "s": 1.24,
+      "e": 1.4
+     },
+     {
+      "w": "the",
+      "s": 1.44,
+      "e": 1.48
+     },
+     {
+      "w": "keys",
+      "s": 1.56,
+      "e": 1.8
+     },
+     {
+      "w": "to",
+      "s": 1.88,
+      "e": 1.92
+     },
+     {
+      "w": "your",
+      "s": 1.96,
+      "e": 2.04
+     },
+     {
+      "w": "business:",
+      "s": 2.12,
+      "e": 3.08
+     },
+     {
+      "w": "staff",
+      "s": 4.19,
+      "e": 4.51
+     },
+     {
+      "w": "logins,",
+      "s": 4.59,
+      "e": 5.39
+     },
+     {
+      "w": "backups,",
+      "s": 6.3,
+      "e": 7.02
+     },
+     {
+      "w": "and",
+      "s": 7.94,
+      "e": 8.02
+     },
+     {
+      "w": "your",
+      "s": 8.1,
+      "e": 8.18
+     },
+     {
+      "w": "IT",
+      "s": 8.26,
+      "e": 8.58
+     },
+     {
+      "w": "provider's",
+      "s": 8.66,
+      "e": 9.14
+     },
+     {
+      "w": "access.",
+      "s": 9.22,
+      "e": 10.1
+     }
+    ]
+   },
+   {
+    "id": "s01b",
+    "caption": "Attackers want all three.",
+    "tts": "Attackers want all three.",
+    "segments": [
+     {
+      "file": [
+       0.04,
+       1.78
+      ],
+      "at": 11.24
+     }
+    ],
+    "speech": [
+     11.2,
+     13.28
+    ],
+    "words": [
+     {
+      "w": "Attackers",
+      "s": 11.2,
+      "e": 11.76
+     },
+     {
+      "w": "want",
+      "s": 11.84,
+      "e": 12.08
+     },
+     {
+      "w": "all",
+      "s": 12.24,
+      "e": 12.48
+     },
+     {
+      "w": "three.",
+      "s": 12.56,
+      "e": 13.28
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s02",
+  "chapter": 1,
+  "start": 13.8667,
+  "dur": 15.3667,
+  "clips": [
+   {
+    "id": "s02a",
+    "caption": "Start with logins.",
+    "tts": "Start with log-ins.",
+    "segments": [
+     {
+      "file": [
+       0.01,
+       1.45
+      ],
+      "at": 0.45
+     }
+    ],
+    "speech": [
+     0.44,
+     2.12
+    ],
+    "words": [
+     {
+      "w": "Start",
+      "s": 0.44,
+      "e": 0.84
+     },
+     {
+      "w": "with",
+      "s": 0.92,
+      "e": 1.08
+     },
+     {
+      "w": "logins.",
+      "s": 1.16,
+      "e": 2.12
+     }
+    ]
+   },
+   {
+    "id": "s02b",
+    "caption": "The NCSC says multi-factor authentication, a second check after the password, is the most critical control for preventing unauthorised access.",
+    "tts": "The N C S C says multi-factor authentication, a second check after the password, is the most critical control for preventing unauthorised access.",
+    "segments": [
+     {
+      "file": [
+       0.03,
+       3.55
+      ],
+      "at": 3.22
+     },
+     {
+      "file": [
+       3.64,
+       5.54
+      ],
+      "at": 7.74
+     },
+     {
+      "file": [
+       5.86,
+       9.7
+      ],
+      "at": 10.64
+     }
+    ],
+    "speech": [
+     3.19,
+     14.62
+    ],
+    "words": [
+     {
+      "w": "The",
+      "s": 3.19,
+      "e": 3.35
+     },
+     {
+      "w": "NCSC",
+      "s": 3.43,
+      "e": 4.23
+     },
+     {
+      "w": "says",
+      "s": 4.31,
+      "e": 4.63
+     },
+     {
+      "w": "multi-factor",
+      "s": 4.95,
+      "e": 5.59
+     },
+     {
+      "w": "authentication,",
+      "s": 5.67,
+      "e": 6.79
+     },
+     {
+      "w": "a",
+      "s": 7.78,
+      "e": 7.86
+     },
+     {
+      "w": "second",
+      "s": 7.94,
+      "e": 8.18
+     },
+     {
+      "w": "check",
+      "s": 8.26,
+      "e": 8.5
+     },
+     {
+      "w": "after",
+      "s": 8.58,
+      "e": 8.82
+     },
+     {
+      "w": "the",
+      "s": 8.86,
+      "e": 8.9
+     },
+     {
+      "w": "password,",
+      "s": 8.98,
+      "e": 9.94
+     },
+     {
+      "w": "is",
+      "s": 10.7,
+      "e": 10.78
+     },
+     {
+      "w": "the",
+      "s": 10.82,
+      "e": 10.86
+     },
+     {
+      "w": "most",
+      "s": 10.94,
+      "e": 11.18
+     },
+     {
+      "w": "critical",
+      "s": 11.26,
+      "e": 11.66
+     },
+     {
+      "w": "control",
+      "s": 11.74,
+      "e": 12.22
+     },
+     {
+      "w": "for",
+      "s": 12.3,
+      "e": 12.38
+     },
+     {
+      "w": "preventing",
+      "s": 12.46,
+      "e": 12.94
+     },
+     {
+      "w": "unauthorised",
+      "s": 13.1,
+      "e": 13.74
+     },
+     {
+      "w": "access.",
+      "s": 13.82,
+      "e": 14.62
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s03",
+  "chapter": 1,
+  "start": 29.2334,
+  "dur": 10.8333,
+  "clips": [
+   {
+    "id": "s03a",
+    "caption": "Turn it on first for email, finance systems, remote access, cloud services, social media and admin accounts.",
+    "tts": "Turn it on first for email, finance systems, remote access, cloud services, social media and admin accounts.",
+    "segments": [
+     {
+      "file": [
+       0.02,
+       3.16
+      ],
+      "at": 0.45
+     },
+     {
+      "file": [
+       3.16,
+       4.28
+      ],
+      "at": 4.59
+     },
+     {
+      "file": [
+       4.28,
+       7.5
+      ],
+      "at": 6.71
+     }
+    ],
+    "speech": [
+     0.43,
+     10.11
+    ],
+    "words": [
+     {
+      "w": "Turn",
+      "s": 0.43,
+      "e": 0.67
+     },
+     {
+      "w": "it",
+      "s": 0.71,
+      "e": 0.75
+     },
+     {
+      "w": "on",
+      "s": 0.83,
+      "e": 0.91
+     },
+     {
+      "w": "first",
+      "s": 1.07,
+      "e": 1.39
+     },
+     {
+      "w": "for",
+      "s": 1.47,
+      "e": 1.63
+     },
+     {
+      "w": "email,",
+      "s": 1.71,
+      "e": 2.43
+     },
+     {
+      "w": "finance",
+      "s": 2.63,
+      "e": 2.83
+     },
+     {
+      "w": "systems,",
+      "s": 2.91,
+      "e": 3.55
+     },
+     {
+      "w": "remote",
+      "s": 4.71,
+      "e": 4.87
+     },
+     {
+      "w": "access,",
+      "s": 4.95,
+      "e": 5.67
+     },
+     {
+      "w": "cloud",
+      "s": 6.75,
+      "e": 6.99
+     },
+     {
+      "w": "services,",
+      "s": 7.07,
+      "e": 7.87
+     },
+     {
+      "w": "social",
+      "s": 8.03,
+      "e": 8.19
+     },
+     {
+      "w": "media",
+      "s": 8.27,
+      "e": 8.59
+     },
+     {
+      "w": "and",
+      "s": 8.75,
+      "e": 8.91
+     },
+     {
+      "w": "admin",
+      "s": 8.99,
+      "e": 9.23
+     },
+     {
+      "w": "accounts.",
+      "s": 9.31,
+      "e": 10.11
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s04",
+  "chapter": 1,
+  "start": 40.0667,
+  "dur": 11.6,
+  "clips": [
+   {
+    "id": "s04a",
+    "caption": "Security keys come first, then app approvals.",
+    "tts": "Security keys come first, then app approvals.",
+    "segments": [
+     {
+      "file": [
+       0,
+       3.49
+      ],
+      "at": 0.45
+     }
+    ],
+    "speech": [
+     0.45,
+     4.13
+    ],
+    "words": [
+     {
+      "w": "Security",
+      "s": 0.45,
+      "e": 0.93
+     },
+     {
+      "w": "keys",
+      "s": 1.09,
+      "e": 1.33
+     },
+     {
+      "w": "come",
+      "s": 1.45,
+      "e": 1.57
+     },
+     {
+      "w": "first,",
+      "s": 1.65,
+      "e": 2.53
+     },
+     {
+      "w": "then",
+      "s": 2.69,
+      "e": 2.85
+     },
+     {
+      "w": "app",
+      "s": 3.01,
+      "e": 3.17
+     },
+     {
+      "w": "approvals.",
+      "s": 3.29,
+      "e": 4.13
+     }
+    ]
+   },
+   {
+    "id": "s04b",
+    "caption": "Text message codes are easier to get around, but still beat a password alone.",
+    "tts": "Text message codes are easier to get around, but still beat a password alone.",
+    "segments": [
+     {
+      "file": [
+       0.04,
+       2.58
+      ],
+      "at": 5.27
+     },
+     {
+      "file": [
+       2.71,
+       4.59
+      ],
+      "at": 8.81
+     }
+    ],
+    "speech": [
+     5.23,
+     10.98
+    ],
+    "words": [
+     {
+      "w": "Text",
+      "s": 5.23,
+      "e": 5.55
+     },
+     {
+      "w": "message",
+      "s": 5.63,
+      "e": 5.95
+     },
+     {
+      "w": "codes",
+      "s": 6.03,
+      "e": 6.27
+     },
+     {
+      "w": "are",
+      "s": 6.39,
+      "e": 6.51
+     },
+     {
+      "w": "easier",
+      "s": 6.59,
+      "e": 6.91
+     },
+     {
+      "w": "to",
+      "s": 6.99,
+      "e": 7.07
+     },
+     {
+      "w": "get",
+      "s": 7.15,
+      "e": 7.23
+     },
+     {
+      "w": "around,",
+      "s": 7.47,
+      "e": 7.95
+     },
+     {
+      "w": "but",
+      "s": 8.9,
+      "e": 8.98
+     },
+     {
+      "w": "still",
+      "s": 9.06,
+      "e": 9.38
+     },
+     {
+      "w": "beat",
+      "s": 9.46,
+      "e": 9.62
+     },
+     {
+      "w": "a",
+      "s": 9.66,
+      "e": 9.7
+     },
+     {
+      "w": "password",
+      "s": 9.78,
+      "e": 10.26
+     },
+     {
+      "w": "alone.",
+      "s": 10.5,
+      "e": 10.98
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s05",
+  "chapter": 1,
+  "start": 51.6667,
+  "dur": 16.1,
+  "clips": [
+   {
+    "id": "s05a",
+    "caption": "Invoice scams, where bank details change after an invoice is sent, are among the most common incidents.",
+    "tts": "Invoice scams, where bank details change after an invoice is sent, are among the most common incidents.",
+    "segments": [
+     {
+      "file": [
+       0.04,
+       1.18
+      ],
+      "at": 0.45
+     },
+     {
+      "file": [
+       1.31,
+       4.37
+      ],
+      "at": 2.59
+     },
+     {
+      "file": [
+       4.43,
+       6.28
+      ],
+      "at": 6.65
+     }
+    ],
+    "speech": [
+     0.41,
+     8.7
+    ],
+    "words": [
+     {
+      "w": "Invoice",
+      "s": 0.41,
+      "e": 0.89
+     },
+     {
+      "w": "scams,",
+      "s": 0.97,
+      "e": 1.69
+     },
+     {
+      "w": "where",
+      "s": 2.64,
+      "e": 2.72
+     },
+     {
+      "w": "bank",
+      "s": 2.8,
+      "e": 3.04
+     },
+     {
+      "w": "details",
+      "s": 3.28,
+      "e": 3.52
+     },
+     {
+      "w": "change",
+      "s": 3.68,
+      "e": 4.08
+     },
+     {
+      "w": "after",
+      "s": 4.16,
+      "e": 4.4
+     },
+     {
+      "w": "an",
+      "s": 4.48,
+      "e": 4.56
+     },
+     {
+      "w": "invoice",
+      "s": 4.76,
+      "e": 4.96
+     },
+     {
+      "w": "is",
+      "s": 5.04,
+      "e": 5.12
+     },
+     {
+      "w": "sent,",
+      "s": 5.2,
+      "e": 5.68
+     },
+     {
+      "w": "are",
+      "s": 6.7,
+      "e": 6.78
+     },
+     {
+      "w": "among",
+      "s": 6.9,
+      "e": 7.02
+     },
+     {
+      "w": "the",
+      "s": 7.06,
+      "e": 7.1
+     },
+     {
+      "w": "most",
+      "s": 7.18,
+      "e": 7.42
+     },
+     {
+      "w": "common",
+      "s": 7.5,
+      "e": 7.74
+     },
+     {
+      "w": "incidents.",
+      "s": 7.82,
+      "e": 8.7
+     }
+    ]
+   },
+   {
+    "id": "s05b",
+    "caption": "Before paying a changed account, call the supplier on a number you already have.",
+    "tts": "Before paying a changed account, call the supplier on a number you already have.",
+    "segments": [
+     {
+      "file": [
+       0.02,
+       1.76
+      ],
+      "at": 9.83
+     },
+     {
+      "file": [
+       1.99,
+       4.62
+      ],
+      "at": 12.57
+     }
+    ],
+    "speech": [
+     9.81,
+     15.38
+    ],
+    "words": [
+     {
+      "w": "Before",
+      "s": 9.81,
+      "e": 10.21
+     },
+     {
+      "w": "paying",
+      "s": 10.29,
+      "e": 10.45
+     },
+     {
+      "w": "a",
+      "s": 10.53,
+      "e": 10.61
+     },
+     {
+      "w": "changed",
+      "s": 10.69,
+      "e": 11.01
+     },
+     {
+      "w": "account,",
+      "s": 11.25,
+      "e": 11.81
+     },
+     {
+      "w": "call",
+      "s": 12.7,
+      "e": 12.82
+     },
+     {
+      "w": "the",
+      "s": 12.86,
+      "e": 12.9
+     },
+     {
+      "w": "supplier",
+      "s": 12.98,
+      "e": 13.46
+     },
+     {
+      "w": "on",
+      "s": 13.54,
+      "e": 13.62
+     },
+     {
+      "w": "a",
+      "s": 13.66,
+      "e": 13.7
+     },
+     {
+      "w": "number",
+      "s": 13.78,
+      "e": 14.02
+     },
+     {
+      "w": "you",
+      "s": 14.1,
+      "e": 14.26
+     },
+     {
+      "w": "already",
+      "s": 14.5,
+      "e": 14.74
+     },
+     {
+      "w": "have.",
+      "s": 14.94,
+      "e": 15.38
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s06",
+  "chapter": 1,
+  "start": 67.7667,
+  "dur": 7.4667,
+  "clips": [
+   {
+    "id": "s06a",
+    "caption": "And give anyone with admin rights a separate account, used only for admin tasks.",
+    "tts": "And give anyone with admin rights a separate account, used only for admin tasks.",
+    "segments": [
+     {
+      "file": [
+       0.04,
+       3.1
+      ],
+      "at": 0.45
+     },
+     {
+      "file": [
+       3.21,
+       5.27
+      ],
+      "at": 4.51
+     }
+    ],
+    "speech": [
+     0.41,
+     6.74
+    ],
+    "words": [
+     {
+      "w": "And",
+      "s": 0.41,
+      "e": 0.57
+     },
+     {
+      "w": "give",
+      "s": 0.65,
+      "e": 0.89
+     },
+     {
+      "w": "anyone",
+      "s": 1.05,
+      "e": 1.29
+     },
+     {
+      "w": "with",
+      "s": 1.41,
+      "e": 1.53
+     },
+     {
+      "w": "admin",
+      "s": 1.73,
+      "e": 1.93
+     },
+     {
+      "w": "rights",
+      "s": 2.01,
+      "e": 2.33
+     },
+     {
+      "w": "a",
+      "s": 2.41,
+      "e": 2.49
+     },
+     {
+      "w": "separate",
+      "s": 2.57,
+      "e": 2.89
+     },
+     {
+      "w": "account,",
+      "s": 3.13,
+      "e": 3.61
+     },
+     {
+      "w": "used",
+      "s": 4.58,
+      "e": 4.9
+     },
+     {
+      "w": "only",
+      "s": 4.98,
+      "e": 5.3
+     },
+     {
+      "w": "for",
+      "s": 5.38,
+      "e": 5.46
+     },
+     {
+      "w": "admin",
+      "s": 5.54,
+      "e": 5.86
+     },
+     {
+      "w": "tasks.",
+      "s": 5.94,
+      "e": 6.74
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s07",
+  "chapter": 2,
+  "start": 75.2334,
+  "dur": 10.4333,
+  "clips": [
+   {
+    "id": "s07a",
+    "caption": "Next, backups. Ransomware attackers also delete backup copies, then lock your files.",
+    "tts": "Next, backups. Ransomware attackers also delete backup copies, then lock your files.",
+    "segments": [
+     {
+      "file": [
+       0,
+       0.67
+      ],
+      "at": 0.45
+     },
+     {
+      "file": [
+       0.87,
+       1.55
+      ],
+      "at": 2.12
+     },
+     {
+      "file": [
+       1.99,
+       4.94
+      ],
+      "at": 4.18
+     },
+     {
+      "file": [
+       5.01,
+       6.4
+      ],
+      "at": 8.13
+     }
+    ],
+    "speech": [
+     0.45,
+     9.68
+    ],
+    "words": [
+     {
+      "w": "Next,",
+      "s": 0.45,
+      "e": 1.25
+     },
+     {
+      "w": "backups.",
+      "s": 2.13,
+      "e": 2.97
+     },
+     {
+      "w": "Ransomware",
+      "s": 4.19,
+      "e": 4.67
+     },
+     {
+      "w": "attackers",
+      "s": 4.75,
+      "e": 5.31
+     },
+     {
+      "w": "also",
+      "s": 5.39,
+      "e": 5.71
+     },
+     {
+      "w": "delete",
+      "s": 5.79,
+      "e": 6.11
+     },
+     {
+      "w": "backup",
+      "s": 6.19,
+      "e": 6.51
+     },
+     {
+      "w": "copies,",
+      "s": 6.59,
+      "e": 7.23
+     },
+     {
+      "w": "then",
+      "s": 8.24,
+      "e": 8.48
+     },
+     {
+      "w": "lock",
+      "s": 8.56,
+      "e": 8.72
+     },
+     {
+      "w": "your",
+      "s": 8.8,
+      "e": 8.88
+     },
+     {
+      "w": "files.",
+      "s": 8.96,
+      "e": 9.68
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s08",
+  "chapter": 2,
+  "start": 85.6667,
+  "dur": 15.0,
+  "clips": [
+   {
+    "id": "s08a",
+    "caption": "So the NCSC recommends three, two, one, one: three copies, on two kinds of media, one offsite, and at least one offline.",
+    "tts": "So the N C S C recommends three, two, one, one: three copies, on two kinds of media, one offsite, and at least one offline.",
+    "segments": [
+     {
+      "file": [
+       0,
+       4.39
+      ],
+      "at": 0.45
+     },
+     {
+      "file": [
+       4.66,
+       5.68
+      ],
+      "at": 6.22
+     },
+     {
+      "file": [
+       5.71,
+       7.07
+      ],
+      "at": 8.24
+     },
+     {
+      "file": [
+       7.48,
+       8.37
+      ],
+      "at": 10.6
+     },
+     {
+      "file": [
+       8.48,
+       10.1
+      ],
+      "at": 12.49
+     }
+    ],
+    "speech": [
+     0.45,
+     14.33
+    ],
+    "words": [
+     {
+      "w": "So",
+      "s": 0.45,
+      "e": 0.69
+     },
+     {
+      "w": "the",
+      "s": 0.77,
+      "e": 0.85
+     },
+     {
+      "w": "NCSC",
+      "s": 0.93,
+      "e": 1.81
+     },
+     {
+      "w": "recommends",
+      "s": 1.89,
+      "e": 2.45
+     },
+     {
+      "w": "three,",
+      "s": 2.61,
+      "e": 3.17
+     },
+     {
+      "w": "two,",
+      "s": 3.33,
+      "e": 3.73
+     },
+     {
+      "w": "one,",
+      "s": 3.85,
+      "e": 4.21
+     },
+     {
+      "w": "one:",
+      "s": 4.33,
+      "e": 5.09
+     },
+     {
+      "w": "three",
+      "s": 6.28,
+      "e": 6.44
+     },
+     {
+      "w": "copies,",
+      "s": 6.52,
+      "e": 7.24
+     },
+     {
+      "w": "on",
+      "s": 8.29,
+      "e": 8.37
+     },
+     {
+      "w": "two",
+      "s": 8.53,
+      "e": 8.61
+     },
+     {
+      "w": "kinds",
+      "s": 8.77,
+      "e": 8.93
+     },
+     {
+      "w": "of",
+      "s": 9.01,
+      "e": 9.09
+     },
+     {
+      "w": "media,",
+      "s": 9.17,
+      "e": 9.97
+     },
+     {
+      "w": "one",
+      "s": 10.64,
+      "e": 10.8
+     },
+     {
+      "w": "offsite,",
+      "s": 10.92,
+      "e": 11.6
+     },
+     {
+      "w": "and",
+      "s": 12.53,
+      "e": 12.57
+     },
+     {
+      "w": "at",
+      "s": 12.65,
+      "e": 12.73
+     },
+     {
+      "w": "least",
+      "s": 12.81,
+      "e": 13.05
+     },
+     {
+      "w": "one",
+      "s": 13.21,
+      "e": 13.45
+     },
+     {
+      "w": "offline.",
+      "s": 13.53,
+      "e": 14.33
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s09",
+  "chapter": 2,
+  "start": 100.6667,
+  "dur": 16.8667,
+  "clips": [
+   {
+    "id": "s09a",
+    "caption": "Backup software is a target too.",
+    "tts": "Backup software is a target too.",
+    "segments": [
+     {
+      "file": [
+       0,
+       2.14
+      ],
+      "at": 0.45
+     }
+    ],
+    "speech": [
+     0.45,
+     2.85
+    ],
+    "words": [
+     {
+      "w": "Backup",
+      "s": 0.45,
+      "e": 0.85
+     },
+     {
+      "w": "software",
+      "s": 0.93,
+      "e": 1.41
+     },
+     {
+      "w": "is",
+      "s": 1.49,
+      "e": 1.57
+     },
+     {
+      "w": "a",
+      "s": 1.61,
+      "e": 1.65
+     },
+     {
+      "w": "target",
+      "s": 1.73,
+      "e": 2.13
+     },
+     {
+      "w": "too.",
+      "s": 2.21,
+      "e": 2.85
+     }
+    ]
+   },
+   {
+    "id": "s09b",
+    "caption": "As at 9 December 2026, the US government's list of exploited flaws held 10 for four well-known backup products, 7 linked to ransomware.",
+    "tts": "As at the ninth of December, twenty twenty-six, the U S government's list of exploited flaws held ten for four well-known backup products, seven linked to ransomware.",
+    "segments": [
+     {
+      "file": [
+       0.06,
+       2.81
+      ],
+      "at": 3.92
+     },
+     {
+      "file": [
+       3.06,
+       8.63
+      ],
+      "at": 7.67
+     },
+     {
+      "file": [
+       8.93,
+       10.64
+      ],
+      "at": 14.24
+     }
+    ],
+    "speech": [
+     3.86,
+     16.19
+    ],
+    "words": [
+     {
+      "w": "As",
+      "s": 3.86,
+      "e": 4.1
+     },
+     {
+      "w": "at",
+      "s": 4.18,
+      "e": 4.26
+     },
+     {
+      "w": "9",
+      "s": 4.3,
+      "e": 6.9
+     },
+     {
+      "w": "December",
+      "s": 4.3,
+      "e": 6.9
+     },
+     {
+      "w": "2026,",
+      "s": 4.3,
+      "e": 6.9
+     },
+     {
+      "w": "the",
+      "s": 7.73,
+      "e": 7.77
+     },
+     {
+      "w": "US",
+      "s": 7.81,
+      "e": 8.05
+     },
+     {
+      "w": "government's",
+      "s": 8.13,
+      "e": 8.61
+     },
+     {
+      "w": "list",
+      "s": 8.73,
+      "e": 8.85
+     },
+     {
+      "w": "of",
+      "s": 8.89,
+      "e": 8.93
+     },
+     {
+      "w": "exploited",
+      "s": 9.01,
+      "e": 9.57
+     },
+     {
+      "w": "flaws",
+      "s": 9.65,
+      "e": 10.13
+     },
+     {
+      "w": "held",
+      "s": 10.29,
+      "e": 10.45
+     },
+     {
+      "w": "10",
+      "s": 10.53,
+      "e": 10.93
+     },
+     {
+      "w": "for",
+      "s": 11.01,
+      "e": 11.25
+     },
+     {
+      "w": "four",
+      "s": 11.33,
+      "e": 11.57
+     },
+     {
+      "w": "well-known",
+      "s": 11.73,
+      "e": 12.21
+     },
+     {
+      "w": "backup",
+      "s": 12.29,
+      "e": 12.61
+     },
+     {
+      "w": "products,",
+      "s": 12.85,
+      "e": 13.57
+     },
+     {
+      "w": "7",
+      "s": 14.35,
+      "e": 14.75
+     },
+     {
+      "w": "linked",
+      "s": 14.91,
+      "e": 15.07
+     },
+     {
+      "w": "to",
+      "s": 15.15,
+      "e": 15.23
+     },
+     {
+      "w": "ransomware.",
+      "s": 15.39,
+      "e": 16.19
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s10",
+  "chapter": 2,
+  "start": 117.5334,
+  "dur": 10.6667,
+  "clips": [
+   {
+    "id": "s10a",
+    "caption": "A backup only counts if it restores.",
+    "tts": "A backup only counts if it restores.",
+    "segments": [
+     {
+      "file": [
+       0.04,
+       2.76
+      ],
+      "at": 0.45
+     }
+    ],
+    "speech": [
+     0.41,
+     3.37
+    ],
+    "words": [
+     {
+      "w": "A",
+      "s": 0.41,
+      "e": 0.57
+     },
+     {
+      "w": "backup",
+      "s": 0.65,
+      "e": 1.05
+     },
+     {
+      "w": "only",
+      "s": 1.21,
+      "e": 1.45
+     },
+     {
+      "w": "counts",
+      "s": 1.53,
+      "e": 2.01
+     },
+     {
+      "w": "if",
+      "s": 2.09,
+      "e": 2.17
+     },
+     {
+      "w": "it",
+      "s": 2.25,
+      "e": 2.33
+     },
+     {
+      "w": "restores.",
+      "s": 2.49,
+      "e": 3.37
+     }
+    ]
+   },
+   {
+    "id": "s10b",
+    "caption": "Restore a single file often, and a full system every couple of months.",
+    "tts": "Restore a single file often, and a full system every couple of months.",
+    "segments": [
+     {
+      "file": [
+       0,
+       1.99
+      ],
+      "at": 4.5
+     },
+     {
+      "file": [
+       2.07,
+       4.33
+      ],
+      "at": 7.49
+     }
+    ],
+    "speech": [
+     4.5,
+     9.9
+    ],
+    "words": [
+     {
+      "w": "Restore",
+      "s": 4.5,
+      "e": 4.98
+     },
+     {
+      "w": "a",
+      "s": 5.06,
+      "e": 5.14
+     },
+     {
+      "w": "single",
+      "s": 5.3,
+      "e": 5.46
+     },
+     {
+      "w": "file",
+      "s": 5.54,
+      "e": 5.86
+     },
+     {
+      "w": "often,",
+      "s": 6.1,
+      "e": 6.58
+     },
+     {
+      "w": "and",
+      "s": 7.54,
+      "e": 7.58
+     },
+     {
+      "w": "a",
+      "s": 7.66,
+      "e": 7.74
+     },
+     {
+      "w": "full",
+      "s": 7.82,
+      "e": 7.98
+     },
+     {
+      "w": "system",
+      "s": 8.06,
+      "e": 8.54
+     },
+     {
+      "w": "every",
+      "s": 8.62,
+      "e": 8.78
+     },
+     {
+      "w": "couple",
+      "s": 8.86,
+      "e": 9.02
+     },
+     {
+      "w": "of",
+      "s": 9.1,
+      "e": 9.18
+     },
+     {
+      "w": "months.",
+      "s": 9.26,
+      "e": 9.9
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s11",
+  "chapter": 3,
+  "start": 128.2001,
+  "dur": 18.8667,
+  "clips": [
+   {
+    "id": "s11a",
+    "caption": "Last, suppliers. Remote-support tools let your IT provider work on your systems from afar.",
+    "tts": "Last, suppliers. Remote-support tools let your I T provider work on your systems from afar.",
+    "segments": [
+     {
+      "file": [
+       0,
+       0.61
+      ],
+      "at": 0.45
+     },
+     {
+      "file": [
+       0.8,
+       1.67
+      ],
+      "at": 2.06
+     },
+     {
+      "file": [
+       2.18,
+       6.63
+      ],
+      "at": 4.31
+     }
+    ],
+    "speech": [
+     0.45,
+     9.01
+    ],
+    "words": [
+     {
+      "w": "Last,",
+      "s": 0.45,
+      "e": 1.25
+     },
+     {
+      "w": "suppliers.",
+      "s": 2.14,
+      "e": 3.14
+     },
+     {
+      "w": "Remote-support",
+      "s": 4.29,
+      "e": 5.01
+     },
+     {
+      "w": "tools",
+      "s": 5.09,
+      "e": 5.41
+     },
+     {
+      "w": "let",
+      "s": 5.49,
+      "e": 5.65
+     },
+     {
+      "w": "your",
+      "s": 5.73,
+      "e": 5.81
+     },
+     {
+      "w": "IT",
+      "s": 5.89,
+      "e": 6.29
+     },
+     {
+      "w": "provider",
+      "s": 6.37,
+      "e": 6.77
+     },
+     {
+      "w": "work",
+      "s": 6.85,
+      "e": 7.09
+     },
+     {
+      "w": "on",
+      "s": 7.17,
+      "e": 7.25
+     },
+     {
+      "w": "your",
+      "s": 7.33,
+      "e": 7.41
+     },
+     {
+      "w": "systems",
+      "s": 7.57,
+      "e": 7.97
+     },
+     {
+      "w": "from",
+      "s": 8.05,
+      "e": 8.13
+     },
+     {
+      "w": "afar.",
+      "s": 8.21,
+      "e": 9.01
+     }
+    ]
+   },
+   {
+    "id": "s11b",
+    "caption": "The same list held 21 flaws in six widely used remote-support products, 9 linked to ransomware.",
+    "tts": "The same list held twenty-one flaws in six widely used remote-support products, nine linked to ransomware.",
+    "segments": [
+     {
+      "file": [
+       0.04,
+       5.18
+      ],
+      "at": 10.09
+     },
+     {
+      "file": [
+       5.54,
+       7.29
+      ],
+      "at": 16.23
+     }
+    ],
+    "speech": [
+     10.05,
+     18.21
+    ],
+    "words": [
+     {
+      "w": "The",
+      "s": 10.05,
+      "e": 10.21
+     },
+     {
+      "w": "same",
+      "s": 10.29,
+      "e": 10.53
+     },
+     {
+      "w": "list",
+      "s": 10.61,
+      "e": 10.85
+     },
+     {
+      "w": "held",
+      "s": 10.93,
+      "e": 11.17
+     },
+     {
+      "w": "21",
+      "s": 11.25,
+      "e": 11.89
+     },
+     {
+      "w": "flaws",
+      "s": 11.97,
+      "e": 12.37
+     },
+     {
+      "w": "in",
+      "s": 12.45,
+      "e": 12.61
+     },
+     {
+      "w": "six",
+      "s": 12.77,
+      "e": 13.01
+     },
+     {
+      "w": "widely",
+      "s": 13.17,
+      "e": 13.49
+     },
+     {
+      "w": "used",
+      "s": 13.65,
+      "e": 13.81
+     },
+     {
+      "w": "remote-support",
+      "s": 13.89,
+      "e": 14.61
+     },
+     {
+      "w": "products,",
+      "s": 14.69,
+      "e": 15.57
+     },
+     {
+      "w": "9",
+      "s": 16.37,
+      "e": 16.77
+     },
+     {
+      "w": "linked",
+      "s": 16.93,
+      "e": 17.09
+     },
+     {
+      "w": "to",
+      "s": 17.17,
+      "e": 17.25
+     },
+     {
+      "w": "ransomware.",
+      "s": 17.33,
+      "e": 18.21
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s12",
+  "chapter": 3,
+  "start": 147.0668,
+  "dur": 20.9667,
+  "clips": [
+   {
+    "id": "s12a",
+    "caption": "So ask your provider: Who can log in to our systems, and is MFA on?",
+    "tts": "So ask your provider: Who can log in to our systems, and is M F A on?",
+    "segments": [
+     {
+      "file": [
+       0.01,
+       1.4
+      ],
+      "at": 0.45
+     },
+     {
+      "file": [
+       1.84,
+       3.57
+      ],
+      "at": 3.22
+     },
+     {
+      "file": [
+       3.57,
+       5.22
+      ],
+      "at": 5.95
+     }
+    ],
+    "speech": [
+     0.44,
+     7.66
+    ],
+    "words": [
+     {
+      "w": "So",
+      "s": 0.44,
+      "e": 0.68
+     },
+     {
+      "w": "ask",
+      "s": 0.76,
+      "e": 1.0
+     },
+     {
+      "w": "your",
+      "s": 1.08,
+      "e": 1.16
+     },
+     {
+      "w": "provider:",
+      "s": 1.24,
+      "e": 2.28
+     },
+     {
+      "w": "Who",
+      "s": 3.3,
+      "e": 3.38
+     },
+     {
+      "w": "can",
+      "s": 3.46,
+      "e": 3.54
+     },
+     {
+      "w": "log",
+      "s": 3.62,
+      "e": 3.7
+     },
+     {
+      "w": "in",
+      "s": 3.78,
+      "e": 3.86
+     },
+     {
+      "w": "to",
+      "s": 3.94,
+      "e": 4.02
+     },
+     {
+      "w": "our",
+      "s": 4.1,
+      "e": 4.18
+     },
+     {
+      "w": "systems,",
+      "s": 4.26,
+      "e": 4.98
+     },
+     {
+      "w": "and",
+      "s": 6.14,
+      "e": 6.3
+     },
+     {
+      "w": "is",
+      "s": 6.46,
+      "e": 6.7
+     },
+     {
+      "w": "MFA",
+      "s": 6.78,
+      "e": 7.26
+     },
+     {
+      "w": "on?",
+      "s": 7.38,
+      "e": 7.66
+     }
+    ]
+   },
+   {
+    "id": "s12b",
+    "caption": "How is your remote tool kept updated? When did you last test our backups?",
+    "tts": "How is your remote tool kept updated? When did you last test our backups?",
+    "segments": [
+     {
+      "file": [
+       0.01,
+       2.22
+      ],
+      "at": 8.93
+     },
+     {
+      "file": [
+       2.85,
+       4.84
+      ],
+      "at": 12.52
+     }
+    ],
+    "speech": [
+     8.92,
+     14.71
+    ],
+    "words": [
+     {
+      "w": "How",
+      "s": 8.92,
+      "e": 9.16
+     },
+     {
+      "w": "is",
+      "s": 9.24,
+      "e": 9.32
+     },
+     {
+      "w": "your",
+      "s": 9.36,
+      "e": 9.4
+     },
+     {
+      "w": "remote",
+      "s": 9.48,
+      "e": 9.88
+     },
+     {
+      "w": "tool",
+      "s": 9.96,
+      "e": 10.2
+     },
+     {
+      "w": "kept",
+      "s": 10.28,
+      "e": 10.44
+     },
+     {
+      "w": "updated?",
+      "s": 10.52,
+      "e": 11.72
+     },
+     {
+      "w": "When",
+      "s": 12.55,
+      "e": 12.71
+     },
+     {
+      "w": "did",
+      "s": 12.79,
+      "e": 12.87
+     },
+     {
+      "w": "you",
+      "s": 12.91,
+      "e": 12.95
+     },
+     {
+      "w": "last",
+      "s": 13.03,
+      "e": 13.27
+     },
+     {
+      "w": "test",
+      "s": 13.35,
+      "e": 13.59
+     },
+     {
+      "w": "our",
+      "s": 13.67,
+      "e": 13.83
+     },
+     {
+      "w": "backups?",
+      "s": 13.95,
+      "e": 14.71
+     }
+    ]
+   },
+   {
+    "id": "s12c",
+    "caption": "Will you tell us quickly if something goes wrong?",
+    "tts": "Will you tell us quickly if something goes wrong?",
+    "segments": [
+     {
+      "file": [
+       0,
+       2.53
+      ],
+      "at": 15.84
+     }
+    ],
+    "speech": [
+     15.84,
+     18.4
+    ],
+    "words": [
+     {
+      "w": "Will",
+      "s": 15.84,
+      "e": 16.0
+     },
+     {
+      "w": "you",
+      "s": 16.08,
+      "e": 16.16
+     },
+     {
+      "w": "tell",
+      "s": 16.24,
+      "e": 16.32
+     },
+     {
+      "w": "us",
+      "s": 16.44,
+      "e": 16.56
+     },
+     {
+      "w": "quickly",
+      "s": 16.64,
+      "e": 17.04
+     },
+     {
+      "w": "if",
+      "s": 17.12,
+      "e": 17.2
+     },
+     {
+      "w": "something",
+      "s": 17.36,
+      "e": 17.52
+     },
+     {
+      "w": "goes",
+      "s": 17.6,
+      "e": 17.76
+     },
+     {
+      "w": "wrong?",
+      "s": 17.84,
+      "e": 18.4
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s13",
+  "chapter": 4,
+  "start": 168.0335,
+  "dur": 16.1333,
+  "clips": [
+   {
+    "id": "s13a",
+    "caption": "This week: turn on MFA for email and banking.",
+    "tts": "This week: turn on M F A for email and banking.",
+    "segments": [
+     {
+      "file": [
+       0,
+       0.69
+      ],
+      "at": -1.25
+     },
+     {
+      "file": [
+       1.06,
+       4.27
+      ],
+      "at": 0.82
+     }
+    ],
+    "speech": [
+     -1.25,
+     4.24
+    ],
+    "words": [
+     {
+      "w": "This",
+      "s": -1.25,
+      "e": -1.01
+     },
+     {
+      "w": "week:",
+      "s": -0.93,
+      "e": -0.21
+     },
+     {
+      "w": "turn",
+      "s": 0.88,
+      "e": 1.12
+     },
+     {
+      "w": "on",
+      "s": 1.24,
+      "e": 1.36
+     },
+     {
+      "w": "MFA",
+      "s": 1.52,
+      "e": 2.4
+     },
+     {
+      "w": "for",
+      "s": 2.56,
+      "e": 2.72
+     },
+     {
+      "w": "email",
+      "s": 2.88,
+      "e": 3.28
+     },
+     {
+      "w": "and",
+      "s": 3.36,
+      "e": 3.44
+     },
+     {
+      "w": "banking.",
+      "s": 3.52,
+      "e": 4.24
+     }
+    ]
+   },
+   {
+    "id": "s13b",
+    "caption": "Agree a call-back rule for changed bank details.",
+    "tts": "Agree a call-back rule for changed bank details.",
+    "segments": [
+     {
+      "file": [
+       0.02,
+       3.04
+      ],
+      "at": 5.36
+     }
+    ],
+    "speech": [
+     5.34,
+     8.54
+    ],
+    "words": [
+     {
+      "w": "Agree",
+      "s": 5.34,
+      "e": 5.74
+     },
+     {
+      "w": "a",
+      "s": 5.78,
+      "e": 5.82
+     },
+     {
+      "w": "call-back",
+      "s": 5.9,
+      "e": 6.38
+     },
+     {
+      "w": "rule",
+      "s": 6.46,
+      "e": 6.7
+     },
+     {
+      "w": "for",
+      "s": 6.78,
+      "e": 6.86
+     },
+     {
+      "w": "changed",
+      "s": 6.94,
+      "e": 7.34
+     },
+     {
+      "w": "bank",
+      "s": 7.42,
+      "e": 7.58
+     },
+     {
+      "w": "details.",
+      "s": 7.66,
+      "e": 8.54
+     }
+    ]
+   },
+   {
+    "id": "s13c",
+    "caption": "Ask your IT provider when they last tested a restore.",
+    "tts": "Ask your I T provider when they last tested a restore.",
+    "segments": [
+     {
+      "file": [
+       0.02,
+       3.35
+      ],
+      "at": 9.71
+     }
+    ],
+    "speech": [
+     9.69,
+     13.29
+    ],
+    "words": [
+     {
+      "w": "Ask",
+      "s": 9.69,
+      "e": 10.01
+     },
+     {
+      "w": "your",
+      "s": 10.09,
+      "e": 10.17
+     },
+     {
+      "w": "IT",
+      "s": 10.25,
+      "e": 10.57
+     },
+     {
+      "w": "provider",
+      "s": 10.65,
+      "e": 11.13
+     },
+     {
+      "w": "when",
+      "s": 11.21,
+      "e": 11.29
+     },
+     {
+      "w": "they",
+      "s": 11.37,
+      "e": 11.53
+     },
+     {
+      "w": "last",
+      "s": 11.61,
+      "e": 11.93
+     },
+     {
+      "w": "tested",
+      "s": 12.13,
+      "e": 12.33
+     },
+     {
+      "w": "a",
+      "s": 12.37,
+      "e": 12.41
+     },
+     {
+      "w": "restore.",
+      "s": 12.69,
+      "e": 13.29
+     }
+    ]
+   }
+  ]
+ }
+]

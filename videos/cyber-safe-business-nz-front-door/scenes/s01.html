@@ -1,0 +1,54 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s01 hook: the business as a building with doors onto the internet; NCSC's own words.
+import * as B from '../lib/biz.js';
+import { TIMING, at } from './timing.js';
+const { S, C, ease, seg } = B;
+await B.setup();
+const ID = 's01', D = TIMING[ID].dur;
+window.SCENE = { duration: D };
+const img = await B.E.loadImage('../images/front-door.jpg');
+const tQuote = at(ID, 'NCSC'), tLook = at(ID, 'Let’s');
+
+// Source band (DECISIONS-R4 S): the quote is the only fact here, so its source line shows while the quote does.
+// Content therefore ends at y 700 (photo card 230-700, card shadows clear of the band from y 724).
+const SRC_QUOTE = 'NCSC · Security for edge devices · published 5 Feb 2025';
+const tQIn = tQuote - 0.1, tQOut = tLook - 0.4;
+
+window.renderAt = (t) => {
+	S.begin();
+	const c = B.ctx();
+	B.header(Math.max(t, 1), 'Protect your business · Lesson 1', 'The front door'); // title at full strength from frame 0
+	// photo: the open front door, slow push 1.00 -> 1.05 (stops nothing is read on it)
+	B.E.photoCard(img, 860, 230, 940, 560, { scale: 1 + 0.05 * ease.inOut(seg(t, 0, D)) });
+	// left: the hook line, present from frame 0 (thumbnail), then the NCSC quote, then the lesson promise
+	const p0 = 1; // final follow-up: full strength from frame 0 (thumbnail), no fade-up
+	['Your business has', 'doors onto', 'the internet.'].forEach((ln, i) =>
+		S.text(ln, 120, 300 + i * 76, { kind: 'display', size: 64, color: C.ink, alpha: p0, tag: 'hook' }));
+	// the NCSC quote: arrives complete (label + words) on "NCSC"; a quote mark, not an agency badge (DECISIONS-R4 I)
+	const q = B.enter(t, tQIn, 0.5) * B.exit(t, tQOut);
+	if (q > 0.02) {
+		const y = 494 + (1 - q) * 16;
+		B.card(120, y, 690, 206, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: q });
+		S.text('“', 150, y + 112, { kind: 'display', size: 120, color: B.BLUE.solid, alpha: q, bg: B.BLUE.bg, tag: 'quotemark' });
+		S.text('NCSC:', 230, y + 62, { size: 40, color: B.BLUE.fg, alpha: q, bg: B.BLUE.bg });
+		S.text('Unsecured entry points are', 230, y + 118, { kind: 'bodyReg', size: 40, color: C.ink, alpha: q, bg: B.BLUE.bg });
+		S.text('“like leaving the doors open”.', 230, y + 168, { kind: 'bodyReg', size: 40, color: C.ink, alpha: q, bg: B.BLUE.bg });
+	}
+	// defects r: no source line on s01 (as in lessons 2-4): the 560 px photo card (230-790, series spec) covers the band.
+	// The quote card names the NCSC; its page (Security for edge devices, 5 Feb 2025) is credited in s03, which uses the same page.
+	// lesson promise: two chips
+	const a1 = B.enter(t, at(ID, 'which') - 0.1, 0.45), a2 = B.enter(t, at(ID, 'tried') - 0.05, 0.45); // same sentence; on "tried" so it holds >= 2 s before the 0.45 s fade-out
+	const chip = (label, x, y, a, st, ic) => {
+		if (a <= 0.02) return;
+		B.card(x, y + (1 - a) * 14, 690, 100, { fill: st.bg, stroke: st.bd, alpha: a, r: 50 });
+		B.iconDisc(ic, x + 54, y + 50 + (1 - a) * 14, 72, st, a);
+		S.text(label, x + 110, y + 64 + (1 - a) * 14, { size: 40, color: st.fg, alpha: a, bg: st.bg });
+	};
+	chip('Which doors get tried', 120, 486, a1, B.AMBER, 'doorOpen');
+	chip('How to lock them', 120, 600, a2, B.GREEN, 'lock');
+	B.grain(t, 0.04);
+	B.finish(t, { D, in: null, out: 'full', outD: 0.45 }); // 0.45 s out of the photo (cut check: 0.3 s peaked at 10.6) + 0.28 s s02 in
+};
+window.__ready = true;
+</script></body></html>

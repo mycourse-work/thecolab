@@ -1,0 +1,143 @@
+{
+  "title": "The plan for a bad day",
+  "moduleId": "cyber-safe-business-nz-bad-day-plan",
+  "chapters": [
+    "Before",
+    "On the day",
+    "Afterwards",
+    "This week"
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "chapter": 1,
+      "visual": "Full-bleed photo (monday-morning), slow push; time chip 'Monday, 8:15 am'; line of text 'What happens next?'.",
+      "clips": [
+        "It's Monday morning. Nobody can open the files, and a message is demanding payment.",
+        "What happens next depends on what you decided before today."
+      ]
+    },
+    {
+      "id": "s02",
+      "chapter": 1,
+      "visual": "Pull quote from the Privacy Commissioner: 'not a matter of if ... but when'.",
+      "clips": [
+        "The Privacy Commissioner notes some say a breach is not a matter of if, but when.",
+        "So write a plan now."
+      ]
+    },
+    {
+      "id": "s03",
+      "chapter": 1,
+      "visual": "Printed plan photo left; four checks right: short, clear, printed, known to staff.",
+      "clips": [
+        "Own Your Online, the NCSC's public advice site, says keep it short, clear and printed, so it works when your computers don't."
+      ]
+    },
+    {
+      "id": "s04",
+      "chapter": 1,
+      "visual": "Roles board: Lead (not the hands-on tech person) at top, then Investigate, Update staff, Talk to customers, Keep business running.",
+      "clips": [
+        "Name who does what. One person leads and makes the decisions, ideally not the hands-on technical person.",
+        "Others investigate, update staff, talk to customers, and keep the business running."
+      ]
+    },
+    {
+      "id": "s05",
+      "chapter": 1,
+      "visual": "Contact list card filling row by row: IT provider, bank, website host, lawyer, insurer.",
+      "clips": [
+        "Add a contact list: your IT provider, your bank, your website host, your lawyer, and your insurer if you have one."
+      ]
+    },
+    {
+      "id": "s06",
+      "chapter": 2,
+      "visual": "First-hour checklist for ransomware: Call IT provider / Network offline / Don't pay the ransom (stop colour).",
+      "clips": [
+        "On the day, contain it first.",
+        "For ransomware, Own Your Online says call your IT provider, get the network offline, and don't pay the ransom."
+      ]
+    },
+    {
+      "id": "s07",
+      "chapter": 2,
+      "visual": "Incident record table filling with times, actions and decisions.",
+      "clips": [
+        "Start an incident record: a simple table of times, actions and decisions.",
+        "It helps later with insurance claims and investigations."
+      ]
+    },
+    {
+      "id": "s08",
+      "chapter": 2,
+      "visual": "Report card: report online at ncsc.govt.nz/report or call 0800 114 115; side cards; danger -> 111.",
+      "clips": [
+        "Report it to the NCSC online at ncsc.govt.nz/report or call 0800 114 115, even if it's under control.",
+        "Your report can help warn other businesses.",
+        "If someone is in immediate danger, call 111."
+      ]
+    },
+    {
+      "id": "s09",
+      "chapter": 2,
+      "visual": "Privacy decision path: personal information? -> serious harm likely? -> notify OPC + affected people.",
+      "clips": [
+        "If a privacy breach has caused or is likely to cause serious harm, the Privacy Act requires you to tell the Privacy Commissioner, and usually the people affected, as soon as practicable."
+      ]
+    },
+    {
+      "id": "s10",
+      "chapter": 2,
+      "visual": "72-hour clock ring filling; NotifyUs self-assessment chip.",
+      "clips": [
+        "The Commissioner expects notice ideally within 72 hours of knowing it's notifiable.",
+        "Its NotifyUs tool helps you decide."
+      ]
+    },
+    {
+      "id": "s11",
+      "chapter": 2,
+      "visual": "Bank card: money to the wrong account -> call your bank now.",
+      "clips": [
+        "If money went to the wrong account, call your bank straight away."
+      ]
+    },
+    {
+      "id": "s12",
+      "chapter": 3,
+      "visual": "Recovery steps on a line: Restore from tested backups / Change passwords / Watch closely.",
+      "clips": [
+        "Then recover: restore from your tested backups, change passwords, and watch closely in case it comes back."
+      ]
+    },
+    {
+      "id": "s13",
+      "chapter": 3,
+      "visual": "Practice-run photo with a loop: Debrief -> Update plan -> Practise every 6 months.",
+      "clips": [
+        "Afterwards, debrief: what went well, and what to fix.",
+        "Update the plan, and practise it with a scenario every six months."
+      ]
+    },
+    {
+      "id": "s14",
+      "chapter": 4,
+      "visual": "Do this week: three numbered action cards; disclaimer shown on screen as text only (not spoken).",
+      "clips": [
+        "This week: print a one-page plan with roles and phone numbers.",
+        "Save the NCSC number in your phone.",
+        "Book a thirty-minute practice run."
+      ]
+    }
+  ],
+  "posterAt": "s01:0",
+  "holds": {
+    "s14": 1.6,
+    "s13": 1.7
+  },
+  "leads": {
+    "s14": -1.4
+  }
+}

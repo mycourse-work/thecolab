@@ -1,0 +1,142 @@
+{
+  "title": "The plan for a bad day quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Own Your Online gives advice on what an incident response plan should look like. Which version fits its advice?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "A detailed 40-page document kept only on the shared drive for safekeeping",
+          "correct": false,
+          "feedback": "In a ransomware attack the shared drive may be out of reach, and Own Your Online asks for a plan that is short and clear."
+        },
+        {
+          "id": "q1_b",
+          "text": "A short, clear plan in hard copy that staff know about before they need it",
+          "correct": true,
+          "feedback": "Correct. Own Your Online says the plan should be in hard copy, easy to access, short and clear, and familiar to staff."
+        },
+        {
+          "id": "q1_c",
+          "text": "No written plan, so the IT provider can work out every step on the day",
+          "correct": false,
+          "feedback": "Own Your Online recommends a documented plan of who will do what, and talking with your IT provider about their support while you write it."
+        }
+      ],
+      "feedback": "Keep the plan short, clear, printed and familiar. Your computers may be the thing that is down."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your office is hit by ransomware and screens demand payment. According to Own Your Online, which set of first steps is right?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Pay quickly while the amount is small, then let your IT provider know afterwards",
+          "correct": false,
+          "feedback": "Own Your Online says do not pay, even if the amount seems small: there is no guarantee you'll get your data back, and paying could invite further attacks."
+        },
+        {
+          "id": "q2_b",
+          "text": "Leave everything running for a day to see if the problem clears up by itself",
+          "correct": false,
+          "feedback": "Speed matters. Own Your Online says the faster you get the network offline, the more you can contain the spread."
+        },
+        {
+          "id": "q2_c",
+          "text": "Call your IT provider, get the network offline, don't pay, and report it to the NCSC",
+          "correct": true,
+          "feedback": "Correct. Those are Own Your Online's ransomware steps."
+        }
+      ],
+      "feedback": "Own Your Online: contact your IT provider immediately, get your network offline, do not pay the ransom, restore from backup and report it to the NCSC."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your IT provider has the incident under control. Should you still report it to the NCSC?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Yes. Report even when it is under control: reports help the NCSC warn others",
+          "correct": true,
+          "feedback": "Correct. The NCSC can confirm you're on track, and your report can help it issue alerts to others facing the same attack."
+        },
+        {
+          "id": "q3_b",
+          "text": "No. The NCSC only accepts reports from government and large organisations",
+          "correct": false,
+          "feedback": "The NCSC has a reporting tool for individuals and small businesses as well as one for IT specialists."
+        },
+        {
+          "id": "q3_c",
+          "text": "No. Reporting automatically shares your business details with the media",
+          "correct": false,
+          "feedback": "The NCSC says it asks for your consent before sharing your report with partner agencies, and you can report anonymously."
+        }
+      ],
+      "feedback": "Report online at ncsc.govt.nz/report or call 0800 114 115, even when the incident is under control."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Attackers have copied your customer list, including names, addresses and dates of birth. Under the Privacy Act 2020, what does the Privacy Commissioner say you must do?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Nothing, unless one of the customers makes a complaint to the business first",
+          "correct": false,
+          "feedback": "The duty to notify does not depend on a complaint. It depends on whether serious harm has been caused or is likely."
+        },
+        {
+          "id": "q4_b",
+          "text": "If serious harm is likely, notify OPC and the people affected as soon as practicable",
+          "correct": true,
+          "feedback": "Correct. OPC says notification is a legal obligation for breaches likely to cause serious harm, and it expects notice ideally within 72 hours of knowing the breach is notifiable. Affected people must also be told unless an exception applies."
+        },
+        {
+          "id": "q4_c",
+          "text": "Wait until the investigation is completely finished before notifying anyone at all",
+          "correct": false,
+          "feedback": "OPC says to notify ideally within 72 hours even if you are still investigating, and to update it as you learn more."
+        }
+      ],
+      "feedback": "Use OPC's NotifyUs self-assessment, record your reasoning, and notify OPC and affected people as soon as practicable when serious harm is likely."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which of these belong in the plan, based on the Own Your Online guidance in this lesson? Select all that apply.",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "A contact list with your IT provider, bank, website host and lawyer",
+          "correct": true,
+          "feedback": "Correct. Own Your Online lists those contacts."
+        },
+        {
+          "id": "q5_b",
+          "text": "A named person to coordinate the response, ideally not the hands-on technical person",
+          "correct": true,
+          "feedback": "Correct. Own Your Online says the person leading the response should not be the hands-on technical person, particularly in a larger incident."
+        },
+        {
+          "id": "q5_c",
+          "text": "A practice run of a scenario every six months",
+          "correct": true,
+          "feedback": "Correct. Own Your Online suggests a practice scenario every six months to keep contacts, roles and policies up to date."
+        },
+        {
+          "id": "q5_d",
+          "text": "Every staff member's personal passwords, so the plan can be used to log in",
+          "correct": false,
+          "feedback": "Never write passwords into a printed plan. The plan holds roles, steps and contact numbers."
+        }
+      ],
+      "feedback": "A good plan has roles, a contact list, ways to keep the business running, and a regular practice run."
+    }
+  ]
+}

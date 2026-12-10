@@ -1,0 +1,2463 @@
+[
+ {
+  "id": "s01",
+  "chapter": 1,
+  "start": 0.0,
+  "dur": 13.4,
+  "clips": [
+   {
+    "id": "s01a",
+    "caption": "It's Monday morning. Nobody can open the files, and a message is demanding payment.",
+    "tts": "It's Monday morning. Nobody can open the files, and a message is demanding payment.",
+    "segments": [
+     {
+      "file": [
+       0.02,
+       1.11
+      ],
+      "at": 0.3
+     },
+     {
+      "file": [
+       1.43,
+       3.05
+      ],
+      "at": 2.77
+     },
+     {
+      "file": [
+       3.05,
+       5.16
+      ],
+      "at": 5.39
+     }
+    ],
+    "speech": [
+     0.28,
+     7.78
+    ],
+    "words": [
+     {
+      "w": "It's",
+      "s": 0.28,
+      "e": 0.48
+     },
+     {
+      "w": "Monday",
+      "s": 0.52,
+      "e": 0.84
+     },
+     {
+      "w": "morning.",
+      "s": 0.92,
+      "e": 1.56
+     },
+     {
+      "w": "Nobody",
+      "s": 2.86,
+      "e": 3.26
+     },
+     {
+      "w": "can",
+      "s": 3.34,
+      "e": 3.42
+     },
+     {
+      "w": "open",
+      "s": 3.5,
+      "e": 3.66
+     },
+     {
+      "w": "the",
+      "s": 3.7,
+      "e": 3.74
+     },
+     {
+      "w": "files,",
+      "s": 3.82,
+      "e": 4.38
+     },
+     {
+      "w": "and",
+      "s": 5.42,
+      "e": 5.46
+     },
+     {
+      "w": "a",
+      "s": 5.54,
+      "e": 5.62
+     },
+     {
+      "w": "message",
+      "s": 5.7,
+      "e": 6.1
+     },
+     {
+      "w": "is",
+      "s": 6.18,
+      "e": 6.26
+     },
+     {
+      "w": "demanding",
+      "s": 6.34,
+      "e": 6.9
+     },
+     {
+      "w": "payment.",
+      "s": 6.98,
+      "e": 7.78
+     }
+    ]
+   },
+   {
+    "id": "s01b",
+    "caption": "What happens next depends on what you decided before today.",
+    "tts": "What happens next depends on what you decided before today.",
+    "segments": [
+     {
+      "file": [
+       0.02,
+       3.54
+      ],
+      "at": 8.83
+     }
+    ],
+    "speech": [
+     8.81,
+     12.57
+    ],
+    "words": [
+     {
+      "w": "What",
+      "s": 8.81,
+      "e": 9.05
+     },
+     {
+      "w": "happens",
+      "s": 9.103,
+      "e": 9.45
+     },
+     {
+      "w": "next",
+      "s": 9.53,
+      "e": 9.93
+     },
+     {
+      "w": "depends",
+      "s": 10.09,
+      "e": 10.49
+     },
+     {
+      "w": "on",
+      "s": 10.57,
+      "e": 10.65
+     },
+     {
+      "w": "what",
+      "s": 10.73,
+      "e": 10.81
+     },
+     {
+      "w": "you",
+      "s": 10.85,
+      "e": 10.89
+     },
+     {
+      "w": "decided",
+      "s": 10.97,
+      "e": 11.45
+     },
+     {
+      "w": "before",
+      "s": 11.53,
+      "e": 11.85
+     },
+     {
+      "w": "today.",
+      "s": 11.93,
+      "e": 12.57
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s02",
+  "chapter": 1,
+  "start": 13.4,
+  "dur": 10.3,
+  "clips": [
+   {
+    "id": "s02a",
+    "caption": "The Privacy Commissioner notes some say a breach is not a matter of if, but when.",
+    "tts": "The Privacy Commissioner notes some say a breach is not a matter of if, but when.",
+    "segments": [
+     {
+      "file": [
+       0.03,
+       4.31
+      ],
+      "at": 0.3
+     },
+     {
+      "file": [
+       4.5,
+       5.14
+      ],
+      "at": 5.58
+     }
+    ],
+    "speech": [
+     0.27,
+     6.52
+    ],
+    "words": [
+     {
+      "w": "The",
+      "s": 0.27,
+      "e": 0.43
+     },
+     {
+      "w": "Privacy",
+      "s": 0.63,
+      "e": 0.83
+     },
+     {
+      "w": "Commissioner",
+      "s": 0.91,
+      "e": 1.39
+     },
+     {
+      "w": "notes",
+      "s": 1.47,
+      "e": 1.87
+     },
+     {
+      "w": "some",
+      "s": 2.11,
+      "e": 2.35
+     },
+     {
+      "w": "say",
+      "s": 2.43,
+      "e": 2.59
+     },
+     {
+      "w": "a",
+      "s": 2.63,
+      "e": 2.67
+     },
+     {
+      "w": "breach",
+      "s": 2.75,
+      "e": 2.99
+     },
+     {
+      "w": "is",
+      "s": 3.07,
+      "e": 3.23
+     },
+     {
+      "w": "not",
+      "s": 3.31,
+      "e": 3.39
+     },
+     {
+      "w": "a",
+      "s": 3.47,
+      "e": 3.51
+     },
+     {
+      "w": "matter",
+      "s": 3.55,
+      "e": 3.79
+     },
+     {
+      "w": "of",
+      "s": 3.87,
+      "e": 3.95
+     },
+     {
+      "w": "if,",
+      "s": 4.11,
+      "e": 4.75
+     },
+     {
+      "w": "but",
+      "s": 5.64,
+      "e": 5.72
+     },
+     {
+      "w": "when.",
+      "s": 5.88,
+      "e": 6.52
+     }
+    ]
+   },
+   {
+    "id": "s02b",
+    "caption": "So write a plan now.",
+    "tts": "So write a plan now.",
+    "segments": [
+     {
+      "file": [
+       0,
+       1.7
+      ],
+      "at": 7.55
+     }
+    ],
+    "speech": [
+     7.55,
+     9.47
+    ],
+    "words": [
+     {
+      "w": "So",
+      "s": 7.55,
+      "e": 7.79
+     },
+     {
+      "w": "write",
+      "s": 7.95,
+      "e": 8.19
+     },
+     {
+      "w": "a",
+      "s": 8.23,
+      "e": 8.27
+     },
+     {
+      "w": "plan",
+      "s": 8.35,
+      "e": 8.67
+     },
+     {
+      "w": "now.",
+      "s": 8.83,
+      "e": 9.47
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s03",
+  "chapter": 1,
+  "start": 23.7,
+  "dur": 13.7333,
+  "clips": [
+   {
+    "id": "s03a",
+    "caption": "Own Your Online, the NCSC's public advice site, says keep it short, clear and printed, so it works when your computers don't.",
+    "tts": "Own Your Online, the N C S C's public advice site, says keep it short, clear and printed, so it works when your computers don't.",
+    "segments": [
+     {
+      "file": [
+       0.01,
+       1.11
+      ],
+      "at": 0.3
+     },
+     {
+      "file": [
+       1.22,
+       3.37
+      ],
+      "at": 2.4
+     },
+     {
+      "file": [
+       3.41,
+       5.04
+      ],
+      "at": 5.55
+     },
+     {
+      "file": [
+       5.19,
+       6.56
+      ],
+      "at": 8.18
+     },
+     {
+      "file": [
+       6.81,
+       8.94
+      ],
+      "at": 10.55
+     }
+    ],
+    "speech": [
+     0.29,
+     12.94
+    ],
+    "words": [
+     {
+      "w": "Own",
+      "s": 0.29,
+      "e": 0.53
+     },
+     {
+      "w": "Your",
+      "s": 0.61,
+      "e": 0.69
+     },
+     {
+      "w": "Online,",
+      "s": 0.77,
+      "e": 1.49
+     },
+     {
+      "w": "the",
+      "s": 2.46,
+      "e": 2.54
+     },
+     {
+      "w": "NCSC's",
+      "s": 2.62,
+      "e": 3.42
+     },
+     {
+      "w": "public",
+      "s": 3.58,
+      "e": 3.74
+     },
+     {
+      "w": "advice",
+      "s": 3.82,
+      "e": 4.14
+     },
+     {
+      "w": "site,",
+      "s": 4.22,
+      "e": 4.62
+     },
+     {
+      "w": "says",
+      "s": 5.74,
+      "e": 5.9
+     },
+     {
+      "w": "keep",
+      "s": 6.3,
+      "e": 6.46
+     },
+     {
+      "w": "it",
+      "s": 6.54,
+      "e": 6.7
+     },
+     {
+      "w": "short,",
+      "s": 6.86,
+      "e": 7.34
+     },
+     {
+      "w": "clear",
+      "s": 8.27,
+      "e": 8.59
+     },
+     {
+      "w": "and",
+      "s": 8.75,
+      "e": 8.91
+     },
+     {
+      "w": "printed,",
+      "s": 8.99,
+      "e": 9.79
+     },
+     {
+      "w": "so",
+      "s": 10.62,
+      "e": 10.7
+     },
+     {
+      "w": "it",
+      "s": 10.78,
+      "e": 10.86
+     },
+     {
+      "w": "works",
+      "s": 10.94,
+      "e": 11.26
+     },
+     {
+      "w": "when",
+      "s": 11.34,
+      "e": 11.42
+     },
+     {
+      "w": "your",
+      "s": 11.5,
+      "e": 11.66
+     },
+     {
+      "w": "computers",
+      "s": 11.86,
+      "e": 12.22
+     },
+     {
+      "w": "don't.",
+      "s": 12.3,
+      "e": 12.94
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s04",
+  "chapter": 1,
+  "start": 37.4333,
+  "dur": 19.7667,
+  "clips": [
+   {
+    "id": "s04a",
+    "caption": "Name who does what. One person leads and makes the decisions, ideally not the hands-on technical person.",
+    "tts": "Name who does what. One person leads and makes the decisions, ideally not the hands-on technical person.",
+    "segments": [
+     {
+      "file": [
+       0,
+       1.62
+      ],
+      "at": 0.3
+     },
+     {
+      "file": [
+       2.1,
+       4.59
+      ],
+      "at": 3.3
+     },
+     {
+      "file": [
+       4.81,
+       7.5
+      ],
+      "at": 6.79
+     }
+    ],
+    "speech": [
+     0.3,
+     9.66
+    ],
+    "words": [
+     {
+      "w": "Name",
+      "s": 0.3,
+      "e": 0.7
+     },
+     {
+      "w": "who",
+      "s": 0.86,
+      "e": 1.02
+     },
+     {
+      "w": "does",
+      "s": 1.1,
+      "e": 1.34
+     },
+     {
+      "w": "what.",
+      "s": 1.5,
+      "e": 2.14
+     },
+     {
+      "w": "One",
+      "s": 3.36,
+      "e": 3.52
+     },
+     {
+      "w": "person",
+      "s": 3.6,
+      "e": 3.92
+     },
+     {
+      "w": "leads",
+      "s": 4.0,
+      "e": 4.4
+     },
+     {
+      "w": "and",
+      "s": 4.48,
+      "e": 4.56
+     },
+     {
+      "w": "makes",
+      "s": 4.64,
+      "e": 4.88
+     },
+     {
+      "w": "the",
+      "s": 4.92,
+      "e": 4.96
+     },
+     {
+      "w": "decisions,",
+      "s": 5.08,
+      "e": 6.0
+     },
+     {
+      "w": "ideally",
+      "s": 6.94,
+      "e": 7.42
+     },
+     {
+      "w": "not",
+      "s": 7.66,
+      "e": 7.9
+     },
+     {
+      "w": "the",
+      "s": 7.94,
+      "e": 7.98
+     },
+     {
+      "w": "hands-on",
+      "s": 8.06,
+      "e": 8.46
+     },
+     {
+      "w": "technical",
+      "s": 8.54,
+      "e": 8.86
+     },
+     {
+      "w": "person.",
+      "s": 9.02,
+      "e": 9.66
+     }
+    ]
+   },
+   {
+    "id": "s04b",
+    "caption": "Others investigate, update staff, talk to customers, and keep the business running.",
+    "tts": "Others investigate, update staff, talk to customers, and keep the business running.",
+    "segments": [
+     {
+      "file": [
+       0,
+       1.44
+      ],
+      "at": 10.81
+     },
+     {
+      "file": [
+       1.45,
+       2.53
+      ],
+      "at": 13.25
+     },
+     {
+      "file": [
+       2.71,
+       3.8
+      ],
+      "at": 15.33
+     },
+     {
+      "file": [
+       3.8,
+       5.09
+      ],
+      "at": 17.42
+     }
+    ],
+    "speech": [
+     10.81,
+     18.9
+    ],
+    "words": [
+     {
+      "w": "Others",
+      "s": 10.81,
+      "e": 11.13
+     },
+     {
+      "w": "investigate,",
+      "s": 11.33,
+      "e": 12.25
+     },
+     {
+      "w": "update",
+      "s": 13.44,
+      "e": 13.64
+     },
+     {
+      "w": "staff,",
+      "s": 13.72,
+      "e": 14.44
+     },
+     {
+      "w": "talk",
+      "s": 15.34,
+      "e": 15.5
+     },
+     {
+      "w": "to",
+      "s": 15.58,
+      "e": 15.66
+     },
+     {
+      "w": "customers,",
+      "s": 15.98,
+      "e": 16.38
+     },
+     {
+      "w": "and",
+      "s": 17.46,
+      "e": 17.54
+     },
+     {
+      "w": "keep",
+      "s": 17.62,
+      "e": 17.78
+     },
+     {
+      "w": "the",
+      "s": 17.82,
+      "e": 17.86
+     },
+     {
+      "w": "business",
+      "s": 17.94,
+      "e": 18.26
+     },
+     {
+      "w": "running.",
+      "s": 18.34,
+      "e": 18.9
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s05",
+  "chapter": 1,
+  "start": 57.2,
+  "dur": 13.4667,
+  "clips": [
+   {
+    "id": "s05a",
+    "caption": "Add a contact list: your IT provider, your bank, your website host, your lawyer, and your insurer if you have one.",
+    "tts": "Add a contact list: your I T provider, your bank, your website host, your lawyer, and your insurer if you have one.",
+    "segments": [
+     {
+      "file": [
+       0,
+       1.23
+      ],
+      "at": 0.3
+     },
+     {
+      "file": [
+       1.62,
+       2.89
+      ],
+      "at": 2.91
+     },
+     {
+      "file": [
+       2.93,
+       3.69
+      ],
+      "at": 5.18
+     },
+     {
+      "file": [
+       3.77,
+       4.98
+      ],
+      "at": 6.94
+     },
+     {
+      "file": [
+       5.04,
+       5.72
+      ],
+      "at": 9.15
+     },
+     {
+      "file": [
+       5.98,
+       7.56
+      ],
+      "at": 10.83
+     }
+    ],
+    "speech": [
+     0.3,
+     12.61
+    ],
+    "words": [
+     {
+      "w": "Add",
+      "s": 0.3,
+      "e": 0.46
+     },
+     {
+      "w": "a",
+      "s": 0.5,
+      "e": 0.54
+     },
+     {
+      "w": "contact",
+      "s": 0.62,
+      "e": 1.02
+     },
+     {
+      "w": "list:",
+      "s": 1.1,
+      "e": 1.9
+     },
+     {
+      "w": "your",
+      "s": 2.97,
+      "e": 3.05
+     },
+     {
+      "w": "IT",
+      "s": 3.13,
+      "e": 3.45
+     },
+     {
+      "w": "provider,",
+      "s": 3.53,
+      "e": 4.17
+     },
+     {
+      "w": "your",
+      "s": 5.21,
+      "e": 5.29
+     },
+     {
+      "w": "bank,",
+      "s": 5.37,
+      "e": 6.01
+     },
+     {
+      "w": "your",
+      "s": 7.01,
+      "e": 7.09
+     },
+     {
+      "w": "website",
+      "s": 7.17,
+      "e": 7.57
+     },
+     {
+      "w": "host,",
+      "s": 7.65,
+      "e": 8.21
+     },
+     {
+      "w": "your",
+      "s": 9.19,
+      "e": 9.23
+     },
+     {
+      "w": "lawyer,",
+      "s": 9.39,
+      "e": 10.03
+     },
+     {
+      "w": "and",
+      "s": 10.85,
+      "e": 10.93
+     },
+     {
+      "w": "your",
+      "s": 11.01,
+      "e": 11.09
+     },
+     {
+      "w": "insurer",
+      "s": 11.25,
+      "e": 11.65
+     },
+     {
+      "w": "if",
+      "s": 11.73,
+      "e": 11.81
+     },
+     {
+      "w": "you",
+      "s": 11.89,
+      "e": 11.97
+     },
+     {
+      "w": "have",
+      "s": 12.05,
+      "e": 12.13
+     },
+     {
+      "w": "one.",
+      "s": 12.21,
+      "e": 12.61
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s06",
+  "chapter": 2,
+  "start": 70.6667,
+  "dur": 15.7,
+  "clips": [
+   {
+    "id": "s06a",
+    "caption": "On the day, contain it first.",
+    "tts": "On the day, contain it first.",
+    "segments": [
+     {
+      "file": [
+       0,
+       0.8
+      ],
+      "at": 0.3
+     },
+     {
+      "file": [
+       1.0,
+       2.29
+      ],
+      "at": 2.1
+     }
+    ],
+    "speech": [
+     0.3,
+     3.58
+    ],
+    "words": [
+     {
+      "w": "On",
+      "s": 0.3,
+      "e": 0.46
+     },
+     {
+      "w": "the",
+      "s": 0.5,
+      "e": 0.54
+     },
+     {
+      "w": "day,",
+      "s": 0.62,
+      "e": 1.26
+     },
+     {
+      "w": "contain",
+      "s": 2.14,
+      "e": 2.54
+     },
+     {
+      "w": "it",
+      "s": 2.62,
+      "e": 2.7
+     },
+     {
+      "w": "first.",
+      "s": 2.86,
+      "e": 3.58
+     }
+    ]
+   },
+   {
+    "id": "s06b",
+    "caption": "For ransomware, Own Your Online says call your IT provider, get the network offline, and don't pay the ransom.",
+    "tts": "For ransomware, Own Your Online says call your I T provider, get the network offline, and don't pay the ransom.",
+    "segments": [
+     {
+      "file": [
+       0.03,
+       1.05
+      ],
+      "at": 4.72
+     },
+     {
+      "file": [
+       1.23,
+       4.2
+      ],
+      "at": 6.74
+     },
+     {
+      "file": [
+       4.37,
+       5.86
+      ],
+      "at": 10.71
+     },
+     {
+      "file": [
+       5.91,
+       7.37
+      ],
+      "at": 13.2
+     }
+    ],
+    "speech": [
+     4.69,
+     14.89
+    ],
+    "words": [
+     {
+      "w": "For",
+      "s": 4.69,
+      "e": 4.85
+     },
+     {
+      "w": "ransomware,",
+      "s": 5.01,
+      "e": 5.89
+     },
+     {
+      "w": "Own",
+      "s": 6.79,
+      "e": 6.95
+     },
+     {
+      "w": "Your",
+      "s": 6.99,
+      "e": 7.03
+     },
+     {
+      "w": "Online",
+      "s": 7.11,
+      "e": 7.51
+     },
+     {
+      "w": "says",
+      "s": 7.59,
+      "e": 7.91
+     },
+     {
+      "w": "call",
+      "s": 8.23,
+      "e": 8.47
+     },
+     {
+      "w": "your",
+      "s": 8.55,
+      "e": 8.63
+     },
+     {
+      "w": "IT",
+      "s": 8.71,
+      "e": 9.03
+     },
+     {
+      "w": "provider,",
+      "s": 9.27,
+      "e": 9.83
+     },
+     {
+      "w": "get",
+      "s": 10.74,
+      "e": 10.9
+     },
+     {
+      "w": "the",
+      "s": 10.94,
+      "e": 10.98
+     },
+     {
+      "w": "network",
+      "s": 11.06,
+      "e": 11.38
+     },
+     {
+      "w": "offline,",
+      "s": 11.54,
+      "e": 12.26
+     },
+     {
+      "w": "and",
+      "s": 13.33,
+      "e": 13.45
+     },
+     {
+      "w": "don't",
+      "s": 13.53,
+      "e": 13.77
+     },
+     {
+      "w": "pay",
+      "s": 13.85,
+      "e": 14.01
+     },
+     {
+      "w": "the",
+      "s": 14.05,
+      "e": 14.09
+     },
+     {
+      "w": "ransom.",
+      "s": 14.17,
+      "e": 14.89
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s07",
+  "chapter": 2,
+  "start": 86.3667,
+  "dur": 13.4333,
+  "clips": [
+   {
+    "id": "s07a",
+    "caption": "Start an incident record: a simple table of times, actions and decisions.",
+    "tts": "Start an incident record: a simple table of times, actions and decisions.",
+    "segments": [
+     {
+      "file": [
+       0,
+       1.59
+      ],
+      "at": 0.3
+     },
+     {
+      "file": [
+       1.99,
+       3.75
+      ],
+      "at": 3.27
+     },
+     {
+      "file": [
+       3.75,
+       5.32
+      ],
+      "at": 6.03
+     }
+    ],
+    "speech": [
+     0.3,
+     7.72
+    ],
+    "words": [
+     {
+      "w": "Start",
+      "s": 0.3,
+      "e": 0.62
+     },
+     {
+      "w": "an",
+      "s": 0.7,
+      "e": 0.78
+     },
+     {
+      "w": "incident",
+      "s": 0.94,
+      "e": 1.34
+     },
+     {
+      "w": "record:",
+      "s": 1.58,
+      "e": 2.3
+     },
+     {
+      "w": "a",
+      "s": 3.32,
+      "e": 3.36
+     },
+     {
+      "w": "simple",
+      "s": 3.44,
+      "e": 3.68
+     },
+     {
+      "w": "table",
+      "s": 3.76,
+      "e": 4.08
+     },
+     {
+      "w": "of",
+      "s": 4.16,
+      "e": 4.24
+     },
+     {
+      "w": "times,",
+      "s": 4.32,
+      "e": 5.04
+     },
+     {
+      "w": "actions",
+      "s": 6.32,
+      "e": 6.6
+     },
+     {
+      "w": "and",
+      "s": 6.68,
+      "e": 6.76
+     },
+     {
+      "w": "decisions.",
+      "s": 6.84,
+      "e": 7.72
+     }
+    ]
+   },
+   {
+    "id": "s07b",
+    "caption": "It helps later with insurance claims and investigations.",
+    "tts": "It helps later with insurance claims and investigations.",
+    "segments": [
+     {
+      "file": [
+       0.01,
+       3.46
+      ],
+      "at": 8.93
+     }
+    ],
+    "speech": [
+     8.92,
+     12.6
+    ],
+    "words": [
+     {
+      "w": "It",
+      "s": 8.92,
+      "e": 9.08
+     },
+     {
+      "w": "helps",
+      "s": 9.2,
+      "e": 9.4
+     },
+     {
+      "w": "later",
+      "s": 9.6,
+      "e": 9.8
+     },
+     {
+      "w": "with",
+      "s": 9.88,
+      "e": 9.96
+     },
+     {
+      "w": "insurance",
+      "s": 10.24,
+      "e": 10.52
+     },
+     {
+      "w": "claims",
+      "s": 10.6,
+      "e": 11.0
+     },
+     {
+      "w": "and",
+      "s": 11.08,
+      "e": 11.24
+     },
+     {
+      "w": "investigations.",
+      "s": 11.44,
+      "e": 12.6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s08",
+  "chapter": 2,
+  "start": 99.8,
+  "dur": 24.6333,
+  "clips": [
+   {
+    "id": "s08a",
+    "caption": "Report it to the NCSC online at ncsc.govt.nz/report or call 0800 114 115, even if it's under control.",
+    "tts": "Report it to the N C S C online at N C S C dot govt dot N Z slash report or call oh eight hundred, one one four, one one five, even if it's under control.",
+    "segments": [
+     {
+      "file": [
+       0.01,
+       10.86
+      ],
+      "at": 0.3
+     },
+     {
+      "file": [
+       11.25,
+       12.61
+      ],
+      "at": 12.15
+     }
+    ],
+    "speech": [
+     0.29,
+     13.78
+    ],
+    "words": [
+     {
+      "w": "Report",
+      "s": 0.29,
+      "e": 0.69
+     },
+     {
+      "w": "it",
+      "s": 0.73,
+      "e": 0.77
+     },
+     {
+      "w": "to",
+      "s": 0.81,
+      "e": 0.85
+     },
+     {
+      "w": "the",
+      "s": 0.93,
+      "e": 1.01
+     },
+     {
+      "w": "NCSC",
+      "s": 1.09,
+      "e": 1.73
+     },
+     {
+      "w": "online",
+      "s": 1.89,
+      "e": 2.45
+     },
+     {
+      "w": "at",
+      "s": 2.61,
+      "e": 2.85
+     },
+     {
+      "w": "ncsc.govt.nz/report",
+      "s": 2.93,
+      "e": 7.01
+     },
+     {
+      "w": "or",
+      "s": 7.41,
+      "e": 7.65
+     },
+     {
+      "w": "call",
+      "s": 7.81,
+      "e": 7.97
+     },
+     {
+      "w": "0800",
+      "s": 8.21,
+      "e": 11.49
+     },
+     {
+      "w": "114",
+      "s": 8.21,
+      "e": 11.49
+     },
+     {
+      "w": "115,",
+      "s": 8.21,
+      "e": 11.49
+     },
+     {
+      "w": "even",
+      "s": 12.18,
+      "e": 12.42
+     },
+     {
+      "w": "if",
+      "s": 12.46,
+      "e": 12.5
+     },
+     {
+      "w": "it's",
+      "s": 12.58,
+      "e": 12.7
+     },
+     {
+      "w": "under",
+      "s": 12.74,
+      "e": 12.9
+     },
+     {
+      "w": "control.",
+      "s": 12.98,
+      "e": 13.78
+     }
+    ]
+   },
+   {
+    "id": "s08b",
+    "caption": "Your report can help warn other businesses.",
+    "tts": "Your report can help warn other businesses.",
+    "segments": [
+     {
+      "file": [
+       0.02,
+       2.78
+      ],
+      "at": 14.84
+     }
+    ],
+    "speech": [
+     14.82,
+     17.78
+    ],
+    "words": [
+     {
+      "w": "Your",
+      "s": 14.82,
+      "e": 14.98
+     },
+     {
+      "w": "report",
+      "s": 15.06,
+      "e": 15.54
+     },
+     {
+      "w": "can",
+      "s": 15.62,
+      "e": 15.78
+     },
+     {
+      "w": "help",
+      "s": 15.86,
+      "e": 16.02
+     },
+     {
+      "w": "warn",
+      "s": 16.18,
+      "e": 16.5
+     },
+     {
+      "w": "other",
+      "s": 16.58,
+      "e": 16.74
+     },
+     {
+      "w": "businesses.",
+      "s": 16.82,
+      "e": 17.78
+     }
+    ]
+   },
+   {
+    "id": "s08c",
+    "caption": "If someone is in immediate danger, call 111.",
+    "tts": "If someone is in immediate danger, call one one one.",
+    "segments": [
+     {
+      "file": [
+       0.02,
+       2.26
+      ],
+      "at": 18.93
+     },
+     {
+      "file": [
+       2.45,
+       3.86
+      ],
+      "at": 22.17
+     }
+    ],
+    "speech": [
+     18.91,
+     23.8
+    ],
+    "words": [
+     {
+      "w": "If",
+      "s": 18.91,
+      "e": 19.07
+     },
+     {
+      "w": "someone",
+      "s": 19.15,
+      "e": 19.47
+     },
+     {
+      "w": "is",
+      "s": 19.55,
+      "e": 19.63
+     },
+     {
+      "w": "in",
+      "s": 19.71,
+      "e": 19.79
+     },
+     {
+      "w": "immediate",
+      "s": 19.87,
+      "e": 20.43
+     },
+     {
+      "w": "danger,",
+      "s": 20.51,
+      "e": 21.31
+     },
+     {
+      "w": "call",
+      "s": 22.2,
+      "e": 22.52
+     },
+     {
+      "w": "111.",
+      "s": 22.76,
+      "e": 23.8
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s09",
+  "chapter": 2,
+  "start": 124.4333,
+  "dur": 14.9,
+  "clips": [
+   {
+    "id": "s09a",
+    "caption": "If a privacy breach has caused or is likely to cause serious harm, the Privacy Act requires you to tell the Privacy Commissioner, and usually the people affected, as soon as practicable.",
+    "tts": "If a privacy breach has caused or is likely to cause serious harm, the Privacy Act requires you to tell the Privacy Commissioner, and usually the people affected, as soon as practicable.",
+    "segments": [
+     {
+      "file": [
+       0.03,
+       4.06
+      ],
+      "at": 0.3
+     },
+     {
+      "file": [
+       4.34,
+       7.58
+      ],
+      "at": 5.33
+     },
+     {
+      "file": [
+       7.58,
+       9.48
+      ],
+      "at": 9.57
+     },
+     {
+      "file": [
+       9.69,
+       11.06
+      ],
+      "at": 12.47
+     }
+    ],
+    "speech": [
+     0.27,
+     14.06
+    ],
+    "words": [
+     {
+      "w": "If",
+      "s": 0.27,
+      "e": 0.43
+     },
+     {
+      "w": "a",
+      "s": 0.47,
+      "e": 0.51
+     },
+     {
+      "w": "privacy",
+      "s": 0.59,
+      "e": 0.99
+     },
+     {
+      "w": "breach",
+      "s": 1.07,
+      "e": 1.31
+     },
+     {
+      "w": "has",
+      "s": 1.43,
+      "e": 1.55
+     },
+     {
+      "w": "caused",
+      "s": 1.63,
+      "e": 2.11
+     },
+     {
+      "w": "or",
+      "s": 2.19,
+      "e": 2.27
+     },
+     {
+      "w": "is",
+      "s": 2.35,
+      "e": 2.51
+     },
+     {
+      "w": "likely",
+      "s": 2.59,
+      "e": 2.91
+     },
+     {
+      "w": "to",
+      "s": 2.99,
+      "e": 3.07
+     },
+     {
+      "w": "cause",
+      "s": 3.15,
+      "e": 3.39
+     },
+     {
+      "w": "serious",
+      "s": 3.47,
+      "e": 3.87
+     },
+     {
+      "w": "harm,",
+      "s": 3.91,
+      "e": 4.59
+     },
+     {
+      "w": "the",
+      "s": 5.35,
+      "e": 5.39
+     },
+     {
+      "w": "Privacy",
+      "s": 5.47,
+      "e": 5.87
+     },
+     {
+      "w": "Act",
+      "s": 5.95,
+      "e": 6.11
+     },
+     {
+      "w": "requires",
+      "s": 6.19,
+      "e": 6.75
+     },
+     {
+      "w": "you",
+      "s": 6.79,
+      "e": 6.83
+     },
+     {
+      "w": "to",
+      "s": 6.91,
+      "e": 6.99
+     },
+     {
+      "w": "tell",
+      "s": 7.07,
+      "e": 7.23
+     },
+     {
+      "w": "the",
+      "s": 7.27,
+      "e": 7.31
+     },
+     {
+      "w": "Privacy",
+      "s": 7.39,
+      "e": 7.79
+     },
+     {
+      "w": "Commissioner,",
+      "s": 7.87,
+      "e": 8.59
+     },
+     {
+      "w": "and",
+      "s": 9.71,
+      "e": 9.83
+     },
+     {
+      "w": "usually",
+      "s": 9.99,
+      "e": 10.39
+     },
+     {
+      "w": "the",
+      "s": 10.43,
+      "e": 10.47
+     },
+     {
+      "w": "people",
+      "s": 10.55,
+      "e": 10.79
+     },
+     {
+      "w": "affected,",
+      "s": 11.07,
+      "e": 11.67
+     },
+     {
+      "w": "as",
+      "s": 12.58,
+      "e": 12.7
+     },
+     {
+      "w": "soon",
+      "s": 12.78,
+      "e": 12.94
+     },
+     {
+      "w": "as",
+      "s": 13.02,
+      "e": 13.1
+     },
+     {
+      "w": "practicable.",
+      "s": 13.18,
+      "e": 14.06
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s10",
+  "chapter": 2,
+  "start": 139.3333,
+  "dur": 10.5333,
+  "clips": [
+   {
+    "id": "s10a",
+    "caption": "The Commissioner expects notice ideally within 72 hours of knowing it's notifiable.",
+    "tts": "The Commissioner expects notice ideally within seventy-two hours of knowing it's notifiable.",
+    "segments": [
+     {
+      "file": [
+       0.02,
+       5.42
+      ],
+      "at": 0.3
+     }
+    ],
+    "speech": [
+     0.28,
+     5.96
+    ],
+    "words": [
+     {
+      "w": "The",
+      "s": 0.28,
+      "e": 0.36
+     },
+     {
+      "w": "Commissioner",
+      "s": 0.44,
+      "e": 0.92
+     },
+     {
+      "w": "expects",
+      "s": 1.16,
+      "e": 1.4
+     },
+     {
+      "w": "notice",
+      "s": 1.48,
+      "e": 1.88
+     },
+     {
+      "w": "ideally",
+      "s": 1.96,
+      "e": 2.6
+     },
+     {
+      "w": "within",
+      "s": 2.8,
+      "e": 3.0
+     },
+     {
+      "w": "72",
+      "s": 3.08,
+      "e": 3.56
+     },
+     {
+      "w": "hours",
+      "s": 3.72,
+      "e": 4.12
+     },
+     {
+      "w": "of",
+      "s": 4.2,
+      "e": 4.28
+     },
+     {
+      "w": "knowing",
+      "s": 4.36,
+      "e": 4.6
+     },
+     {
+      "w": "it's",
+      "s": 4.68,
+      "e": 4.84
+     },
+     {
+      "w": "notifiable.",
+      "s": 4.96,
+      "e": 5.96
+     }
+    ]
+   },
+   {
+    "id": "s10b",
+    "caption": "Its NotifyUs tool helps you decide.",
+    "tts": "Its Notify Us tool helps you decide.",
+    "segments": [
+     {
+      "file": [
+       0.02,
+       2.47
+      ],
+      "at": 7.03
+     }
+    ],
+    "speech": [
+     7.01,
+     9.73
+    ],
+    "words": [
+     {
+      "w": "Its",
+      "s": 7.01,
+      "e": 7.25
+     },
+     {
+      "w": "NotifyUs",
+      "s": 7.33,
+      "e": 7.97
+     },
+     {
+      "w": "tool",
+      "s": 8.05,
+      "e": 8.37
+     },
+     {
+      "w": "helps",
+      "s": 8.45,
+      "e": 8.73
+     },
+     {
+      "w": "you",
+      "s": 8.77,
+      "e": 8.85
+     },
+     {
+      "w": "decide.",
+      "s": 8.97,
+      "e": 9.73
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s11",
+  "chapter": 2,
+  "start": 149.8666,
+  "dur": 5.8667,
+  "clips": [
+   {
+    "id": "s11a",
+    "caption": "If money went to the wrong account, call your bank straight away.",
+    "tts": "If money went to the wrong account, call your bank straight away.",
+    "segments": [
+     {
+      "file": [
+       0,
+       1.75
+      ],
+      "at": 0.3
+     },
+     {
+      "file": [
+       1.92,
+       3.68
+      ],
+      "at": 3.05
+     }
+    ],
+    "speech": [
+     0.3,
+     4.97
+    ],
+    "words": [
+     {
+      "w": "If",
+      "s": 0.3,
+      "e": 0.46
+     },
+     {
+      "w": "money",
+      "s": 0.54,
+      "e": 0.7
+     },
+     {
+      "w": "went",
+      "s": 0.78,
+      "e": 0.94
+     },
+     {
+      "w": "to",
+      "s": 0.98,
+      "e": 1.02
+     },
+     {
+      "w": "the",
+      "s": 1.1,
+      "e": 1.14
+     },
+     {
+      "w": "wrong",
+      "s": 1.18,
+      "e": 1.34
+     },
+     {
+      "w": "account,",
+      "s": 1.42,
+      "e": 2.22
+     },
+     {
+      "w": "call",
+      "s": 3.17,
+      "e": 3.29
+     },
+     {
+      "w": "your",
+      "s": 3.37,
+      "e": 3.45
+     },
+     {
+      "w": "bank",
+      "s": 3.53,
+      "e": 3.77
+     },
+     {
+      "w": "straight",
+      "s": 3.93,
+      "e": 4.33
+     },
+     {
+      "w": "away.",
+      "s": 4.53,
+      "e": 4.97
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s12",
+  "chapter": 3,
+  "start": 155.7333,
+  "dur": 11.1,
+  "clips": [
+   {
+    "id": "s12a",
+    "caption": "Then recover: restore from your tested backups, change passwords, and watch closely in case it comes back.",
+    "tts": "Then recover: restore from your tested backups, change passwords, and watch closely in case it comes back.",
+    "segments": [
+     {
+      "file": [
+       0.01,
+       0.93
+      ],
+      "at": 0.3
+     },
+     {
+      "file": [
+       1.45,
+       3.37
+      ],
+      "at": 2.6
+     },
+     {
+      "file": [
+       3.43,
+       4.68
+      ],
+      "at": 5.52
+     },
+     {
+      "file": [
+       4.72,
+       6.99
+      ],
+      "at": 7.77
+     }
+    ],
+    "speech": [
+     0.29,
+     10.25
+    ],
+    "words": [
+     {
+      "w": "Then",
+      "s": 0.29,
+      "e": 0.53
+     },
+     {
+      "w": "recover:",
+      "s": 0.61,
+      "e": 1.73
+     },
+     {
+      "w": "restore",
+      "s": 2.83,
+      "e": 3.07
+     },
+     {
+      "w": "from",
+      "s": 3.15,
+      "e": 3.23
+     },
+     {
+      "w": "your",
+      "s": 3.31,
+      "e": 3.39
+     },
+     {
+      "w": "tested",
+      "s": 3.59,
+      "e": 3.79
+     },
+     {
+      "w": "backups,",
+      "s": 3.95,
+      "e": 4.59
+     },
+     {
+      "w": "change",
+      "s": 5.61,
+      "e": 5.85
+     },
+     {
+      "w": "passwords,",
+      "s": 5.93,
+      "e": 6.81
+     },
+     {
+      "w": "and",
+      "s": 7.85,
+      "e": 7.93
+     },
+     {
+      "w": "watch",
+      "s": 8.05,
+      "e": 8.17
+     },
+     {
+      "w": "closely",
+      "s": 8.33,
+      "e": 8.81
+     },
+     {
+      "w": "in",
+      "s": 8.89,
+      "e": 8.97
+     },
+     {
+      "w": "case",
+      "s": 9.09,
+      "e": 9.21
+     },
+     {
+      "w": "it",
+      "s": 9.25,
+      "e": 9.29
+     },
+     {
+      "w": "comes",
+      "s": 9.37,
+      "e": 9.61
+     },
+     {
+      "w": "back.",
+      "s": 9.69,
+      "e": 10.25
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s13",
+  "chapter": 3,
+  "start": 166.8333,
+  "dur": 16.5667,
+  "clips": [
+   {
+    "id": "s13a",
+    "caption": "Afterwards, debrief: what went well, and what to fix.",
+    "tts": "Afterwards, debrief: what went well, and what to fix.",
+    "segments": [
+     {
+      "file": [
+       0,
+       0.83
+      ],
+      "at": 0.3
+     },
+     {
+      "file": [
+       1.03,
+       1.69
+      ],
+      "at": 2.13
+     },
+     {
+      "file": [
+       2.15,
+       3.1
+      ],
+      "at": 4.17
+     },
+     {
+      "file": [
+       3.1,
+       4.33
+      ],
+      "at": 6.12
+     }
+    ],
+    "speech": [
+     0.3,
+     7.5
+    ],
+    "words": [
+     {
+      "w": "Afterwards,",
+      "s": 0.3,
+      "e": 1.26
+     },
+     {
+      "w": "debrief:",
+      "s": 2.14,
+      "e": 3.26
+     },
+     {
+      "w": "what",
+      "s": 4.26,
+      "e": 4.34
+     },
+     {
+      "w": "went",
+      "s": 4.42,
+      "e": 4.58
+     },
+     {
+      "w": "well,",
+      "s": 4.66,
+      "e": 5.14
+     },
+     {
+      "w": "and",
+      "s": 6.26,
+      "e": 6.38
+     },
+     {
+      "w": "what",
+      "s": 6.46,
+      "e": 6.62
+     },
+     {
+      "w": "to",
+      "s": 6.66,
+      "e": 6.7
+     },
+     {
+      "w": "fix.",
+      "s": 6.78,
+      "e": 7.5
+     }
+    ]
+   },
+   {
+    "id": "s13b",
+    "caption": "Update the plan, and practise it with a scenario every six months.",
+    "tts": "Update the plan, and practise it with a scenario every six months.",
+    "segments": [
+     {
+      "file": [
+       0,
+       1.15
+      ],
+      "at": 8.68
+     },
+     {
+      "file": [
+       1.15,
+       4.13
+      ],
+      "at": 10.83
+     }
+    ],
+    "speech": [
+     8.68,
+     14.0
+    ],
+    "words": [
+     {
+      "w": "Update",
+      "s": 8.68,
+      "e": 9.08
+     },
+     {
+      "w": "the",
+      "s": 9.12,
+      "e": 9.16
+     },
+     {
+      "w": "plan,",
+      "s": 9.24,
+      "e": 9.8
+     },
+     {
+      "w": "and",
+      "s": 10.88,
+      "e": 10.96
+     },
+     {
+      "w": "practise",
+      "s": 11.12,
+      "e": 11.52
+     },
+     {
+      "w": "it",
+      "s": 11.56,
+      "e": 11.6
+     },
+     {
+      "w": "with",
+      "s": 11.68,
+      "e": 11.76
+     },
+     {
+      "w": "a",
+      "s": 11.8,
+      "e": 11.84
+     },
+     {
+      "w": "scenario",
+      "s": 11.92,
+      "e": 12.48
+     },
+     {
+      "w": "every",
+      "s": 12.64,
+      "e": 12.88
+     },
+     {
+      "w": "six",
+      "s": 13.04,
+      "e": 13.2
+     },
+     {
+      "w": "months.",
+      "s": 13.28,
+      "e": 14.0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "s14",
+  "chapter": 4,
+  "start": 183.4,
+  "dur": 13.7667,
+  "clips": [
+   {
+    "id": "s14a",
+    "caption": "This week: print a one-page plan with roles and phone numbers.",
+    "tts": "This week: print a one-page plan with roles and phone numbers.",
+    "segments": [
+     {
+      "file": [
+       0,
+       0.68
+      ],
+      "at": -1.4
+     },
+     {
+      "file": [
+       1.1,
+       4.37
+      ],
+      "at": 0.66
+     }
+    ],
+    "speech": [
+     -1.4,
+     4.12
+    ],
+    "words": [
+     {
+      "w": "This",
+      "s": -1.4,
+      "e": -1.16
+     },
+     {
+      "w": "week:",
+      "s": -1.08,
+      "e": -0.36
+     },
+     {
+      "w": "print",
+      "s": 0.68,
+      "e": 0.92
+     },
+     {
+      "w": "a",
+      "s": 1.0,
+      "e": 1.08
+     },
+     {
+      "w": "one-page",
+      "s": 1.16,
+      "e": 1.64
+     },
+     {
+      "w": "plan",
+      "s": 1.72,
+      "e": 2.12
+     },
+     {
+      "w": "with",
+      "s": 2.2,
+      "e": 2.28
+     },
+     {
+      "w": "roles",
+      "s": 2.44,
+      "e": 2.84
+     },
+     {
+      "w": "and",
+      "s": 2.92,
+      "e": 3.0
+     },
+     {
+      "w": "phone",
+      "s": 3.16,
+      "e": 3.32
+     },
+     {
+      "w": "numbers.",
+      "s": 3.4,
+      "e": 4.12
+     }
+    ]
+   },
+   {
+    "id": "s14b",
+    "caption": "Save the NCSC number in your phone.",
+    "tts": "Save the N C S C number in your phone.",
+    "segments": [
+     {
+      "file": [
+       0.01,
+       2.66
+      ],
+      "at": 5.26
+     }
+    ],
+    "speech": [
+     5.25,
+     8.13
+    ],
+    "words": [
+     {
+      "w": "Save",
+      "s": 5.25,
+      "e": 5.65
+     },
+     {
+      "w": "the",
+      "s": 5.73,
+      "e": 5.81
+     },
+     {
+      "w": "NCSC",
+      "s": 5.89,
+      "e": 6.69
+     },
+     {
+      "w": "number",
+      "s": 6.77,
+      "e": 7.01
+     },
+     {
+      "w": "in",
+      "s": 7.17,
+      "e": 7.25
+     },
+     {
+      "w": "your",
+      "s": 7.33,
+      "e": 7.41
+     },
+     {
+      "w": "phone.",
+      "s": 7.49,
+      "e": 8.13
+     }
+    ]
+   },
+   {
+    "id": "s14c",
+    "caption": "Book a thirty-minute practice run.",
+    "tts": "Book a thirty-minute practice run.",
+    "segments": [
+     {
+      "file": [
+       0,
+       1.89
+      ],
+      "at": 9.24
+     }
+    ],
+    "speech": [
+     9.24,
+     11.32
+    ],
+    "words": [
+     {
+      "w": "Book",
+      "s": 9.24,
+      "e": 9.48
+     },
+     {
+      "w": "a",
+      "s": 9.52,
+      "e": 9.56
+     },
+     {
+      "w": "thirty-minute",
+      "s": 9.72,
+      "e": 10.2
+     },
+     {
+      "w": "practice",
+      "s": 10.36,
+      "e": 10.76
+     },
+     {
+      "w": "run.",
+      "s": 10.84,
+      "e": 11.32
+     }
+    ]
+   }
+  ]
+ }
+]

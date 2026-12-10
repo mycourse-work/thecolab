@@ -1,0 +1,114 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s06: CISA KEV ransomware-linked flaws. Big count-up stat, then a linear bar chart by vendor;
+// the three firewall / remote-access vendors turn accent and get a tag at "firewalls".
+import * as B from '../lib/biz.js';
+import { TIMING, at } from './timing.js';
+const { S, C, ease, seg, lerp } = B;
+await B.setup();
+const ID = 's06', D = TIMING[ID].dur;
+window.SCENE = { duration: D };
+
+const hex = (h) => h.match(/\w\w/g).map((v) => parseInt(v, 16));
+const mix = (a, b, p) => { const A = hex(a), Bc = hex(b); return '#' + A.map((v, i) => Math.round(lerp(v, Bc[i], p)).toString(16).padStart(2, '0')).join(''); };
+
+// FACTS F8/F9 (KEV catalog 2026.12.09, knownRansomwareCampaignUse = Known)
+const ROWS = [
+	{ name: 'Microsoft', v: 117, edge: false },
+	{ name: 'Fortinet', v: 14, edge: true },
+	{ name: 'SonicWall', v: 13, edge: true },
+	{ name: 'Oracle', v: 13, edge: false },
+	{ name: 'Ivanti', v: 12, edge: true },
+];
+const BX = 360, PX = 1100 / 117, RY0 = 400, RG = 64, BH = 40; // defects r: rows 64 px apart for 44 px labels, last row y 656 // linear scale: 117 -> 1300 px; last row ends y 699 (source band from 724)
+const GREY = '#A9B2BC';
+const tUS = at(ID, 'the US') - 0.2, tStat = at(ID, '363') - 0.15, tMs = at(ID, 'Microsoft') - 0.1;
+const tFour = at(ID, 'Three of the next four') - 0.1, tFw = at(ID, 'firewalls') - 0.1;
+// identity card hands over to the strip + the 363 with no gap: the card leaves over [tSettle, tSettle + 0.25], the strip
+// and the stat come in from tSettle + 0.1 (short overlap, never an empty stage), so the scene never sits on its title alone (designer B3, frame 11)
+const tSettle = tStat - 0.3;
+
+// who says so: a big identity card first, then a strip over the chart
+function identityCard(a, us) {
+	if (a <= 0.01) return;
+	const x = 260, w = 1400, y = 330, h = 330;
+	B.card(x, y, w, h, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: a });
+	B.iconDisc('doc', x + 150, y + h / 2, 170, B.BLUE, a); // the catalog: a plain document, not a shield (DECISIONS-R4 I)
+	// defects r (item 9): the catalog is named once, in the source line; the card shows who is speaking (the narration's words)
+	S.text('The US cyber', x + 290, y + 150, { kind: 'display', size: 72, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
+	S.text('security agency', x + 290, y + 236, { kind: 'display', size: 72, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
+}
+function identityStrip(a) {
+	if (a <= 0.01) return;
+	const y = 226 + (1 - a) * 12, lead = 'CISA (US):';
+	B.iconDisc('doc', 152, y + 28, 60, B.BLUE, a);
+	const c = B.ctx(); c.save(); c.font = S.font('body', 40); const w0 = c.measureText(lead).width; c.restore();
+	S.text(lead, 198, y + 42, { size: 40, color: B.BLUE.fg, alpha: a, tag: 'strip' });
+	S.text('Known Exploited Vulnerabilities catalog', 198 + w0 + 14, y + 42, { kind: 'bodyReg', size: 40, color: C.ink, alpha: a, tag: 'strip' });
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	const c = B.ctx();
+	B.header(t, 'Protect your business · Lesson 1', 'Ransomware uses these doors');
+	B.source(t, 'CISA · Known Exploited Vulnerabilities catalog · as at 9 Dec 2026');
+	// who says so (from frame 0: the scene opens on "CISA")
+	identityCard(B.exit(t, tSettle, 0.25), B.enter(t, tUS, 0.5));
+	// (defects r, item 9) no strip: it repeated the source line
+	// the big stat
+	const st = B.enter(t, tSettle + 0.1, 0.45);
+	// defects r (thin stage): while the stat is alone it sits centred at hero size, then moves up-left as the bars arrive
+	const mv = ease.inOut(seg(t, tMs - 0.55, tMs - 0.1)), hs = lerp(1.35, 1, mv);
+	c.save(); c.translate(lerp(960, 640, mv), lerp(470, 310, mv)); c.scale(hs, hs); c.translate(-640, -310);
+	if (st > 0.01) {
+		// no count-up (R2): the true figure scales/fades in
+		const sk = 0.92 + 0.08 * st; c.save(); c.translate(120, 330); c.scale(sk, sk); c.translate(-120, -330);
+		S.text('363', 120, 330 + (1 - st) * 14, { kind: 'display', size: 128, color: B.RED.solid, alpha: st, tag: 'stat' }); c.restore();
+		S.text('exploited flaws linked to ransomware', 390, 314 + (1 - st) * 14, { size: 44, color: C.ink, alpha: st, tag: 'statlabel' });
+	}
+	c.restore();
+	// axis: arrives with the first bar and draws downwards
+	const ax = ease.out(seg(t, tMs - 0.15, tMs + 0.45));
+	if (ax > 0.01) {
+		c.save(); c.globalAlpha = B.enter(t, tMs - 0.15, 0.3); c.strokeStyle = C.lineStrong; c.lineWidth = 3;
+		// grows with the rows: first row, then one row step per bar as the next four arrive
+		const len = (48 + (ROWS.length - 1) * RG) * ax; // defects r: all rows draw together; ends 20 px under the last bar centre (y 700)
+		c.beginPath(); c.moveTo(BX, RY0 - 28); c.lineTo(BX, RY0 - 28 + len); c.stroke(); c.restore();
+	}
+	// bars
+	const fw = ease.inOut(seg(t, tFw, tFw + 0.45));
+	ROWS.forEach((r, i) => {
+		// defects r (item 3): every row draws together on "Microsoft", on one scale (117 -> 1100 px); bars grow at one speed,
+		// so each value appears when its own bar is full (no count-up)
+		const t0 = tMs, dur /* gate r6 minor: no stagger, all rows fade in together */ = 0.3 + 0.9 * r.v / 117;
+		const g = ease.out(seg(t, t0, t0 + dur)), a = B.enter(t, t0, 0.35);
+		if (a <= 0.01) return;
+		const y = RY0 + i * RG, w = r.v * PX * g;
+		const col = r.edge ? mix(GREY, C.accent, fw) : GREY;
+		S.text(r.name, 120, y + 15, { size: 44, color: r.edge ? mix(C.ink, C.accent, fw) : C.ink, alpha: a, tag: 'vendor' });
+		c.save(); c.globalAlpha = a; S.rrect(BX + 2, y - BH / 2, Math.max(w, 1), BH, 8); c.fillStyle = col; c.fill(); c.restore();
+		// value appears only when the bar is full (R2: no counting label)
+		const va = B.enter(t, t0 + dur, 0.3);
+		if (va > 0.01) S.text(i === 0 ? `${r.v} of 363` : String(r.v), BX + w + 18, y + 15, { size: 44, color: r.edge ? mix(C.ink, C.accent, fw) : C.ink, alpha: a * va, tag: 'value' });
+	});
+	// tag for the three firewall / remote-access vendors
+	if (fw > 0.01) {
+		const TX = 1000, TY = 540, TWd = 780, THt = 150, ty = TY + (1 - fw) * 14; // ends y 690
+		c.save(); c.globalAlpha = fw; c.strokeStyle = C.accent; c.lineWidth = 3; c.lineCap = 'round';
+		ROWS.forEach((r, i) => {
+			if (!r.edge) return;
+			const y = RY0 + i * RG, x1 = BX + r.v * PX + 80;
+			c.beginPath(); c.moveTo(x1, y); c.bezierCurveTo(x1 + 180, y, TX - 160, ty + THt / 2, TX, ty + THt / 2); c.stroke();
+			c.beginPath(); c.arc(x1, y, 6, 0, Math.PI * 2); c.fillStyle = C.accent; c.fill();
+		});
+		c.restore();
+		B.card(TX, ty, TWd, THt, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: fw });
+		B.iconDisc('firewall', TX + 80, ty + THt / 2, 100, B.BLUE, fw);
+		S.text('These three make firewalls', TX + 160, ty + 64, { size: 42, color: B.BLUE.fg, alpha: fw, bg: B.BLUE.bg, tag: 'tag' });
+		S.text('and remote-access gateways', TX + 160, ty + 116, { size: 42, color: B.BLUE.fg, alpha: fw, bg: B.BLUE.bg, tag: 'tag' });
+	}
+	B.grain(t, 0.04);
+	B.finish(t, { D, in: 'full', out: 'full' });
+};
+window.__ready = true;
+</script></body></html>

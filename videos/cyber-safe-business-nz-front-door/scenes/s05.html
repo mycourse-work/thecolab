@@ -1,0 +1,148 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s05: a remote-support tool is a door. Provider -> tool -> computers, with traffic flowing along
+// the lines. At "flaw" the tool gets a bug and the lines turn red (CERT NZ alert card); at "fix" an
+// update turns it green and the lines go back to blue.
+import * as B from '../lib/biz.js';
+import { TIMING, at } from './timing.js';
+const { S, C, ease, seg, lerp, clamp } = B;
+await B.setup();
+const ID = 's05', D = TIMING[ID].dur;
+window.SCENE = { duration: D };
+
+const hex = (h) => h.match(/\w\w/g).map((v) => parseInt(v, 16));
+const mix = (a, b, p) => { const A = hex(a), Bc = hex(b); return '#' + A.map((v, i) => Math.round(lerp(v, Bc[i], p)).toString(16).padStart(2, '0')).join(''); };
+
+// layout: provider -> tool -> computers across the middle; at "attackers" an outside attacker (top) goes
+// straight into the tool, so the red path never starts at the IT provider
+// (r4) everything ends by y 700 (source band from 724). The diagram sits 80 px lower (centred on the stage) until the
+// alert card is due, then glides up to make room for it, so the lower part of the stage is never left empty.
+const PV = { x: 120, y: 316, w: 440, h: 192 };          // provider card (centre y 412)
+const TL = { x: 900, y: 412, d: 140 };                    // the remote-support tool (a door)
+const LX = 1360, LYS = [316, 380, 444, 508];              // four laptops
+const AT = { y: 222, h: 80 };                             // attacker chip, centred over the tool
+const CARD = { y: 550, h: 150 };                          // alert + fix cards 550-700
+// (r4 QA) only the tool (the subject of the first words) is on screen at the start; the provider card arrives on
+// "Your IT provider" and the links + computers on "computers" (no dimmed previews of later items)
+const tTool = 0, tProv = at(ID, 'Your IT provider') - 0.05, tFan = at(ID, 'computers') - 0.1;
+const tFlaw = at(ID, 'flaw') - 0.15, tAtk = at(ID, 'attackers') - 0.15, tFixCard = at(ID, 'The fix'), tFix = at(ID, 'fix') - 0.1;
+
+function line(x1, y1, x2, y2, p, col, w = 5) {
+	if (p <= 0) return;
+	const c = B.ctx();
+	c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round';
+	c.beginPath(); c.moveTo(x1, y1); c.lineTo(lerp(x1, x2, p), lerp(y1, y2, p)); c.stroke(); c.restore();
+}
+function packet(x1, y1, x2, y2, f, col, a) {
+	if (a <= 0.01) return;
+	const c = B.ctx();
+	c.save(); c.globalAlpha = a * Math.sin(Math.PI * f); c.fillStyle = col;
+	c.beginPath(); c.arc(lerp(x1, x2, f), lerp(y1, y2, f), 8, 0, Math.PI * 2); c.fill(); c.restore();
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	B.header(t, 'Protect your business · Lesson 1', 'Remote-support tools are doors too');
+	// the alert is the fact: its source line arrives with the alert card (CERT NZ issued it; it is now part of the NCSC)
+	B.source(t, [[tFlaw - 0.05, 'NCSC · CERT NZ alert: ScreenConnect · published 21 Feb 2024']]);
+	const oy = 80 * (1 - ease.inOut(seg(t, tFlaw - 0.8, tFlaw - 0.1)));
+	// flaw = the tool has a bug (from "flaw"); atk = an outside attacker uses it (from "attackers"); both end at the fix
+	const fixed = ease.inOut(seg(t, tFix, tFix + 0.5));
+	const flaw = ease.inOut(seg(t, tFlaw, tFlaw + 0.4)) * (1 - fixed);
+	const atk = ease.inOut(seg(t, tAtk, tAtk + 0.5)) * (1 - fixed);
+	const pcCol = mix(B.BLUE.bd, B.RED.solid, atk), pcPkt = mix(B.BLUE.solid, B.RED.solid, atk);
+	// the provider's own link stays blue (it is not the attacker); it greys back while the attacker is in
+	const pvCol = mix(B.BLUE.bd, C.lineStrong, atk);
+
+	// lines (drawn first, under the nodes)
+	const pl = ease.out(seg(t, tProv + 0.15, tProv + 0.65)); // defects r: provider link draws after the provider card arrives
+	line(PV.x + PV.w, TL.y + oy, TL.x - TL.d / 2, TL.y + oy, pl, pvCol);
+	const fan = ease.out(seg(t, tFan, tFan + 0.5)); // links to the computers draw on "computers"
+	LYS.forEach((y) => line(TL.x + TL.d / 2, TL.y + oy, LX - 70, y + oy, fan, pcCol));
+	// attacker -> tool: a red line straight down into the door
+	const atkIn = B.enter(t, tAtk, 0.45) * (1 - fixed);
+	const ay0 = AT.y + AT.h + 4 + oy, ay1 = TL.y - TL.d / 2 - 6 + oy;
+	line(TL.x, ay0, TL.x, ay1, ease.inOut(seg(t, tAtk + 0.1, tAtk + 0.5)) * (1 - fixed), B.RED.solid, 6);
+	// traffic: constant flow once the whole path exists (linear motion is right for a stream)
+	const flow = B.enter(t, tFan + 0.6, 0.4);
+	for (let k = 0; k < 2; k++) {
+		const f = ((t * 0.55 + k * 0.5) % 1);
+		packet(PV.x + PV.w, TL.y + oy, TL.x - TL.d / 2, TL.y + oy, f, B.BLUE.solid, flow * (1 - atk));
+		LYS.forEach((y, j) => packet(TL.x + TL.d / 2, TL.y + oy, LX - 70, y + oy, (f + j * 0.13) % 1, pcPkt, flow));
+		packet(TL.x, ay0, TL.x, ay1, f, B.RED.solid, atkIn);
+	}
+
+	// the tool: a door, there from frame 0 (named in the first words). Final follow-up (R4): until the provider is named
+	// it is the scene's full-size main visual (icon + label on a card, 1.5x, centred), then it settles into the diagram.
+	const p0 = 1;
+	const toolSt = { bg: mix(B.BLUE.bg, B.RED.bg, flaw), bd: mix(B.BLUE.solid, B.RED.solid, flaw), solid: mix(B.BLUE.solid, B.RED.solid, flaw) };
+	const ty = TL.y + oy;
+	const zm = ease.inOut(seg(t, tProv - 0.15, tProv + 0.3)), z = lerp(1.5, 1, zm); // defects r: tool alone = centred hero card (1.5x) until the provider is named, then it moves into the diagram
+	const c0 = B.ctx(); c0.save();
+	c0.translate(lerp(960, TL.x, zm), lerp(427, ty, zm)); c0.scale(z, z); c0.translate(-TL.x, -ty);
+	if (zm < 0.99) B.card(TL.x - 245, ty - 100, 490, 250, { fill: C.surface, stroke: C.line, alpha: 1 - zm });
+	B.iconDisc('doorOpen', TL.x, ty, TL.d, toolSt, p0);
+	const c = B.ctx();
+	c.save(); c.globalAlpha = p0; c.beginPath(); c.arc(TL.x, ty, TL.d / 2, 0, Math.PI * 2); c.lineWidth = 4; c.strokeStyle = toolSt.bd; c.stroke(); c.restore();
+	S.text('Remote-support tool', TL.x, ty + TL.d / 2 + 44, { size: 40, color: C.ink, align: 'center', alpha: p0, tag: 'tool' });
+	c0.restore();
+	// bug on the tool at "flaw"; refresh (update) replaces it at "fix"
+	const bug = B.enter(t, tFlaw, 0.35) * (1 - fixed);
+	if (bug > 0.01) B.iconDisc('bug', TL.x + 56, ty - 56, 72 * (0.85 + 0.15 * bug), B.RED, bug);
+	if (fixed > 0.01) B.iconDisc('refresh', TL.x + 56, ty - 56, 72 * (0.85 + 0.15 * fixed), B.GREEN, fixed);
+
+	// the attacker: an outside party on the internet, not the IT provider (enters at "attackers", greys at the fix)
+	const aA = B.enter(t, tAtk, 0.45);
+	if (aA > 0.01) {
+		const gone = fixed, st = { bg: mix(B.RED.bg, '#ECE9E2', gone), bd: mix(B.RED.bd, '#CEC8BA', gone), solid: mix(B.RED.solid, '#8A939D', gone), fg: mix(B.RED.fg, C.ink2, gone) };
+		const label = 'Attacker on the internet';
+		const cc = B.ctx(); cc.save(); cc.font = S.font('body', 38); const lw = cc.measureText(label).width; cc.restore();
+		const w = lw + 130, x = TL.x - w / 2, y = AT.y + oy + (1 - aA) * 10;
+		B.card(x, y, w, AT.h, { fill: st.bg, stroke: st.bd, alpha: aA, r: AT.h / 2 });
+		B.iconDisc('globe', x + 46, y + AT.h / 2, 60, st, aA);
+		S.text(label, x + 92, y + AT.h / 2 + 14, { size: 40, color: st.fg, alpha: aA, bg: st.bg, tag: 'attacker' });
+	}
+
+	// provider card: arrives complete on its words
+	const pv = B.enter(t, tProv, 0.5); // arrives on its words (nothing shown early or dimmed)
+	if (pv > 0.01) {
+		const y = PV.y + oy;
+		B.card(PV.x, y, PV.w, PV.h, { alpha: pv });
+		B.iconDisc('headset', PV.x + 90, y + PV.h / 2, 110, B.BLUE, pv);
+		S.text('Your IT', PV.x + 170, y + 84, { size: 44, color: C.ink, alpha: pv, bg: C.surface, tag: 'prov' });
+		S.text('provider', PV.x + 170, y + 138, { size: 44, color: C.ink, alpha: pv, bg: C.surface, tag: 'prov' });
+	}
+	// laptops + label
+	LYS.forEach((y, j) => {
+		const a = B.enter(t, tFan + 0.2 + j * 0.06, 0.4); // arrive on "computers" as their links reach them
+		if (a <= 0.01) return;
+		c.save(); c.globalAlpha = a; B.icon('laptop', LX, y + oy, 84, C.ink); c.restore();
+	});
+	const lb = B.enter(t, tFan + 0.3, 0.4);
+	if (lb > 0.01) S.text('Your computers', LX + 76, TL.y + 14 + oy, { size: 40, color: C.ink, alpha: lb, tag: 'pcs' });
+
+	// alert card at "flaw"
+	const al = B.enter(t, tFlaw - 0.05, 0.5);
+	if (al > 0.01) {
+		const y = CARD.y + (1 - al) * 16;
+		B.card(120, y, 1000, CARD.h, { fill: B.RED.bg, stroke: B.RED.bd, alpha: al });
+		B.iconDisc('bell', 200, y + CARD.h / 2, 92, B.RED, al);
+		S.text('CERT NZ alert, Feb 2024:', 280, y + 46, { size: 40, color: B.RED.fg, alpha: al, bg: B.RED.bg, tag: 'alert' });
+		S.text('a flaw in ScreenConnect let attackers', 280, y + 90, { kind: 'bodyReg', size: 40, color: C.ink, alpha: al, bg: B.RED.bg, tag: 'alert' });
+		S.text('in without logging in', 280, y + 132, { kind: 'bodyReg', size: 40, color: C.ink, alpha: al, bg: B.RED.bg, tag: 'alert' });
+	}
+	// fix card at "The fix" (worded as what happened then, not as an instruction)
+	// keyed to "The" (first word of its sentence) with a quick 0.2 s fade so it holds 2.1 s for its 7 words before the scene fade
+	const fx = B.enter(t, tFixCard, 0.2);
+	if (fx > 0.01) {
+		const y = CARD.y + (1 - fx) * 16;
+		B.card(1160, y, 640, CARD.h, { fill: B.GREEN.bg, stroke: B.GREEN.bd, alpha: fx });
+		B.iconDisc('refresh', 1235, y + CARD.h / 2, 86, B.GREEN, fx);
+		S.text('The fix: updating', 1300, y + 60, { size: 40, color: B.GREEN.fg, alpha: fx, bg: B.GREEN.bg, tag: 'fix' });
+		S.text('to 23.9.8 or later', 1300, y + 114, { size: 44, color: C.ink, alpha: fx, bg: B.GREEN.bg, tag: 'fix' });
+	}
+	B.grain(t, 0.04);
+	B.finish(t, { D, in: 'full', out: 'full' });
+};
+window.__ready = true;
+</script></body></html>

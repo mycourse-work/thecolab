@@ -1,0 +1,322 @@
+[
+ {
+  "scene": "s01",
+  "id": "s01a",
+  "caption": "Your business has doors onto the internet.",
+  "tts": "Your business has doors onto the internet.",
+  "speech_start": 0.07,
+  "speech_end": 2.47,
+  "speech_dur": 2.4,
+  "file_dur": 2.64
+ },
+ {
+  "scene": "s01",
+  "id": "s01b",
+  "caption": "New Zealand’s NCSC says leaving them unsecured is like leaving the doors open.",
+  "tts": "New Zealand's N C S C says leaving them unsecured is like leaving the doors open.",
+  "speech_start": 0.05,
+  "speech_end": 5.45,
+  "speech_dur": 5.4,
+  "file_dur": 5.6
+ },
+ {
+  "scene": "s01",
+  "id": "s01c",
+  "caption": "Let’s look at which doors get tried, and how to lock them.",
+  "tts": "Let's look at which doors get tried, and how to lock them.",
+  "speech_start": 0.04,
+  "speech_end": 3.26,
+  "speech_dur": 3.22,
+  "file_dur": 3.52
+ },
+ {
+  "scene": "s02",
+  "id": "s02a",
+  "caption": "Own Your Online, from the NCSC, lists the most common ways ransomware attackers get in.",
+  "tts": "Own Your Online, from the N C S C, lists the most common ways ransomware attackers get in.",
+  "speech_start": 0.1,
+  "speech_end": 6.23,
+  "speech_dur": 6.13,
+  "file_dur": 6.4
+ },
+ {
+  "scene": "s02",
+  "id": "s02b",
+  "caption": "Stolen usernames and passwords.",
+  "tts": "Stolen usernames and passwords.",
+  "speech_start": 0.03,
+  "speech_end": 2.27,
+  "speech_dur": 2.24,
+  "file_dur": 2.48
+ },
+ {
+  "scene": "s02",
+  "id": "s02c",
+  "caption": "Weak spots in systems open to the internet, like email or remote access.",
+  "tts": "Weak spots in systems open to the internet, like email or remote access.",
+  "speech_start": 0.04,
+  "speech_end": 4.84,
+  "speech_dur": 4.8,
+  "file_dur": 5.04
+ },
+ {
+  "scene": "s02",
+  "id": "s02d",
+  "caption": "And malware in email attachments.",
+  "tts": "And malware in email attachments.",
+  "speech_start": 0.07,
+  "speech_end": 2.3,
+  "speech_dur": 2.23,
+  "file_dur": 2.48
+ },
+ {
+  "scene": "s03",
+  "id": "s03a",
+  "caption": "That middle one is the front door.",
+  "tts": "That middle one is the front door.",
+  "speech_start": 0.03,
+  "speech_end": 1.94,
+  "speech_dur": 1.91,
+  "file_dur": 2.16
+ },
+ {
+  "scene": "s03",
+  "id": "s03b",
+  "caption": "The NCSC calls these edge devices: firewalls, routers, VPN gateways and internet-facing servers.",
+  "tts": "The N C S C calls these edge devices: firewalls, routers, V P N gateways and internet-facing servers.",
+  "speech_start": 0.07,
+  "speech_end": 7.83,
+  "speech_dur": 7.76,
+  "file_dur": 8.0
+ },
+ {
+  "scene": "s03",
+  "id": "s03c",
+  "caption": "Five Eyes agencies, including New Zealand’s, have seen more targeted attacks on them.",
+  "tts": "Five Eyes agencies, including New Zealand's, have seen more targeted attacks on them.",
+  "speech_start": 0.01,
+  "speech_end": 5.15,
+  "speech_dur": 5.14,
+  "file_dur": 5.36
+ },
+ {
+  "scene": "s04",
+  "id": "s04a",
+  "caption": "You can see it in the NCSC’s own alerts.",
+  "tts": "You can see it in the N C S C's own alerts.",
+  "speech_start": 0.07,
+  "speech_end": 2.96,
+  "speech_dur": 2.89,
+  "file_dur": 2.96
+ },
+ {
+  "scene": "s04",
+  "id": "s04b",
+  "caption": "Since 2023, it has warned again and again about firewalls, VPNs and remote-access gateways.",
+  "tts": "Since twenty twenty-three, it has warned again and again about firewalls, V P Ns and remote-access gateways.",
+  "speech_start": 0.06,
+  "speech_end": 7.34,
+  "speech_dur": 7.28,
+  "file_dur": 7.44
+ },
+ {
+  "scene": "s05",
+  "id": "s05a",
+  "caption": "Remote-support tools are doors too.",
+  "tts": "Remote-support tools are doors too.",
+  "speech_start": 0.07,
+  "speech_end": 2.56,
+  "speech_dur": 2.49,
+  "file_dur": 2.56
+ },
+ {
+  "scene": "s05",
+  "id": "s05b",
+  "caption": "Your IT provider may use one to look after your computers.",
+  "tts": "Your I T provider may use one to look after your computers.",
+  "speech_start": 0.08,
+  "speech_end": 3.39,
+  "speech_dur": 3.31,
+  "file_dur": 3.52
+ },
+ {
+  "scene": "s05",
+  "id": "s05c",
+  "caption": "In 2024, New Zealand’s cyber agency warned of a flaw in one that let attackers in without logging in.",
+  "tts": "In twenty twenty-four, New Zealand's cyber agency warned of a flaw in one that let attackers in without logging in.",
+  "speech_start": 0.06,
+  "speech_end": 6.88,
+  "speech_dur": 6.82,
+  "file_dur": 7.04
+ },
+ {
+  "scene": "s05",
+  "id": "s05d",
+  "caption": "The fix was an update.",
+  "tts": "The fix was an update.",
+  "speech_start": 0.07,
+  "speech_end": 1.54,
+  "speech_dur": 1.47,
+  "file_dur": 1.76
+ },
+ {
+  "scene": "s06",
+  "id": "s06a",
+  "caption": "The US cyber security agency links 363 exploited flaws to ransomware.",
+  "tts": "The U S cyber security agency links three hundred and sixty-three exploited flaws to ransomware.",
+  "speech_start": 0.06,
+  "speech_end": 6.25,
+  "speech_dur": 6.19,
+  "file_dur": 6.48
+ },
+ {
+  "scene": "s06",
+  "id": "s06b",
+  "caption": "Microsoft software has the most.",
+  "tts": "Microsoft software has the most.",
+  "speech_start": 0.04,
+  "speech_end": 2.19,
+  "speech_dur": 2.15,
+  "file_dur": 2.32
+ },
+ {
+  "scene": "s06",
+  "id": "s06c",
+  "caption": "Three of the next four make firewalls and remote-access gateways.",
+  "tts": "Three of the next four make firewalls and remote-access gateways.",
+  "speech_start": 0.03,
+  "speech_end": 4.19,
+  "speech_dur": 4.16,
+  "file_dur": 4.32
+ },
+ {
+  "scene": "s07",
+  "id": "s07a",
+  "caption": "A stolen password opens a door too.",
+  "tts": "A stolen password opens a door too.",
+  "speech_start": 0.07,
+  "speech_end": 2.52,
+  "speech_dur": 2.45,
+  "file_dur": 2.72
+ },
+ {
+  "scene": "s07",
+  "id": "s07b",
+  "caption": "In late 2025, a criminal logged in to a New Zealand patient portal with a user’s stolen password, then used a weakness in the portal.",
+  "tts": "In late twenty twenty-five, a criminal logged in to a New Zealand patient portal with a user's stolen password, then used a weakness in the portal.",
+  "speech_start": 0.06,
+  "speech_end": 8.92,
+  "speech_dur": 8.86,
+  "file_dur": 9.12
+ },
+ {
+  "scene": "s07",
+  "id": "s07c",
+  "caption": "Two-factor sign-in was available, but not required for everyone.",
+  "tts": "Two-factor sign-in was available, but not required for everyone.",
+  "speech_start": 0.02,
+  "speech_end": 3.83,
+  "speech_dur": 3.81,
+  "file_dur": 4.0
+ },
+ {
+  "scene": "s07",
+  "id": "s07d",
+  "caption": "Data on more than 99,000 patients was taken.",
+  "tts": "Data on more than ninety-nine thousand patients was taken.",
+  "speech_start": 0.02,
+  "speech_end": 3.54,
+  "speech_dur": 3.52,
+  "file_dur": 3.76
+ },
+ {
+  "scene": "s08",
+  "id": "s08a",
+  "caption": "So, three habits. First, know your doors.",
+  "tts": "So, three habits. First, know your doors.",
+  "speech_start": 0.03,
+  "speech_end": 3.92,
+  "speech_dur": 3.89,
+  "file_dur": 3.92
+ },
+ {
+  "scene": "s08",
+  "id": "s08b",
+  "caption": "Ask your IT provider which of your systems can be reached from the internet.",
+  "tts": "Ask your I T provider which of your systems can be reached from the internet.",
+  "speech_start": 0.06,
+  "speech_end": 4.24,
+  "speech_dur": 4.18,
+  "file_dur": 4.4
+ },
+ {
+  "scene": "s09",
+  "id": "s09a",
+  "caption": "Second, shut the doors you don’t need.",
+  "tts": "Second, shut the doors you don't need.",
+  "speech_start": 0.03,
+  "speech_end": 2.62,
+  "speech_dur": 2.59,
+  "file_dur": 2.8
+ },
+ {
+  "scene": "s09",
+  "id": "s09b",
+  "caption": "If a system doesn’t need to face the internet, take it off.",
+  "tts": "If a system doesn't need to face the internet, take it off.",
+  "speech_start": 0.05,
+  "speech_end": 3.6,
+  "speech_dur": 3.55,
+  "file_dur": 3.6
+ },
+ {
+  "scene": "s10",
+  "id": "s10a",
+  "caption": "Third, lock the doors you keep.",
+  "tts": "Third, lock the doors you keep.",
+  "speech_start": 0.02,
+  "speech_end": 2.56,
+  "speech_dur": 2.54,
+  "file_dur": 2.56
+ },
+ {
+  "scene": "s10",
+  "id": "s10b",
+  "caption": "Keep them updated, change default passwords, and require two-factor sign-in for remote logins.",
+  "tts": "Keep them updated, change default passwords, and require two-factor sign-in for remote logins.",
+  "speech_start": 0.05,
+  "speech_end": 5.98,
+  "speech_dur": 5.93,
+  "file_dur": 6.16
+ },
+ {
+  "scene": "s11",
+  "id": "s11a",
+  "caption": "This week, ask your IT provider for that list.",
+  "tts": "This week, ask your I T provider for that list.",
+  "speech_start": 0.0,
+  "speech_end": 3.25,
+  "speech_dur": 3.25,
+  "file_dur": 3.36
+ },
+ {
+  "scene": "s11",
+  "id": "s11b",
+  "caption": "Check every remote login needs two-factor sign-in.",
+  "tts": "Check every remote login needs two-factor sign-in.",
+  "speech_start": 0.05,
+  "speech_end": 3.26,
+  "speech_dur": 3.21,
+  "file_dur": 3.44
+ },
+ {
+  "scene": "s11",
+  "id": "s11c",
+  "caption": "And subscribe to NCSC alerts, so you hear about the next flaw early.",
+  "tts": "And subscribe to N C S C alerts, so you hear about the next flaw early.",
+  "speech_start": 0.05,
+  "speech_end": 4.54,
+  "speech_dur": 4.49,
+  "file_dur": 4.72
+ }
+]

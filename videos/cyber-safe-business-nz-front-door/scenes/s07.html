@@ -1,0 +1,129 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+// s07 case study: one stolen password, then a weakness, then 99,000+ patients' data. A red path joins the steps.
+import * as B from '../lib/biz.js';
+import { TIMING, at } from './timing.js';
+const { S, C, ease, seg, lerp } = B;
+await B.setup();
+const ID = 's07', D = TIMING[ID].dur;
+window.SCENE = { duration: D };
+
+const tLogin = at(ID, 'stolen password');
+const tLate = at(ID, 'late 2025') - 0.1, tPortal = at(ID, 'New Zealand patient portal') - 0.15;
+const tIn = at(ID, 'logged in');
+const tWeak = at(ID, 'weakness') - 0.2;
+const t2fa = at(ID, 'Two-factor') - 0.15;
+const tNot = at(ID, 'not required');
+const tData = at(ID, 'Data on') - 0.1, tCount = at(ID, '99,000') - 0.1;
+const tCnt = tCount - 0.25; // the card arrives complete with the true figure (R2: no count-up), on "99,000"
+const tMove = tWeak - 0.55;
+const USER = 'reception@example.co.nz', tType = 0.05;
+
+// layout (r4): left column = the portal login (+ the two-factor row under it); right column = what happened next.
+// Everything ends by y 700 (source band from 724). The weakness chip sits level with the login card while it is the
+// only thing on the right (no empty column), then glides up as the count card arrives under it.
+const L = { x: 120, w: 800 };
+const R = { x: 1000, w: 800 };
+const LY0 = 330, K0 = 1.25, LY1 = 304;          // login card: big + centred at first, then 304-594 in the left column
+const CHIP = { h: 96, y0: LY1 + 145 - 48, y1: 236 }; // chip level with the login card centre, then up to 236-332
+const CNT = { y: 404, h: 258 };                  // count card 404-662: sized to its content, arrives complete
+const tUp = tData - 0.75;
+
+window.renderAt = (t) => {
+	S.begin();
+	const c = B.ctx();
+	B.header(t, 'Protect your business · Lesson 1', 'A stolen password opens a door too');
+	B.source(t, 'NCSC · Cyber Threat Report 2026 · checked 10 Dec 2026');
+
+	// --- the login card: centred and larger at first, slides left (to its column) as the weakness chip arrives
+	const mv = ease.inOut(seg(t, tMove, tMove + 0.7));
+	const k = lerp(K0, 1, mv), ly = lerp(LY0, LY1, mv);
+	const lx = lerp(960 - L.w * K0 / 2, L.x, mv);
+
+	// label above the login: which door this was (moves with the card)
+	// "Late 2025" at its words, the rest of the label when the portal is named
+	const aL5 = B.enter(t, tLate, 0.45), aP = B.enter(t, tPortal, 0.5);
+	const by = lerp(238, 226, mv);
+	if (aL5 > 0.02) {
+		const b1 = B.E.badge('Late 2025', lx, by + (1 - aL5) * 12, 'info', { size: 40, alpha: aL5 });
+		if (aP > 0.02) B.E.badge('An NZ patient portal', lx + b1.w + 14 + (1 - aP) * 10, by, 'info', { size: 40, alpha: aP });
+	}
+
+	// the sign-in form is there from frame 0 with its labels (good thumbnail); the stolen login types in at its words
+	B.card(lx, ly, L.w * k, 290 * k, { fill: C.surface, stroke: C.line });
+	const aL = 0.9 + 0.1 * ease.out(seg(t, 0, 0.35));
+	const X = (v) => lx + v * k, Y = (v) => ly + v * k;
+	const red = B.enter(t, tIn - 0.1, 0.4); // the key turns red once the criminal is in
+	B.iconDisc('key', X(80), Y(78), 92 * k, red > 0.5 ? B.RED : B.BLUE, aL);
+	S.text('Sign in', X(150), Y(92), { size: Math.round(44 * k), color: C.ink, alpha: aL, bg: C.surface });
+	const field = (y, label) => {
+		c.save(); c.globalAlpha *= aL;
+		S.rrect(X(232), Y(y), 534 * k, 64 * k, 12 * k); c.fillStyle = C.surface2; c.fill();
+		c.lineWidth = 2; c.strokeStyle = C.lineStrong; c.stroke(); c.restore();
+		S.text(label, X(36), Y(y + 45), { size: Math.round(40 * k), color: C.ink2, alpha: aL, bg: C.surface });
+	};
+	field(140, 'User');
+	field(214, 'Password');
+	// example user name types in, then the password dots (0.08 s each)
+	const nU = Math.floor(seg(t, tType, tType + USER.length * 0.025) * USER.length + 1e-6);
+	if (nU > 0) S.text(USER.slice(0, nU), X(250), Y(140 + 45), { kind: 'bodyReg', size: Math.round(40 * k), color: C.ink, alpha: aL, bg: C.surface2, tag: 'user' });
+	const nDots = Math.floor(seg(t, tLogin, tLogin + 10 * 0.08) * 10 + 1e-6);
+	c.save(); c.globalAlpha *= aL; c.fillStyle = C.ink;
+	for (let i = 0; i < nDots; i++) { c.beginPath(); c.arc(X(268 + i * 30), Y(214 + 32), 9 * k, 0, Math.PI * 2); c.fill(); }
+	c.restore();
+
+	// --- two-factor setting row (amber) under the login: a phone (the second factor), not a shield
+	const a2 = B.enter(t, t2fa, 0.5);
+	if (a2 > 0.02) {
+		const y = 608 + (1 - a2) * 14, h = 92;
+		B.card(L.x, y, L.w, h, { fill: B.AMBER.bg, stroke: B.AMBER.bd, alpha: a2, r: 20 });
+		B.iconDisc('phone', L.x + 58, y + h / 2, 66, B.AMBER, a2);
+		S.text('Two-factor sign-in: optional', L.x + 112, y + h / 2 + 14, { size: 40, color: B.AMBER.fg, alpha: a2, bg: B.AMBER.bg });
+		// switch drawn in the off position; a short amber pulse at "not required"
+		const sx = L.x + L.w - 112, sy = y + h / 2 - 20;
+		const pulse = Math.sin(Math.PI * seg(t, tNot, tNot + 0.8));
+		c.save(); c.globalAlpha *= a2;
+		S.rrect(sx - pulse * 6, sy - pulse * 6, 80 + pulse * 12, 40 + pulse * 12, 20 + pulse * 6); c.fillStyle = '#FFFFFF'; c.fill();
+		c.lineWidth = 3; c.strokeStyle = B.AMBER.solid; c.stroke();
+		c.beginPath(); c.arc(sx + 20, sy + 20, 13, 0, Math.PI * 2); c.fillStyle = B.AMBER.solid; c.fill();
+		c.restore();
+	}
+
+	// --- weakness chip: level with the login card while alone, glides up as the count arrives
+	const up = ease.inOut(seg(t, tUp, tUp + 0.6));
+	const chipY = lerp(CHIP.y0, CHIP.y1, up), chipCy = chipY + CHIP.h / 2;
+
+	// --- red path: login -> weakness -> data taken (draws as each step is spoken)
+	const pIn = ease.inOut(seg(t, tWeak + 0.1, tWeak + 0.7));
+	if (pIn > 0) S.trace([[L.x + L.w + 6, ly + 80], [R.x - 40, ly + 80], [R.x - 40, chipCy], [R.x - 6, chipCy]], pIn, { color: B.RED.solid, width: 5, dash: [12, 10] });
+	const pOut = ease.inOut(seg(t, tCnt + 0.1, tCnt + 0.5)); // defects r (item 12): draws as the count card lands, never a stub pointing at an empty spot
+	if (pOut > 0) S.trace([[R.x + 60, chipY + CHIP.h + 4], [R.x + 60, CNT.y - 6]], pOut, { color: B.RED.solid, width: 5, dash: [12, 10] });
+
+	const aW = B.enter(t, tWeak, 0.5);
+	if (aW > 0.02) {
+		const y = chipY + (1 - aW) * 12;
+		B.card(R.x, y, R.w, CHIP.h, { fill: B.RED.bg, stroke: B.RED.bd, alpha: aW, r: CHIP.h / 2 });
+		B.iconDisc('bug', R.x + 58, y + CHIP.h / 2, 72, B.RED, aW);
+		S.text('then a weakness in the portal', R.x + 112, y + CHIP.h / 2 + 14, { size: 40, color: B.RED.fg, alpha: aW, bg: B.RED.bg });
+	}
+
+	// --- the count: 99,000+ patients' data taken. The card is sized to its content and arrives complete on "Data on":
+	// the true figure 99,000+ is on it from its first frame and scales/fades in with the card on "99,000" (R2: no count-up).
+	const aC = B.enter(t, tCnt, 0.5);
+	if (aC > 0.02) {
+		const y = CNT.y + (1 - aC) * 14;
+		B.card(R.x, y, R.w, CNT.h, { fill: C.surface, stroke: B.RED.bd, alpha: aC });
+		// count without the "+" (number right-aligned so it never shifts)
+		c.save(); c.font = S.font('display', 140); const wN = c.measureText('99,000').width, wP = c.measureText('+').width; c.restore();
+		const ax = R.x + R.w / 2 - (wN + wP) / 2 + wN;
+		const sk = 0.92 + 0.08 * aC; c.save(); c.translate(R.x + R.w / 2, y + 100); c.scale(sk, sk); c.translate(-(R.x + R.w / 2), -(y + 100));
+		S.text('99,000', ax, y + 148, { kind: 'display', size: 140, color: B.RED.solid, align: 'right', alpha: aC, bg: C.surface, tag: 'stat' });
+		S.text('+', ax, y + 148, { kind: 'display', size: 140, color: B.RED.solid, alpha: aC, bg: C.surface, tag: 'stat' }); c.restore();
+		S.text('patients’ data taken', R.x + R.w / 2, y + 224, { size: 44, color: C.ink, align: 'center', alpha: aC, bg: C.surface });
+	}
+
+	B.grain(t, 0.04);
+	B.finish(t, { D, in: 'full', out: 'full' });
+};
+window.__ready = true;
+</script></body></html>

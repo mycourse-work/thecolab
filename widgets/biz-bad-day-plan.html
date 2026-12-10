@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bad day plan builder</title>
+<style>
+  :root {
+    --bg: #F4F1EA; --surface: #FFFFFF; --soft: #FAF8F3; --ink: #263341; --ink2: #465565;
+    --line: #DCD6C8; --accent: #036DA0; --accent-dark: #02537A; --accent-soft: #E4F4FD;
+    --ok-bg: #E7F3EB; --ok-fg: #1F5130; --ok-bd: #8BC49E; --warn-bg: #FEF4E2; --warn-fg: #7C3E06;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.4; padding: 10px; font-size: 16px; }
+  .wrap { max-width: 540px; margin: 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; box-shadow: 0 2px 10px rgba(38,51,65,0.06); }
+  h1 { font-size: 1.15rem; line-height: 1.25; }
+  .sub { color: var(--ink2); font-size: 0.9rem; margin-top: 2px; }
+  .tabs { display: flex; gap: 6px; margin: 12px 0 10px; }
+  .tab { flex: 1; border: 1px solid var(--line); background: var(--soft); color: var(--ink2); border-radius: 999px; padding: 8px 4px; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .tab:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #F2B33D; outline-offset: 2px; }
+  .panel[hidden] { display: none; }
+  .field { margin-bottom: 9px; }
+  label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 3px; }
+  .hint { font-weight: 400; color: var(--ink2); }
+  input { width: 100%; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  .row { display: flex; gap: 6px; }
+  .row input:first-child { flex: 1.4; } .row input:last-child { flex: 1; }
+  .fixed { background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; font-size: 0.86rem; margin: 4px 0 10px; }
+  .fixed strong { color: var(--accent-dark); }
+  pre { white-space: pre-wrap; word-wrap: break-word; background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; max-height: 420px; overflow: auto; }
+  .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  button.primary { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 11px 16px; font: inherit; font-weight: 700; cursor: pointer; flex: 1; min-width: 140px; }
+  button.primary:hover { background: var(--accent-dark); }
+  button.ghost { background: #fff; color: var(--accent-dark); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; font-weight: 600; cursor: pointer; }
+  .status { font-size: 0.88rem; margin-top: 8px; min-height: 1.2em; }
+  .status.ok { color: var(--ok-fg); } .status.warn { color: var(--warn-fg); }
+  .head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+  .done-btn { display: none; flex-shrink: 0; border: 1px solid var(--accent); background: var(--accent); color: #fff; font: inherit; font-size: 0.85rem; font-weight: 600; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+  body.focus-mode .done-btn { display: inline-block; }
+  .note { font-size: 0.8rem; color: var(--ink2); margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><div><h1>Bad day plan builder</h1>
+  <p class="sub">Fill in who does what and who to call. Copy the plan, paste it into a document and print it. Nothing you type leaves this page.</p></div>
+  <button type="button" class="done-btn" id="doneBtn">Done</button></div>
+
+  <div class="tabs" role="tablist" aria-label="Plan steps">
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">1. Roles</button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">2. Contacts</button>
+    <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">3. Your plan</button>
+  </div>
+
+  <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+    <div class="field"><label for="biz">Business name</label><input id="biz" autocomplete="organization"></div>
+    <div class="field"><label for="lead">Leads and makes decisions <span class="hint">(ideally not the hands-on technical person)</span></label><input id="lead"></div>
+    <div class="field"><label for="tech">Investigates and fixes <span class="hint">(often your IT provider)</span></label><input id="tech"></div>
+    <div class="field"><label for="staff">Keeps staff updated</label><input id="staff"></div>
+    <div class="field"><label for="cust">Talks to customers and suppliers</label><input id="cust"></div>
+    <div class="field"><label for="bau">Keeps the business running</label><input id="bau"></div>
+    <div class="actions"><button class="primary" data-go="2">Next: contacts</button><button class="ghost" id="example">Try an example</button></div>
+  </section>
+
+  <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <div class="field"><label for="itn">IT provider <span class="hint">(name, phone)</span></label><div class="row"><input id="itn" aria-label="IT provider name"><input id="itp" aria-label="IT provider phone" inputmode="tel"></div></div>
+    <div class="field"><label for="bkn">Bank fraud line <span class="hint">(bank, phone)</span></label><div class="row"><input id="bkn" aria-label="Bank name"><input id="bkp" aria-label="Bank fraud phone" inputmode="tel"></div></div>
+    <div class="field"><label for="whn">Website host <span class="hint">(name, phone)</span></label><div class="row"><input id="whn" aria-label="Website host name"><input id="whp" aria-label="Website host phone" inputmode="tel"></div></div>
+    <div class="field"><label for="lwn">Lawyer <span class="hint">(name, phone)</span></label><div class="row"><input id="lwn" aria-label="Lawyer name"><input id="lwp" aria-label="Lawyer phone" inputmode="tel"></div></div>
+    <div class="field"><label for="inn">Insurer, if you have one <span class="hint">(name, phone)</span></label><div class="row"><input id="inn" aria-label="Insurer name"><input id="inp" aria-label="Insurer phone" inputmode="tel"></div></div>
+    <div class="fixed">Already in your plan: <strong>NCSC</strong> report online at ncsc.govt.nz/report or call 0800 114 115 · <strong>Police</strong> 111 if someone is in immediate danger · <strong>Privacy Commissioner</strong> NotifyUs at privacy.org.nz</div>
+    <div class="actions"><button class="primary" data-go="3">Next: see your plan</button><button class="ghost" data-go="1">Back</button></div>
+  </section>
+
+  <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+    <pre id="out" aria-live="polite"></pre>
+    <div class="actions"><button class="primary" id="copy">Copy plan</button><button class="ghost" data-go="2">Back</button></div>
+    <p class="status" id="status" role="status"></p>
+    <p class="note">General information, not professional security or legal advice. Based on publicly available guidance from the NCSC, Own Your Online and the Office of the Privacy Commissioner. Check the NCSC number on ncsc.govt.nz before you print.</p>
+  </section>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = ['biz','lead','tech','staff','cust','bau','itn','itp','bkn','bkp','whn','whp','lwn','lwp','inn','inp'];
+  var EX = { biz: 'Example Joinery Ltd (illustrative)', lead: 'Office manager', tech: 'Our IT provider', staff: 'Workshop supervisor', cust: 'Owner', bau: 'Sales lead',
+    itn: 'IT provider', itp: '', bkn: 'Our bank', bkp: '', whn: 'Website host', whp: '', lwn: 'Our lawyer', lwp: '', inn: '', inp: '' };
+  function v(id) { return ($(id).value || '').trim(); }
+  function blank(s, alt) { return s ? s : (alt || '________________'); }
+  function contact(label, n, p) { return '- ' + label + ': ' + blank(v(n), '________') + '   Phone: ' + blank(v(p), '________'); }
+  function build() {
+    var L = [];
+    L.push('BAD DAY PLAN: ' + blank(v('biz'), 'our business').toUpperCase());
+    L.push('Keep a printed copy where everyone can find it. Practise it every six months.');
+    L.push('');
+    L.push('WHO DOES WHAT');
+    L.push('- Leads and makes decisions: ' + blank(v('lead')));
+    L.push('- Investigates and fixes: ' + blank(v('tech')));
+    L.push('- Keeps staff updated: ' + blank(v('staff')));
+    L.push('- Talks to customers and suppliers: ' + blank(v('cust')));
+    L.push('- Keeps the business running: ' + blank(v('bau')));
+    L.push('');
+    L.push('WHO TO CALL');
+    L.push(contact('IT provider', 'itn', 'itp'));
+    L.push(contact('Bank fraud line', 'bkn', 'bkp'));
+    L.push(contact('Website host', 'whn', 'whp'));
+    L.push(contact('Lawyer', 'lwn', 'lwp'));
+    L.push(contact('Insurer (if any)', 'inn', 'inp'));
+    L.push('- NCSC (National Cyber Security Centre): report online at ncsc.govt.nz/report or call 0800 114 115');
+    L.push('- Police: 111 if someone is in immediate danger or a crime is being committed');
+    L.push('- Privacy Commissioner: NotifyUs at privacy.org.nz');
+    L.push('');
+    L.push('ON THE DAY');
+    L.push('1. Call in help and contain it. Ransomware: call the IT provider, get the network offline, do not pay the ransom.');
+    L.push('2. Start an incident record: a table of times, actions and decisions.');
+    L.push('3. Money gone to the wrong account? Call the bank straight away.');
+    L.push('4. Report it to the NCSC, even if it is under control.');
+    L.push('5. Personal information involved? Use NotifyUs to check for serious harm. If notifiable, tell the Privacy Commissioner (ideally within 72 hours) and the people affected. Write down your reasoning.');
+    L.push('6. Tell staff what is happening, who leads, and what to say to customers.');
+    L.push('');
+    L.push('AFTERWARDS');
+    L.push('- Restore from tested backups, change passwords, watch closely in case it comes back.');
+    L.push('- Debrief: what went well, what to fix. Update this plan.');
+    L.push('');
+    L.push('General information, not professional security or legal advice.');
+    return L.join('\n');
+  }
+  function show(n) {
+    [1, 2, 3].forEach(function (i) {
+      $('p' + i).hidden = i !== n;
+      $('t' + i).setAttribute('aria-selected', String(i === n));
+    });
+    if (n === 3) { $('out').textContent = build(); $('status').textContent = ''; $('status').className = 'status'; }
+    $('t' + n).focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+  [1, 2, 3].forEach(function (i) { $('t' + i).addEventListener('click', function () { show(i); }); });
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { show(+b.getAttribute('data-go')); }); });
+  $('example').addEventListener('click', function () {
+    ids.forEach(function (id) { if (!v(id) && EX[id]) $(id).value = EX[id]; });
+    $('status').textContent = '';
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta); return ok;
+  }
+  function selectOut() { var r = document.createRange(); r.selectNodeContents($('out')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  $('copy').addEventListener('click', function () {
+    var text = build(); $('out').textContent = text;
+    var st = $('status');
+    function done(ok) {
+      if (ok) { st.textContent = 'Copied. Paste it into a document and print it.'; st.className = 'status ok'; }
+      else { selectOut(); st.textContent = 'Copy was blocked here. The plan is selected: copy it with your keyboard or long-press.'; st.className = 'status warn'; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else { done(fallbackCopy(text)); }
+  });
+  $('doneBtn').addEventListener('click', function () { window.parent.postMessage({ type: 'widget-focus-exit' }, '*'); });
+  function sendResize() { window.parent.postMessage({ type: 'widget-resize', height: Math.ceil(document.body.getBoundingClientRect().height) }, '*'); }
+  window.addEventListener('message', function (event) {
+    var msg = event && event.data;
+    if (!msg || msg.type !== 'widget-mode') return;
+    document.body.classList.toggle('focus-mode', msg.mode === 'focus');
+    sendResize();
+  });
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sendResize).observe(document.body);
+  window.parent.postMessage({ type: 'widget-ready' }, '*');
+  setTimeout(sendResize, 60);
+})();
+</script>
+</body>
+</html>
