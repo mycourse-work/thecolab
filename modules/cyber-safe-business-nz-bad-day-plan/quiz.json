@@ -5,7 +5,7 @@
     {
       "id": "q1",
       "type": "MULTIPLE_CHOICE",
-      "question": "Own Your Online says an incident response plan should be easy to use under pressure. Which version fits its advice?",
+      "question": "Own Your Online gives advice on what an incident response plan should look like. Which version fits its advice?",
       "answers": [
         {
           "id": "q1_a",
@@ -23,7 +23,7 @@
           "id": "q1_c",
           "text": "No written plan, so the IT provider can work out every step on the day",
           "correct": false,
-          "feedback": "Own Your Online recommends a documented plan of who will do what, agreed with your IT provider in advance."
+          "feedback": "Own Your Online recommends a documented plan of who will do what, and talking with your IT provider about their support while you write it."
         }
       ],
       "feedback": "Keep the plan short, clear, printed and familiar. Your computers may be the thing that is down."
@@ -95,7 +95,7 @@
           "id": "q4_b",
           "text": "If serious harm is likely, notify OPC and the people affected as soon as practicable",
           "correct": true,
-          "feedback": "Correct. OPC says notification is a legal obligation for breaches likely to cause serious harm, and it expects notice ideally within 72 hours of knowing the breach is notifiable."
+          "feedback": "Correct. OPC says notification is a legal obligation for breaches likely to cause serious harm, and it expects notice ideally within 72 hours of knowing the breach is notifiable. Affected people must also be told unless an exception applies."
         },
         {
           "id": "q4_c",

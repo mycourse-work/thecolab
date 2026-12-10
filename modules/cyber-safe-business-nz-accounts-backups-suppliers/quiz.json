@@ -47,7 +47,7 @@
         },
         {
           "id": "q2_c",
-          "text": "Nothing more to do, because text message codes are the strongest method there is",
+          "text": "Nothing more to do later, because text codes are the method the NCSC prefers",
           "correct": false,
           "feedback": "The NCSC lists physical security keys first and app approvals next. SMS codes are easier to bypass, so move to a stronger method when you can."
         }
@@ -119,7 +119,7 @@
       "answers": [
         {
           "id": "q5_a",
-          "text": "Because every IT provider is required by law to publish its incidents online",
+          "text": "Because IT providers must publish their security incidents on their website",
           "correct": false,
           "feedback": "That is not what the lesson says. The point is about when your business is treated as knowing about a breach."
         },

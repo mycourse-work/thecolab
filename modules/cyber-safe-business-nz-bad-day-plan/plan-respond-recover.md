@@ -1,6 +1,6 @@
 # Plan, respond, report and recover
 
-The Office of the Privacy Commissioner puts it this way: "Some say it's not a matter of "if" an agency will have a privacy breach but "when"." The same is true of cyber incidents. You can't control whether a bad day comes, but you can decide now how your business will handle it. This lesson follows publicly available guidance from New Zealand's National Cyber Security Centre (NCSC), its public advice site Own Your Online, and the Office of the Privacy Commissioner (OPC).
+The Office of the Privacy Commissioner puts it this way: "Some say it's not a matter of "if" an agency will have a privacy breach but "when"." The same thinking applies to cyber incidents. You can't control whether a bad day comes, but you can decide now how your business will handle it. This lesson follows publicly available guidance from New Zealand's National Cyber Security Centre (NCSC), its public advice site Own Your Online, and the Office of the Privacy Commissioner (OPC).
 
 ![Three colleagues in a small office gather around one laptop early in the morning, looking concerned but calm, with rain on the window](./assets/monday-morning.jpg)
 
@@ -74,7 +74,7 @@ If the incident involves personal information (about customers, staff or anyone 
 
 ![Four colleagues around a meeting table run through a practice scenario with printed sheets, led by an older woman who points to a page](./assets/practice-run.jpg)
 
-**Recover.** Restore from your most recent tested backup (lesson 3 covers why one copy should be offline), change passwords, and, in Own Your Online's words, keep "monitoring activities closely to make sure the incident hasn't reoccurred or that any other systems have been affected". If you did pay a ransom and got files back, Own Your Online advises having the computer professionally inspected for anything the attacker left behind.
+**Recover.** Restore from your most recent tested backup (lesson 3 covers why one copy should be offline), change passwords, and, in Own Your Online's words, keep "monitoring activities closely to make sure the incident hasn't reoccurred or that any other systems have been affected by the response". If you did pay a ransom and got files back, Own Your Online advises having the computer professionally inspected for anything the attacker left behind.
 
 **Debrief.** Own Your Online suggests you "meet with the key people involved to discuss what happened, what went well, and what could be improved", write an incident report, and update your plan with the lessons learned.
 
