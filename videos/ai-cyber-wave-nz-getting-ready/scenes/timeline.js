@@ -1751,7 +1751,7 @@ export const TL = {
   ]
  },
  "s12": {
-  "dur": 22.3,
+  "dur": 26.3,
   "start": 172.101,
   "clips": [
    {
@@ -1939,4 +1939,4 @@ export const TL = {
   ]
  }
 };
-export const TOTAL = 194.401;
+export const TOTAL = 198.401;

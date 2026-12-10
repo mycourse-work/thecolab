@@ -7,15 +7,15 @@ await W.setup();
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
 	S.begin(); W.header('The AI wave · Lesson 4', 3);
-	W.title('Less exposed, quicker to patch', t, 0, { size: 64 });
+	W.title('Less exposed, quicker to patch', t, 0); W.shift();
 	const ctx = S.getCtx();
-	const iA = appear(t, 0.2, 0.5);
+	const iA = 1;  // r4: whole network on screen from frame 0
 	W.card(760, 224, 400, 96, { alpha: iA, fill: C.dark, stroke: C.dark });
 	S.text('The internet', 960, 288, { size: 44, color: '#FFFFFF', bg: C.dark, align: 'center', alpha: iA });
 	const cutT = T.w('s07a', 'off'), retT = T.w('s07b2', 'retire');
 	const nodes = [['Website', 0, false], ['Email', 1, false], ['Old file server', 2, 'retire'], ['Printer', 3, 'off'], ['Remote access', 4, false]];
 	nodes.forEach(([lab, i, kind]) => {
-		const x = 120 + i * 344, y = 410, w = 300, h = 110, p = appear(t, 0.4 + i * 0.12, 0.45);
+		const x = 120 + i * 344, y = 410, w = 300, h = 110, p = 1;
 		const cut = kind === 'off' ? ease.out(seg(t, cutT, cutT + 0.6)) : kind === 'retire' ? ease.out(seg(t, retT - 0.1, retT + 0.5)) : 0;
 		const ret = kind === 'retire' ? ease.out(seg(t, retT - 0.1, retT + 0.5)) : 0;
 		// link to the internet: when cut, the line fades out completely (no stub left behind)
@@ -31,7 +31,7 @@ window.renderAt = (t) => {
 	});
 	const pA = appear(t, T.at('s07b1', 0) - 0.1, 0.5);
 	if (pA > 0.02) W.pill('Critical patches: ideally within 24 to 48 hours', 960 - 420, 618, { size: 38, alpha: pA, fill: C.accent, color: '#FFFFFF' });
-	W.source(['Sources: NCSC NZ, Businesses need to plan now for AI disruption (20 Nov 2026);', 'NCSC NZ, Quarter Three Cyber Security Insights 2026 (checked 11 Dec 2026)'], t, 0.4);
+	W.source("NCSC NZ · Plan now for AI disruption, 20 Nov 2026 · Q3 Insights 2026", t);
 };
 window.__ready = true;
 </script></body></html>

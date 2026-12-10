@@ -11,7 +11,7 @@
           "id": "q1_a",
           "text": "Ask for your family word, then call her back on her usual number.",
           "correct": true,
-          "feedback": "Correct. The FBI recommends a secret family word or phrase, and NCSC NZ advises contacting family on their regular number to check."
+          "feedback": "Correct. The FBI recommends a secret family word or phrase, and CERT NZ (now part of the NCSC) advised contacting family on their regular number to check."
         },
         {
           "id": "q1_b",
@@ -121,7 +121,7 @@
           "id": "q5_b",
           "text": "Contact their bank as soon as they can, then report it to the NCSC.",
           "correct": true,
-          "feedback": "Correct. Bank first, then the NCSC on 0800 114 115 or its online report form."
+          "feedback": "Correct. Bank first, then the NCSC: report online at ncsc.govt.nz/report or call 0800 114 115."
         },
         {
           "id": "q5_c",
@@ -130,7 +130,7 @@
           "feedback": "7726 is for reporting scam texts, and it is worth doing, but the bank comes first when money has gone."
         }
       ],
-      "feedback": "Bank first, then the NCSC on 0800 114 115 or ncsc.govt.nz/report. Forward scam texts free to 7726. If anyone is in immediate danger, call 111."
+      "feedback": "Bank first, then the NCSC: report online at ncsc.govt.nz/report or call 0800 114 115. Forward scam texts free to 7726. If anyone is in immediate danger, call 111."
     }
   ]
 }

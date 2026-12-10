@@ -6,21 +6,16 @@ const T = W.timing('s01');
 const I = await W.setup({ home: '../assets/household-plan.jpg', work: '../assets/business-plan.jpg', comm: '../assets/community-hall.jpg' });
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
-	S.begin(); W.header('The AI wave · Lesson 4', 1);
-	W.title('Getting ready', t, 0, { size: 96, y: 210 });
-	// right column: home / work / community photos, on screen from the first second
-	const ph = [[I.home, 1080, 140, 720, 330, 0.15], [I.work, 1080, 494, 348, 236, 0.35], [I.comm, 1452, 494, 348, 236, 0.5]];
-	ph.forEach(([img, x, y, w, h, d]) => { const p = appear(t, d, 0.6); if (p > 0.02) W.photo(img, x, y + (1 - p) * 16, w, h, t, T.dur, { alpha: p }); });
-	const qA = appear(t, T.at('s01a', 0) - 0.2, 0.6);
-	E.para('What will AI do to cyber attacks next?', 120, 320, 880, { size: 48, color: C.ink2, bg: C.bg, alpha: qA, kind: 'bodyReg', lineHeight: 60 });
-	const cA = appear(t, T.at('s01b1', 0) + 0.6, 0.5), g = cA;
-	if (cA > 0.02) {
-		W.card(120, 440, 920, 290, { alpha: cA });
-		E.badge('NCSC NZ · CYBER THREAT REPORT 2026', 160, 466, 'info', { size: 30, alpha: cA });
-		W.rich([['“The good news is', C.ink]], 160, 610, { size: 58, alpha: g, bg: C.surface });
-		W.rich([['we know what we need to do', C.accent], ['”', C.ink]], 160, 682, { size: 58, alpha: g, bg: C.surface });
-	}
-	W.source('Source: NCSC NZ, Cyber Threat Report 2026, foreword (checked 11 Dec 2026)', t, T.at('s01b1', 0) - 0.2);
+	S.begin();
+	// r4: opening title card in lesson 1's s02 design (kicker, large title, photo right) from frame 0; the spoken
+	// question and the NCSC quote fill the left column on their words; the source sits in the left column's last
+	// line (42 px), run under the photo, which is shortened to end at y 650 to leave that line clear.
+	W.titleCard('THE AI WAVE · LESSON 4', 'Getting', 'ready', I.home, t, T.dur, 1, { photoH: 560 });
+	const qA = appear(t, T.at('s01a', 0) - 0.2, 0.5);
+	if (qA > 0.02) W.pill('What will AI do to cyber attacks next?', 120, 580, { size: 36, alpha: qA });
+	const cA = appear(t, T.at('s01b2', 0) - 0.2, 0.5);
+	S.text('“The good news is we know what we need to do”', 120, 712, { kind: 'display', size: 42, color: C.ink, alpha: cA, tag: 'quote' });
+	W.source('NCSC NZ · Cyber Threat Report 2026 · checked 11 Dec 2026', t, 0, { y: 776 });
 };
 window.__ready = true;
 </script></body></html>

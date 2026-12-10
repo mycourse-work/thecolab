@@ -86,7 +86,7 @@
   </div>
   <p class="status" id="status" aria-live="polite"></p>
 
-  <p class="help"><strong>Already paid?</strong> Call your bank now, then the NCSC: 0800 114 115 or ncsc.govt.nz/report. Scam text? Forward it free to 7726. Someone in danger? Call 111.</p>
+  <p class="help"><strong>Already paid?</strong> Call your bank now, then the NCSC: report online at ncsc.govt.nz/report or call 0800 114 115. Scam text? Forward it free to 7726. Someone in danger? Call 111.</p>
   <p class="foot">General information, not professional security advice. Based on public guidance from NCSC NZ, Own Your Online, DIA and the FBI.</p>
 </div>
 
@@ -162,7 +162,7 @@
 
   document.getElementById('copy').addEventListener('click', async () => {
     if (!steps.length) { status.textContent = 'Pick an option first, then copy.'; return; }
-    const txt = title + '\n' + steps.map((s, i) => (i + 1) + '. ' + s).join('\n') + '\nAlready paid? Call your bank straight away, then the NCSC on 0800 114 115.';
+    const txt = title + '\n' + steps.map((s, i) => (i + 1) + '. ' + s).join('\n') + '\nAlready paid? Call your bank straight away, then the NCSC: report online at ncsc.govt.nz/report or call 0800 114 115.';
     try { await navigator.clipboard.writeText(txt); status.textContent = 'Copied. Paste it into a note or send it to someone you help.'; }
     catch (e) {
       const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();

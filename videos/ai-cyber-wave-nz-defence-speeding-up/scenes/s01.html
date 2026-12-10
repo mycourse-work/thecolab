@@ -3,37 +3,45 @@
 import * as W from "../lib/wave.js";
 const { S, E, C, appear, seg, ease, lerp, clamp } = W;
 const T = W.timing('s01');
-await W.setup();
+const I = await W.setup({ cafe: '../assets/cafe-updates.jpg' });
 window.SCENE = { duration: T.dur };
 const tD = T.w('s01b', 'defenders');
 const tA = T.at('s01a', 0);             // first spoken word
-const hOut = tA - 0.7;                  // lesson title card hands over to the two bars before the voice starts
+const hOut = tA - 0.75;                 // title card holds at full opacity until here (>= 4 s, r4 QA), then hands over
+// r4 QA: no cross-fade of two headlines. Title words fade out first (hOut..+0.3) while the photo stays; the photo
+// fades out (+0.1..+0.4) as the kicker/headline fade in (+0.3..+0.6, clear of the photo area); the source line
+// and the bars follow as the photo goes (+0.4..+0.7): every frame has something on it, the two headlines
+// are never on screen together and nothing crosses the source band.
 window.renderAt = (t) => {
-	S.begin(); W.header('The AI wave · Lesson 3', 1);
-	// opening lesson title (on screen from frame 0)
-	const h = 1 - seg(t, hOut, hOut + 0.3);
+	S.begin();
+	// r4: opening title card in lesson 1's s02 design (kicker, large title, subtitle, photo right), from frame 0
+	const h = 1 - seg(t, hOut, hOut + 0.3), ph = 1 - seg(t, hOut + 0.1, hOut + 0.4);
+	if (ph > 0.01) W.photo(I.cafe, 1000, 90, 800, 700, t, T.dur, { alpha: ph });
 	if (h > 0.01) {
-		S.text('LESSON 3 OF 4', 960, 400, { size: 36, color: C.accent, align: 'center', alpha: h, tag: 'hero' });
-		S.text('Defence is speeding up too', 960, 540, { kind: 'display', size: 110, color: C.ink, align: 'center', alpha: h, tag: 'hero' });
+		W.titleCard('THE AI WAVE · LESSON 3', 'Defence is', 'speeding up too', null, t, T.dur, h, { size: 108 });
+		S.text('How defenders use AI, and what you can do.', 120, 620, { size: 38, color: C.ink2, alpha: h });
 	}
-	const t1 = hOut + 0.25;                // bars stage starts here
+	const t1 = hOut + 0.3;                 // content header starts as the title words finish fading out
 	if (t < t1) return;
+	const sA = appear(t, t1, 0.3), bA = appear(t, t1 + 0.1, 0.3);
+	const ctx = S.getCtx();
+	ctx.save(); ctx.globalAlpha = sA; W.header('The AI wave · Lesson 3', 1); ctx.restore();
 	const a1 = 1 - seg(t, tD - 0.5, tD - 0.15);
 	if (a1 > 0.01) W.title('Attackers are moving faster', t, t1, { alpha: a1 });
 	if (t > tD - 0.2) W.title('Defence is speeding up too', t, tD - 0.15);
-	const ctx = S.getCtx(), sA = appear(t, t1, 0.4);
+	W.source('NCSC NZ · Defending against AI-assisted cyber attacks · 27 Nov 2026', t, 0, { alpha: bA });
+	W.shift();
 	const lanes = [
 		{ y: 330, label: 'Attack', col: E.STATUS.warn.solid, w: 0.80 * ease.out(seg(t, tA, T.end('s01a') + 0.8)), inside: 'faster with AI' },
 		{ y: 520, label: 'Defence', col: C.accent, w: t < tD ? 0.24 * ease.out(seg(t, t1, t1 + 2.6)) : lerp(0.24, 0.88, ease.inOut(seg(t, tD, tD + 1.8))), inside: 'speeding up too' },
 	];
 	for (const L of lanes) {
-		S.text(L.label, 120, L.y + 62, { size: 52, color: C.ink, tag: 'lane', alpha: sA });
-		ctx.save(); ctx.globalAlpha = sA; S.rrect(420, L.y, 1380, 100, 50); ctx.fillStyle = C.surface2; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.line; ctx.stroke(); ctx.restore();
+		S.text(L.label, 120, L.y + 62, { size: 52, color: C.ink, tag: 'lane', alpha: bA });
+		ctx.save(); ctx.globalAlpha = bA; S.rrect(420, L.y, 1380, 100, 50); ctx.fillStyle = C.surface2; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.line; ctx.stroke(); ctx.restore();
 		const bw = Math.max(100, 1380 * L.w);
-		ctx.save(); ctx.globalAlpha = sA; S.rrect(420, L.y, bw, 100, 50); ctx.fillStyle = L.col; ctx.fill(); ctx.restore();
-		if (bw > 520) S.text(L.inside, 420 + bw - 36, L.y + 64, { size: 40, color: '#FFFFFF', bg: L.col, align: 'right', alpha: clamp((bw - 520) / 120), tag: 'bar' });
+		ctx.save(); ctx.globalAlpha = bA; S.rrect(420, L.y, bw, 100, 50); ctx.fillStyle = L.col; ctx.fill(); ctx.restore();
+		if (bw > 520) S.text(L.inside, 420 + bw - 36, L.y + 64, { size: 40, color: '#FFFFFF', bg: L.col, align: 'right', alpha: bA * clamp((bw - 520) / 120), tag: 'bar' });
 	}
-	W.source('Source: NCSC NZ, Defending against AI-assisted cyber attacks, 27 Nov 2026', t, t1);
 };
 window.__ready = true;
 </script></body></html>

@@ -7,7 +7,7 @@ const I = await W.setup({ comm: '../assets/community-hall.jpg' });
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
 	S.begin(); W.header('The AI wave · Lesson 4', 4);
-	W.title('Community: warnings must reach people', t, 0, { size: 64 });
+	W.title('Community: warnings must reach people', t, 0); W.shift();
 	W.photo(I.comm, 120, 240, 760, 490, t, T.dur);
 	// cross-fade: the principle eases out (drifting up) while the December 2025 figure eases in
 	const xf = ease.inOut(seg(t, T.at('s09b1', 0) - 0.9, T.at('s09b1', 0) - 0.4));
@@ -19,7 +19,7 @@ window.renderAt = (t) => {
 	S.text('New Zealanders', 960, 570, { size: 50, color: C.ink, alpha: b });
 	const c = appear(t, T.at('s09b2', 0) - 0.1, 0.5);
 	E.para('whose logins had been stolen by malware.', 960, 650, 840, { size: 38, color: C.ink, bg: C.bg, alpha: c });
-	W.source('Source: NCSC NZ, Cyber Threat Report 2026, Judgement 3 (Lumma Stealer; checked 11 Dec 2026)', t, T.at('s09b1', 0) - 0.4);
+	W.source("NCSC NZ · Cyber Threat Report 2026, Judgement 3 · checked 11 Dec 2026", t);
 };
 window.__ready = true;
 </script></body></html>

@@ -18,7 +18,7 @@ The NCSC's advice is that good security basics remain the best defence, against 
 
 > General information, not professional security advice. Based on publicly available guidance and reports from NCSC NZ, Own Your Online, the UK NCSC, CISA, Mandiant, Google and Anthropic. These organisations have not reviewed or endorsed this course.
 
-## By the end of this module
+## By the end of this lesson
 
 - Explain, with real numbers, how much faster known flaws are being exploited.
 - Say what public reports show about attackers using AI, and where the evidence is still thin.

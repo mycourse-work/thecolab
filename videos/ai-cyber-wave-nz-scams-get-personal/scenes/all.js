@@ -1,9 +1,12 @@
 // Lesson 2 "Scams get personal": all 14 scenes. Words on screen come from vo/clips.py and FACTS.md only.
-// r3 (11 Dec 2026): source lines under the headline (32 px dark ink, dated, one line), logo only on the end card,
-// kicker "THE AI WAVE", no blank first frames, cards on their words, no unspoken cards (matches lesson 1).
+// r3 (11 Dec 2026): dated source lines under the headline, logo only on the end card, no blank first frames,
+// cards on their words, no unspoken cards (matches lesson 1).
+// r4 (SPEC-v2 template, lesson 1 = canonical): kicker "THE AI WAVE · LESSON 2" on every content scene, 42 px
+// one-line sources "Publisher · Short page · date" in the reserved band (W.SOURCE_Y), containers arrive with
+// their content, title/end cards drawn by W.titleCard / W.endCard (same layout as lesson 1).
 import * as W from '../lib/wave.js';
 const { S, E, C, ease, seg, appear, clamp, lerp, RED, GREEN, AMBER } = W;
-const CH = ['What changed', 'Habits that work', 'If it happens'];
+const LESSON = 2, KICK = W.kicker(LESSON); // chapter dots (3) stay; the kicker is the same on every content scene
 const img = (f) => E.loadImage(`../assets/img/${f}`);
 const SC = {};
 
@@ -43,13 +46,13 @@ function wave(x, y, w, h, t, a, col) {
 // s01 the "Hi Mum" text
 SC.s01 = {
 	render(t, k) {
-		W.header(CH[0], 'A text you may have seen', t, 1);
-		W.source('Source: NCSC NZ alert, 8 Aug 2023', t);
+		W.header(KICK, 'A text you may have seen', t, 1);
+		W.source('CERT NZ (now part of NCSC) · “Mum I dropped my phone” alert · 8 Aug 2023', t); // alert pre-dates the 2024 merger
 		const a = 1; // phone on screen, fully opaque, from frame 0
-		phone(220, 290, 560, 456, a, (x, y, w) => {
+		phone(220, 300, 560, 450, a, (x, y, w) => { // r4: y 300 keeps the phone shadow out of the source band
 			S.text('+64 2X XXX XXXX', x + w / 2, y + 30, { size: 32, color: C.ink2, align: 'center', alpha: a, bg: '#FFFFFF' });
 			S.text('Text message · Today 9:41', x + w / 2, y + 68, { kind: 'bodyReg', size: 26, color: C.muted, align: 'center', alpha: a, bg: '#FFFFFF' });
-			const b1 = appear(t, k.at('Hi') - 0.2, 0.35);
+			const b1 = 1; // r4: the first bubble is on the phone from frame 0 ("Hi" is the first word), so the screen is never empty
 			bubble(x + 30, y + 96, 450, ['Hi Mum, I dropped', 'my phone.'], b1, { size: 36 });
 			const b2 = appear(t, k.at('This') - 0.2, 0.35);
 			bubble(x + 30, y + 246, 450, ['This is my new', 'number.'], b2, { size: 36 });
@@ -68,8 +71,8 @@ SC.s01 = {
 SC.s02 = {
 	async setup() { return { im: await img('voice-message-worry.jpg') }; },
 	render(t, k, st) {
-		W.header(CH[0], 'Now imagine a voice message', t, 1);
-		W.source('Source: FBI public service announcement, 3 Dec 2024', t);
+		W.header(KICK, 'Now imagine a voice message', t, 1);
+		W.source('FBI · Public service announcement · 3 Dec 2024', t);
 		W.photo(st.im, 120, 290, 820, 500, t, k.D, { fy: 0.3 });
 		const v = appear(t, k.at('voice') - 0.2, 0.5);
 		const ctx = S.getCtx();
@@ -88,25 +91,23 @@ SC.s02 = {
 	},
 };
 
-// s03 title
+// s03 title: lesson 1's title-card layout (W.titleCard); pill on "how", subtitle on "and the habits"
 SC.s03 = {
 	async setup() { return { im: await img('listening.jpg') }; },
 	render(t, k, st) {
-		W.photo(st.im, 1000, 90, 800, 700, t, k.D, { fx: 0.55 });
-		const a = 0.85 + 0.15 * appear(t, 0, 0.4); // title on screen from frame 0 (no cream flash at the join)
-		S.text('THE AI WAVE · LESSON 2', 120, 250, { size: 30, color: C.accent, alpha: a });
-		S.text('Scams get', 120, 380, { kind: 'display', size: 120, color: C.ink, alpha: a });
-		S.text('personal', 120, 510, { kind: 'display', size: 120, color: C.ink, alpha: a });
-		W.para('How AI makes scams personal, and the habits that stop them.', 120, 640, 820, { size: 40, color: C.ink2, alpha: appear(t, k.at('how') - 0.3, 0.5) });
-		W.end();
+		W.photo(st.im, ...W.TITLE.photo, t, k.D, { fx: 0.55 });
+		W.titleCard(LESSON, 'Scams get', 'personal', t, {
+			pill: 'How AI makes scams personal', pillA: appear(t, k.at('how') - 0.1, 0.4),
+			sub: 'And the habits that stop them.', subA: appear(t, k.at('and the habits') - 0.1, 0.4),
+		});
 	},
 };
 
 // s04 old tells disappear
 SC.s04 = {
 	render(t, k) {
-		W.header(CH[0], 'The old warning signs are fading', t, 1);
-		W.source('Sources: FBI, 3 Dec 2024; NCSC NZ, Cyber Threat Report 2026 (Sep 2026)', t);
+		W.header(KICK, 'The old warning signs are fading', t, 1);
+		W.source('NCSC NZ · Cyber Threat Report 2026 · Sep 2026; FBI · 3 Dec 2024', t);
 		const ctx = S.getCtx();
 		const a = 0.85 + 0.15 * appear(t, 0, 0.3);
 		// the old sign sits centre stage while it is spoken, then moves left as the AI list starts on "Now"
@@ -127,8 +128,8 @@ SC.s04 = {
 // the right column reads in spoken order (Hong Kong, 2024 -> a finance worker sent fraudsters -> US$25 million)
 SC.s05 = {
 	render(t, k) {
-		W.header(CH[0], 'Even video calls can be faked', t, 1);
-		W.source('Source: NCSC NZ, Insights Q1 2025 (checked 11 Dec 2026)', t);
+		W.header(KICK, 'Even video calls can be faked', t, 1);
+		W.source('NCSC NZ · Deepfakes insight, Q1 2025 · checked 11 Dec 2026', t);
 		const ctx = S.getCtx();
 		const a = 0.85 + 0.15 * appear(t, 0, 0.3);
 		S.card(120, 290, 940, 480, { alpha: a, fill: C.dark, stroke: C.dark });
@@ -160,20 +161,21 @@ SC.s05 = {
 	},
 };
 
-// s06 NZ context: the quote fills the stage while it is spoken, then moves left for the incident chart
+// s06 NZ context: the quote card sits centred while it is spoken, then slides left for the incident chart
 SC.s06 = {
 	render(t, k) {
-		W.header(CH[0], 'Here in New Zealand', t, 1);
-		W.source('Sources: NCSC NZ, Insights Q1 2025 (checked 11 Dec 2026); NCSC NZ, Cyber Threat Report 2026 (Sep 2026)', t);
+		W.header(KICK, 'Here in New Zealand', t, 1);
+		W.source('NCSC NZ · Cyber Threat Report 2026 · Sep 2026', t); // the chart's source; the quote card names its own (Insights Q1 2025)
 		const a = 0.85 + 0.15 * appear(t, 0, 0.3);
 		const Q = '“These kinds of events are not yet common here in New Zealand, but ... we may see them happening more often.”';
-		// post-QA: one card. The wide text fades out, then the card shrinks, then the narrow text fades in (no double text)
+		// r4 QA fix: the card has its final (narrow) size and text from frame 0, centred on the stage while the quote
+		// is spoken, then slides left (no resize, text never fades) just before "Scams" frees the right column for the chart
 		const S0 = k.at('Scams');
-		const wOut = appear(t, S0 - 1.0, 0.25), sh = ease.inOut(seg(t, S0 - 0.75, S0 - 0.35)), nIn = appear(t, S0 - 0.35, 0.25);
-		S.card(120, 300, lerp(1680, 720, sh), 400, { alpha: a });
-		S.text('NCSC NZ, 2025', lerp(180, 170, sh), lerp(380, 370, sh), { size: 34, color: C.accent, alpha: a });
-		if (wOut < 0.999) W.para(Q, 180, 470, 1540, { kind: 'display', size: 60, color: C.ink, alpha: a * (1 - wOut), lh: 78 });
-		if (nIn > 0.001) W.para(Q, 170, 450, 620, { kind: 'display', size: 44, color: C.ink, alpha: a * nIn, lh: 60 });
+		const mv = ease.inOut(seg(t, S0 - 0.8, S0 - 0.3));
+		const dx = lerp(480, 0, mv);
+		S.card(120 + dx, 300, 720, 400, { alpha: a });
+		S.text('NCSC NZ, Insights Q1 2025', 170 + dx, 370, { size: 34, color: C.accent, alpha: a });
+		W.para(Q, 170 + dx, 450, 620, { kind: 'display', size: 44, color: C.ink, alpha: a, lh: 60 });
 		const rows = [['Scams and fraud', 1566], ['Phishing and credential harvesting', 1402], ['Unauthorised access', 815]];
 		const t0 = k.at('Scams') - 0.15;
 		const b = appear(t, t0, 0.35);
@@ -196,8 +198,8 @@ SC.s06 = {
 // it settles (green) on "slow"
 SC.s07 = {
 	render(t, k) {
-		W.header(CH[1], 'The scam needs you to hurry', t, 2);
-		W.source('Source: NCSC NZ, Cyber Threat Report 2026 (Sep 2026)', t);
+		W.header(KICK, 'The scam needs you to hurry', t, 2);
+		W.source('NCSC NZ · Cyber Threat Report 2026 · Sep 2026', t);
 		const ctx = S.getCtx();
 		const a = 0.85 + 0.15 * appear(t, 0, 0.3);
 		const stop = k.at('slow') - 0.1;
@@ -236,8 +238,8 @@ SC.s07 = {
 SC.s08 = {
 	async setup() { return { im: await img('family-word.jpg') }; },
 	render(t, k, st) {
-		W.header(CH[1], 'Habit 1: a secret family word', t, 2);
-		W.source('Source: FBI public service announcement, 3 Dec 2024', t);
+		W.header(KICK, 'Habit 1: a secret family word', t, 2);
+		W.source('FBI · Public service announcement · 3 Dec 2024', t);
 		W.photo(st.im, 120, 290, 780, 500, t, k.D, { fx: 0.5 });
 		const a = appear(t, k.at('agree') - 0.2, 0.35);
 		W.stepCard(1, 'Agree a secret family word or phrase', 960, 300, 840, 150, a, { size: 40, lines: ['Agree a secret family', 'word or phrase'] });
@@ -252,11 +254,11 @@ SC.s08 = {
 // s09 habit 2: hang up and call back
 SC.s09 = {
 	render(t, k) {
-		W.header(CH[1], 'Habit 2: hang up and call back', t, 2);
-		W.source('Sources: NCSC NZ alert, 8 Aug 2023; FBI, 3 Dec 2024', t);
+		W.header(KICK, 'Habit 2: hang up and call back', t, 2);
+		W.source('FBI · Public service announcement · 3 Dec 2024', t); // main source only (the CERT NZ alert is on the lesson page)
 		const a = 1; // phone on screen from frame 0
 		const hung = appear(t, k.at('hang') - 0.1, 0.4);
-		phone(220, 290, 500, 480, a, (x, y, w) => {
+		phone(220, 300, 500, 470, a, (x, y, w) => { // r4: y 300 keeps the phone shadow out of the source band
 			S.text('Incoming call', x + w / 2, y + 70, { size: 34, color: C.muted, align: 'center', alpha: a * (1 - hung), bg: '#FFFFFF' });
 			S.text('Unknown number', x + w / 2, y + 130, { size: 40, color: C.ink, align: 'center', alpha: a * (1 - hung), bg: '#FFFFFF' });
 			S.text('You hung up', x + w / 2, y + 130, { size: 40, color: GREEN.fg, align: 'center', alpha: a * hung, bg: '#FFFFFF' });
@@ -282,14 +284,14 @@ SC.s09 = {
 SC.s10 = {
 	async setup() { return { im: await img('callback-check.jpg') }; },
 	render(t, k, st) {
-		W.header(CH[1], 'Habit 3: check money changes', t, 2);
-		W.source('Source: NCSC NZ, Insights Q1 2025 (checked 11 Dec 2026)', t);
+		W.header(KICK, 'Habit 3: check money changes', t, 2);
+		W.source('NCSC NZ · Deepfakes insight, Q1 2025 · checked 11 Dec 2026', t);
 		W.photo(st.im, 120, 290, 780, 500, t, k.D, { fy: 0.35 });
-		const a = appear(t, 0.2, 0.35);
+		// r4: the card arrives complete (label and advice together) on "always"; the photo holds the stage before it
+		const a = appear(t, k.at('always') - 0.2, 0.35);
 		S.card(960, 300, 840, 230, { alpha: a });
 		S.text('Payments and bank detail changes', 1010, 380, { size: 40, color: C.ink, alpha: a });
-		const b = appear(t, k.at('always') - 0.2, 0.35);
-		W.para('Always check another way first.', 1010, 460, 740, { size: 40, color: C.ink2, alpha: b });
+		W.para('Always check another way first.', 1010, 460, 740, { size: 40, color: C.ink2, alpha: a });
 		W.end();
 	},
 };
@@ -297,8 +299,8 @@ SC.s10 = {
 // s11 habit 4: private
 SC.s11 = {
 	render(t, k) {
-		W.header(CH[1], 'Habit 4: give them less to copy', t, 2);
-		W.source('Sources: FBI, 3 Dec 2024; Own Your Online, Five quick steps (checked 11 Dec 2026)', t);
+		W.header(KICK, 'Habit 4: give them less to copy', t, 2);
+		W.source('FBI · Public service announcement · 3 Dec 2024', t); // main source only (Own Your Online is on the lesson page)
 		const ctx = S.getCtx();
 		const a = 0.85 + 0.15 * appear(t, 0, 0.3);
 		const on = ease.inOut(seg(t, k.at('private') - 0.1, k.at('private') + 0.5));
@@ -318,12 +320,13 @@ SC.s11 = {
 // s12 if it happens: cards enter crisply on their words; the 111 box is spoken ("If someone is in danger ...")
 SC.s12 = {
 	render(t, k) {
-		W.header(CH[2], 'If you have already paid', t, 3);
-		W.source('Sources: Own Your Online; NCSC NZ; Department of Internal Affairs (checked 11 Dec 2026)', t);
-		const c1 = appear(t, 0.9, 0.35); // int: on 'already paid' so the stage is never bare (on-word entry left a 2.4 s empty stage)
+		W.header(KICK, 'If you have already paid', t, 3);
+		W.source('Own Your Online · Get help now · checked 11 Dec 2026', t);
+		const c1 = W.atCut(t); // r4: on from frame 0 (no title-only stage; the headline "If you have already paid" leads into it)
 		W.stepCard(1, 'Call your bank straight away', 120, 300, 1200, 130, c1, { size: 46 });
 		const c2 = appear(t, k.at('report') - 0.2, 0.35);
-		W.stepCard(2, 'Report it to the NCSC: 0800 114 115', 120, 456, 1200, 150, c2, { size: 46, sub: 'or report online any time at ncsc.govt.nz/report' });
+		// SPEC-v2 7: the NCSC contact line is identical in every lesson
+		W.stepCard(2, 'Report it to the NCSC', 120, 456, 1200, 150, c2, { size: 46, sub: 'Report online at ncsc.govt.nz/report or call 0800 114 115', subSize: 32 });
 		const c3 = appear(t, k.at('Forward') - 0.2, 0.35);
 		W.stepCard(3, 'Forward scam texts free to 7726', 120, 632, 1200, 150, c3, { size: 46, sub: 'Run by the Department of Internal Affairs' });
 		const d = appear(t, k.at('If someone') - 0.15, 0.35);
@@ -338,8 +341,8 @@ SC.s12 = {
 SC.s13 = {
 	async setup() { return { im: await img('saving-numbers.jpg') }; },
 	render(t, k, st) {
-		W.header('Your next steps', 'This week, do three things', t, 3);
-		W.source('Sources: FBI, 3 Dec 2024; NCSC NZ, 2023 and 2025; Own Your Online (checked 11 Dec 2026)', t);
+		W.header(KICK, 'This week, do three things', t, 3);
+		W.source('FBI · Public service announcement · 3 Dec 2024', t); // main source only (CERT NZ, NCSC NZ and Own Your Online are on the lesson page)
 		W.photo(st.im, 120, 290, 560, 500, t, k.D, { fx: 0.42 });
 		const items = [
 			['Choose your family word or phrase together', k.at('Choose') - 0.1], // post-QA: on its words
@@ -351,17 +354,12 @@ SC.s13 = {
 	},
 };
 
-// s14 close: the only scene with the logo (fully above y = 800); content from frame 0 (no blank cream frame)
+// s14 close: lesson 1's end-card layout (W.endCard), the only scene with the logo (fully above y = 800)
 SC.s14 = {
 	render(t, k) {
-		const a = 0.85 + 0.15 * appear(t, 0, 0.4);
-		S.text('NEXT LESSON', 120, 300, { size: 32, color: C.accent, alpha: a });
-		S.text('Defence is speeding up too', 120, 430, { kind: 'display', size: 96, color: C.ink, alpha: a });
-		W.para('How defence is speeding up too.', 120, 540, 1300, { size: 40, color: C.ink2, alpha: appear(t, k.at('how') - 0.2, 0.5) });
-		const d = appear(t, 0.6, 0.5);
-		S.text('General information, not professional security advice.', 120, 690, { size: 36, color: C.ink2, alpha: d });
-		S.text('Based on public guidance from NCSC NZ, Own Your Online, the Department of Internal Affairs and the FBI.', 120, 744, { size: 32, color: C.ink2, alpha: d });
-		S.logoCentre(1580, 380, 340, a);
+		W.endCard('NEXT LESSON', 'Defence is speeding up too', 'How defence is speeding up too.',
+			'Based on public guidance from NCSC NZ, Own Your Online, the Department of Internal Affairs and the FBI.', t,
+			{ subT: 0.3, discT: 0.3, fadeD: 0.4 }); // r4 QA: subtitle + disclaimer together, full by 0.7 s (23 words need 6.9 s)
 	},
 };
 

@@ -7,18 +7,20 @@ const I = await W.setup({ home: '../assets/household-plan.jpg' });
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
 	S.begin(); W.header('The AI wave · Lesson 4', 2);
-	W.title('Home: start with the basics', t, 0, { size: 64 });
+	W.title('Home: start with the basics', t, 0); W.shift();
 	W.photo(I.home, 120, 240, 700, 490, t, T.dur);
-	const cA = appear(t, T.at('s03b1', 0) - 1.0, 0.5);  // card ~1 s before its first item ("Long passphrases"), never blank longer
+	const cA = appear(t, T.at('s03b1', 0) - 0.3, 0.5);  // r4: card, label and first item arrive together (no empty card)
 	W.card(880, 240, 920, 490, { alpha: cA });
 	S.text('Own Your Online’s basics', 930, 320, { size: 38, color: C.ink2, bg: C.surface, alpha: cA, kind: 'bodyReg' });
 	const rows = [['Long passphrases', 'kept in a password manager', 's03b1'], ['Two-factor', 'banking, email, social media', 's03b2'], ['Automatic updates on', 'phones, computers, apps', 's03b3']];
 	rows.forEach(([a, b, id], i) => {
 		const y = 410 + i * 112;
-		W.checkRow(a, 930, y, t, T.at(id, 0) - 0.1, { size: 44 });
-		S.text(b, 1010, y + 46, { size: 36, color: C.ink2, bg: C.surface, alpha: appear(t, T.at(id, 0), 0.5), kind: 'bodyReg' });
+		// plain bullets (no tick under an agency's heading); row 1 arrives with the card, the others on their words
+		const p = i === 0 ? cA : appear(t, T.at(id, 0) - 0.3, 0.5);
+		W.bulletRow(a, 930, y, p, { size: 44 });
+		S.text(b, 974, y + 46, { size: 36, color: C.ink2, bg: C.surface, alpha: p, kind: 'bodyReg' });
 	});
-	W.source('Source: Own Your Online (NCSC), Five quick steps to online security (checked 11 Dec 2026)', t, T.at('s03a', 0));
+	W.source("Own Your Online · Five quick steps · checked 11 Dec 2026", t);
 };
 window.__ready = true;
 </script></body></html>

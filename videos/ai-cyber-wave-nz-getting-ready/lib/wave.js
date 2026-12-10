@@ -34,33 +34,95 @@ export async function setup(images = {}) {
 	return out;
 }
 
-// Header: eyebrow (lesson + chapter), chapter pills top-right. Returns nothing; content starts at y~200.
+// Header (r4, lesson 1 template): kicker top-left 30 px accent at y 92, progress dots top-right (lesson 1 pills:
+// active 30 x 10, others 12 x 10, 12 px apart, y 70). Content starts below the source band (y >= 270).
 export function header(eyebrow, chapter, total = 4) {
 	S.text(eyebrow.toUpperCase(), 120, 92, { size: 30, color: C.accent, bg: C.bg, tag: 'eyebrow' });
 	const ctx = S.getCtx();
+	const ws = Array.from({ length: total }, (_, i) => (i === chapter - 1 ? 30 : 12));
+	let bx = 1800 - ws.reduce((a, b) => a + b, 0) - 12 * (total - 1);
 	for (let i = 0; i < total; i++) {
-		const on = i === chapter - 1;
-		ctx.beginPath(); ctx.roundRect(1800 - (total - i) * 40 + (on ? 0 : 16), 70, on ? 32 : 16, 12, 6);
-		ctx.fillStyle = i < chapter ? C.accent : C.lineStrong; ctx.globalAlpha = i < chapter - 1 ? 0.45 : 1; ctx.fill(); ctx.globalAlpha = 1;
+		ctx.beginPath(); ctx.roundRect(bx, 70, ws[i], 10, 5);
+		ctx.fillStyle = i === chapter - 1 ? C.accent : C.lineStrong; ctx.fill();
+		bx += ws[i] + 12;
 	}
 }
 
-// Big serif title. t0 <= 0: on screen from the first frame (hard cut, no cream flash); else enters with a short rise.
+// Headline (r4, lesson 1 template): Playfair 66 px at baseline y 176, one line, on screen from frame 0.
+// o.hero keeps the old free sizing for non-header uses.
 export function title(str, t, t0 = 0, o = {}) {
-	const size = o.size || 72, x = o.x ?? 120, y = o.y ?? 190, maxW = o.maxW || 1680;
-	const p = t0 <= 0 ? 1 : appear(t, t0, 0.6);
-	const lines = S.wrap(str, 'display', size, maxW);
-	lines.forEach((ln, i) => S.text(ln, x, y + i * size * 1.12 + (1 - p) * 18, { kind: 'display', size, color: o.color || C.ink, alpha: p * (o.alpha ?? 1), bg: o.bg || C.bg, align: o.align, tag: 'headline' }));
-	return y + (lines.length - 1) * size * 1.12;
+	if (o.hero) {
+		const size = o.size || 72, x = o.x ?? 120, y = o.y ?? 190, maxW = o.maxW || 1680;
+		const p = t0 <= 0 ? 1 : appear(t, t0, 0.6);
+		const lines = S.wrap(str, 'display', size, maxW);
+		lines.forEach((ln, i) => S.text(ln, x, y + i * size * 1.12 + (1 - p) * 18, { kind: 'display', size, color: o.color || C.ink, alpha: p * (o.alpha ?? 1), bg: o.bg || C.bg, align: o.align, tag: 'headline' }));
+		return y + (lines.length - 1) * size * 1.12;
+	}
+	const size = 66, p = t0 <= 0 ? 1 : appear(t, t0, 0.6);
+	if (S.wrap(str, 'display', size, 1680).length > 1) throw new Error(`headline wraps: ${str}`);
+	S.text(str, 120, 176, { kind: 'display', size, color: C.ink, alpha: p * (o.alpha ?? 1), bg: C.bg, tag: 'headline' });
+	return 176;
 }
 
-// Source line, bottom-left above the caption zone, at a FIXED y for the whole scene (never reflowed):
-// "Source: NCSC NZ, ..., 27 Nov 2026". A string = one line (baseline 782, box ~756..790);
-// an array of two strings = two lines (baselines 742 and 782, box ~716..790). Whole box stays above y=800.
-export const SRC_Y = 782;
+// r4: scene content sits 50 px lower than in r3 (the old bottom source line is gone; the band under the
+// headline is reserved for the source). Call once after header/title; S.begin() resets the transform.
+export const DY = 50;
+export function shift(dy = DY) { S.getCtx().translate(0, dy); }
+
+// Source line (r4, SPEC-v2): ONE line, 42 px Inter regular, ink #263341, in the reserved band directly under the
+// headline (baseline y 240, text box ~206..250), on screen from the first frame, never moves. Drawn in page
+// coordinates (ignores shift()). Throws if wider than maxW. Title cards pass o.y / o.maxW (left column).
+export const SRC_Y = 240;
 export function source(str, t, t0 = 0, o = {}) {
-	const p = appear(t, t0, 0.5), lines = Array.isArray(str) ? str : [str];
-	lines.forEach((ln, i) => S.text(ln, o.x ?? 120, (o.y ?? SRC_Y) - (lines.length - 1 - i) * 40, { kind: 'bodyReg', size: 32, color: C.ink2, alpha: p, bg: o.bg || C.bg, tag: 'source', align: o.align }));
+	if (Array.isArray(str)) throw new Error('r4: one source line only');
+	const ctx = S.getCtx(); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+	ctx.font = S.font('bodyReg', 42); const w = ctx.measureText(str).width;
+	if (w > (o.maxW || 1680)) { ctx.restore(); throw new Error(`source too wide (${Math.round(w)} px): ${str}`); }
+	S.text(str, o.x ?? 120, o.y ?? SRC_Y, { kind: 'bodyReg', size: 42, color: C.ink, alpha: o.alpha ?? 1, bg: o.bg || C.bg, tag: 'source' });
+	ctx.restore();
+}
+
+// Numbered step card (r4: lesson 1 stepCard look: filled accent circle r 30, white 36 px numeral, title 40 px,
+// optional sub line 34 px). Card, numeral and words arrive together.
+export function stepCard(n, title, x, y, w, h, a, o = {}) {
+	if (a <= 0.01) return;
+	const ctx = S.getCtx(), yy = y + (1 - a) * 16;
+	S.card(x, yy, w, h, { alpha: a, fill: o.fill || C.surface, stroke: o.stroke || C.line });
+	ctx.save(); ctx.globalAlpha *= a;
+	ctx.beginPath(); ctx.arc(x + 56, yy + h / 2, 30, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
+	ctx.restore();
+	S.text(String(n), x + 56, yy + h / 2 + 1, { size: 36, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: C.accent });
+	const size = o.size || 40, y0 = o.sub ? yy + h / 2 - 22 : yy + h / 2;
+	S.text(title, x + 112, y0, { size, color: C.ink, baseline: 'middle', alpha: a, bg: o.fill || C.surface });
+	if (o.sub) S.text(o.sub, x + 112, yy + h / 2 + 30, { size: 34, color: C.ink2, baseline: 'middle', alpha: a * (o.subA ?? 1), bg: o.fill || C.surface, kind: 'bodyReg' });
+}
+
+// Plain bullet row (r4: no tick beside lists that name an agency): small filled dot + label, same alpha.
+export function bulletRow(label, x, y, a, o = {}) {
+	if (a <= 0.01) return;
+	const ctx = S.getCtx(), size = o.size || 42;
+	ctx.save(); ctx.globalAlpha *= a; ctx.beginPath(); ctx.arc(x + 12, y - size * 0.32, 11, 0, Math.PI * 2); ctx.fillStyle = o.fill || C.accent; ctx.fill(); ctx.restore();
+	S.text(label, x + 44, y + (1 - a) * 10, { size, color: o.color || C.ink, alpha: a, bg: o.bg || C.surface, kind: o.kind || 'body', tag: 'bullet' });
+}
+
+// Title card (r4, lesson 1 s02 design): kicker, large two-line title, editorial photo on the right.
+export function titleCard(kicker, l1, l2, img, t, dur, a = 1, o = {}) {
+	if (img) photo(img, 1000, 90, 800, o.photoH || 700, t, dur, { alpha: a });
+	S.text(kicker, 120, 250, { size: 30, color: C.accent, alpha: a, tag: 'eyebrow' });
+	const sz = o.size || 120; // lesson 1 uses 120; a longer second line may step down so it clears the photo
+	S.text(l1, 120, 380, { kind: 'display', size: sz, color: C.ink, alpha: a, tag: 'hero' });
+	S.text(l2, 120, 510, { kind: 'display', size: sz, color: C.ink, alpha: a, tag: 'hero' });
+}
+
+// Closing card (r4, lesson 1 s14 design): kicker, title, one-line subtitle, logo right, two-line disclaimer.
+// No course kicker or dots. `a` fades the main parts, `d` the disclaimer.
+export function closeCard(kicker, title, sub, disc2, a = 1, sa = a, d = a) {
+	S.text(kicker, 120, 300, { size: 32, color: C.accent, alpha: a, tag: 'eyebrow' });
+	S.text(title, 120, 430, { kind: 'display', size: 110, color: C.ink, alpha: a, tag: 'headline' });
+	S.text(sub, 120, 540, { size: 40, color: C.ink2, alpha: sa });
+	S.text('General information, not professional security advice.', 120, 690, { size: 36, color: C.ink2, alpha: d });
+	S.text(disc2, 120, 744, { size: 32, color: C.ink2, alpha: d });
+	S.logoCentre(1580, 380, 340, a);
 }
 
 // Closing card for the last lesson: `cover` fades the scene content out (cream over y 110..700), then `a` fades
@@ -85,14 +147,14 @@ export function body(str, x, y, maxW, o = {}) { return E.para(str, x, y, maxW, {
 
 // A tick/check row: circle that fills with a tick at tick time, label beside it.
 export function checkRow(label, x, y, t, t0, o = {}) {
-	const p = appear(t, t0, 0.45), size = o.size || 42;
+	const p = appear(t, o.inAt ?? t0, 0.45), size = o.size || 42; // o.inAt: row arrives earlier, tick still on t0
 	if (p < 0.01) return;
 	const ctx = S.getCtx(), r = size * 0.62;
 	ctx.save(); ctx.globalAlpha = p;
 	ctx.beginPath(); ctx.arc(x + r, y - size * 0.32, r, 0, Math.PI * 2);
 	ctx.fillStyle = o.fill || C.accent; ctx.fill();
 	ctx.strokeStyle = '#fff'; ctx.lineWidth = size * 0.11; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-	const q = ease.out(seg(t, t0 + 0.15, t0 + 0.5));
+	const q = ease.out(seg(t, t0 + 0.15, t0 + 0.5)); // tick on its word
 	ctx.beginPath(); ctx.moveTo(x + r * 0.55, y - size * 0.32); ctx.lineTo(x + r * 0.55 + r * 0.33 * Math.min(1, q * 2), y - size * 0.32 + r * 0.33 * Math.min(1, q * 2));
 	if (q > 0.5) ctx.lineTo(x + r * 0.88 + r * 0.6 * (q - 0.5) * 2, y - size * 0.32 + r * 0.33 - r * 0.62 * (q - 0.5) * 2);
 	ctx.stroke(); ctx.restore();

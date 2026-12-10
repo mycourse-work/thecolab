@@ -23,7 +23,7 @@ The people and businesses in the worked examples are invented illustrations, not
 
 ## Where to report in New Zealand
 
-- A cyber security incident: the NCSC, online any time at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/), or call 0800 114 115.
+- A cyber security incident: the NCSC. Report online at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) or call 0800 114 115.
 - A scam text: forward it free to 7726 (Department of Internal Affairs).
 - Someone in danger or a crime happening now: call 111.
 

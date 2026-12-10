@@ -7,7 +7,7 @@ await W.setup();
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
 	S.begin(); W.header('The AI wave · Lesson 4', 2);
-	W.title('One habit for an age of convincing fakes', t, 0, { size: 64 });
+	W.title('One habit for an age of convincing fakes', t, 0); W.shift();
 	const ctx = S.getCtx();
 	const mA = appear(t, 0.5, 0.5);
 	if (mA > 0.02) {
@@ -27,7 +27,7 @@ window.renderAt = (t) => {
 		S.text('Call their usual number', 1170, 510, { size: 40, color: C.ink, bg: E.STATUS.safe.bg, alpha: cA, kind: 'bodyReg' });
 		S.text('before you send anything', 1170, 566, { size: 40, color: C.ink, bg: E.STATUS.safe.bg, alpha: cA, kind: 'bodyReg' });
 	}
-	W.source('Source: Own Your Online (NCSC), Five quick steps to online security (checked 11 Dec 2026)', t, T.at('s04b1', 0));
+	W.source("Own Your Online · Five quick steps · checked 11 Dec 2026", t);
 };
 window.__ready = true;
 </script></body></html>

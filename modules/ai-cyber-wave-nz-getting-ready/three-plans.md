@@ -26,7 +26,7 @@ Then add one habit for an age of convincing fake voices and messages. Own Your O
 
 **If something goes wrong at home**
 - Scam text: forward it free to **7726** (Department of Internal Affairs).
-- Cyber security incident: report it to the NCSC online any time at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/), or call **0800 114 115**.
+- Cyber security incident (NCSC): report online at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) or call **0800 114 115**.
 - A crime in progress or someone in danger: call **111**. To report an online crime that is not an emergency, call Police on **105**.
 - Money lost: contact your bank straight away using the number on your card or the bank's own website.
 

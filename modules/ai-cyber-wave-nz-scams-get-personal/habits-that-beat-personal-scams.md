@@ -31,7 +31,7 @@ The FBI's advice is direct: "Create a secret word or phrase with your family to 
 
 ### Habit 2: hang up and call back on a number you already have
 
-For family: the NCSC's advice on "Hi Mum" texts is to "contact them on their regular number first to check. If you can't get hold of them through normal means, you could also try contacting a close friend to check."
+For family: CERT NZ (now part of the NCSC) advised in its 2023 alert on "Hi Mum" texts to "contact them on their regular number first to check. If you can't get hold of them through normal means, you could also try contacting a close friend to check."
 
 For banks and organisations: the FBI advises "hanging up the phone, researching the contact of the bank or organization purporting to call you, and call the phone number directly."
 
@@ -75,7 +75,7 @@ She did not need to tell whether the voice was fake. The habits did the work.
 ## 4. If it has already happened
 
 1. **Paid money or gave card details?** Contact your bank as soon as you can. Own Your Online: "Your bank can try to reverse the payment."
-2. **Report it to the NCSC** online any time at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/), or call 0800 114 115.
+2. **Tell the NCSC:** report online at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) or call 0800 114 115.
 3. **Scam text?** Forward it free to 7726, the Department of Internal Affairs' spam service.
 4. **Someone in immediate danger, or a crime happening now?** Call 111.
 
@@ -93,7 +93,7 @@ She did not need to tell whether the voice was fake. The habits did the work.
 
 All checked 11 December 2026 (NZ time).
 
-- NCSC NZ, ["Mum I dropped my phone" SMS scam targeting New Zealanders](https://www.ncsc.govt.nz/alerts/mum-i-dropped-my-phone-sms-scam-targeting-new-zealanders/) (8 August 2023).
+- CERT NZ (now part of the NCSC), ["Mum I dropped my phone" SMS scam targeting New Zealanders](https://www.ncsc.govt.nz/alerts/mum-i-dropped-my-phone-sms-scam-targeting-new-zealanders/) (8 August 2023).
 - NCSC NZ, [Insights: Deepfakes, seeing isn't always believing](https://www.ncsc.govt.nz/insights-and-research/insights-reports/quarter-one-cyber-security-insights-2025/insights-deepfakes-seeing-isnt-always-believing/) (Quarter one 2025).
 - NCSC NZ, [Cyber Threat Report 2026](https://www.ncsc.govt.nz/insights-and-research/cyber-threat-reports/cyber-threat-report-2026/) (September 2026), Judgement 5 and incident reporting analysis 2025/26.
 - Own Your Online, [Deepfake](https://www.ownyouronline.govt.nz/personal/know-the-risks/common-risks-and-threats/deepfake/), [Get help now](https://www.ownyouronline.govt.nz/personal/get-help-now/) and [Five quick steps to online security](https://www.ownyouronline.govt.nz/personal/get-protected/guides/five-quick-steps-to-online-security/).

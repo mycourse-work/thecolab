@@ -7,9 +7,9 @@ await W.setup();
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
 	S.begin(); W.header('The AI wave · Lesson 4', 3);
-	W.title('For the bad day', t, 0, { size: 64 });
+	W.title('For the bad day', t, 0); W.shift();
 	const ctx = S.getCtx();
-	const bA = appear(t, T.at('s08a', 0) - 0.1, 0.5);
+	const bA = 1;  // r4: backup card (drive + laptop) on screen from frame 0, rows tick on their words
 	W.card(120, 232, 800, 458, { alpha: bA });  // ends y 690: room for the two-line source
 	if (bA > 0.02) {
 		S.text('Backup', 170, 306, { kind: 'display', size: 56, color: C.ink, bg: C.surface, alpha: bA });
@@ -44,10 +44,10 @@ window.renderAt = (t) => {
 		ctx.shadowColor = 'rgba(38,51,65,0.16)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8; S.rrect(-400, -220, 800, 440, 8); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore();
 		S.text('Incident plan (printed)', 1000, 322, { kind: 'display', size: 50, color: C.ink, bg: '#FFFFFF', alpha: pA });
 		// only what the narration says: out-of-hours numbers, practised ("Who does what" removed: never spoken)
-		W.checkRow('Out-of-hours phone numbers', 1000, 450, t, T.w('s08b1', 'out') - 0.1, { size: 40, bg: '#FFFFFF' });
+		W.checkRow('Out-of-hours phone numbers', 1000, 450, t, T.w('s08b1', 'out') - 0.1, { size: 40, bg: '#FFFFFF', inAt: T.w('s08b1', 'plan') - 0.1 });  // r4: row arrives with the paper, ticks on "out"
 		W.checkRow('Practised', 1000, 560, t, T.w('s08b2', 'practise') - 0.1, { size: 40, bg: '#FFFFFF' });
 	}
-	W.source(['Sources: Own Your Online, Backups for your business (checked 11 Dec 2026);', 'NCSC NZ, Defending against AI-assisted cyber attacks (27 Nov 2026)'], t, T.at('s08a', 0));
+	W.source("Own Your Online · Backups for your business · checked 11 Dec 2026", t);
 };
 window.__ready = true;
 </script></body></html>

@@ -7,21 +7,21 @@ await W.setup();
 window.SCENE = { duration: T.dur };
 window.renderAt = (t) => {
 	S.begin(); W.header('The AI wave · Lesson 3', 4);
-	W.title('What it drafted', t, 0, { size: 64 });
+	W.title('What it drafted', t, 0); W.shift();
 	const ctx = S.getCtx(), aT = T.w('s11a', '5,801');
 	// a fan of page sheets that grows from the cut up to the spoken number
 	const n = 3 + Math.floor(9 * ease.out(seg(t, 0, aT + 0.4)));
 	for (let k = 0; k < n; k++) {
-		ctx.save(); ctx.translate(380 + k * 6, 500 - k * 8); ctx.rotate((k - 6) * 0.025);
+		ctx.save(); ctx.translate(380 + k * 6, 504 - k * 8); ctx.rotate((k - 6) * 0.025);
 		S.rrect(-150, -180, 300, 360, 14); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.stroke();
 		ctx.fillStyle = C.line; for (let l = 0; l < 6; l++) ctx.fillRect(-110, -120 + l * 46, l === 0 ? 150 : 220, 14);
 		ctx.restore();
 	}
-	// counter runs from the start of the sentence and lands on the spoken number
-	const c0 = T.at('s11a', 0), a1 = appear(t, c0 - 0.1, 0.4);
-	S.text(W.countTo(5801, t, c0, aT - c0 + 0.2), 800, 440, { kind: 'display', size: 150, color: C.accent, alpha: a1 });
+	// r4 QA: no count-up (no transient numbers): 5,801 and its label fade in complete on the spoken number
+	const a1 = appear(t, aT - 0.1, 0.4);
+	S.text('5,801', 800, 440, { kind: 'display', size: 150, color: C.accent, alpha: a1 });
 	S.text('draft pages, as at 11 Dec 2026', 800, 520, { size: 44, color: C.ink, alpha: a1 });
-	W.source('Source: The Colab Cyber Defence Commons (independent, not an NCSC service), as at 11 Dec 2026', t, 0);
+	W.source("The Colab · Cyber Defence Commons · as at 11 Dec 2026", t);
 };
 window.__ready = true;
 </script></body></html>
