@@ -1,14 +1,14 @@
-# Protect your log-ins, backups and supplier access
+# Protect your logins, backups and supplier access
 
-Three things hold the keys to most small businesses: the log-ins your staff use every day, the backups you would rely on after an attack, and the access your IT provider and other suppliers have to your systems. This lesson takes each one in turn, using publicly available guidance from New Zealand's National Cyber Security Centre (NCSC) and its public advice site, Own Your Online.
+Three things hold the keys to most small businesses: the logins your staff use every day, the backups you would rely on after an attack, and the access your IT provider and other suppliers have to your systems. This lesson takes each one in turn, using publicly available guidance from New Zealand's National Cyber Security Centre (NCSC) and its public advice site, Own Your Online.
 
 In its ransomware guide, Own Your Online lists the most common ways attackers get in: "getting usernames and passwords to log in to your computer, exploiting weaknesses in systems that are exposed to the internet, like email or remote access systems, and sending malware via malicious email attachments." The first is about accounts. The second covers internet-facing systems such as email and remote access, which your IT provider may run. Backups are what get you back up when prevention fails.
 
-## 1. Log-ins: multi-factor authentication first
+## 1. Logins: multi-factor authentication first
 
 ![A business owner at her office desk checks a sign-in approval on her phone, with her laptop open and a parts store behind her](./assets/phone-approval.jpg)
 
-The NCSC publishes a top ten list of Critical Controls. One of the ten is multi-factor authentication (MFA) and verification, and the NCSC says plainly: "Enforcing MFA is the most critical control for preventing unauthorised access." MFA means a second check after the password, such as a tap on an app or a physical security key. Own Your Online often calls it two-factor authentication (2FA).
+The NCSC publishes a top ten list of Critical Controls. One of the ten is multi-factor authentication (MFA) and verification, and the NCSC says plainly: "Enforcing MFA is the most critical control for preventing unauthorised access." MFA means a second check after the password, such as a tap on an app or a physical security key. Own Your Online often calls it two-factor authentication (2FA), and lesson 1 called it two-factor sign-in: they are the same thing.
 
 **Where to turn it on first.** The NCSC says systems that "hold sensitive data, are used by administrator-level users or are accessible over the internet should be prioritised". Its starter list:
 
@@ -57,7 +57,7 @@ Backup software is a target in its own right. The US Cybersecurity and Infrastru
 
 Your IT provider, website host, accounting software and other suppliers may all hold some access to your systems or data. The NCSC puts it simply: "A targeted attack on one of your suppliers can affect your systems too."
 
-Remote-support tools are a good example. They let a provider work on your computers from anywhere, which is exactly why attackers want them. In February 2024, after ConnectWise confirmed attackers were exploiting a critical flaw in its ScreenConnect remote-support tool, CERT NZ (now part of the NCSC) said the flaw was "trivial to exploit" and recommended immediate patching; self-hosted servers needed the update. In the same CISA catalog as at 9 December 2026, our count found 21 entries for six remote-support and remote-management products (ConnectWise ScreenConnect, SimpleHelp, BeyondTrust, N-able N-central, Kaseya VSA and TeamViewer), with 9 marked as used in ransomware campaigns.
+Remote-support tools are a good example. They let a provider work on your computers from anywhere, which is exactly why attackers want them. In February 2024, after ConnectWise confirmed attackers were exploiting a critical flaw in its ScreenConnect remote-support tool, CERT NZ (now part of the NCSC) said the flaw was "trivial to exploit" and recommended immediate patching; self-hosted servers needed the update. In the same CISA catalog as at 9 December 2026, our count found 21 entries for six remote-support and remote-management products (ConnectWise ScreenConnect, SimpleHelp, BeyondTrust, N-able N-central, Kaseya VSA and TeamViewer), with 9 marked as used in ransomware campaigns. (Lesson 1 counted the first three of these alone: 12 entries.)
 
 Trusted software can also be turned against you. In March 2023, a CERT NZ alert (now on the NCSC website) warned that versions of the 3CX desktop app had been "compromised, signed, and distributed", so even a normal update from a supplier can carry risk. That is why knowing what you run, and who supplies it, matters.
 
@@ -79,7 +79,7 @@ A provider who answers these clearly is doing its job. Vague answers are a reaso
 - [ ] Agree a call-back rule: no change to supplier bank details without a call to a number you already have.
 - [ ] Ask your IT provider when they last tested restoring your backups, and whether one copy is offline.
 
-> **Important:** General information, not professional security advice. Based on publicly available guidance from the NCSC, Own Your Online, the Office of the Privacy Commissioner and CISA. Talk to your IT provider before changing systems.
+> **Important:** General information, not professional security advice. Based on publicly available guidance from the NCSC, Own Your Online, the Office of the Privacy Commissioner and CISA. Talk to your IT provider before changing systems. TheColab is independent and is not endorsed by the NCSC.
 
 ## Sources
 

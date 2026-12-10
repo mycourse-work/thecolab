@@ -56,7 +56,7 @@ For ransomware specifically, Own Your Online advises:
 
 **Keep an incident record.** Own Your Online says this "could simply be a table where times, actions and decisions are recorded", and that it will be "useful for lessons learned, any insurance claims and/or external investigations." Start it in the first hour, on paper if you need to.
 
-**Report it to the NCSC.** Report online at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) (choose "Individuals and small business" unless you are an IT specialist reporting for an organisation) or call 0800 114 115. The NCSC says it can give advice "to limit the damage", which "could include switching off your device, changing passwords or contacting your bank urgently." Own Your Online's advice is to report "even if you have things under control", and the NCSC says reports help it "issue advisories and alerts to help others watch out for the same attack". The NCSC asks for your consent before sharing your report with partner agencies such as the Police, and offers anonymous reporting.
+**Report it to the NCSC.** Report online any time at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) (choose "Individuals and small business" unless you are an IT specialist reporting for an organisation), or call 0800 114 115. The NCSC says it can give advice "to limit the damage", which "could include switching off your device, changing passwords or contacting your bank urgently." Own Your Online's advice is to report "even if you have things under control", and the NCSC says reports help it "issue advisories and alerts to help others watch out for the same attack". The NCSC asks for your consent before sharing your report with partner agencies such as the Police, and offers anonymous reporting.
 
 **Lost money?** Call your bank straight away. If someone is in immediate danger or a crime is being committed, call 111.
 
@@ -97,7 +97,7 @@ description: Fill in roles and contacts for a one-page cyber incident plan and c
 - [ ] Save the NCSC number, 0800 114 115, in your phone and add your bank's fraud number to the plan.
 - [ ] Book a 30-minute practice run with your team using the scenario above.
 
-> **Important:** General information, not professional security or legal advice. Based on publicly available guidance from the NCSC, Own Your Online and the Office of the Privacy Commissioner. For a privacy breach, check OPC's guidance and talk to your lawyer.
+> **Important:** General information, not professional security or legal advice. Based on publicly available guidance from the NCSC, Own Your Online and the Office of the Privacy Commissioner. For a privacy breach, check OPC's guidance and talk to your lawyer. TheColab is independent and is not endorsed by the NCSC.
 
 ## Sources
 

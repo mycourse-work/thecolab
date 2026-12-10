@@ -1,7 +1,7 @@
 {
   "id": "cyber-safe-business-nz-accounts-backups-suppliers",
   "title": "Accounts, backups and suppliers",
-  "description": "Protect the three things that hold the keys to your business: staff log-ins, backups and the access your IT provider has. Based on publicly available NCSC guidance and CISA's list of exploited flaws.",
+  "description": "Protect the three things that hold the keys to your business: staff logins, backups and the access your IT provider has. Based on publicly available NCSC guidance and CISA's list of exploited flaws.",
   "estimatedDuration": "25 minutes",
   "tags": ["cyber-security", "mfa", "backups", "suppliers", "nz-sme"],
   "lessons": [
@@ -13,7 +13,7 @@
     },
     {
       "id": "protect-the-keys",
-      "title": "Protect your log-ins, backups and supplier access",
+      "title": "Protect your logins, backups and supplier access",
       "type": "content",
       "markdownPath": "protect-the-keys.md"
     },
