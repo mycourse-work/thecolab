@@ -1,0 +1,32 @@
+{
+  "id": "ai-cyber-wave-nz-getting-ready",
+  "title": "Getting ready",
+  "description": "Three short plans for the AI era, based on NCSC and Own Your Online guidance: a household plan, a workplace plan and a community plan, built on the core habits that guidance keeps returning to.",
+  "estimatedDuration": "20 minutes",
+  "tags": [
+    "ai",
+    "planning",
+    "incident-response",
+    "nz"
+  ],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Getting ready video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "three-plans",
+      "title": "Three plans: home, work and community",
+      "type": "content",
+      "markdownPath": "three-plans.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Getting ready quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

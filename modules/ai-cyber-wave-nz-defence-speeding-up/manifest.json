@@ -1,0 +1,32 @@
+{
+  "id": "ai-cyber-wave-nz-defence-speeding-up",
+  "title": "Defence is speeding up too",
+  "description": "How defence is getting faster as attacks speed up: automatic updates, passkeys, what public reports show about AI helping defenders, and an honest look at what an AI swarm reading public advisories gets right and wrong.",
+  "estimatedDuration": "20 minutes",
+  "tags": [
+    "ai",
+    "patching",
+    "passkeys",
+    "nz"
+  ],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Defence is speeding up too video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "defence-in-practice",
+      "title": "Defence in practice: updates, passkeys and AI for defenders",
+      "type": "content",
+      "markdownPath": "defence-in-practice.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Defence is speeding up too quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

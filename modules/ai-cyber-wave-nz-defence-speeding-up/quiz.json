@@ -1,0 +1,136 @@
+{
+  "title": "Defence is speeding up too quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "In its November 2026 advice, what did the NCSC say makes AI-enabled attacks significant right now?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "They use completely new techniques that no existing defence can stop.",
+          "correct": false,
+          "feedback": "The NCSC said the opposite: AI-enabled attacks are not necessarily more sophisticated than traditional attacks."
+        },
+        {
+          "id": "q1_b",
+          "text": "Their speed and scale, rather than greater sophistication.",
+          "correct": true,
+          "feedback": "Correct. The NCSC wrote that AI-enabled attacks are not necessarily more sophisticated; what makes them significant is their speed and scale."
+        },
+        {
+          "id": "q1_c",
+          "text": "They only target large government agencies, not households or small firms.",
+          "correct": false,
+          "feedback": "The NCSC's advice is written for all New Zealand organisations and says no business is immune."
+        }
+      ],
+      "feedback": "The NCSC (27 November 2026): \"At present, AI-enabled attacks are not necessarily more sophisticated than traditional cyber attacks. What makes them significant is their speed and scale.\" Its answer is for defenders to compress their own timeline too."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Aroha's laptop shows \"Updates available\" every few days and she clicks \"Remind me later\". Following Own Your Online's advice, what is the best change?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Wait until a monthly check so she can install every update in one go.",
+          "correct": false,
+          "feedback": "Own Your Online says timing matters: the sooner your system is updated, the more secure you are."
+        },
+        {
+          "id": "q2_b",
+          "text": "Only install updates that add features she wants, and skip the rest.",
+          "correct": false,
+          "feedback": "Updates often fix security weaknesses, not just add features, so skipping them leaves known holes open."
+        },
+        {
+          "id": "q2_c",
+          "text": "Turn on automatic updates in settings for the laptop and her apps.",
+          "correct": true,
+          "feedback": "Correct. Own Your Online: set your device and apps to update automatically, the easiest way being to turn on automatic updates in settings."
+        }
+      ],
+      "feedback": "Own Your Online says \"the sooner your system is updated, the more secure you are\" and recommends turning on automatic updates for devices and apps."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Why does a passkey help against a convincing fake login page?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "A passkey is tied to your account on the real site or app, so there is no password for the fake page to steal.",
+          "correct": true,
+          "feedback": "Correct. The FIDO Alliance describes passkeys as tied to your account on a website or app and phishing-resistant, with no passwords to steal."
+        },
+        {
+          "id": "q3_b",
+          "text": "A passkey is a much longer password, so a fake page cannot read or record it when you type it in.",
+          "correct": false,
+          "feedback": "A passkey is not a password you type. You approve the sign-in the way you unlock your device."
+        },
+        {
+          "id": "q3_c",
+          "text": "A passkey checks each email you receive and warns you about scam links before you open them.",
+          "correct": false,
+          "feedback": "Passkeys are a way to sign in. They do not filter email, so you still need to think before you click."
+        }
+      ],
+      "feedback": "Passkeys are tied to your account on the real website or app and unlocked like your phone (face, fingerprint or PIN). The NCSC's Cyber Threat Report 2026 lists passkeys among the tools for simple actions that could prevent most common cybercrime."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Which statement fairly describes the public evidence on AI helping defenders, as covered in this lesson?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "It proves that defenders using AI now find every software flaw before any attacker can find and use it.",
+          "correct": false,
+          "feedback": "None of the reports claims this. They are early, specific results."
+        },
+        {
+          "id": "q4_b",
+          "text": "There are no public examples at all of AI tools finding real security flaws in widely used software.",
+          "correct": false,
+          "feedback": "There are named examples: Google's Big Sleep found an exploitable SQLite flaw before release, and DARPA's challenge teams also found 18 real vulnerabilities."
+        },
+        {
+          "id": "q4_c",
+          "text": "There are promising early results, mostly reported by the people running them, such as Google's Big Sleep.",
+          "correct": true,
+          "feedback": "Correct. Google itself called its first results \"highly experimental\", and DARPA's main results came from prepared competition code with planted flaws."
+        }
+      ],
+      "feedback": "Treat these reports as early signs. Google's Big Sleep results are Google's own reports about its own tool, and DARPA's AI Cyber Challenge found 54 of 63 planted flaws and patched 43 on competition code."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "TheColab's Cyber Defence Commons drafted thousands of pages from published advisories. What did its checking agents find, as at 11 December 2026?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Of 466 pages re-checked against the publisher's own page, 247 needed a correction, so its pages are drafts to verify.",
+          "correct": true,
+          "feedback": "Correct. As at 11 December 2026, 247 of the 466 re-checked pages needed a fix, which is why every page tells readers to verify against the vendor's own advisory."
+        },
+        {
+          "id": "q5_b",
+          "text": "Every page re-checked so far was correct, so its draft pages can safely be used without checking the original source.",
+          "correct": false,
+          "feedback": "No. 247 of the 466 pages re-checked needed a correction."
+        },
+        {
+          "id": "q5_c",
+          "text": "It scans New Zealand networks directly to confirm which organisations' systems are vulnerable, then lists them.",
+          "correct": false,
+          "feedback": "No. It reads published advisories and security records and never scans, probes or tests anyone's systems."
+        }
+      ],
+      "feedback": "AI made drafting fast, but speed is not accuracy: as at 11 December 2026, 247 of 466 re-checked pages needed a correction. Treat any AI summary, including TheColab's, as a lead to confirm with the original publisher."
+    }
+  ]
+}

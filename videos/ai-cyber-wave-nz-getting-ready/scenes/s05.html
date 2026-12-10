@@ -1,0 +1,30 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s05');
+await W.setup();
+window.SCENE = { duration: T.dur };
+window.renderAt = (t) => {
+	S.begin(); W.header('The coming wave · Lesson 4', 2);
+	W.title('Where to report', t, 0, { size: 64 });
+	const L = appear(t, T.at('s05a1', 0) - 0.1, 0.5), Ln = appear(t, T.w('s05a2', '7726') - 0.2, 0.5);
+	W.card(120, 250, 820, 480, { alpha: L });
+	if (L > 0.02) {
+		S.text('Scam text?', 170, 340, { size: 46, color: C.ink2, bg: C.surface, alpha: L });
+		S.text('7726', 170, 520, { kind: 'display', size: 150, color: C.accent, bg: C.surface, alpha: Ln });
+		S.text('Forward it, free (DIA)', 170, 610, { size: 42, color: C.ink, bg: C.surface, alpha: Ln });
+	}
+	const R = appear(t, T.at('s05b1', 0) - 0.1, 0.5), Rn = appear(t, T.at('s05b2', 0) - 0.1, 0.5);
+	W.card(980, 250, 820, 480, { alpha: R });
+	if (R > 0.02) {
+		S.text('Cyber incident?', 1030, 340, { size: 46, color: C.ink2, bg: C.surface, alpha: R });
+		S.text('ncsc.govt.nz/report', 1030, 424, { size: 46, color: C.ink, bg: C.surface, alpha: R });
+		S.text('0800 114 115', 1030, 540, { kind: 'display', size: 96, color: C.accent, bg: C.surface, alpha: Rn });
+		S.text('Free call, 7am to 7pm weekdays', 1030, 610, { size: 38, color: C.ink2, bg: C.surface, alpha: Rn, kind: 'bodyReg' });
+		S.text('Emergency or crime happening now: 111', 1030, 676, { size: 36, color: C.ink2, bg: C.surface, alpha: Rn, kind: 'bodyReg' });
+	}
+	W.source('Sources: Department of Internal Affairs (7726); NCSC NZ, Contact us', t, T.at('s05a1', 0));
+};
+window.__ready = true;
+</script></body></html>

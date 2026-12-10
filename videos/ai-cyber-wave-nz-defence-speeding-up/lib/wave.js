@@ -1,0 +1,119 @@
+// Scene helpers for the ai-cyber-wave-nz videos (built on the Colab kit style.js + extra.js).
+// Layout rules (from the M1 QA): all content inside y=40..800 (captions and player controls sit below),
+// body text >= 36 px, titles >= 44 px, sources >= 28 px bottom-left, cards enter on their spoken words.
+import * as S from './style.js';
+import * as E from './extra.js';
+import { TL } from '../scenes/timeline.js';
+export { S, E };
+export const { C, ease, seg, appear, clamp, lerp } = S;
+export const CH = ['', '', '', ''];
+
+// Timing from the measured VO: Q.at('s03b', 4) = scene-local start of word 4 of clip s03b.
+export function timing(sid) {
+	const sc = TL[sid];
+	// an id matches its own clip and any split parts (s02a -> s02a, s02a1, s02a2 ...)
+	const parts = (id) => { const p = sc.clips.filter((c) => c.id === id || (c.id.startsWith(id) && /^\d+$/.test(c.id.slice(id.length)))); if (!p.length) throw new Error(`no clip ${id}`); return p; };
+	const words = (id) => parts(id).flatMap((c) => c.words);
+	return {
+		dur: sc.dur,
+		at: (id, i = 0) => { const ws = words(id); return ws[Math.min(i, ws.length - 1)].s; },
+		end: (id) => { const p = parts(id); return p[p.length - 1].end; },
+		// first word whose text starts with `w` (case-insensitive), searching from word index `from`
+		w: (id, word, from = 0) => {
+			const ws = words(id);
+			for (let i = from; i < ws.length; i++) if (ws[i].w.toLowerCase().replace(/[^a-z0-9,]/g, '').startsWith(word.toLowerCase())) return ws[i].s;
+			throw new Error(`word ${word} not in ${id}`);
+		},
+	};
+}
+
+export async function setup(images = {}) {
+	await E.setup();
+	const out = {};
+	for (const [k, src] of Object.entries(images)) out[k] = await E.loadImage(src);
+	return out;
+}
+
+// Header: eyebrow (lesson + chapter), chapter pills top-right. Returns nothing; content starts at y~200.
+export function header(eyebrow, chapter, total = 4) {
+	S.text(eyebrow.toUpperCase(), 120, 92, { size: 30, color: C.accent, bg: C.bg, tag: 'eyebrow' });
+	const ctx = S.getCtx();
+	for (let i = 0; i < total; i++) {
+		const on = i === chapter - 1;
+		ctx.beginPath(); ctx.roundRect(1800 - (total - i) * 40 + (on ? 0 : 16), 70, on ? 32 : 16, 12, 6);
+		ctx.fillStyle = i < chapter ? C.accent : C.lineStrong; ctx.globalAlpha = i < chapter - 1 ? 0.45 : 1; ctx.fill(); ctx.globalAlpha = 1;
+	}
+}
+
+// Big serif title, enters with a short rise.
+export function title(str, t, t0 = 0, o = {}) {
+	const size = o.size || 72, x = o.x ?? 120, y = o.y ?? 190, maxW = o.maxW || 1680;
+	const p = appear(t, t0, 0.6);
+	const lines = S.wrap(str, 'display', size, maxW);
+	lines.forEach((ln, i) => S.text(ln, x, y + i * size * 1.12 + (1 - p) * 18, { kind: 'display', size, color: o.color || C.ink, alpha: p * (o.alpha ?? 1), bg: o.bg || C.bg, align: o.align, tag: 'headline' }));
+	return y + (lines.length - 1) * size * 1.12;
+}
+
+// Source line, bottom-left above the caption zone: "Source: NCSC NZ, 27 Nov 2026".
+export function source(str, t, t0 = 0, o = {}) {
+	const p = appear(t, t0, 0.5);
+	S.text(str, o.x ?? 120, o.y ?? 794, { kind: 'bodyReg', size: 32, color: C.ink2, alpha: p, bg: o.bg || C.bg, tag: 'source', align: o.align });
+}
+
+// Rounded card with optional fill; alpha-aware.
+export function card(x, y, w, h, o = {}) { S.card(x, y, w, h, { r: o.r ?? 24, fill: o.fill, stroke: o.stroke, alpha: o.alpha ?? 1 }); }
+
+// Wrapped body text (>= 36 px), returns height used.
+export function body(str, x, y, maxW, o = {}) { return E.para(str, x, y, maxW, { size: o.size || 40, color: o.color || C.ink, bg: o.bg || C.surface, alpha: o.alpha ?? 1, kind: o.kind || 'bodyReg', lineHeight: o.lineHeight }); }
+
+// A tick/check row: circle that fills with a tick at tick time, label beside it.
+export function checkRow(label, x, y, t, t0, o = {}) {
+	const p = appear(t, t0, 0.45), size = o.size || 42;
+	if (p < 0.01) return;
+	const ctx = S.getCtx(), r = size * 0.62;
+	ctx.save(); ctx.globalAlpha = p;
+	ctx.beginPath(); ctx.arc(x + r, y - size * 0.32, r, 0, Math.PI * 2);
+	ctx.fillStyle = o.fill || C.accent; ctx.fill();
+	ctx.strokeStyle = '#fff'; ctx.lineWidth = size * 0.11; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+	const q = ease.out(seg(t, t0 + 0.15, t0 + 0.5));
+	ctx.beginPath(); ctx.moveTo(x + r * 0.55, y - size * 0.32); ctx.lineTo(x + r * 0.55 + r * 0.33 * Math.min(1, q * 2), y - size * 0.32 + r * 0.33 * Math.min(1, q * 2));
+	if (q > 0.5) ctx.lineTo(x + r * 0.88 + r * 0.6 * (q - 0.5) * 2, y - size * 0.32 + r * 0.33 - r * 0.62 * (q - 0.5) * 2);
+	ctx.stroke(); ctx.restore();
+	S.text(label, x + r * 2 + 26, y + (1 - p) * 10, { size, color: o.color || C.ink, alpha: p, bg: o.bg || C.surface, kind: o.kind || 'body', tag: 'check' });
+}
+
+// Pill label.
+export function pill(label, x, y, o = {}) {
+	const ctx = S.getCtx(), size = o.size || 34;
+	ctx.save(); ctx.font = S.font('body', size); const tw = ctx.measureText(label).width; ctx.restore();
+	const w = tw + 48, h = size * 1.75, a = o.alpha ?? 1;
+	ctx.save(); ctx.globalAlpha *= a; S.rrect(x, y, w, h, h / 2); ctx.fillStyle = o.fill || C.accentSoft; ctx.fill();
+	if (o.stroke) { ctx.lineWidth = 2; ctx.strokeStyle = o.stroke; ctx.stroke(); } ctx.restore();
+	S.text(label, x + w / 2, y + h / 2 + 1, { size, color: o.color || C.accent, align: 'center', baseline: 'middle', alpha: a, bg: o.fill || C.accentSoft, tag: 'pill' });
+	return w;
+}
+
+// Photo panel with a slow 1.00 -> 1.04 push.
+export function photo(img, x, y, w, h, t, dur, o = {}) { E.photoCard(img, x, y, w, h, { r: o.r ?? 24, scale: 1 + 0.04 * (t / dur), alpha: o.alpha ?? 1 }); }
+
+// Counter: animates an integer from 0 to n between t0 and t0+d, with thousands separators.
+export function countTo(n, t, t0, d = 1.4) { const p = ease.inOut(seg(t, t0, t0 + d)); return Math.round(n * p).toLocaleString('en-NZ'); }
+
+export function logo() { S.logoCorner(1); }
+
+// One line of mixed-colour text: segs = [['plain ', C.ink], ['highlight', C.accent]]. Records one box per segment.
+export function rich(segs, x, y, o = {}) {
+	const ctx = S.getCtx(), size = o.size || 52, kind = o.kind || 'display';
+	ctx.save(); ctx.font = S.font(kind, size);
+	const widths = segs.map(([s]) => ctx.measureText(s).width); ctx.restore();
+	let cx = o.align === 'center' ? x - widths.reduce((a, b) => a + b, 0) / 2 : x;
+	segs.forEach(([s, col], i) => { S.text(s, cx, y, { kind, size, color: col, alpha: o.alpha ?? 1, bg: o.bg || C.bg, tag: 'rich' }); cx += widths[i]; });
+	return widths.reduce((a, b) => a + b, 0);
+}
+// Strike-through line drawn over [x, x+w] at baseline y (text size `size`), progress p.
+export function strike(x, y, w, size, p, col = '#B91C1C') {
+	if (p <= 0) return; const ctx = S.getCtx();
+	ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = Math.max(4, size * 0.08); ctx.lineCap = 'round';
+	ctx.beginPath(); ctx.moveTo(x, y - size * 0.3); ctx.lineTo(x + w * p, y - size * 0.3); ctx.stroke(); ctx.restore();
+}
+export function measure(str, kind, size) { const ctx = S.getCtx(); ctx.save(); ctx.font = S.font(kind, size); const w = ctx.measureText(str).width; ctx.restore(); return w; }

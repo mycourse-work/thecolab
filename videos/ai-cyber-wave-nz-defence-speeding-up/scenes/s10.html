@@ -1,0 +1,38 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s10');
+await W.setup();
+window.SCENE = { duration: T.dur };
+window.renderAt = (t) => {
+	S.begin(); W.header('The coming wave · Lesson 3', 4);
+	W.title('Our experiment: a public-data swarm', t, 0, { size: 64 });
+	const ctx = S.getCtx(), pT = T.w('s10b', 'published');
+	const ins = ['US CISA exploited list', 'NCSC NZ alerts', 'Vendor advisories'];
+	ins.forEach((lab, i) => {
+		const p = appear(t, pT - 0.2 + i * 0.22, 0.45), y = 260 + i * 130;
+		W.card(120, y, 560, 100, { alpha: p });
+		S.text(lab, 160, y + 64, { size: 38, color: C.ink, bg: C.surface, alpha: p });
+		const a = ease.out(seg(t, pT + 0.4 + i * 0.22, pT + 1.0 + i * 0.22));
+		if (a > 0) { ctx.save(); ctx.strokeStyle = C.accentLine; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(690, y + 50); ctx.lineTo(690 + (760 - 690) * a, lerp(y + 50, 450, a)); ctx.stroke(); ctx.restore(); }
+	});
+	// the swarm: a ring of small agents
+	const sA = appear(t, T.at('s10a', 0) + 0.3, 0.6);
+	for (let k = 0; k < 14; k++) {
+		const ang = k / 14 * Math.PI * 2 + t * 0.25, r = 160 + (k % 2) * 30;
+		ctx.save(); ctx.globalAlpha = sA; ctx.beginPath(); ctx.arc(960 + Math.cos(ang) * r, 450 + Math.sin(ang) * r * 0.72, 16, 0, Math.PI * 2); ctx.fillStyle = k % 3 ? C.accent : C.heading; ctx.fill(); ctx.restore();
+	}
+	S.text('AI agents', 960, 465, { size: 40, color: C.ink, align: 'center', alpha: sA });
+	const oA = appear(t, pT + 1.4, 0.5);
+	const g = ease.out(seg(t, pT + 1.2, pT + 1.7));
+	if (g > 0) { ctx.save(); ctx.strokeStyle = C.accentLine; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(1160, 450); ctx.lineTo(1160 + 110 * g, 450); ctx.stroke(); ctx.restore(); }
+	W.card(1280, 360, 520, 180, { alpha: oA });
+	S.text('Draft wiki', 1320, 440, { kind: 'display', size: 56, color: C.ink, bg: C.surface, alpha: oA });
+	S.text('for NZ defenders', 1320, 500, { size: 36, color: C.ink2, bg: C.surface, alpha: oA, kind: 'bodyReg' });
+	const nA = appear(t, T.w('s10b', 'never') - 0.1, 0.5);
+	if (nA > 0.02) W.pill('Never scans, probes or tests anyone’s systems', 1000 - 430, 676, { size: 36, alpha: nA, fill: E.STATUS.safe.bg, color: E.STATUS.safe.fg, stroke: E.STATUS.safe.bd });
+	W.source('Source: TheColab Cyber Defence Commons status notes, 11 Dec 2026', t, 0.4);
+};
+window.__ready = true;
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s13');
+await W.setup();
+window.SCENE = { duration: T.dur };
+window.renderAt = (t) => {
+	S.begin(); W.header('The coming wave · Lesson 3', 4);
+	const a = appear(t, 0, 0.4), sT = T.w('s13a', 'speed'), b = appear(t, sT - 0.1, 0.5), cT = T.w('s13a', 'always'), c = appear(t, cT - 0.1, 0.5);
+	S.text('AI drafts fast.', 960, 330, { kind: 'display', size: 110, color: C.ink, align: 'center', alpha: a });
+	S.text('Speed is not accuracy.', 960, 480, { kind: 'display', size: 110, color: E.STATUS.warn.fg, align: 'center', alpha: b });
+	if (c > 0.02) W.pill('Always check the original source', 960 - 360, 600, { size: 44, alpha: c, fill: C.accent, color: '#FFFFFF' });
+};
+window.__ready = true;
+</script></body></html>

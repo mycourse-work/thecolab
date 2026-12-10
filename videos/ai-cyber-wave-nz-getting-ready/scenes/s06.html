@@ -1,0 +1,27 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as W from "../lib/wave.js";
+const { S, E, C, appear, seg, ease, lerp, clamp } = W;
+const T = W.timing('s06');
+const I = await W.setup({ work: '../assets/business-plan.jpg' });
+window.SCENE = { duration: T.dur };
+window.renderAt = (t) => {
+	S.begin(); W.header('The coming wave · Lesson 4', 3);
+	W.title('Work: stolen logins are the way in', t, 0, { size: 64 });
+	W.photo(I.work, 120, 240, 700, 490, t, T.dur);
+	const qA = appear(t, T.w('s06a1', 'ncsc') - 0.1, 0.5);
+	W.card(880, 240, 920, 320, { alpha: qA });
+	if (qA > 0.02) {
+		E.badge('NCSC NZ · 20 NOVEMBER 2026', 920, 266, 'info', { size: 30, alpha: qA });
+		E.para('“Many AI-enabled attack tools obtain initial access through compromised credentials.”', 920, 400, 840, { size: 44, color: C.ink, bg: C.surface, alpha: qA, kind: 'display', lineHeight: 56 });
+	}
+	const mA = appear(t, T.at('s06b', 0) - 0.1, 0.5);
+	if (mA > 0.02) {
+		W.card(880, 580, 920, 150, { alpha: mA, fill: C.accent, stroke: C.accent });
+		S.text('Multi-factor authentication on', 920, 640, { size: 46, color: '#FFFFFF', bg: C.accent, alpha: mA });
+		S.text('everywhere, starting with email', 920, 700, { size: 40, color: '#FFFFFF', bg: C.accent, alpha: appear(t, T.w('s06b', 'starting') - 0.1, 0.5), kind: 'bodyReg' });
+	}
+	W.source('Source: NCSC NZ, Businesses and organisations need to plan now for AI disruption', t, T.at('s06a2', 0));
+};
+window.__ready = true;
+</script></body></html>
