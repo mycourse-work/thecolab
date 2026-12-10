@@ -11,7 +11,7 @@ const tReport = at(SC, 'one report'), tProtects = at(SC, 'protects'), tShape = a
 const tAlerts = at(SC, 'alerts'), tAdvice = at(SC, 'advice');
 const GREEN = E.STATUS.safe.solid;
 // ripple centre and the people around it (two rings, slightly jittered so it is not a clock face)
-const CX = 720, CY = 480, XS = 1.35, YS = 0.9;
+const CX = 720, CY = 456, XS = 1.35, YS = 0.9;
 const people = [];
 const rings = [[178, 12, 0.04], [248, 18, 0.0]];
 for (const [r, n, off] of rings) for (let i = 0; i < n; i++) {
@@ -60,7 +60,7 @@ window.renderAt = (t) => {
 		const g = ease.out(seg(t, tHit, tHit + 0.35));
 		const bump = 1 + 0.18 * Math.sin(Math.PI * seg(t, tHit, tHit + 0.4));
 		ctx.save(); ctx.globalAlpha = pop(t, 0.2 + (i % 8) * 0.03, 0.6);
-		person(p.x, p.y, mix(C.lineStrong.slice(1), GREEN.slice(1), g), 1.2 * bump);
+		person(p.x, p.y, mix(C.ink2.slice(1), GREEN.slice(1), g), 1.2 * bump);
 		ctx.restore();
 	});
 	// links to the chips (drawn under the centre pill)
@@ -98,7 +98,7 @@ window.renderAt = (t) => {
 		S.chip(c.label, CHX, c.y, { size: 36, alpha: pc });
 		ctx.restore();
 	}
-	source('Source: NCSC Cyber Threat Report 2026; NCSC Report an incident page · checked 11 Dec 2026', t);
+	source('NCSC · ncsc.govt.nz/report · checked 11 Dec 2026', t);
 	window.__ready = true;
 };
 window.__ready = true;

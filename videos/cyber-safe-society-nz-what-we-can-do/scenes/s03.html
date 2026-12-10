@@ -12,26 +12,26 @@ const { C } = S;
 const tTitle = at(SID, 'be the person') - 0.5;
 const tLabel = at(SID, 'before') - 0.5;
 const CHIPS = [
-	{ label: 'Click a link', t: at(SID, 'click') - 0.45 },
-	{ label: 'Pay', t: at(SID, 'pay') - 0.45 },
-	{ label: 'Share a code', t: at(SID, 'share') - 0.45 },
+	{ label: 'Click a link', t: at(SID, 'click') - 0.35 },
+	{ label: 'Pay', t: at(SID, 'pay') - 0.35 },
+	{ label: 'Share a code', t: at(SID, 'share') - 0.65 }, // round 4: fully up ~0.35 s before "share", held >= 2.0 s before the end fade
 ];
-const PX = 680, PY = 250, PW = 860, PH = 540;
+const PX = 680, PY = 250, PW = 860, PH = 440; // photo ends 690 (+ shadow), clear of the y 728-800 band
 
 window.renderAt = (t) => {
 	S.begin();
-	// eyebrow from frame 0; the title enters on "Be the person"
-	const a = S.appear(t, -1, 0.6);
-	S.text('CIRCLE 1: FAMILY', 120, 118, { size: 30, color: C.accent, alpha: a, tag: 'eyebrow' });
-	header(null, 'Be the person they ring', t, tTitle - 0.15, { maxW: 1380 });
+	// round 4: shared header (eyebrow without a number + title) from the start
+	header('Family', 'Be the person they ring', t, 0.1, { maxW: 1380 });
 
-	photo(img, PX, PY, PW, PH, t, D, { fx: 0.5, fy: 0.5, z0: 1.0, z1: 1.04 });
+	// photo fades in from the cream (first 0.4 s) and back out to it (last 0.4 s): no hard luminance jump at the joins
+	const pa = S.ease.inOut(S.seg(t, 0, 0.4)) * (1 - S.ease.inOut(S.seg(t, D - 0.4, D)));
+	photo(img, PX, PY, PW, PH, t, D, { fx: 0.5, fy: 0.45, z0: 1.0, z1: 1.04, alpha: pa });
 
 	const l = S.appear(t, tLabel, 0.5);
-	S.text('Before they...', 120, 380 + (1 - l) * 12, { size: 36, color: C.ink2, alpha: l, tag: 'label' });
+	S.text('Before they...', 120, 350 + (1 - l) * 12, { size: 36, color: C.ink2, alpha: l, tag: 'label' });
 	CHIPS.forEach((c, i) => {
-		const p = S.appear(t, c.t, 0.5); if (p <= 0) return;
-		S.chip(c.label, 120 - (1 - p) * 24, 420 + i * 112, { size: 44, alpha: p });
+		const p = S.appear(t, c.t, 0.3); if (p <= 0) return;
+		S.chip(c.label, 120 - (1 - p) * 24, 385 + i * 104, { size: 44, alpha: p });
 	});
 
 	circlesBadge('family');

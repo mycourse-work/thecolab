@@ -34,6 +34,7 @@ try {
 		for (const t of stills.split(',').map(Number)) {
 			await writeFile(`${ROOT}/out/stills/${name}-t${t}.png`, await page.frame(t));
 			const issues = await page.eval(`(${checkLayout.toString()})(window.__boxes, ${W}, ${H}, ${MY})`);
+			issues.push(...await page.eval(`(${checkBand.toString()})(window.__boxes)`));
 			console.log(`${name} t=${t}: ${issues.length ? issues.join(' | ') : 'layout ok'}`);
 			if (issues.length) code = 1;
 		}
@@ -76,4 +77,20 @@ function checkLayout(boxes, W = 1920, H = 1080, MY = 40) {
 		if (ox > 2 && oy > 4) out.push(`OVERLAP "${a.str}" x "${b.str}"`);
 	}
 	return out;
+}
+
+// runs in the page: the source band (y 714..800) may hold only the source line: any non-background pixel
+// outside the source text box is reported as BAND (cards, shadows, lines or photos entering the band).
+function checkBand(boxes) {
+	const c = document.querySelector('canvas'), g = c.getContext('2d');
+	const y0 = 714, y1 = 800, d = g.getImageData(0, y0, c.width, y1 - y0).data;
+	const bg = [0xF4, 0xF1, 0xEA];
+	const src = boxes.filter((b) => b.tag === 'source');
+	const inSrc = (x, y) => src.some((b) => x >= b.x - 6 && x <= b.x + b.w + 6 && y >= b.y - 8 && y <= b.y + b.h + 8);
+	let n = 0, first = null;
+	for (let y = 0; y < y1 - y0; y += 2) for (let x = 0; x < c.width; x += 2) {
+		const i = (y * c.width + x) * 4;
+		if (Math.abs(d[i] - bg[0]) + Math.abs(d[i + 1] - bg[1]) + Math.abs(d[i + 2] - bg[2]) > 18 && !inSrc(x, y + y0)) { n++; if (!first) first = [x, y + y0]; }
+	}
+	return n > 20 ? [`BAND ${n} px intrude into y ${y0}-${y1} (first at ${first})`] : [];
 }

@@ -7,13 +7,13 @@ await E.setup();
 const { C, ease, seg, lerp } = S;
 const SC = 's04', D = dur(SC);
 window.SCENE = { duration: D };
-const tNode = at(SC, 'Many organisations'), tOrgs = at(SC, 'platforms'), tFail = at(SC, 'one failure');
+const tNode = at(SC, 'suppliers'), tOrgs = at(SC, 'Many organisations'), tFail = at(SC, 'one failure');
 const tCard = at(SC, 'can cascade'), tCasc = at(SC, 'cascade');
 const RED = E.STATUS.stop.solid;
 // centre node
-const NX = 960, NY = 430, NW = 440, NH = 120;
+const NX = 960, NY = 400, NW = 440, NH = 120;
 // organisation cards: left column right-aligned at 520, right column left-aligned at 1400
-const ROWS = [280, 430, 580];
+const ROWS = [260, 400, 540];
 const ORGS = ['Council', 'School', 'Medical centre', 'Pharmacy', 'Sports club', 'Small business'].map((name, i) => ({
 	name, side: i % 2 ? 1 : -1, cy: ROWS[i >> 1],
 }));
@@ -75,21 +75,21 @@ window.renderAt = (t) => {
 	const pc = pop(t, tFail + 0.25, 0.5);
 	if (pc > 0) {
 		ctx.save(); ctx.font = S.font('body', 34); const w = ctx.measureText('Compromised').width + 56; ctx.restore();
-		const y = 518 + (1 - pc) * -12;
+		const y = 488 + (1 - pc) * -12;
 		ctx.save(); ctx.globalAlpha = pc; S.rrect(NX - w / 2, y, w, 60, 30); ctx.fillStyle = E.STATUS.stop.bg; ctx.fill();
 		ctx.lineWidth = 2; ctx.strokeStyle = E.STATUS.stop.bd; ctx.stroke(); ctx.restore();
 		S.text('Compromised', NX, y + 31, { size: 34, color: E.STATUS.stop.fg, align: 'center', baseline: 'middle', alpha: pc, bg: E.STATUS.stop.bg });
 	}
 	// bottom statement card
-	const pb = pop(t, tCard, 0.6);
+	const pb = pop(t, tCard - 0.3, 0.6);
 	if (pb > 0) {
 		const str = 'One failure can cascade into multiple compromises';
 		ctx.save(); ctx.font = S.font('body', 40); const w = ctx.measureText(str).width + 96; ctx.restore();
-		const y = 652 + (1 - pb) * 16;
+		const y = 612 + (1 - pb) * 16;
 		S.card(NX - w / 2, y, w, 84, { alpha: pb, r: 20 });
 		S.text(str, NX, y + 44, { size: 40, color: C.ink, align: 'center', baseline: 'middle', alpha: pb, bg: C.surface });
 	}
-	source('Source: NCSC Cyber Threat Report 2026, Judgement 4 · checked 11 Dec 2026', t, tNode);
+	source('NCSC · Cyber Threat Report 2026, Judgement 4 · checked 11 Dec 2026', t, tNode);
 	window.__ready = true;
 };
 window.__ready = true;

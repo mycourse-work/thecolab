@@ -1,39 +1,60 @@
 <!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
 <script src="timeline.js"></script>
 <script type="module">
-// s06: talk about it without blame. Title big from frame 0, settles to the header as the quote card enters on "Experts".
-import { S, at, source, setupSoc, sceneDur, circlesBadge, RED } from '../lib/soc.js';
+// s06: talk about it without blame. Round 2: "If a scam does land" opens on two people (people glyph in a soft
+// circle); the title and a speech bubble come in on "talk"; the people fade out and the report card, its quote and its
+// source line all arrive together on "Experts" (no empty card, source with the fact it supports).
+import { S, at, header, source, setupSoc, sceneDur, circlesBadge, docGlyph, glyph, RED } from '../lib/soc.js';
 await setupSoc();
 const SID = 's06', D = sceneDur(SID);
 window.SCENE = { duration: D };
 const { C } = S;
 const ctx = S.getCtx();
 const TITLE = 'Talk about it without blame';
-const tCard = at(SID, 'Experts') - 0.45, tMove = tCard - 0.7, tShame = at(SID, 'shame');
+const tPeople = 0.3, tTalk = at(SID, 'talk') - 0.3, tCard = at(SID, 'Experts') - 0.45, tShame = at(SID, 'shame');
+const PX = 960, PY = 470, PR = 170; // people circle ends 640
 // quote layout
 const Q = 'Experts saw shame as a significant influence on why scams go unreported';
-const QS = 72, LH = QS * 1.3, QX = 300, QMAX = 1400, PAD = 80;
+const QS = 62, LH = QS * 1.3, QX = 184, QMAX = 1200, PAD = 56;
 const lines = S.wrap(Q, 'display', QS, QMAX);
-const CX = 120, CW = 1680, CH = (lines.length - 1) * LH + QS + 2 * PAD, CY = 320 + (420 - CH) / 2;
+const TOP = 66; // label row inside the card
+const CX = 120, CW = 1420, CH = TOP + (lines.length - 1) * LH + QS + 2 * PAD - 20, CY = 300; // ends <= 650, x < 1560 (badge)
 ctx.save(); ctx.font = S.font('display', QS); const SP = ctx.measureText(' ').width; ctx.restore();
 window.renderAt = (t) => {
 	S.begin();
-	// title: centred and large first, eases into the header spot before the card arrives
-	const m = S.ease.inOut(S.seg(t, tMove, tMove + 0.7));
-	const size = S.lerp(92, 64, m);
-	ctx.save(); ctx.font = S.font('display', size); const tw = ctx.measureText(TITLE).width; ctx.restore();
-	const tx = S.lerp(860 - tw / 2, 120, m), ty = S.lerp(500, 196, m);
-	S.text(TITLE, tx, ty, { kind: 'display', size, color: C.ink, tag: 'headline', maxW: 1380 });
-	// quote card
-	const a = S.appear(t, tCard, 0.6);
-	if (a > 0) {
-		const dy = (1 - a) * 24;
+	// title: in the header spot from frame 0
+	header('Family', TITLE, t, 0.1, { maxW: 1380 }); // round 4: shared header from the start
+	// two people (from 0.3 s), speech bubble on "talk"; both fade out as the report card comes in
+	const pA = S.appear(t, tPeople, 0.6) * (1 - S.seg(t, tCard - 0.4, tCard));
+	if (pA > 0) {
+		ctx.save(); ctx.globalAlpha = pA; ctx.beginPath(); ctx.arc(PX, PY, PR, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
+		ctx.lineWidth = 2; ctx.strokeStyle = C.accentLine; ctx.stroke(); ctx.restore();
+		ctx.save(); ctx.globalAlpha = pA; glyph('people', PX, PY + 10, 220, C.accent, 9); ctx.restore();
+		const bA = S.ease.back(S.seg(t, tTalk, tTalk + 0.45)) * pA;
+		if (bA > 0) {
+			const bx = PX + PR + 20, by = PY - PR + 20;
+			ctx.save(); ctx.globalAlpha = Math.min(1, bA); ctx.translate(bx, by); ctx.scale(bA, bA);
+			ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI * 2); ctx.fillStyle = C.surface; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.accentLine; ctx.stroke();
+			glyph('chat', 0, 4, 76, C.accent, 6); ctx.restore();
+		}
+	}
+	// quote card: card, label, quote and source line together on "Experts"
+	const f = S.appear(t, tCard, 0.6), a = f;
+	if (f > 0) {
+		const dy = (1 - f) * 24;
 		ctx.save(); ctx.translate(0, dy);
-		S.card(CX, CY, CW, CH, { alpha: a, r: 28 });
-		ctx.save(); ctx.globalAlpha = a; S.rrect(CX, CY, CW, CH, 28); ctx.clip(); ctx.fillStyle = C.accent; ctx.fillRect(CX, CY, 12, CH); ctx.restore();
-		S.text('“', CX + 70, CY + PAD + 110, { kind: 'display', size: 180, color: C.accent, alpha: a, bg: C.surface, tag: 'quote-mark' });
+		S.card(CX, CY, CW, CH, { alpha: f, r: 28 });
+		ctx.save(); ctx.globalAlpha = f; S.rrect(CX, CY, CW, CH, 28); ctx.clip(); ctx.fillStyle = C.accent; ctx.fillRect(CX, CY, 12, CH); ctx.restore();
+		ctx.save(); ctx.globalAlpha = f; docGlyph(CX + 76, CY + 52, 48, C.accent, 4); ctx.restore();
+		S.text('The 2025 report on scams, in summary', /* round 5: paraphrase, so no quote marks */ CX + 120, CY + 64, { size: 32, color: C.ink2, alpha: f, bg: C.surface, tag: 'label' });
+		ctx.restore();
+		source('Ministry of Justice · The crime of the future · Jan 2025', f);
+	}
+	if (a > 0) {
+		const dy = (1 - a) * 16;
+		ctx.save(); ctx.translate(0, dy);
 		lines.forEach((ln, i) => {
-			let x = QX; const y = CY + PAD + QS * 0.78 + i * LH;
+			let x = QX; const y = CY + TOP + PAD + QS * 0.78 + i * LH;
 			for (const w of ln.split(' ')) {
 				const isShame = /^shame/.test(w);
 				const r = S.text(w, x, y, { kind: 'display', size: QS, color: isShame ? RED : C.ink, alpha: a, bg: C.surface, tag: 'quote' });
@@ -45,7 +66,6 @@ window.renderAt = (t) => {
 			}
 		});
 		ctx.restore();
-		source('Source: The crime of the future that’s here today (2025), justice.govt.nz', a);
 	}
 	circlesBadge('family');
 };

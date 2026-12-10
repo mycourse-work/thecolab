@@ -1,44 +1,60 @@
 <!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
 <script src="timeline.js"></script>
 <script type="module">
-// s02: why scams go unreported (2-bar ranked chart, top bar counts up to 35% on "not sure who")
-import { S, at, header, source, setupSoc, logoTop, sceneDur } from '../lib/soc.js';
+// s02: why scams go unreported. One bar on a 0-100% scale drawn from a true zero baseline (no count-up):
+// the chart frame is in ~1 s after the title, the bar grows on "most common reason", and its label and the true
+// value 35% fade in (with a slight scale) only once the bar is complete, on "35%".
+import { S, at, header, source, setupSoc, logoTop, sceneDur, glyph } from '../lib/soc.js';
 await setupSoc();
 const SID = 's02', D = sceneDur(SID);
 window.SCENE = { duration: D };
 const { C } = S;
-const tChart = at(SID, 'most common reason') - 0.4;   // chart frame + second bar
-const tTop = at(SID, 'not sure who') - 0.3;          // top bar grows, value counts up
-const X = 120, MAXW = 1400, MAXV = 40;               // 0..40% across 1400 px
-const ROWS = [
-	{ label: 'Unsure who to report it to', v: 35, top: true, ly: 360 },
-	{ label: "Didn't think they needed to", v: 24, top: false, ly: 560 },
-];
-const BH = 96;
+const tCard = Math.min(0.6, at(SID, 'survey') - 0.4);  // complete survey card ~1 s after the title (on "survey")
+const tGrow = at(SID, '35%') - 0.45;                  // chart arrives and the bar grows from zero on "35%" (not before its words)
+const X = 120, MAXW = 1500, BY = 500, BH = 96;         // 0..100% across 1500 px
+const CY = 236, CH = 136;                              // survey card (ends y 372)
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	header('A 2025 survey', 'Why people don\'t report scams', t, -1);
-	const a = S.appear(t, tChart, 0.6);
-	if (a > 0) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.lineStrong; ctx.fillRect(X - 4, ROWS[0].ly + 14, 3, ROWS[1].ly + 24 + BH - ROWS[0].ly - 4); ctx.restore(); }
-	ROWS.forEach((r, i) => {
-		const ra = S.appear(t, tChart + i * 0.2, 0.6); if (ra <= 0) return;
-		const by = r.ly + 24 + (1 - ra) * 16;
-		S.text(r.label, X, r.ly + (1 - ra) * 16, { size: 40, color: C.ink, alpha: ra, tag: 'label' });
-		const p = S.ease.out(S.seg(t, tChart + 0.3 + i * 0.2, tChart + 1.3 + i * 0.2));
-		const hi = r.top ? S.ease.inOut(S.seg(t, tTop, tTop + 0.6)) : 0;
-		const w = (MAXW * r.v / MAXV) * p;
-		if (w > 1) {
-			ctx.save(); ctx.globalAlpha = ra;
-			ctx.beginPath(); ctx.roundRect(X, by, w, BH, [0, 4, 4, 0]); ctx.fillStyle = C.lineStrong; ctx.fill();
-			if (hi > 0) { ctx.globalAlpha = ra * hi; ctx.fillStyle = C.accent; ctx.fill(); }
-			ctx.restore();
-			const val = Math.round(r.v * p) + '%';
-			S.text(val, X + w + 24, by + BH / 2 + 2, { kind: 'body', size: 64, color: hi > 0.5 ? C.accent : C.ink2, baseline: 'middle', alpha: ra, tag: 'value' });
-		}
-	});
-	S.text('People who didn\'t report a scam', X, 738, { kind: 'bodyReg', size: 32, color: C.ink2, alpha: a, tag: 'note' });
-	source('Source: Global Anti-Scam Alliance with Netsafe, State of Scams in NZ 2025', a);
+	header('A 2025 survey', 'Why people don’t report scams', t, -1);
+	// survey card: arrives complete (glyph + both lines) on "survey"
+	const a = S.appear(t, tCard, 0.5);
+	if (a > 0) {
+		const oy = (1 - a) * 16;
+		ctx.save(); ctx.globalAlpha = a; S.card(X, CY + oy, 1080, CH, { r: 22 });
+		ctx.beginPath(); ctx.arc(X + 74, CY + CH / 2 + oy, 44, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
+		glyph('people', X + 74, CY + CH / 2 + oy, 50, C.accent); ctx.restore();
+		S.text('Survey of New Zealanders, 2025', X + 144, CY + 60 + oy, { size: 40, color: C.ink, alpha: a, bg: C.surface, tag: 'card' });
+		S.text('Their most common reason for not reporting a scam', X + 144, CY + 108 + oy, { kind: 'bodyReg', size: 34, color: C.ink2, alpha: a, bg: C.surface, tag: 'card' });
+	}
+	// chart: track, zero rule and axis arrive with the bar, which grows from zero to 35% on the spoken value
+	const ch = S.appear(t, tGrow, 0.3);
+	if (ch > 0) {
+		ctx.save(); ctx.globalAlpha = ch;
+		ctx.fillStyle = '#EAE5DA'; ctx.beginPath(); ctx.roundRect(X, BY, MAXW, BH, [0, 6, 6, 0]); ctx.fill();   // 100% track
+		ctx.fillStyle = C.ink2; ctx.fillRect(X - 4, BY - 14, 4, BH + 28);                                           // zero baseline rule
+		ctx.restore();
+		[[0, '0%'], [50, '50%'], [100, '100%']].forEach(([v, s]) => {
+			const x = X + (MAXW * v) / 100;
+			ctx.save(); ctx.globalAlpha = ch; ctx.fillStyle = C.lineStrong; ctx.fillRect(x - 1, BY + BH + 12, 2, 14); ctx.restore();
+			S.text(s, x, BY + BH + 58, { kind: 'bodyReg', size: 30, color: C.ink2, align: v === 0 ? 'left' : v === 100 ? 'right' : 'center', alpha: ch, tag: 'axis' });
+		});
+	}
+	const p = S.ease.inOut(S.seg(t, tGrow, tGrow + 0.8));
+	const w = (MAXW * 35) / 100 * p;
+	if (w > 1) {
+		ctx.save(); ctx.beginPath(); ctx.roundRect(X, BY, w, BH, [0, 6, 6, 0]); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+	}
+	// value + label: final values only, fade + scale 0.96 -> 1, after the bar is complete
+	const v = S.appear(t, tGrow + 0.8, 0.4);
+	if (v > 0) {
+		const sc = 0.96 + 0.04 * v, vx = X + (MAXW * 35) / 100 + 36, vy = BY + BH / 2 + 4;
+		ctx.save(); ctx.translate(vx, vy); ctx.scale(sc, sc);
+		S.text('35%', 0, 0, { kind: 'body', size: 76, color: C.accent, baseline: 'middle', alpha: v, tag: 'value' });
+		ctx.restore();
+		S.text('Unsure who to report it to', X, BY - 34 + (1 - v) * 10, { size: 44, color: C.ink, alpha: v, tag: 'label' });
+	}
+	source('GASA and Netsafe · State of Scams in NZ 2025 · checked 11 Dec 2026', a);
 	logoTop();
 };
 window.__ready = true;

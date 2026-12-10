@@ -1,23 +1,23 @@
 <!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
 <script src="timeline.js"></script>
 <script type="module">
-// s10: lock the group's accounts. Two big account tiles; each gains "Long passphrase" then "Two-step verification".
-import { S, at, header, setupSoc, glyph, circlesBadge, sceneDur } from '../lib/soc.js';
+// s10: lock the group's accounts. Two big account tiles; each gains "Long passphrase" then "Two-factor authentication (2FA)".
+import { S, at, header, source, setupSoc, glyph, circlesBadge, sceneDur } from '../lib/soc.js';
 await setupSoc();
 const SID = 's10', D = sceneDur(SID);
 window.SCENE = { duration: D };
 const { C } = S;
 
 const TILES = [
-	{ name: 'Group email', icon: 'mail', x: 120, t: at(SID, 'email') - 0.5 },
-	{ name: 'Social media', icon: 'people', x: 980, t: at(SID, 'social') - 0.5 },
+	{ name: 'Group email', icon: 'mail', x: 120, t: 0.3 }, // round 4: in by ~0.9 s (on "the group's"), so the title is never alone
+	{ name: 'Social media', icon: 'people', x: 1000, t: at(SID, 'social') - 0.5 },
 ];
-const TY = 350, TW = 780, TH = 400;
+const TY = 345, TW = 840, TH = 144; // round 3: the tile is the account name only (complete on arrival); the two pills arrive under it on their words, last ends 669; top 345 keeps the badge clear
 const ROWS = [
 	{ label: 'Long passphrase', glyph: 'key', t: at(SID, 'long') - 0.4 },
-	{ label: 'Two-step verification', glyph: 'sms', t: at(SID, 'two-step') - 0.4 },
+	{ label: 'Two-factor authentication (2FA)', glyph: 'sms', t: at(SID, 'two-factor') - 0.4 },
 ];
-const tLock = at(SID, 'verification') - 0.4;
+const tLock = at(SID, 'authentication') - 0.2;
 
 function mail(cx, cy, s, col) {
 	const ctx = S.getCtx(), w = s, h = s * 0.68;
@@ -30,36 +30,36 @@ function mail(cx, cy, s, col) {
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	header(null, "Lock the group's accounts", t, -1, { maxW: 1380 });
+	header('Clubs and groups', 'Lock the group’s accounts', t, -1, { maxW: 1380 });
 	TILES.forEach((tile, k) => {
 		const a = S.appear(t, tile.t, 0.6); if (a <= 0) return;
 		const x = tile.x, y = TY + (1 - a) * 24;
 		S.card(x, y, TW, TH, { alpha: a, r: 28 });
 		ctx.save(); ctx.globalAlpha = a;
-		ctx.beginPath(); ctx.arc(x + 92, y + 92, 52, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
-		if (tile.icon === 'mail') mail(x + 92, y + 92, 58, C.accent); else glyph('people', x + 92, y + 94, 64, C.accent);
-		ctx.fillStyle = C.line; ctx.fillRect(x + 40, y + 170, TW - 80, 2);
+		ctx.beginPath(); ctx.arc(x + 84, y + 72, 46, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
+		if (tile.icon === 'mail') mail(x + 84, y + 72, 52, C.accent); else glyph('people', x + 84, y + 74, 58, C.accent);
 		ctx.restore();
-		S.text(tile.name, x + 170, y + 110, { size: 52, color: C.ink, alpha: a, bg: C.surface, tag: 'tile' });
+		S.text(tile.name, x + 156, y + 90, { size: 52, color: C.ink, alpha: a, bg: C.surface, tag: 'tile' });
 		// lock closes once both badges are on
 		const l = S.seg(t, tLock + k * 0.12, tLock + k * 0.12 + 0.45);
 		if (l > 0) {
-			const s = S.ease.back(l), lx = x + TW - 84, ly = y + 92;
+			const s = S.ease.back(l), lx = x + TW - 80, ly = y + 72;
 			ctx.save(); ctx.globalAlpha = a * Math.min(1, l * 3); ctx.translate(lx, ly); ctx.scale(s, s);
 			ctx.beginPath(); ctx.arc(0, 0, 46, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
 			ctx.save(); ctx.globalAlpha = a * Math.min(1, l * 3); ctx.translate(lx, ly); ctx.scale(s, s); glyph('lock', 0, 0, 50, '#FFFFFF', 5); ctx.restore();
 		}
 		ROWS.forEach((r, j) => {
 			const b = S.appear(t, r.t + k * 0.12, 0.5); if (b <= 0) return;
-			const rx = x + 40 + (1 - b) * 20, ry = y + 205 + j * 100, rw = TW - 80, rh = 80;
+			const rx = x + (1 - b) * 20, ry = TY + 164 + j * 88, rw = TW, rh = 76;
 			ctx.save(); ctx.globalAlpha = a * b;
 			S.rrect(rx, ry, rw, rh, rh / 2); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.accentLine; ctx.stroke();
 			ctx.beginPath(); ctx.arc(rx + 42, ry + rh / 2, 30, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
 			ctx.restore();
 			ctx.save(); ctx.globalAlpha = a * b; glyph(r.glyph, rx + 42, ry + rh / 2, 36, '#FFFFFF', 4); ctx.restore();
-			S.text(r.label, rx + 94, ry + rh / 2 + 2, { size: 40, color: C.accent, baseline: 'middle', alpha: a * b, bg: C.accentSoft, tag: 'badge-row' });
+			S.text(r.label, rx + 90, ry + rh / 2 + 2, { size: 38, maxW: rw - 110, color: C.accent, baseline: 'middle', alpha: a * b, bg: C.accentSoft, tag: 'badge-row' });
 		});
 	});
+	source('Own Your Online · Five quick steps · checked 11 Dec 2026', S.appear(t, ROWS[0].t, 0.5));
 	circlesBadge('club');
 };
 window.__ready = true;

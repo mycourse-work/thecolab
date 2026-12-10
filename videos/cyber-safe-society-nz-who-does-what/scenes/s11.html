@@ -9,21 +9,21 @@ window.SCENE = { duration: D };
 const { C } = S;
 
 const tScam = at(SID, 'scammers'), tAg = at(SID, 'agencies'), t2026 = at(SID, '2026');
-const tPolCard = at(SID, 'about fake police'), tPol = at(SID, 'police');
-const tHang = at(SID, 'hang up'), tCall = at(SID, 'call back'), tLook = at(SID, 'look up');
+const tPolCard = at(SID, 'and fake police'), tPol = at(SID, 'police');
+const tHang = at(SID, 'hang up'), tLook = at(SID, 'look up'), tCall = at(SID, 'call back');  // spoken in the order you do them
 
-const PX = 130, PY = 250, PW = 330, PH = 530;          // phone
+const PX = 130, PY = 236, PW = 330, PH = 440;          // phone ends y 676 (shadow clear of the band)          // phone
 const RX = 560, RW = 1240;                              // right column
 const CARDS = [
-	{ date: '29 Jul 2026:', rest: " scam calls using the NCSC's name", t: t2026 - 0.4, y: 270 },
-	{ date: '17 Jul 2026:', rest: ' scammers posing as NZ Police', t: tPolCard - 0.25, y: 420 },
+	{ date: '29 Jul 2026:', rest: " scam calls using the NCSC’s name", t: t2026 - 0.4, y: 250 },
+	{ date: '17 Jul 2026:', rest: ' scammers posing as NZ Police', t: tPolCard - 0.25, y: 396 },
 ];
 const FLOW = [
-	{ s: 'Hang up', t: tHang - 0.4 },
-	{ s: 'Look up the number yourself', t: tLook - 0.45 },
-	{ s: 'Call back', t: tCall - 0.4 },
+	{ s: 'Hang up', t: tHang - 0.4, fill: RED },
+	{ s: 'Look up the number yourself', t: tLook - 0.4, fill: C.accent },
+	{ s: 'Call back', t: tCall - 0.6, fill: C.accent },
 ];
-const FS = 36, FH = FS * 1.9, FY = 630;
+const FS = 36, FH = FS * 1.9, FY = 596;          // pills end y 664
 const ctx0 = S.getCtx();
 ctx0.save(); ctx0.font = S.font('body', FS); FLOW.forEach((f) => (f.w = ctx0.measureText(f.s).width + FS * 1.4)); ctx0.restore();
 const GAP = (RW - FLOW.reduce((a, f) => a + f.w, 0)) / 2;
@@ -40,7 +40,7 @@ function arrow(x1, x2, y, p, col) {
 
 function phoneScreen(t) {
 	return (ctx, ix, iy, iw, ih) => {
-		const cx = ix + iw / 2, ay = iy + 150, hung = S.ease.inOut(S.seg(t, tHang - 0.1, tHang + 0.4));
+		const cx = ix + iw / 2, ay = iy + 130, hung = S.ease.inOut(S.seg(t, tHang - 0.1, tHang + 0.4));
 		// ring pulses while the call is live
 		if (t < tHang) for (let k = 0; k < 2; k++) {
 			const q = (((t + k * 0.7) / 1.4) % 1 + 1) % 1;
@@ -49,10 +49,10 @@ function phoneScreen(t) {
 		}
 		ctx.beginPath(); ctx.arc(cx, ay, 64, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
 		glyph('phone', cx, ay, 60, C.accent);
-		// caller name: grey placeholder, then "NCSC?", then "Police?"
+		// caller line: "Incoming call", then "NCSC?", then "Police?"
 		const n1 = S.appear(t, tAg - 0.4, 0.45), out1 = S.ease.inOut(S.seg(t, tPol - 0.4, tPol - 0.15)), n2 = S.appear(t, tPol - 0.25, 0.45);
-		const ny = iy + 300;
-		if (n1 < 1) { ctx.save(); ctx.globalAlpha = 1 - n1; S.rrect(cx - 90, ny - 30, 180, 28, 14); ctx.fillStyle = C.line; ctx.fill(); ctx.restore(); }
+		const ny = iy + 270;
+		if (n1 < 1) S.text('Incoming call', cx, ny - 6, { kind: 'bodyReg', size: 34, color: C.ink2, align: 'center', alpha: 1 - n1, bg: C.surface2, tag: 'caller' });   // real words, not a grey placeholder bar
 		const name = (s, a, dy) => S.text(s, cx, ny + dy, { size: 56, color: C.ink, align: 'center', alpha: a, bg: C.surface2, tag: 'caller' });
 		if (n1 * (1 - out1) > 0) name('NCSC?', n1 * (1 - out1), (1 - n1) * 14 - out1 * 14);
 		if (n2 > 0) name('Police?', n2, (1 - n2) * 14);
@@ -65,10 +65,10 @@ function phoneScreen(t) {
 			ctx.restore();
 			if (s > 0.5) glyph('alert', bx, by - 2, 34 * s, '#FFFFFF', 4);
 		}
-		// call buttons: decline (red) and answer (green); on "Hang up" the red one is pressed
-		const by2 = iy + ih - 100, dx = ix + iw * 0.27, gx = ix + iw * 0.73;
+		// call buttons: decline (red) and answer (neutral grey); on "Hang up" the red one is pressed
+		const by2 = iy + ih - 72, dx = ix + iw * 0.27, gx = ix + iw * 0.73;
 		ctx.save(); ctx.globalAlpha = 1 - hung * 0.75;
-		ctx.beginPath(); ctx.arc(gx, by2, 42, 0, Math.PI * 2); ctx.fillStyle = GREEN; ctx.fill(); ctx.restore();
+		ctx.beginPath(); ctx.arc(gx, by2, 42, 0, Math.PI * 2); ctx.fillStyle = '#A8A398'; ctx.fill(); ctx.restore();   // neutral grey: answering a scam call is not a 'safe' action
 		glyph('phone', gx, by2, 44, '#FFFFFF');
 		if (hung > 0) { ctx.save(); ctx.globalAlpha = hung; ctx.strokeStyle = RED; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(dx, by2, 42 + 12 * hung, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
 		ctx.beginPath(); ctx.arc(dx, by2, 42, 0, Math.PI * 2); ctx.fillStyle = RED; ctx.fill();
@@ -79,7 +79,7 @@ function phoneScreen(t) {
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	S.text('ONE WARNING', 120, 118, { size: 30, color: C.accent, tag: 'eyebrow' });
+	header('One warning', '', t, -1);   // shared header pattern: eyebrow y 92
 	header(null, 'Scammers pretend to be these agencies', t, tScam - 0.6);
 
 	S.phone(PX, PY, PW, PH, phoneScreen(t));
@@ -89,19 +89,18 @@ window.renderAt = (t) => {
 		const x = RX + (1 - a) * 30, h = 120;
 		ctx.save(); ctx.globalAlpha = a; S.card(x, c.y, RW, h, { r: 22 }); ctx.fillStyle = RED; ctx.fillRect(x, c.y + 18, 6, h - 36);
 		ctx.beginPath(); ctx.arc(x + 76, c.y + h / 2, 36, 0, Math.PI * 2); ctx.fillStyle = REDSOFT; ctx.fill(); ctx.restore();
-		glyph('alert', x + 76, c.y + h / 2 - 2, 42, RED);
+		ctx.save(); ctx.globalAlpha = a; glyph('alert', x + 76, c.y + h / 2 - 2, 42, RED); ctx.restore();
 		const d = S.text(c.date, x + 136, c.y + h / 2 + 2, { size: 40, color: RED, baseline: 'middle', alpha: a, bg: C.surface, tag: 'card' });
 		S.text(c.rest, x + 136 + d.w, c.y + h / 2 + 2, { kind: 'bodyReg', size: 40, color: C.ink, baseline: 'middle', alpha: a, bg: C.surface, tag: 'card' });
 	});
-	source('Source: NCSC alerts, July 2026', S.appear(t, CARDS[0].t, 0.55), { x: RX });
+	source('NCSC alerts · Fake Police and NCSC calls · 17 and 29 Jul 2026', S.appear(t, CARDS[0].t, 0.55));
 
-	// safe flow along the bottom: appears in spoken order (hang up, call back, then the middle step)
-	const fl = S.appear(t, FLOW[1].t, 0.5);
-	arrow(FLOW[0].x + FLOW[0].w + 16, FLOW[1].x - 16, FY + FH / 2, S.ease.out(S.seg(t, FLOW[1].t, FLOW[1].t + 0.4)), C.accent);
-	arrow(FLOW[1].x + FLOW[1].w + 16, FLOW[2].x - 16, FY + FH / 2, S.ease.out(S.seg(t, FLOW[1].t + 0.15, FLOW[1].t + 0.55)), C.accent);
+	// safe flow along the bottom, left to right in the order you do it and as spoken: hang up, look up the number, call back
+	arrow(FLOW[0].x + FLOW[0].w + 16, FLOW[1].x - 16, FY + FH / 2, S.ease.out(S.seg(t, FLOW[1].t - 0.1, FLOW[1].t + 0.3)), C.accent);
+	arrow(FLOW[1].x + FLOW[1].w + 16, FLOW[2].x - 16, FY + FH / 2, S.ease.out(S.seg(t, FLOW[2].t - 0.1, FLOW[2].t + 0.3)), C.accent);
 	FLOW.forEach((f) => {
 		const a = S.appear(t, f.t, 0.5); if (a <= 0) return;
-		S.chip(f.s, f.x, FY + (1 - a) * 16, { size: FS, fill: C.accent, stroke: C.accent, color: '#FFFFFF', alpha: a });
+		S.chip(f.s, f.x, FY + (1 - a) * 16, { size: FS, fill: f.fill, stroke: f.fill, color: '#FFFFFF', alpha: a });
 	});
 	logoTop();
 };

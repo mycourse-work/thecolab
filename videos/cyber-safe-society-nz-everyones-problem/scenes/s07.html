@@ -59,7 +59,7 @@ window.renderAt = (t) => {
 
 	// the faint red line: from the router out to the right edge, fading along its length; retracts when item 1 ticks
 	const grow = ease.inOut(seg(t, tNotice, tNotice + 1.1));
-	const gone = ease.inOut(seg(t, items[0].t, items[0].t + 0.5));
+	const gone = ease.inOut(seg(t, items[0].t - 0.7, items[0].t - 0.1));
 	const redP = grow * (1 - gone);
 	if (redP > 0.001) {
 		const x0 = RX + RW - 30, y0 = RY + 20, x1 = 1800, y1 = 236;
@@ -78,7 +78,7 @@ window.renderAt = (t) => {
 	// quote card under the router
 	const pq = pop(t, tQuote, 0.6);
 	if (pq > 0) {
-		const qx = 120, qy = 530 + (1 - pq) * 14, qw = 760, qh = 168;
+		const qx = 120, qy = 506 + (1 - pq) * 14, qw = 760, qh = 168;
 		S.card(qx, qy, qw, qh, { alpha: pq, fill: C.surface });
 		ctx.save(); ctx.globalAlpha = pq; ctx.fillStyle = C.accent; S.rrect(qx, qy, 8, qh, 4); ctx.fill(); ctx.restore();
 		const lw = S.text('Own Your Online:', qx + 44, qy + 70, { size: 36, color: C.accent, alpha: pq, bg: C.surface }).w;
@@ -96,7 +96,7 @@ window.renderAt = (t) => {
 		S.tick(LX + 62, y + 54 + (1 - p) * 14, 30, seg(t, it.t + 0.1, it.t + 0.55), { fill: SAFE });
 		S.text(it.label, LX + 118, y + 70 + (1 - p) * 14, { size: 44, color: C.ink, alpha: p, bg: C.surface, maxW: 700 });
 	});
-	source('Source: Own Your Online, Secure your home network · checked 11 Dec 2026', t);
+	source('Own Your Online · Secure your home network · checked 11 Dec 2026', t);
 	window.__ready = true;
 };
 window.__ready = true;

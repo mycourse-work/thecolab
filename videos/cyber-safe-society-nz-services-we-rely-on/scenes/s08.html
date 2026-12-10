@@ -2,21 +2,21 @@
 <script type="module">
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
-import { at, dur, header, source, pop } from '../lib/soc.js';
+import { at, dur, header, source, pop, endFade } from '../lib/soc.js';
 await E.setup();
 const { C, ease, seg } = S;
 const SC = 's08', D = dur(SC);
 window.SCENE = { duration: D };
-const CH2 = ['Why it matters', 'Shared suppliers', 'What good looks like', 'Where you come in', 'This week'];
-const tBreach = at(SC, 'privacy breach'), tHarm = at(SC, 'has caused'), tAct = at(SC, 'Privacy Act');
+const CH2 = ['Why it matters', 'How attacks get in', 'What good looks like', 'Where you come in', 'This week'];
+const tBreach = at(SC, 'privacy breach'), tHarm = at(SC, 'causing'), tAct = at(SC, 'By law');
 const tComm = at(SC, 'Privacy Commissioner'), tPeople = at(SC, 'people affected'), tSoon = at(SC, 'as soon as');
 const ST = E.STATUS;
 // flow geometry: step 1 -> step 2 -> two stacked steps
-const MID = 432;
+const MID = 412; // flow lifted so the timing line ends above y 712
 const B1 = { x: 120, y: MID - 90, w: 430, h: 180 };
 const B2 = { x: 630, y: MID - 110, w: 440, h: 220 };
 const B3 = { x: 1160, w: 640, h: 150 };
-const B3a = { ...B3, y: 246 }, B3b = { ...B3, y: 468 };
+const B3a = { ...B3, y: 226 }, B3b = { ...B3, y: 448 };
 
 function arrow(x0, y0, x1, y1, p, col) {
 	if (p <= 0) return;
@@ -59,7 +59,7 @@ window.renderAt = (t) => {
 	arrow(fx, MID, B3.x - 14, B3a.y + B3.h / 2, ease.inOut(seg(t, tComm - 0.25, tComm + 0.2)), ST.safe.solid);
 	arrow(fx, MID, B3.x - 14, B3b.y + B3.h / 2, ease.inOut(seg(t, tPeople - 0.25, tPeople + 0.2)), ST.safe.solid);
 
-	stepCard(B1, 'Privacy breach', pop(t, tBreach, 0.55), { bar: ST.stop.solid });
+	stepCard(B1, 'Privacy breach', pop(t, Math.min(tBreach, 0.45), 0.55), { bar: ST.stop.solid }); // round 3: by ~1.0 s
 	stepCard(B2, 'Serious harm caused or likely?', pop(t, tHarm, 0.55), { fill: ST.warn.bg, stroke: ST.warn.bd, color: ST.warn.fg });
 	stepCard(B3a, 'Tell the Privacy Commissioner', pop(t, tComm, 0.55), { ring: ST.safe.solid });
 	stepCard(B3b, 'Tell the people affected', pop(t, tPeople, 0.55), { ring: ST.safe.solid });
@@ -68,12 +68,14 @@ window.renderAt = (t) => {
 	const pr = ease.out(seg(t, tSoon, tSoon + 0.7));
 	if (pr > 0) {
 		ctx.save(); ctx.strokeStyle = C.accent; ctx.lineWidth = 4; ctx.lineCap = 'round';
-		ctx.beginPath(); ctx.moveTo(120, 652); ctx.lineTo(120 + 1680 * pr, 652); ctx.stroke(); ctx.restore();
+		ctx.beginPath(); ctx.moveTo(120, 630); ctx.lineTo(120 + 1680 * pr, 630); ctx.stroke(); ctx.restore();
 	}
 	const ps = pop(t, tSoon, 0.55);
-	S.text('As soon as practically able', 120, 710 + (1 - ps) * 10, { size: 40, color: C.accent, alpha: ps, bg: C.bg });
+	// OPC's wording (FACTS F29: "as soon as you are practically able"), same words as the voice
+	S.text('As soon as they are practically able', 120, 688 + (1 - ps) * 10, { size: 40, color: C.accent, alpha: ps, bg: C.bg });
 
-	source('Source: Office of the Privacy Commissioner · checked 11 Dec 2026', t);
+	source('Privacy Commissioner · Privacy breaches · checked 11 Dec 2026', t);
+	endFade(t, D);
 	window.__ready = true;
 };
 window.__ready = true;

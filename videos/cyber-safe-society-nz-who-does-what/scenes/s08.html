@@ -2,7 +2,7 @@
 <script src="timeline.js"></script>
 <script type="module">
 // s08: Forward scam texts to 7726. Example text in a phone; on "Forward" a copy flies along an arrow to the 7726 pill.
-import { S, at, source, setupSoc, logoTop, glyph, placeStrip, sceneDur, GREEN, GREENSOFT } from '../lib/soc.js';
+import { S, at, header, source, setupSoc, logoTop, glyph, placeStrip, sceneDur, GREEN, GREENSOFT } from '../lib/soc.js';
 await setupSoc();
 const SID = 's08', D = sceneDur(SID);
 window.SCENE = { duration: D };
@@ -14,7 +14,7 @@ const tLand = tFwd + 1.3;                            // copy lands, pill pops (b
 const tPill = Math.min(tLand - 0.15, at(SID, '7726') - 0.45);
 const tDia = at(SID, 'department') - 0.45;
 // phone
-const PX = 500, PY = 240, PW = 420, PH = 500, PAD = PW * 0.045, IX = PX + PAD, IY = PY + PAD, IW = PW - 2 * PAD;
+const PX = 500, PY = 230, PW = 420, PH = 440, PAD = PW * 0.045, IX = PX + PAD, IY = PY + PAD, IW = PW - 2 * PAD;
 const MSG = 'Your parcel is on hold. Pay a small fee here.';
 const BX = IX + 18, BY = IY + 128, BW = IW - 44, TS = 36, LH = 46;
 let LINES = null;
@@ -26,10 +26,11 @@ const bez = (q) => [0, 1].map((k) => (1 - q) * (1 - q) * A0[k] + 2 * (1 - q) * q
 const PTS = Array.from({ length: 41 }, (_, i) => bez(i / 40));
 function title(t) {
 	// "Forward scam texts to" in Playfair, the number in Inter (lining digits)
+	header('Scam texts?', '', t, -1, { x: 460 });
 	const ctx = S.getCtx(), a = S.appear(t, -1, 0.6);
 	ctx.save(); ctx.font = S.font('display', 64); const w = ctx.measureText('Forward scam texts to ').width; ctx.restore();
-	S.text('Forward scam texts to', 460, 196, { kind: 'display', size: 64, color: C.ink, alpha: a, tag: 'headline' });
-	S.text('7726', 460 + w, 196, { kind: 'body', size: 60, color: C.ink, alpha: a, tag: 'headline' });
+	S.text('Forward scam texts to', 460, 172, { kind: 'display', size: 64, color: C.ink, alpha: a, tag: 'headline' });
+	S.text('7726', 460 + w, 172, { kind: 'body', size: 60, color: C.ink, alpha: a, tag: 'headline' });
 }
 function msgBubble(t) {
 	const ctx = S.getCtx();
@@ -38,12 +39,12 @@ function msgBubble(t) {
 	const bh = 30 + LINES.length * LH + 58, y = BY + (1 - a) * 16;
 	ctx.save(); ctx.globalAlpha *= a; S.bubble(BX, y, BW, bh, { fill: '#E9E5DC' }); ctx.restore();
 	LINES.forEach((ln, i) => S.text(ln, BX + 24, y + 30 + TS * 0.8 + i * LH, { kind: 'bodyReg', size: TS, color: C.ink, alpha: a, bg: '#E9E5DC', tag: 'msg' }));
-	// fake link: a grey bar, never readable
+	// fake link: words only, never a readable address
 	const ly = y + 30 + LINES.length * LH + 8;
 	ctx.save(); ctx.globalAlpha *= a;
-	glyph('link', BX + 42, ly + 13, 30, '#9C968A');
-	S.rrect(BX + 72, ly, BW - 120, 26, 13); ctx.fillStyle = '#C9C3B6'; ctx.fill();
+	glyph('link', BX + 42, ly + 13, 30, '#6F6A60');
 	ctx.restore();
+	S.text('Tap here to pay', BX + 72, ly + 24, { kind: 'bodyReg', size: 30, color: '#5E5A52', alpha: a, bg: '#E9E5DC', tag: 'msg' });
 }
 window.renderAt = (t) => {
 	S.begin();
@@ -71,8 +72,8 @@ window.renderAt = (t) => {
 		ctx.save(); ctx.globalAlpha = 1 - S.seg(q, 0.8, 1); ctx.translate(cx, cy); ctx.scale(s, s);
 		ctx.shadowColor = 'rgba(38,51,65,0.18)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
 		S.bubble(-70, -40, 140, 72, { fill: '#E9E5DC' }); ctx.shadowColor = 'transparent';
-		S.rrect(-50, -24, 100, 14, 7); ctx.fillStyle = '#C9C3B6'; ctx.fill();
-		S.rrect(-50, 2, 64, 14, 7); ctx.fill();
+		ctx.font = S.font('bodyReg', 22); ctx.fillStyle = C.ink; ctx.textBaseline = 'middle';
+		ctx.fillText('Your parcel', -50, -14); ctx.fillText('is on hold…', -50, 14);
 		ctx.restore();
 	}
 	// "Free" stamp above the arrow
@@ -102,7 +103,7 @@ window.renderAt = (t) => {
 		ctx.save(); ctx.font = S.font('body', 36); const cw = ctx.measureText('Department of Internal Affairs').width + 36 * 1.4; ctx.restore();
 		S.chip('Department of Internal Affairs', LCX - cw / 2, LY + LHt + 50 + (1 - da) * 14, { size: 36, alpha: da });
 	}
-	source('Source: dia.govt.nz (checked 11 Dec 2026)', 1, { x: 460 });
+	source('Internal Affairs · Report spam texts · checked 11 Dec 2026');
 	logoTop();
 };
 window.__ready = true;

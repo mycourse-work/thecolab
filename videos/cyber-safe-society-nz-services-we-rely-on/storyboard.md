@@ -95,7 +95,7 @@ Header title: "This week, do three things".
 Three numbered cards (like lesson 1 s11), entering on their words:
 1. "On a board or committee? Ask how cyber risks reach the table" (on "On a board")
 2. "Check how your school, clinic and council contact you" (on "Check how")
-3. "Report anything suspicious to the NCSC: ncsc.govt.nz/report" (on "And report")
+3. "Report online at ncsc.govt.nz/report or call 0800 114 115" (on "And report"; voice says the URL and the number)
 All within y <= 790.
 
 ## s12 Close (chapter 5)

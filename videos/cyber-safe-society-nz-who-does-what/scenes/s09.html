@@ -11,32 +11,32 @@ const { C } = S;
 const tBreach = at(SID, 'breach') - 0.35;
 const tHarm = at(SID, 'likely') - 0.4;
 const tMust = at(SID, 'must tell') - 0.35;
-const tPC = at(SID, 'privacy commissioner') - 0.45;
-const tYou = at(SID, 'and you') - 0.1;               // "you" itself is ~0.3 s later
+const tPC = at(SID, 'privacy commissioner') - 0.5;
+const tYou = at(SID, 'tell you') - 0.1;              // "you" is ~0.3 s later
 // list card
-const LX = 470, LY = 290, LW = 470, LH = 440;
-const ROWS = [250, 300, 210, 280, 230, 260];
+const LX = 470, LY = 270, LW = 470, LH = 410;   // ends y 680, clear of the source band
+const ROWS = ['Names', 'Emails', 'Phone numbers', 'Addresses', 'Birthdays', 'Photos'];   // what a club list holds (generic words, no names)
 // crack across the card (zigzag), top-right to lower-left
-const CRACK = [[LX + LW - 40, LY + 8], [LX + LW - 120, LY + 130], [LX + LW - 70, LY + 190], [LX + LW - 190, LY + 300], [LX + LW - 140, LY + 350], [LX + LW - 250, LY + LH - 6]];
+const CRACK = [[LX + LW - 40, LY + 8], [LX + LW - 110, LY + 130], [LX + LW - 60, LY + 190], [LX + LW - 130, LY + 300], [LX + LW - 80, LY + 350], [LX + LW - 140, LY + LH - 6]];   // right of the row words
 // fork
 const SX0 = LX + LW + 8, SY = LY + LH / 2 + 20, FX = SX0 + 54, RX = 1230;
-const CARDS = [{ label: 'Privacy Commissioner', y: 380, t0: tPC }, { label: 'You', y: 600, t0: tYou }];
+const CARDS = [{ label: 'You', y: 330, t0: tYou }, { label: 'Privacy Commissioner', y: 540, t0: tPC }]; // spoken order, top to bottom
 const CW = 610, CH = 130;
 function arrowHead(x, y) { const ctx = S.getCtx(); ctx.beginPath(); ctx.moveTo(x + 10, y); ctx.lineTo(x - 14, y - 13); ctx.lineTo(x - 14, y + 13); ctx.closePath(); ctx.fillStyle = C.accent; ctx.fill(); }
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	placeStrip('opc');
-	header(null, 'A serious privacy breach', t, -1, { x: 460, maxW: 1380 });
+	header('Clubs and businesses', 'A serious privacy breach', t, -1, { x: 460, maxW: 1380 });
 	// list card
 	const br = S.ease.out(S.seg(t, tBreach, tBreach + 0.5));
 	S.card(LX, LY, LW, LH, { r: 24, stroke: br > 0.5 ? RED : C.line });
 	S.text('Club members', LX + 40, LY + 74, { kind: 'body', size: 44, color: C.ink, bg: C.surface, tag: 'list' });
 	ctx.fillStyle = C.line; ctx.fillRect(LX + 40, LY + 104, LW - 80, 2);
 	ROWS.forEach((w, i) => {
-		const y = LY + 146 + i * 50;
-		ctx.beginPath(); ctx.arc(LX + 58, y, 16, 0, Math.PI * 2); ctx.fillStyle = '#DAD5CA'; ctx.fill();
-		S.rrect(LX + 92, y - 10, w, 20, 10); ctx.fillStyle = '#E3DED3'; ctx.fill();
+		const y = LY + 140 + i * 46;
+		ctx.beginPath(); ctx.arc(LX + 58, y, 10, 0, Math.PI * 2); ctx.fillStyle = C.accentLine; ctx.fill();
+		S.text(w, LX + 84, y + 1, { kind: 'bodyReg', size: 30, color: C.ink, baseline: 'middle', bg: C.surface, tag: 'list' });
 	});
 	if (br > 0) {
 		ctx.save(); S.rrect(LX, LY, LW, LH, 24); ctx.clip();
@@ -81,7 +81,7 @@ window.renderAt = (t) => {
 		ctx.restore();
 		S.text(c.label, x + 48, c.y + CH / 2 + 2, { kind: 'body', size: 48, color: C.ink, baseline: 'middle', alpha: a, bg: C.surface, tag: 'card' });
 	});
-	source('Source: privacy.org.nz, Privacy Act 2020 (checked 11 Dec 2026)', 1, { x: 460 });
+	source('Privacy Commissioner · Privacy breaches · checked 11 Dec 2026');
 	logoTop();
 };
 window.__ready = true;

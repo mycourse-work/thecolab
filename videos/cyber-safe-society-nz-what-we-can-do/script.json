@@ -1,161 +1,34 @@
 {
 "module": "cyber-safe-society-nz-what-we-can-do",
+"timing": {"end_hold": 2.2},
 "clips": [
-[
-"s01",
-"s01a",
-"A 2025 New Zealand report on scams makes an uncomfortable point.",
-"A twenty twenty-five New Zealand report on scams makes an uncomfortable point."
-],
-[
-"s01",
-"s01b",
-"Some scams, like romance scams, may be designed to create shame, so victims stay isolated and quiet.",
-"Some scams, like romance scams, may be designed to create shame, so victims stay isolated and quiet."
-],
-[
-"s02",
-"s02a",
-"The answer is each other. Three circles: family, your club or group, and the wider community.",
-"The answer is each other. Three circles: family, your club or group, and the wider community."
-],
-[
-"s03",
-"s03a",
-"Start with family, especially older relatives.",
-"Start with family, especially older relatives."
-],
-[
-"s03",
-"s03b",
-"Be the person they can ring before they click, pay or share a code.",
-"Be the person they can ring before they click, pay or share a code."
-],
-[
-"s04",
-"s04a",
-"Agree one simple rule. If a call or message feels urgent, hang up.",
-"Agree one simple rule. If a call or message feels urgent, hang up."
-],
-[
-"s04",
-"s04b",
-"Then call back on a number you look up yourself.",
-"Then call back on a number you look up yourself."
-],
-[
-"s05",
-"s05a",
-"Then offer an hour of help. Turn on automatic updates.",
-"Then offer an hour of help. Turn on automatic updates."
-],
-[
-"s05",
-"s05b",
-"Set a long passphrase, and two-step verification on email and banking.",
-"Set a long passphrase, and two-step verification on email and banking."
-],
-[
-"s06",
-"s06a",
-"If a scam does land, talk about it without blame.",
-"If a scam does land, talk about it without blame."
-],
-[
-"s06",
-"s06b",
-"Experts in that report saw shame as a significant influence on why scams go unreported.",
-"Experts in that report saw shame as a significant influence on why scams go unreported."
-],
-[
-"s07",
-"s07a",
-"So skip, how did you fall for that?",
-"So skip, how did you fall for that?"
-],
-[
-"s07",
-"s07b",
-"Try: thanks for telling me. Let's ring the bank, then report it together.",
-"Try: thanks for telling me. Let's ring the bank, then report it together."
-],
-[
-"s08",
-"s08a",
-"Next circle: clubs, charities and community groups.",
-"Next circle: clubs, charities and community groups."
-],
-[
-"s08",
-"s08b",
-"They hold people's details, so the Privacy Act applies, and each needs a privacy officer.",
-"They hold people's details, so the Privacy Act applies, and each needs a privacy officer."
-],
-[
-"s09",
-"s09a",
-"The treasurer's classic trap: a message asking to change bank details.",
-"The treasurer's classic trap: a message asking to change bank details."
-],
-[
-"s09",
-"s09b",
-"Check it by phone, on a number you already have, before anyone pays.",
-"Check it by phone, on a number you already have, before anyone pays."
-],
-[
-"s10",
-"s10a",
-"And give the group's email and social media accounts long passphrases and two-step verification.",
-"And give the group's email and social media accounts long passphrases and two-step verification."
-],
-[
-"s11",
-"s11a",
-"Last circle: the wider community. Share alerts the safe way.",
-"Last circle: the wider community. Share alerts the safe way."
-],
-[
-"s11",
-"s11b",
-"Link to the official page, like the NCSC or Own Your Online.",
-"Link to the official page, like the N C S C or Own Your Online."
-],
-[
-"s11",
-"s11c",
-"Scammers even pretend to be the NCSC, so check warnings at the source.",
-"Scammers even pretend to be the N C S C, so check warnings at the source."
-],
-[
-"s12",
-"s12a",
-"And every report you make, or help someone make, shows the NCSC what is hitting New Zealanders.",
-"And every report you make, or help someone make, shows the N C S C what is hitting New Zealanders."
-],
-[
-"s13",
-"s13a",
-"This week: call one older relative and agree the hang up and call back rule.",
-"This week: call one older relative and agree the hang up and call back rule."
-],
-[
-"s13",
-"s13b",
-"Ask your club who checks a change of bank details.",
-"Ask your club who checks a change of bank details."
-],
-[
-"s13",
-"s13c",
-"And share one official alert link, not a screenshot.",
-"And share one official alert link, not a screenshot."
-],
-[
-"s13",
-"s13d",
-"General information only, not professional security advice.",
-"General information only, not professional security advice."
-]
+["s00", "s00a", "This is Protect our communities, from The Colab. What each of us can do.", "This is Protect our communities, from The Colab. What each of us can do."],
+["s01", "s01a", "A 2025 New Zealand report on scams makes an uncomfortable point.", "A twenty twenty-five New Zealand report on scams makes an uncomfortable point."],
+["s01", "s01b", "Some scams, like romance scams, may be designed to create shame, so victims stay isolated and quiet.", "Some scams, like romance scams, may be designed to create shame, so victims stay isolated and quiet."],
+["s02", "s02a", "The answer is each other. Three circles: family, your club or group, and the wider community.", "The answer is each other. Three circles: family, your club or group, and the wider community."],
+["s03", "s03a", "Start with family, especially older relatives.", "Start with family, especially older relatives."],
+["s03", "s03b", "Be the person they can ring before they click, pay or share a code.", "Be the person they can ring before they click, pay or share a code."],
+["s04", "s04a", "Agree one simple rule. If a call or message feels urgent, hang up.", "Agree one simple rule. If a call or message feels urgent, hang up."],
+["s04", "s04b", "Then look up the number yourself, and call back.", "Then look up the number yourself, and call back."],
+["s05", "s05a", "Then offer an hour of help. Turn on automatic updates.", "Then offer an hour of help. Turn on automatic updates."],
+["s05", "s05b", "Set a long passphrase, and two-factor authentication on email and banking: a second check, like a code sent to your phone.", "Set a long passphrase, and two-factor authentication on email and banking: a second check, like a code sent to your phone."],
+["s06", "s06a", "If a scam does land, talk about it without blame.", "If a scam does land, talk about it without blame."],
+["s06", "s06b", "Experts in that report saw shame as a significant influence on why scams go unreported.", "Experts in that report saw shame as a significant influence on why scams go unreported."],
+["s07", "s07a", "So skip, how did you fall for that?", "So skip, how did you fall for that?"],
+["s07", "s07b", "Try: thanks for telling me. Let's ring the bank, then report it together.", "Try: thanks for telling me. Let's ring the bank, then report it together."],
+["s08", "s08a", "Next circle: clubs, charities and community groups.", "Next circle: clubs, charities and community groups."],
+["s08", "s08b", "They hold people's details, so the Privacy Act applies, and each needs a privacy officer.", "They hold people's details, so the Privacy Act applies, and each needs a privacy officer."],
+["s09", "s09a", "The treasurer's classic trap: a message asking to change bank details.", "The treasurer's classic trap: a message asking to change bank details."],
+["s09", "s09b", "Check it by phone, on a number you already have, before anyone pays.", "Check it by phone, on a number you already have, before anyone pays."],
+["s10", "s10a", "And give the group's email and social media accounts long passphrases and two-factor authentication.", "And give the group's email and social media accounts long passphrases and two-factor authentication."],
+["s11", "s11a", "Last circle: the wider community. Share alerts the safe way.", "Last circle: the wider community. Share alerts the safe way."],
+["s11", "s11b", "Link to the official page, like the NCSC or Own Your Online.", "Link to the official page, like the N C S C or Own Your Online."],
+["s11", "s11c", "Scammers even pretend to be the NCSC, so check warnings at the source.", "Scammers even pretend to be the N C S C, so check warnings at the source."],
+["s12", "s12a", "And every report you make, or help someone make, shows the NCSC what is hitting New Zealanders.", "And every report you make, or help someone make, shows the N C S C what is hitting New Zealanders."],
+["s13", "s13a", "This week: call one older relative and agree the hang up and call back rule.", "This week: call one older relative and agree the hang up and call back rule."],
+["s13", "s13b", "Ask your club who checks a change of bank details.", "Ask your club who checks a change of bank details."],
+["s13", "s13c", "And share one official alert link, not a screenshot.", "And share one official alert link, not a screenshot."],
+["s14", "s13d", "General information only, not professional security advice.", "General information only, not professional security advice."],
+["s14", "s14b", "That's the end of Protect our communities.", "That's the end of Protect our communities."]
 ]
 }

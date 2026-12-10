@@ -5,7 +5,7 @@ word times, so every card can enter on the word that introduces it). Run from th
 Spacing: LEAD before the first clip of a scene, GAP between clips (script may set per-scene "gap"),
 TAIL after the last clip; a scene may add "hold" seconds at its end. Fails if any silence > 1.5 s."""
 import json, pathlib, re, subprocess
-LEAD, GAP, TAIL = 0.50, 1.40, 0.90
+LEAD, GAP, TAIL = 0.40, 1.30, 0.95
 root = pathlib.Path.cwd()
 script = json.loads((root / "vo/script.json").read_text())
 

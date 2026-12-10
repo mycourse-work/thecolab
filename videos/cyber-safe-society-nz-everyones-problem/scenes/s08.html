@@ -29,7 +29,7 @@ window.renderAt = (t) => {
 
 	// left: the photo, slow push (centre crop keeps his face and the phone in frame)
 	const sc = 1.0 + 0.05 * ease.inOut(seg(t, 0, D));
-	E.photoCard(img, 120, 220, 820, 500, { scale: sc, alpha: pop(t, 0, 0.5) });
+	E.photoCard(img, 120, 220, 820, 470, { scale: sc, alpha: pop(t, 0, 0.5) });
 
 	// right: incoming call card
 	const pc = pop(t, tCall, 0.55);
@@ -81,12 +81,14 @@ window.renderAt = (t) => {
 	// actions
 	// both pills on "Hang up" (0.2 s stagger) so "Report it" holds >= 2 s before the cut
 	const ph = pop(t, tHang, 0.45), pr = pop(t, tHang + 0.2, 0.45);
-	if (ph > 0) E.badge('Hang up', CX, 655 + (1 - ph) * 12, 'safe', { solid: true, size: 36, padX: 34, alpha: ph });
+	if (ph > 0) E.badge('Hang up', CX, 636 + (1 - ph) * 12, 'stop', { solid: true, size: 36, padX: 34, alpha: ph });
 	if (pr > 0) {
 		ctx.save(); ctx.font = S.font('body', 36); const hw = ctx.measureText('Hang up').width + 68; ctx.restore();
-		E.badge('Report it', CX + hw + 20, 655 + (1 - pr) * 12, 'safe', { solid: true, size: 36, padX: 34, alpha: pr });
+		E.badge('Report it', CX + hw + 20, 636 + (1 - pr) * 12, 'info', { solid: true, size: 36, padX: 34, alpha: pr });
 	}
-	source('Source: NCSC alert, 29 July 2026 · checked 11 Dec 2026', t);
+	source('NCSC alert · Scammers impersonating the NCSC · 29 Jul 2026', t);
+	const fo = ease.inOut(seg(t, D - 0.4, D));
+	if (fo > 0) { ctx.save(); ctx.globalAlpha = fo; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, 1920, 1080); ctx.restore(); }
 	window.__ready = true;
 };
 window.__ready = true;

@@ -28,8 +28,10 @@ window.renderAt = (t) => {
 	const g = ctx.createLinearGradient(0, 0, 1100, 0);
 	g.addColorStop(0, 'rgba(24,33,44,0.92)'); g.addColorStop(0.62, 'rgba(24,33,44,0.80)'); g.addColorStop(1, 'rgba(24,33,44,0)');
 	ctx.fillStyle = g; ctx.fillRect(0, 0, 1100, 1080);
+	// hook annotations (ring, red line, pill) all leave before the title block arrives
+	const hookOut = 1 - ease.inOut(seg(t, tTitle - 0.7, tTitle - 0.1));
 	// router highlight ring
-	const pr = pop(t, tRouter - 0.1, 0.6);
+	const pr = pop(t, tRouter - 0.1, 0.6) * hookOut;
 	if (pr > 0) {
 		const pulse = 0.5 + 0.5 * Math.sin((t - tRouter) * 3.2);
 		ctx.save(); ctx.globalAlpha = pr * (0.55 + 0.35 * pulse);
@@ -42,7 +44,8 @@ window.renderAt = (t) => {
 	}
 	// red line from router out of frame (to someone else)
 	const pa = ease.inOut(seg(t, tAttack, tAttack + 1.1));
-	if (pa > 0) {
+	if (pa > 0 && hookOut > 0.01) {
+		ctx.save(); ctx.globalAlpha = hookOut;
 		const x0 = rx + 120, y0 = ry - 170, x1 = 1920, y1 = 330;
 		ctx.save(); ctx.strokeStyle = E.STATUS.stop.solid; ctx.lineWidth = 7; ctx.lineCap = 'round';
 		ctx.setLineDash([22, 14]); ctx.lineDashOffset = -t * 40;
@@ -52,19 +55,20 @@ window.renderAt = (t) => {
 		ctx.stroke(); ctx.restore();
 		const pl = pop(t, tAttack + 0.8, 0.5);
 		if (pl > 0) {
-			ctx.save(); ctx.globalAlpha = pl; S.rrect(1440, 196, 400, 68, 34); ctx.fillStyle = E.STATUS.stop.solid; ctx.fill(); ctx.restore();
+			ctx.save(); ctx.globalAlpha = pl * hookOut; S.rrect(1440, 196, 400, 68, 34); ctx.fillStyle = E.STATUS.stop.solid; ctx.fill(); ctx.restore();
 			S.text('to someone else', 1640, 231, { size: 36, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: pl, bg: E.STATUS.stop.solid });
 		}
+		ctx.restore();
 	}
 	// left text: hook headline, then the course title
 	const hookA = pop(t, 0.3, 0.6) * (1 - ease.out(seg(t, tTitle - 0.5, tTitle)));
 	if (hookA > 0.01) {
-		const lines = ['Your router could be', 'used against', 'someone else'];
+		const lines = ['Your home router could be', 'used to attack', 'someone else'];
 		lines.forEach((ln, i) => S.text(ln, 120, 380 + i * 96, { kind: 'display', size: 80, color: '#FFFFFF', alpha: hookA, bg: C.dark }));
 	}
 	const tA = pop(t, tTitle, 0.6);
 	if (tA > 0.01) {
-		const y = 300 + (1 - tA) * 20;
+		const y = 250 + (1 - tA) * 20;
 		S.text('PROTECT OUR COMMUNITIES', 120, y, { size: 34, color: '#B5DFF6', alpha: tA, bg: C.dark });
 		['Why cyber security', 'is everyone’s problem'].forEach((ln, i) => S.text(ln, 120, y + 110 + i * 96, { kind: 'display', size: 80, color: '#FFFFFF', alpha: tA, bg: C.dark }));
 		S.text('Lesson 1 · The Colab', 120, y + 360, { size: 40, color: '#E4F4FD', alpha: pop(t, tTitle + 0.4), bg: C.dark });
@@ -72,6 +76,9 @@ window.renderAt = (t) => {
 		const la = pop(t, tTitle + 0.6), LW = 240, LH = LW * logo.height / logo.width;
 		if (la > 0) { ctx.save(); ctx.globalAlpha = la; ctx.drawImage(logo, 120, y + 400, LW, LH); ctx.restore(); }
 	}
+	// fade to the cream background over the last 0.4 s (no luminance jump into the first cream slide)
+	const fo = ease.inOut(seg(t, D - 0.4, D));
+	if (fo > 0) { ctx.save(); ctx.globalAlpha = fo; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, 1920, 1080); ctx.restore(); }
 	window.__ready = true;
 };
 window.__ready = true;

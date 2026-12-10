@@ -13,6 +13,19 @@ current circle filled. When the badge is used, put the logo... NOT needed: the b
 so in badge scenes DO NOT call logoTop() (the badge carries the brand position) and keep titles to maxW 1380
 (pass { maxW: 1380 } to header()). Content zone x 120..1840, y 260..790 (avoid the badge box x > 1560, y < 340).
 
+## Improve pass (course STANDARDS, 11 Dec 2026): these override the table below
+- s00 (new, open): full-bleed l4-family-help.png with the dark left panel: "PROTECT OUR COMMUNITIES" / "What each of us can do" / "Lesson 4 · The Colab" / light logo. Voice: "This is Protect our communities, from The Colab. What each of us can do." Fades to cream in its last 0.4 s.
+- s14 (new, close): centred logo, "General information only, not professional security advice.", accent rule, "Course complete: Protect our communities", attribution "Based on publicly available guidance from the NCSC, Own Your Online, the Privacy Commissioner and the Ministry of Justice". Voice: the disclaimer (clip s13d, moved here) then "That's the end of Protect our communities." Ends 2.2 s after the last word.
+- Source lines: 32 px, ink, baseline 770, every one dated (`· January 2025` for the Ministry of Justice report, `· 29 July 2026` for the NCSC alert, `· checked 11 Dec 2026` for web guidance). Band y 728-800 holds only the source line: all content ends by y 712.
+- s01: no eyebrow; the left card is the report (document glyph + "A 2025 New Zealand report on scams") from ~0.4 s, then its quote on "Some scams".
+- s02: rings start drawing at 0.6 s; s06: title in the header from frame 0, report card (doc glyph + "The 2025 report on scams") from 0.3 s, quote on "Experts"; s09: title in the header, example email from 0.35 s; s13: checklist card from 0.35 s, row 3 repeats "NCSC: ncsc.govt.nz/alerts" and "Own Your Online: ownyouronline.govt.nz".
+- s03 and s08 photos fade in from / out to the cream in the first / last 0.4 s; s08 photo narrows on "They hold", card 2 on "each needs".
+- s04: example call on the phone from 0.6 s; voice now "Then look up the number yourself, and call back." so the flow fills in order: Hang up -> Look up the number yourself -> Call back.
+- s05 / s10: "two-factor authentication (2FA)" (voice: "two-factor authentication", s05 adds the gloss "a second check, like a code sent to your phone").
+- s07: grey bubble on "skip"; typing dots fade out fully before "Thanks for telling me." appears.
+- s11: outer ring lights on "Last circle", big "Community" label, rings shrink into the badge right after "community"; cards/strip raised (strip ends 708).
+- s12: NO shield. Houses send report dots into a plain rounded NCSC tile (document glyph + "NCSC" in text); the dots land as rising columns and a simple rising line is drawn over them on "what is hitting".
+
 | Scene | Narration (summary) | What is drawn and how it moves | On-screen text (exact) | Source line |
 |---|---|---|---|---|
 | s01 | A 2025 NZ report on scams makes an uncomfortable point. Some scams, like romance scams, may be designed to create shame, so victims stay isolated and quiet. | A loose cluster of ~14 soft accent dots (people) sits centre-right from frame 0. On "shame" one dot turns muted grey and drifts slowly away from the group to the far right, leaving a widening gap (a quiet, clear metaphor of isolation). A quote card on the left enters on "Some scams". | eyebrow "A 2025 New Zealand report on scams"; title "The uncomfortable point"; quote card: "Some scams may be designed to create shame" then (on "isolated") line 2 "so victims stay isolated and quiet" | "Source: The crime of the future that's here today (2025), justice.govt.nz" |
@@ -28,3 +41,13 @@ so in badge scenes DO NOT call logoTop() (the badge carries the brand position) 
 | s11 | Last circle: the wider community. Share alerts the safe way. Link to the official page, like the NCSC or Own Your Online. Scammers even pretend to be the NCSC, so check warnings at the source. | circlesBadge('community'). Two cards side by side on "Share alerts": left "Forwarded screenshot" (blurred grey image with a cross) vs right "Official page link" (link glyph + "ncsc.govt.nz/alerts" and "ownyouronline.govt.nz" rows, tick) appearing on "Link" and "Own Your Online". On "Scammers" a warning strip along the bottom. | eyebrow "Circle 3: the wider community"; title "Share alerts the safe way"; left "Forwarded screenshot"; right "Link to the official page" with rows "ncsc.govt.nz/alerts" / "ownyouronline.govt.nz"; strip "Scammers pretend to be the NCSC too: check at the source" | "Source: NCSC alert, Scammers impersonating the NCSC (July 2026)" |
 | s12 | And every report you make, or help someone make, shows the NCSC what is hitting New Zealanders. | circlesBadge('community'). Small house glyphs scattered across the stage send dots that travel along curves into one shield (NCSC) on the right; the shield fills as they arrive (no tick: a ticked shield could read as an official seal). | title "Every report shows the pattern"; shield label "NCSC" | "Source: ncsc.govt.nz/report" |
 | s13 | This week: call one older relative... ask your club... share one official alert link. Disclaimer. | No badge (logoTop() again). The three circles return small on the left as a recap; the checklist card fills the right; rows tick as spoken. Disclaimer appears on "General" and holds to the end. | title "Do this week"; rows: "Call one older relative: agree the hang up and call back rule" / "Ask your club who checks a change of bank details" / "Share one official alert link, not a screenshot"; disclaimer "General information only, not professional security advice." | none |
+
+## Round 2 (after frame QA r3)
+- s01: quote reveals "Some scams" on its words, then "may be designed to create shame" on "may".
+- s04: call card moved up / tighter, hang-up button smaller and lower (never covers the message text).
+- s05: rows 1-2 tighter so the 2FA gloss line has ~30 px below it.
+- s06: opens on two people (soft circle) from 0.3 s; title + speech bubble on "talk"; report card, quote and MoJ source line arrive together on "Experts".
+- s09: "Red flag" tag is red (white text).
+- s11: only the eyebrow "CIRCLE 3: THE WIDER COMMUNITY" with the rings; heading "Share alerts the safe way" on "Share"; cards 322..598, X inside the screenshot image, amber strip 622..694.
+- s12: no columns or trend line. Houses in two rows; dots rise to a clear lane, run right, and gather into one cluster (sunflower packing) in the plain NCSC tile; soft halo on "what is hitting". No numbers implied.
+- s13: card ends with an "Official links" panel (with row 3, held ~5 s): "Report scams: NCSC, ncsc.govt.nz/report", "Alerts: NCSC, ncsc.govt.nz/alerts", "Own Your Online: ownyouronline.govt.nz".

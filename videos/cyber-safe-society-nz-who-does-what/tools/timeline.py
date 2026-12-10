@@ -70,7 +70,7 @@ def pieces(words, cid):
     cuts, last = [], 0
     for k, w in enumerate(words[:-1]):
         t = w["w"]
-        sent = bool(re.search(r"[.?!:]$", t))
+        sent = bool(re.search(r"[.?!]$", t)) or (t.endswith(":") and k + 1 - last >= 5)  # short "Next:", "This week:", "remember the order:" stay joined
         clause = t.endswith(",") and k + 1 - last >= 4 and len(words) - k - 1 >= 4
         if sent or clause:
             cuts.append((k + 1, "sent" if sent else "clause")); last = k + 1

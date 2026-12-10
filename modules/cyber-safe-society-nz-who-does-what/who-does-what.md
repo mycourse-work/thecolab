@@ -1,5 +1,7 @@
 # Who does what in New Zealand
 
+Allow 10 minutes.
+
 When something goes wrong online, people often lose time working out who to call. In a 2025 survey of 1,000 New Zealand adults by the Global Anti-Scam Alliance with Netsafe, the most common reason people gave for not reporting a scam was that they were unsure who to report it to (35%). This lesson fixes that. Keep it handy, and share it.
 
 > **Important:** General information only, not professional security advice. Phone numbers and services were checked on 11 December 2026. Check the official page if anything looks different.
@@ -10,7 +12,7 @@ When something goes wrong online, people often lose time working out who to call
 | --- | --- | --- |
 | Someone is in danger, or it is happening right now | NZ Police | Call **111** |
 | You sent money or card details to a scammer | Your bank | Call your bank's number from its website or the back of your card, **as soon as you can** |
-| A scam, a hacked account, a suspicious email, a cyber attack on a group or business | National Cyber Security Centre (NCSC) | Report at **ncsc.govt.nz/report**, or call **0800 114 115** (free in New Zealand, 7am to 7pm, Monday to Friday, not public holidays) |
+| A scam, a hacked account, a suspicious email, a cyber attack on a group or business | National Cyber Security Centre (NCSC) | Report online at **ncsc.govt.nz/report** or call **0800 114 115** (free in New Zealand) |
 | Fraud or a scam you want Police to know about | NZ Police | Call **105**, or use 105 online reporting (choose "Fraud/Scam/Cyber") |
 | Harassment, threats or harmful posts online | Netsafe | Freephone **0508 638 723**, text "Netsafe" to **4282**, or email help@netsafe.org.nz |
 | A scam text message | Department of Internal Affairs | Forward the text, free, to **7726** |
@@ -56,7 +58,7 @@ These are made-up examples to show the routes.
 - Police can also take a report.
 
 **3. The club email account.** The netball club's shared email account starts sending odd messages to members.
-- Change the password, turn on two-step verification, and check what the attacker could see.
+- Change the password, turn on two-factor authentication (2FA: a second check, like a code sent to your phone), and check what the attacker could see.
 - Report it to the NCSC.
 - The club's privacy officer works out whether member details were exposed. If the breach is likely to cause serious harm, the club notifies the Privacy Commissioner through NotifyUs and tells the members affected.
 
@@ -102,7 +104,7 @@ description: Pick what happened online and see who to contact in New Zealand, in
 Checked 11 December 2026.
 
 - NCSC, Report a cyber security issue: [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/)
-- NCSC, Contact us (0800 114 115 and hours): [ncsc.govt.nz/who-we-are/contact-us](https://www.ncsc.govt.nz/who-we-are/contact-us/)
+- NCSC, Contact us (0800 114 115): [ncsc.govt.nz/who-we-are/contact-us](https://www.ncsc.govt.nz/who-we-are/contact-us/)
 - NCSC, NCSC and CERT NZ integration now complete: [ncsc.govt.nz/news](https://www.ncsc.govt.nz/news/ncsc-and-cert-nz-integration-now-complete/)
 - NCSC alert, Scammers impersonating the NCSC: [ncsc.govt.nz/alerts](https://www.ncsc.govt.nz/alerts/scammers-impersonating-the-ncsc/)
 - NCSC alert, Scammers impersonating police to target victims for cryptocurrency theft: [ncsc.govt.nz/alerts](https://www.ncsc.govt.nz/alerts/scammers-impersonating-police-to-target-victims-for-cryptocurrency-theft/)

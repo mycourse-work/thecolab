@@ -2,7 +2,8 @@
 <script src="timeline.js"></script>
 <script type="module">
 // s01: the uncomfortable point. A calm cluster of people (dots); on "shame" one turns grey and drifts away.
-import { S, at, header, source, setupSoc, logoTop, sceneDur } from '../lib/soc.js';
+// The card on the left is there from ~0.5 s as the report (document glyph); its quote arrives on "Some scams".
+import { S, at, header, source, setupSoc, logoTop, sceneDur, docGlyph } from '../lib/soc.js';
 await setupSoc();
 const SID = 's01', D = sceneDur(SID);
 window.SCENE = { duration: D };
@@ -10,18 +11,20 @@ const { C } = S;
 
 // fixed, hand-placed cluster (deterministic); the last one is the dot that drifts away
 const DOTS = [
-	[1180, 425], [1275, 395], [1370, 430], [1120, 515], [1215, 500], [1310, 485], [1405, 520],
-	[1165, 605], [1260, 585], [1355, 575], [1210, 680], [1305, 665], [1400, 690], [1450, 605],
+	[1180, 405], [1275, 375], [1370, 410], [1120, 495], [1215, 480], [1310, 465], [1405, 500],
+	[1165, 585], [1260, 565], [1355, 555], [1210, 655], [1305, 645], [1400, 665], [1450, 585],
 ];
-const R = 25, LONE = DOTS.length - 1, AWAY = [1790, 640];
+const R = 25, LONE = DOTS.length - 1, AWAY = [1790, 620];
 const SOFT = '#3F8FBC', GREY = '#AEB6BF';
 
-const tCard = at(SID, 'some scams') - 0.5;
+const tReport = 0.35; // the report card is in by ~0.9 s, while the voice names it
+const tQuote = at(SID, 'some scams') - 0.5;
 const tShame = at(SID, 'shame');
+const tMay = at(SID, 'may be designed') - 0.3; // the rest of the quote arrives with its words (standard 4)
 const tLine2 = at(SID, 'isolated') - 0.5;
 const tDriftEnd = at(SID, 'quiet');
 
-const QX = 120, QY = 290, QW = 820;
+const QX = 120, QY = 268, QW = 820;
 const mix = (a, b, p) => {
 	const h = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
 	const A = h(a), B = h(b);
@@ -31,7 +34,7 @@ const mix = (a, b, p) => {
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	header('A 2025 New Zealand report on scams', 'The uncomfortable point', t, -1);
+	header('Scams and shame', 'The uncomfortable point', t, 0.1); // round 4: eyebrow + title from the start (no title-less stage)
 
 	// the group: still from frame 0
 	const grey = S.ease.inOut(S.seg(t, tShame - 0.3, tShame + 0.6));
@@ -42,8 +45,9 @@ window.renderAt = (t) => {
 		ctx.beginPath(); ctx.arc(px, py, R, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
 	});
 
-	// quote card (main text) on the left
-	const a = S.appear(t, tCard, 0.6), b = S.appear(t, tLine2, 0.6);
+	// card on the left: first the report (document glyph + label), then its quote
+	const a = S.appear(t, tReport, 0.6);
+	const docA = 1 - S.seg(t, tQuote - 0.35, tQuote), b0 = S.appear(t, tQuote, 0.6);
 	if (a > 0) {
 		const q1 = S.wrap('Some scams may be designed to create shame', 'display', 56, QW - 120);
 		const q2 = S.wrap('so victims stay isolated and quiet', 'body', 40, QW - 120);
@@ -51,12 +55,18 @@ window.renderAt = (t) => {
 		const h = b2 + (q2.length - 1) * 52 + 58 - QY;
 		const dy = (1 - a) * 20;
 		S.card(QX, QY + dy, QW, h, { alpha: a, r: 24 });
-		// decorative quote mark (not text to read, so drawn without a layout box)
-		ctx.save(); ctx.globalAlpha = a; ctx.font = S.font('display', 120); ctx.fillStyle = C.accent; ctx.fillText('“', QX + 56, QY + 150 + dy); ctx.restore();
-		q1.forEach((ln, i) => S.text(ln, QX + 60, b1 + i * 66 + dy, { kind: 'display', size: 56, color: C.ink, alpha: a, bg: C.surface, tag: 'quote' }));
-		const dy2 = (1 - b) * 14;
-		q2.forEach((ln, i) => S.text(ln, QX + 60, b2 + i * 52 + dy + dy2, { kind: 'body', size: 40, color: C.ink2, alpha: b, bg: C.surface, tag: 'quote2' }));
-		source("Source: The crime of the future that's here today (2025), justice.govt.nz", a);
+		if (docA > 0) {
+			ctx.save(); ctx.globalAlpha = a * docA; docGlyph(QX + 130, QY + h / 2 + dy, 130, C.accent, 6); ctx.restore();
+			S.text('A 2025 New Zealand', QX + 250, QY + h / 2 - 12 + dy, { kind: 'display', size: 52, color: C.ink, alpha: a * docA, bg: C.surface, tag: 'doc' });
+			S.text('report on scams', QX + 250, QY + h / 2 + 52 + dy, { kind: 'display', size: 52, color: C.ink, alpha: a * docA, bg: C.surface, tag: 'doc' });
+		}
+		if (b0 > 0) {
+			// round 5: the whole finding arrives at once on "Some scams" (no part-filled card); a summary, so no quote marks
+			S.text('The report found, in summary:', QX + 60, QY + 92 + dy, { size: 34, color: C.ink2, alpha: b0, bg: C.surface, tag: 'label' });
+			q1.forEach((ln, i) => S.text(ln, QX + 60, b1 + i * 66 + dy, { kind: 'display', size: 56, color: C.ink, alpha: b0, bg: C.surface, tag: 'quote' }));
+			q2.forEach((ln, i) => S.text(ln, QX + 60, b2 + i * 52 + dy, { kind: 'body', size: 40, color: C.ink2, alpha: b0, bg: C.surface, tag: 'quote2' }));
+		}
+		source('Ministry of Justice · The crime of the future · Jan 2025', a);
 	}
 	logoTop();
 };

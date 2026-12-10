@@ -2,38 +2,38 @@
 <script type="module">
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
-import { at, dur, header, pop } from '../lib/soc.js';
+import { at, dur, header, source, pop, endFade } from '../lib/soc.js';
 await E.setup();
 const { C, ease, seg, lerp } = S;
 const SC = 's11', D = dur(SC);
 window.SCENE = { duration: D };
-const CH2 = ['Why it matters', 'Shared suppliers', 'What good looks like', 'Where you come in', 'This week'];
-// Each number circle enters with its own card; the card grows out of the circle on its words.
+const CH2 = ['Why it matters', 'How attacks get in', 'What good looks like', 'Where you come in', 'Where to start'];
+// round 4: each card arrives complete (card, number and text fade in together at full width) on its words: no wipe, no empty shell.
 const items = [
-	{ n: '1', t0: at(SC, 'On a board'), lines: [[['On a board or committee?', C.ink]], [['Ask how cyber risks reach the table', C.ink]]] },
-	{ n: '2', t0: at(SC, 'Check how'), lines: [[['Check how your school, clinic and council contact you', C.ink]]] },
-	{ n: '3', t0: at(SC, 'And report'), lines: [[['Report anything suspicious to the NCSC:', C.ink]], [['ncsc.govt.nz/report', C.accent]]] },
+	{ n: '1', t0: at(SC, 'On a board'), lines: [[['On a board?', C.ink]], [['Ask how cyber risks reach the table', C.ink]]] },
+	{ n: '2', t0: at(SC, 'Check how'), lines: [[['Check how your school, clinic and council will contact you', C.ink]]] },
+	{ n: '3', t0: at(SC, 'And report'), lines: [[['Report online at ', C.ink], ['ncsc.govt.nz/report', C.accent], [' or call 0800 114 115', C.ink]]] },
 ];
-const X = 120, W = 1680, H = 160, Y0 = 250, GAP = 20, R = 48, SIZE = 44, LH = 56;
+const X = 120, W = 1680, H = 132, Y0 = 244, GAP = 16, R = 46, SIZE = 44, LH = 54; // last card + shadow ends above y 712
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	header(t, 5, 'This week, do three things', { chapters: CH2 });
 	items.forEach((it, i) => {
 		const y = Y0 + i * (H + GAP), cy = y + H / 2, cx = X + 36 + R;
-		// card grows from the circle to full width on its words
-		const pw = ease.out(seg(t, it.t0, it.t0 + 0.6));
+		// card, number and text fade in together at full width, fully visible on its words
+		const pw = ease.out(seg(t, it.t0 - 0.3, it.t0 + 0.2));
 		if (pw > 0) {
-			const w = lerp(2 * R + 72, W, pw);
+			const w = W;
 			// the card being spoken gets an accent edge; earlier ones settle to the hairline
 			const next = items[i + 1];
 			const active = Math.min(pop(t, it.t0, 0.4), next ? 1 - pop(t, next.t0, 0.4) : 1);
-			S.card(X, y, w, H, { alpha: Math.min(1, pw * 1.6), stroke: active > 0.5 ? C.accentLine : C.line });
+			S.card(X, y, w, H, { alpha: pw, stroke: active > 0.5 ? C.accentLine : C.line });
 			if (active > 0.01) {
 				ctx.save(); ctx.globalAlpha = active; S.rrect(X, y, 8, H, 4); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
 			}
-			const pt = pop(t, it.t0 + 0.2, 0.5);
-			const x0 = cx + R + 40 + (1 - pt) * 24;
+			const pt = pw;
+			const x0 = cx + R + 40;
 			it.lines.forEach((parts, k) => {
 				const ly = cy + 2 + (k - (it.lines.length - 1) / 2) * LH;
 				let tx = x0;
@@ -44,7 +44,7 @@ window.renderAt = (t) => {
 			});
 		}
 		// number circle, entering with its card
-		const pc = pop(t, it.t0, 0.5);
+		const pc = pw;
 		if (pc > 0) {
 			const s = 0.8 + 0.2 * pc;
 			ctx.save(); ctx.globalAlpha = pc; ctx.translate(cx, cy); ctx.scale(s, s);
@@ -54,6 +54,8 @@ window.renderAt = (t) => {
 			S.text(it.n, cx, cy + 4, { kind: 'display', size: 64, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: pc, bg: C.accent });
 		}
 	});
+	source('NCSC · ncsc.govt.nz/report · checked 11 Dec 2026', t, items[2].t0);
+	endFade(t, D);
 	window.__ready = true;
 };
 window.__ready = true;

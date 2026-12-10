@@ -20,11 +20,15 @@ for s in $TODO; do $HEAVY "$NODEBIN" tools/render.mjs "$s"; done
 # picture: concat scene renders (all H.264 30 fps 1920x1080)
 : > build/concat.txt; for s in $SCENES; do echo "file '$PWD/out/scenes/$s.mp4'" >> build/concat.txt; done
 $HEAVY ffmpeg -y -v error -f concat -safe 0 -i build/concat.txt -c copy build/picture.mp4
-# music bed (stdlib synth, exact length) at -22 LUFS, then narration on top with 9 dB ducking, master -14 LUFS / -1 dBTP
+# music bed (stdlib synth, exact length) at -22 LUFS, then narration on top with 9 dB ducking, master -14 LUFS / -2 dBTP (2-pass linear)
 python3 tools/music.py "$TOTAL" build/music-raw.wav
 $HEAVY ffmpeg -y -v error -i build/music-raw.wav -af loudnorm=I=-22:TP=-3:LRA=11 -ar 48000 build/music.wav
 python3 tools/mix.py
-$HEAVY ffmpeg -y -v error -i build/mix-pre.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 build/mix.wav
+# 2-pass linear loudnorm (course standard 9): measure, then apply as one linear gain to I -14 LUFS, TP -2.0 dBTP
+LN="I=-14:TP=-2.0:LRA=11"
+$HEAVY ffmpeg -hide_banner -nostats -i build/mix-pre.wav -af "loudnorm=$LN:print_format=json" -f null - 2> build/loudnorm-pass1.txt
+M=$(python3 -c "import json,re;t=open('build/loudnorm-pass1.txt').read();j=json.loads(t[t.rindex('{'):t.rindex('}')+1]);print('measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s'%(j['input_i'],j['input_tp'],j['input_lra'],j['input_thresh'],j['target_offset']))")
+$HEAVY ffmpeg -y -v error -i build/mix-pre.wav -af "loudnorm=$LN:$M:linear=true:print_format=summary" -ar 48000 build/mix.wav
 $HEAVY ffmpeg -y -v error -i build/picture.mp4 -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t "$TOTAL" -movflags +faststart "build/$NAME.mp4"
 python3 tools/vtt.py "build/$NAME.vtt"
 POSTER_T=$(python3 -c "import json;tl=json.load(open('build/timeline.json'));s=[x for x in tl['scenes'] if x['id']=='s03'][0];print(s['start']+s['dur']-0.5)")

@@ -14,6 +14,12 @@
 "Who do you tell?"
 ],
 [
+"s01",
+"s01c",
+"This is lesson 3 of Protect our communities: Who does what in New Zealand.",
+"This is lesson three of Protect our communities: Who does what in New Zealand."
+],
+[
 "s02",
 "s02a",
 "In a 2025 survey, the most common reason New Zealanders gave for not reporting a scam was simple.",
@@ -22,8 +28,8 @@
 [
 "s02",
 "s02b",
-"They were not sure who to report it to.",
-"They were not sure who to report it to."
+"35% were not sure who to report it to.",
+"Thirty-five percent were not sure who to report it to."
 ],
 [
 "s03",
@@ -52,8 +58,8 @@
 [
 "s05",
 "s05b",
-"Report online, or call 0800 114 115.",
-"Report online, or call oh eight hundred, one one four, one one five."
+"Report online at ncsc.govt.nz/report, or call 0800 114 115.",
+"Report online at N C S C dot govt dot N Z slash report, or call oh eight hundred, one one four, one one five."
 ],
 [
 "s05",
@@ -86,6 +92,12 @@
 "It is the approved agency for harmful digital communications."
 ],
 [
+"s07",
+"s07c",
+"Call 0508 638 723, or text Netsafe to 4282.",
+"Call oh five oh eight, six three eight, seven two three, or text Netsafe to four two eight two."
+],
+[
 "s08",
 "s08a",
 "Scam texts? Forward them, free, to 7726, for the Department of Internal Affairs.",
@@ -100,14 +112,14 @@
 [
 "s09",
 "s09b",
-"it must tell the Privacy Commissioner, and you.",
-"it must tell the Privacy Commissioner, and you."
+"it must tell you, and the Privacy Commissioner.",
+"it must tell you, and the Privacy Commissioner."
 ],
 [
 "s10",
 "s10a",
-"Why report at all? Every report helps the NCSC see which scams and attacks are hitting New Zealanders.",
-"Why report at all? Every report helps the N C S C see which scams and attacks are hitting New Zealanders."
+"Why report? Every report helps the NCSC see which scams are hitting New Zealanders.",
+"Why report? Every report helps the N C S C see which scams are hitting New Zealanders."
 ],
 [
 "s10",
@@ -124,14 +136,14 @@
 [
 "s11",
 "s11b",
-"In 2026 the NCSC warned about fake calls using its name, and about fake Police calls.",
-"In twenty twenty-six the N C S C warned about fake calls using its name, and about fake Police calls."
+"In 2026 the NCSC warned about fake NCSC calls, and fake Police calls.",
+"In twenty twenty-six the N C S C warned about fake N C S C calls, and fake Police calls."
 ],
 [
 "s11",
 "s11c",
-"Hang up, then call back on a number you look up yourself.",
-"Hang up, then call back on a number you look up yourself."
+"Hang up, look up the number yourself, then call back.",
+"Hang up, look up the number yourself, then call back."
 ],
 [
 "s12",
@@ -170,10 +182,30 @@
 "And remember the order: bank first, then report."
 ],
 [
-"s13",
+"s14",
 "s13d",
 "General information only, not professional security advice.",
 "General information only, not professional security advice."
+],
+[
+"s14",
+"s14b",
+"Next: What each of us can do.",
+"Next: What each of us can do."
 ]
-]
+],
+"timing": {
+"lead": 0.25,
+"gap_sentence": 1.1,
+"gap_clause": 0.7,
+"gap_clip": 1.1,
+"gap_scene": 1.5,
+"end_hold": 2.4,
+"extra_after": {
+"s05a": 0.4,
+"s05b": 0.3,
+"s06a": 0.4,
+"s07b": 0.3
+}
+}
 }

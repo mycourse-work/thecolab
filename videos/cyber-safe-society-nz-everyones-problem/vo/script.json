@@ -10,8 +10,12 @@
      "Your home router could be used to attack someone else, and you would probably never know."
     ],
     [
-     "This is Protect our communities, from The Colab. Why cyber security is everyone’s problem.",
-     "This is Protect our communities, from The Colab. Why cyber security is everyone's problem."
+     "This is Protect our communities, from The Colab.",
+     "This is Protect our communities, from The Colab."
+    ],
+    [
+     "Why cyber security is everyone’s problem.",
+     "Why cyber security is everyone's problem."
     ]
    ]
   },
@@ -20,8 +24,8 @@
    "chapter": 1,
    "clips": [
     [
-     "In the year to June 2026, New Zealand’s NCSC received 4,673 reports.",
-     "In the year to June twenty twenty-six, New Zealand's N C S C received four thousand, six hundred and seventy-three reports."
+     "New Zealand’s NCSC received 4,673 reports in the year to June 2026.",
+     "New Zealand's N C S C received four thousand, six hundred and seventy-three reports in the year to June twenty twenty-six."
     ],
     [
      "Most came from individuals: 3,627 of them.",
@@ -55,21 +59,23 @@
      "The NCSC warns that one failure at a supplier, here or overseas, can cascade into multiple compromises here.",
      "The N C S C warns that one failure at a supplier, here or overseas, can cascade into multiple compromises here."
     ]
-   ]
+   ],
+   "hold": 0.1
   },
   {
    "id": "s05",
    "chapter": 2,
    "clips": [
     [
-     "Personal devices matter too. In December 2025, the NCSC contacted 26,000 New Zealanders whose logins had been stolen by malware.",
-     "Personal devices matter too. In December twenty twenty-five, the N C S C contacted twenty-six thousand New Zealanders whose logins had been stolen by malware."
+     "In December 2025, the NCSC contacted 26,000 New Zealanders whose logins had been stolen by malware.",
+     "In December twenty twenty-five, the N C S C contacted twenty-six thousand New Zealanders whose logins had been stolen by malware."
     ],
     [
      "Stolen details are often resold, so the risk lingers.",
      "Stolen details are often resold, so the risk lingers."
     ]
-   ]
+   ],
+   "hold": 0.1
   },
   {
    "id": "s06",
@@ -87,7 +93,8 @@
      "They help hide where attacks really come from.",
      "They help hide where attacks really come from."
     ]
-   ]
+   ],
+   "hold": 0.1
   },
   {
    "id": "s07",
@@ -98,8 +105,12 @@
      "Own Your Online warns your devices could join an attack on someone else, without you noticing."
     ],
     [
-     "So change your router’s default login, keep it updated, and if updates have stopped, ask your provider about a newer one.",
-     "So change your router's default login, keep it updated, and if updates have stopped, ask your provider about a newer one."
+     "So change your router’s default login, and keep it updated.",
+     "So change your router's default login, and keep it updated."
+    ],
+    [
+     "If updates have stopped, ask your provider about a newer one.",
+     "If updates have stopped, ask your provider about a newer one."
     ]
    ]
   },
@@ -108,14 +119,23 @@
    "chapter": 4,
    "clips": [
     [
-     "Scams borrow trust too. In July 2026, the NCSC warned of scam calls pretending to be from the NCSC itself.",
-     "Scams borrow trust too. In July twenty twenty-six, the N C S C warned of scam calls pretending to be from the N C S C itself."
+     "Scams borrow trust too.",
+     "Scams borrow trust too."
     ],
     [
-     "It does not generally make unsolicited calls. Hang up, and report it.",
-     "It does not generally make unsolicited calls. Hang up, and report it."
+     "In July 2026, the NCSC warned of scam calls pretending to be from the NCSC itself.",
+     "In July twenty twenty-six, the N C S C warned of scam calls pretending to be from the N C S C itself."
+    ],
+    [
+     "It does not generally make unsolicited calls.",
+     "It does not generally make unsolicited calls."
+    ],
+    [
+     "Hang up, and report it.",
+     "Hang up, and report it."
     ]
-   ]
+   ],
+   "hold": 0.1
   },
   {
    "id": "s09",
@@ -126,8 +146,12 @@
      "Almost half of the reports the N C S C receives are about phishing."
     ],
     [
-     "When a reported link is confirmed as phishing, subscribed providers can block it, and the NCSC asks the host to take it down.",
-     "When a reported link is confirmed as phishing, subscribed providers can block it, and the N C S C asks the host to take it down."
+     "When a reported link is confirmed as phishing, subscribed providers can block it.",
+     "When a reported link is confirmed as phishing, subscribed providers can block it."
+    ],
+    [
+     "And the NCSC asks the host to take it down.",
+     "And the N C S C asks the host to take it down."
     ]
    ]
   },
@@ -150,20 +174,16 @@
    "chapter": 5,
    "clips": [
     [
-     "This week, do three things.",
-     "This week, do three things."
+     "This week, check your router: change its default login and make sure it updates.",
+     "This week, check your router: change its default login and make sure it updates."
     ],
     [
-     "Check your router: change its default login and make sure it updates.",
-     "Check your router: change its default login and make sure it updates."
+     "Turn on two-factor authentication for your email: a second check, like a code on your phone.",
+     "Turn on two-factor authentication for your email: a second check, like a code on your phone."
     ],
     [
-     "Turn on two-factor authentication for your email.",
-     "Turn on two-factor authentication for your email."
-    ],
-    [
-     "And report scams at ncsc.govt.nz/report, so they can’t reach the next person.",
-     "And report scams at N C S C dot govt dot N Z slash report, so they can't reach the next person."
+     "And report scams online at ncsc.govt.nz/report, or call 0800 114 115.",
+     "And report scams online at N C S C dot govt dot N Z slash report, or call oh eight hundred, one one four, one one five."
     ]
    ]
   },
@@ -176,10 +196,11 @@
      "General information only, not professional security advice."
     ],
     [
-     "Next: the services we all rely on.",
-     "Next: the services we all rely on."
+     "Next: the services we rely on.",
+     "Next: the services we rely on."
     ]
-   ]
+   ],
+   "hold": 1.2
   }
  ]
 }

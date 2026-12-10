@@ -3,34 +3,44 @@
 <script type="module">
 // s11: circle 3, the wider community. The circles open big (outer ring lights on "community"), then shrink into
 // the badge; screenshot card (cross) vs official link card (tick); amber warning strip on "Scammers".
-import { S, at, header, source, setupSoc, glyph, sceneDur, RED, GREEN, AMBER, AMBERSOFT } from '../lib/soc.js';
+import { S, at, endOf, header, source, setupSoc, glyph, sceneDur, RED, GREEN, AMBER, AMBERSOFT } from '../lib/soc.js';
 await setupSoc();
 const SID = 's11', D = sceneDur(SID);
 window.SCENE = { duration: D };
 const { C } = S;
 
-const tLight = at(SID, 'community') - 0.3;
-const tMove = at(SID, 'share') - 1.0, MOVE = 0.8;
+const tLight = at(SID, 'last circle') - 0.2;          // outer ring lights on "Last circle"
 const tLeft = at(SID, 'share') - 0.4, tCross = at(SID, 'safe') - 0.3;
 const tRight = at(SID, 'link') - 0.4, tTick = at(SID, 'official') - 0.3;
 const tRow1 = at(SID, 'ncsc') - 0.4, tRow2 = at(SID, 'own') - 0.4;
 const tStrip = at(SID, 'scammers') - 0.4;
+const tTitle = at(SID, 'share') - 0.55; // round 2: heading arrives with "Share alerts the safe way" (the eyebrow carries the ring part)
 
-const PALE = ['#D7ECF8', '#E7F2F9', '#F1F6F9'];
-// big circles (centre) -> badge (same geometry as circlesBadge: cx 1700, cy 175, R 40/72/104)
+// round 4: no corner tracker and no lone ring. The scene opens on the complete three-circle recap (every ring with
+// its label, Community lit on "Last circle"); it fades out before the two cards arrive on "Share".
+const PALE = ['#CFE7F5', '#E1EFF8', '#EEF5FA'];
+const DX = 860, DY = 462, DR = [86, 146, 202]; // ends 664
 function circles(t) {
-	const ctx = S.getCtx(), m = S.ease.inOut(S.seg(t, tMove, tMove + MOVE));
-	const cx = S.lerp(960, 1700, m), cy = S.lerp(540, 175, m), k = S.lerp(2.2, 1, m);
+	const ctx = S.getCtx();
+	const a = S.appear(t, 0.2, 0.5) * (1 - S.seg(t, tLeft - 0.5, tLeft - 0.1));
+	if (a <= 0) return;
 	const lit = S.ease.out(S.seg(t, tLight, tLight + 0.5));
-	const R = [40, 72, 104].map((r) => r * k);
+	ctx.save(); ctx.globalAlpha = a;
 	for (let i = 2; i >= 0; i--) {
-		ctx.beginPath(); ctx.arc(cx, cy, R[i], 0, Math.PI * 2);
+		ctx.beginPath(); ctx.arc(DX, DY, DR[i], 0, Math.PI * 2);
 		ctx.fillStyle = PALE[i]; ctx.fill();
-		if (i === 2 && lit > 0) { ctx.save(); ctx.globalAlpha = lit; ctx.fillStyle = C.accent; ctx.fill(); ctx.restore(); }
-		ctx.lineWidth = 2; ctx.strokeStyle = C.accentLine; ctx.stroke();
+		if (i === 2 && lit > 0) { ctx.save(); ctx.globalAlpha = a * lit; ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.restore(); }
+		ctx.lineWidth = i === 2 ? 3 + 3 * lit : 3; ctx.strokeStyle = i === 2 && lit > 0 ? C.accent : C.accentLine; ctx.stroke();
 	}
-	const la = S.appear(t, tMove + MOVE - 0.2, 0.4);
-	if (la > 0) S.text('Community', 1700, 175 + 104 + 44, { size: 30, color: C.accent, align: 'center', alpha: la, tag: 'badge' });
+	ctx.restore();
+	S.text('Family', DX, DY + 13, { size: 36, color: C.ink, align: 'center', alpha: a, bg: PALE[0], tag: 'ring' });
+	[['Club or group', 1, 0.35, C.ink2], ['Community', 2, -0.55, C.ink]].forEach(([name, i, th, col]) => {
+		const px = DX + DR[i] * Math.cos(th), py = DY + DR[i] * Math.sin(th), lx = 1180;
+		ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = C.accent; ctx.lineWidth = 3;
+		ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(lx - 20, py); ctx.stroke();
+		ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+		S.text(name, lx, py + 14, { size: i === 2 ? 48 : 40, kind: i === 2 ? 'display' : 'body', color: col, alpha: a, tag: 'ring' });
+	});
 }
 
 function cross(cx, cy, r, p) {
@@ -44,8 +54,8 @@ function cross(cx, cy, r, p) {
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	header('Circle 3: the wider community', 'Share alerts the safe way', t, -1, { maxW: 1380 });
-	const CY = 350, CH = 290;
+	header('Community', 'Share alerts the safe way', t, 0.1, { maxW: 1380 }); // round 4: shared header from the start, no number
+	const CY = 322, CH = 276; // cards 322..598, warning strip 622..694 (24 px gap): the source band stays clear
 
 	// left: forwarded screenshot (abstract blurred grey image, no readable text), cross
 	const a = S.appear(t, tLeft, 0.6);
@@ -53,27 +63,29 @@ window.renderAt = (t) => {
 		const x = 120, y = CY + (1 - a) * 24, w = 640;
 		S.card(x, y, w, CH, { alpha: a, r: 24 });
 		S.text('Forwarded screenshot', x + 40, y + 72, { size: 44, color: C.ink, alpha: a, bg: C.surface, tag: 'card' });
+		// round 4: a forwarded chain message with a few invented words (no grey skeleton bars); the red cross comes with the card
 		const bx = x + 40, by = y + 108, bw = w - 80, bh = 142;
-		ctx.save(); ctx.globalAlpha = a; S.rrect(bx, by, bw, bh, 14); ctx.fillStyle = '#D8D5CE'; ctx.fill(); ctx.clip();
-		ctx.filter = 'blur(7px)'; ctx.fillStyle = '#B9B5AC';
-		[[24, 22, 300], [24, 58, 420], [24, 94, 220], [340, 92, 150]].forEach(([dx, dy, bw2]) => { S.rrect(bx + dx, by + dy, bw2, 20, 10); ctx.fill(); });
-		ctx.fillStyle = '#C7C3BA'; ctx.beginPath(); ctx.arc(bx + bw - 70, by + 46, 30, 0, Math.PI * 2); ctx.fill();
-		ctx.filter = 'none'; ctx.restore();
-		cross(bx + bw - 64, by + bh - 10, 40, S.seg(t, tCross, tCross + 0.4));
+		ctx.save(); ctx.globalAlpha = a; S.rrect(bx, by, bw, bh, 14); ctx.fillStyle = C.surface2; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.line; ctx.stroke(); ctx.restore();
+		S.text('Forwarded', bx + 24, by + 38, { kind: 'bodyReg', size: 28, color: C.ink2, alpha: a, bg: C.surface2, tag: 'shot' });
+		S.text('WARNING!! Pass this', bx + 24, by + 82, { size: 34, color: C.ink, alpha: a, bg: C.surface2, tag: 'shot' });
+		S.text('on to everyone', bx + 24, by + 122, { size: 34, color: C.ink, alpha: a, bg: C.surface2, tag: 'shot' });
+		cross(bx + bw - 64, by + bh - 62, 40, S.seg(t, tLeft + 0.25, tLeft + 0.65));
 	}
 
 	// right: link to the official page, tick, two link rows
 	const b = S.appear(t, tRight, 0.6);
 	if (b > 0) {
-		const x = 820, y = CY + (1 - b) * 24, w = 960;
-		S.card(x, y, w, CH, { alpha: b, r: 24 });
+		const x = 820, y = CY + (1 - b) * 24, w = 760;
+		// round 4: the card is only as tall as what is in it: heading row first, then it grows as each link pill arrives
+		const g1 = S.ease.out(S.seg(t, tRow1, tRow1 + 0.5)), g2 = S.ease.out(S.seg(t, tRow2, tRow2 + 0.5));
+		S.card(x, y, w, 120 + 78 * g1 + 78 * g2, { alpha: b, r: 24 });
 		ctx.save(); ctx.globalAlpha = b; ctx.beginPath(); ctx.arc(x + 76, y + 62, 38, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.restore();
 		ctx.save(); ctx.globalAlpha = b; glyph('link', x + 82, y + 62, 46, C.accent, 5); ctx.restore();
 		S.text('Link to the official page', x + 134, y + 78, { size: 44, color: C.ink, alpha: b, bg: C.surface, tag: 'card' });
 		S.tick(x + w - 70, y + 62, 34, S.seg(t, tTick, tTick + 0.4), { fill: GREEN });
 		[['ncsc.govt.nz/alerts', tRow1], ['ownyouronline.govt.nz', tRow2]].forEach(([url, t0], j) => {
 			const r = S.appear(t, t0, 0.5); if (r <= 0) return;
-			const rx = x + 40 + (1 - r) * 16, ry = y + 122 + j * 80, rw = 560, rh = 64;
+			const rx = x + 40 + (1 - r) * 16, ry = y + 116 + j * 78, rw = 560, rh = 62;
 			ctx.save(); ctx.globalAlpha = b * r; S.rrect(rx, ry, rw, rh, rh / 2); ctx.fillStyle = C.accentSoft; ctx.fill();
 			ctx.lineWidth = 2; ctx.strokeStyle = C.accentLine; ctx.stroke(); ctx.restore();
 			ctx.save(); ctx.globalAlpha = b * r; glyph('link', rx + 42, ry + rh / 2, 30, C.accent, 3.5); ctx.restore();
@@ -84,12 +96,12 @@ window.renderAt = (t) => {
 	// warning strip
 	const s = S.appear(t, tStrip, 0.6);
 	if (s > 0) {
-		const x = 120, y = 664 + (1 - s) * 16, w = 1660, h = 84;
+		const x = 120, y = 622 + (1 - s) * 16, w = 1660, h = 72;
 		ctx.save(); ctx.globalAlpha = s; S.rrect(x, y, w, h, 18); ctx.fillStyle = AMBERSOFT; ctx.fill();
 		ctx.lineWidth = 2; ctx.strokeStyle = '#E9C98A'; ctx.stroke(); ctx.restore();
-		ctx.save(); ctx.globalAlpha = s; glyph('alert', x + 52, y + h / 2, 44, AMBER, 4); ctx.restore();
+		ctx.save(); ctx.globalAlpha = s; glyph('alert', x + 50, y + h / 2, 40, AMBER, 4); ctx.restore();
 		S.text('Scammers pretend to be the NCSC too: check at the source', x + 100, y + h / 2 + 2, { size: 36, color: AMBER, baseline: 'middle', alpha: s, bg: AMBERSOFT, tag: 'strip' });
-		source('Source: NCSC alert, Scammers impersonating the NCSC (July 2026)', s);
+		source('NCSC alert · Scammers impersonating the NCSC · 29 Jul 2026', s);
 	}
 	circles(t);
 };

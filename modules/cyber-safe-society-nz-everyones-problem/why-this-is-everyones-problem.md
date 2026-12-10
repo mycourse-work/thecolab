@@ -48,7 +48,7 @@ So a forgotten router in a spare room is not only your problem. Own Your Online'
 
 - [ ] **Change the default login details** for the router's admin page. Many routers of the same model ship with the same default username and password.
 - [ ] **Keep it updated.** Own Your Online says updating your router is one of the best ways to prevent an attack on your home network.
-- [ ] **If your internet provider supplied it**, ask them what they do to keep it secure. Some providers manage and patch routers remotely.
+- [ ] **If your internet provider supplied it**, ask them what they do to keep it secure. Some providers manage and update routers remotely.
 - [ ] **If it no longer gets updates**, consider a newer model or ask your provider what routers they supply.
 
 The full guide is at [Secure your home network](https://www.ownyouronline.govt.nz/personal/get-protected/guides/secure-your-home-network/).
@@ -76,7 +76,7 @@ Here is what can happen after you report a phishing link, based on the NCSC's re
 
 Scammers can start again with a new site. The NCSC says it learns about those new sites "when you report to us and the cycle repeats." Reports also feed the NCSC's alerts and advice: it says reporting "provides us with information about the threat landscape, which we can use to issue advisories and alerts, or take disruptive action."
 
-If you need help using the online reporting tool, the NCSC's phone line is 0800 114 115. Calls are free within New Zealand, and the line is open 7am to 7pm, Monday to Friday, except public holidays.
+To report a scam or cyber security problem to the NCSC, report online at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) or call 0800 114 115.
 
 ## Worked example (illustrative)
 
@@ -94,7 +94,7 @@ None of these steps needs technical skill. Each one protects people beyond the t
 ## Do this week
 
 - [ ] **Check your router.** Change its default admin login if you never have, and make sure it gets updates. If it came from your provider, ask what they do to keep it secure.
-- [ ] **Turn on two-factor authentication for your email.** Own Your Online's [2FA guide](https://www.ownyouronline.govt.nz/personal/get-protected/guides/set-up-2fa/) links to the steps for common services.
+- [ ] **Turn on two-factor authentication (2FA) for your email.** It adds a second check, like a code on your phone, as well as your password. Own Your Online's [2FA guide](https://www.ownyouronline.govt.nz/personal/get-protected/guides/set-up-2fa/) links to the steps for common services.
 - [ ] **Report the next scam you see** at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/), so it can be stopped before it reaches the next person.
 
 ## Sources

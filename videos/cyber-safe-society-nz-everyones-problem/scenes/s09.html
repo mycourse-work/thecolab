@@ -58,7 +58,7 @@ window.renderAt = (t) => {
 		const next = i + 1 < steps.length ? ease.out(seg(t, steps[i + 1].t, steps[i + 1].t + 0.4)) : 0;
 		const hot = lit * (1 - next); // the current step is solid accent
 		// dimmed step (all four shown from the start of the pipeline), replaced by the lit card on its words
-		const dim = pk * (1 - Math.min(1, lit * 2.5));
+		const dim = 0; // no placeholder slots (steer: never a box before its content)
 		if (dim > 0.001) {
 			ctx.save(); ctx.globalAlpha = dim;
 			S.rrect(s.x, SY, SW, SH, 26); ctx.fillStyle = C.surface2; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.line; ctx.stroke();
@@ -79,7 +79,8 @@ window.renderAt = (t) => {
 		// arrow to the next step
 		if (i < steps.length - 1) {
 			const ax = s.x + SW + 14, ay = SY + SH / 2, done = i + 1 <= active;
-			ctx.save(); ctx.globalAlpha = pk; ctx.strokeStyle = done ? C.accent : C.lineStrong; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+			const pa = i + 1 < steps.length ? pop(t, steps[i + 1].t - 0.15, 0.3) : 0;
+			ctx.save(); ctx.globalAlpha = pa; ctx.strokeStyle = done ? C.accent : C.lineStrong; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 			ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + GAPW - 28, ay); ctx.moveTo(ax + GAPW - 42, ay - 13); ctx.lineTo(ax + GAPW - 28, ay); ctx.lineTo(ax + GAPW - 42, ay + 13); ctx.stroke();
 			ctx.restore();
 		}
@@ -88,13 +89,14 @@ window.renderAt = (t) => {
 	// the report token: appears at the left of the pipeline row, then rides along it
 	if (active >= 0) {
 		const s = steps[active];
-		const from = active === 0 ? { x: steps[0].x + 40, y: SY } : { x: steps[active - 1].cx, y: SY };
+		const EY = SY - 46; // the envelope rides on one line clear above all four boxes
+		const from = active === 0 ? { x: steps[0].x + 40, y: EY } : { x: steps[active - 1].cx, y: EY };
 		const u = ease.inOut(seg(t, s.t, s.t + 0.55));
 		const x = lerp(from.x, s.cx, u);
-		const y = lerp(from.y, SY, u) - Math.sin(Math.PI * u) * (active === 0 ? 30 : 60);
+		const y = EY - Math.sin(Math.PI * u) * (active === 0 ? 30 : 60);
 		envelope(x, y, active === 0 ? pop(t, s.t, 0.25) : 1, 1 + 0.12 * Math.sin(Math.PI * u));
 	}
-	source('Source: NCSC, Report an incident page · checked 11 Dec 2026', t);
+	source('NCSC · ncsc.govt.nz/report · checked 11 Dec 2026', t);
 	window.__ready = true;
 };
 window.__ready = true;

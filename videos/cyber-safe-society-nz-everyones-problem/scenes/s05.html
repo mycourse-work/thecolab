@@ -19,14 +19,13 @@ window.renderAt = (t) => {
 	const ctx = S.getCtx();
 	header(t, 2, 'Stolen logins have a long tail');
 	// empty field from the start (the subject), fills left to right on "contacted 26,000"
-	const pe = pop(t, 0.3, 0.6), pf = ease.out(seg(t, FILL0, FILL1));
+	const pe = pop(t, 1.0, 0.6), pf = 1;
 	for (let c = 0; c < COLS; c++) {
 		const on = ease.out(seg(pf * (COLS + 4) - c, 0, 4));
 		for (let r = 0; r < ROWS; r++) {
 			const x = GX + c * STEP, y = GY + r * STEP;
 			ctx.save(); ctx.globalAlpha = pe;
-			ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fillStyle = C.line; ctx.fill();
-			if (on > 0) { ctx.beginPath(); ctx.arc(x, y, R * lerp(0.4, 1, on), 0, Math.PI * 2); ctx.globalAlpha = pe * on; ctx.fillStyle = C.accent; ctx.fill(); }
+						if (on > 0) { ctx.beginPath(); ctx.arc(x, y, R * lerp(0.4, 1, on), 0, Math.PI * 2); ctx.globalAlpha = pe * on; ctx.fillStyle = C.accent; ctx.fill(); }
 			ctx.restore();
 		}
 	}
@@ -35,10 +34,10 @@ window.renderAt = (t) => {
 	// left column: date chip, number, label
 	const pd = pop(t, tDec, 0.5);
 	if (pd > 0) S.chip('December 2025', 120, 226 + (1 - pd) * 10, { size: 30, alpha: pd });
-	const pn = pop(t, tCont, 0.5);
+	const pn = pop(t, 1.0, 0.5);
 	if (pn > 0) S.text(count(t, tCont, FILL1, 26000), 112, 440 + (1 - pn) * 18, { kind: 'display', size: 160, color: C.ink, alpha: pn, bg: C.bg });
 	const pl = pop(t, tNZ, 0.6);
-	['New Zealanders warned their logins', 'were stolen by malware'].forEach((ln, i) =>
+	['New Zealanders contacted:', 'their logins were stolen', 'by malware'].forEach((ln, i) =>
 		S.text(ln, 120, 516 + i * 54 + (1 - pl) * 14, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: pl, bg: C.bg, maxW: 700 }));
 	// "resold": three lines branch out of the field to the right
 	const ex = GX + FW + R + 18, ey = GY + FH / 2;
@@ -57,9 +56,9 @@ window.renderAt = (t) => {
 	const pr = pop(t, tResold + 0.3, 0.5);
 	S.text('Resold', 1674, ey + 1, { size: 36, color: RED, baseline: 'middle', alpha: pr, bg: C.bg });
 	// the closing line
-	const pg = pop(t, tRisk, 0.6);
-	S.text('The risk lingers', GX - R, 700 + (1 - pg) * 14, { kind: 'display', size: 56, color: C.ink, alpha: pg, bg: C.bg });
-	source('Source: NCSC Cyber Threat Report 2026, Judgement 3 · checked 11 Dec 2026', t, 0.5);
+	const pg = pop(t, Math.min(tRisk, tResold + 0.9), 0.6);
+	S.text('The risk lingers', GX - R, 688 + (1 - pg) * 14, { kind: 'display', size: 56, color: C.ink, alpha: pg, bg: C.bg });
+	source('NCSC · Cyber Threat Report 2026, Judgement 3 · checked 11 Dec 2026', t, tDec);
 	window.__ready = true;
 };
 window.__ready = true;

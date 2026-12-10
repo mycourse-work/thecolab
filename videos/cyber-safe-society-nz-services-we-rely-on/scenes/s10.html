@@ -2,41 +2,45 @@
 <script type="module">
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
-import { at, dur, header, source, pop } from '../lib/soc.js';
+import { at, dur, header, source, pop, endFade } from '../lib/soc.js';
 await E.setup();
 const { C, ease, seg } = S;
 const SC = 's10', D = dur(SC);
 window.SCENE = { duration: D };
-const CH2 = ['Why it matters', 'Shared suppliers', 'What good looks like', 'Where you come in', 'This week'];
-const tKnow = at(SC, 'know how'), tContact = at(SC, 'contact you');
+const CH2 = ['Why it matters', 'How attacks get in', 'What good looks like', 'Where you come in', 'This week'];
+const tKnow = at(SC, 'know how'), tPatient = at(SC, 'patient'), tWatch = at(SC, 'And watch');
 const steps = [
 	{ label: 'Know how your services contact you', t: tKnow },
-	{ label: 'Change affected passwords', t: at(SC, 'change the affected passwords') },
-	{ label: 'Watch out for phishing', t: at(SC, 'watch out for phishing') },
+	{ label: 'Change the affected passwords', t: at(SC, 'change the affected passwords') },
+	{ label: 'Watch out for phishing', t: at(SC, 'And watch') },
 ];
 const ST = E.STATUS, SAFE = ST.safe.solid;
-// phone (left), green "check it" note beside it, steps (right)
-const PX = 120, PY = 278, PW = 390, PH = 446;
-const NX = 540, NW = 360;
-const SX = 950, SW = 850, SY0 = 300, SGAP = 20;
+// phone (left) with an example message, steps (right). The unvoiced green note was removed (too many words at once).
+const PX = 120, PY = 286, PW = 360, PH = 384; // phone + shadow ends above y 712
+const SX = 560, SW = 1240, SY0 = 300, SGAP = 22;
 
 function screen(ctx, x, y, w, h, t) {
-	const pm = pop(t, tKnow, 0.55);
+	const pm = pop(t, tPatient, 0.55);
 	if (pm <= 0) return;
 	const dy = (1 - pm) * 24;
 	// "Example message" tag
-	E.badge('Example message', x + 20, y + 48 + dy, 'warn', { alpha: pm });
+	E.badge('Example message', x + 10, y + 48 + dy, 'warn', { alpha: pm, padX: 14 });
 	// incoming text bubble (light grey, tail bottom-left)
-	const bx = x + 16, by = y + 124 + dy, bw = w - 32;
-	const lines = S.wrap('Your details were in a breach. Check here:', 'bodyReg', 36, bw - 44);
-	const lh = 46, bh = 20 + lines.length * lh + 64;
+	const bx = x + 14, by = y + 104 + dy, bw = w - 28;
+	const lines = S.wrap('Your details were in a breach. Check here:', 'bodyReg', 30, bw - 40);
+	const lh = 38, bh = 24 + lines.length * lh + 56;
 	ctx.save(); ctx.globalAlpha = pm;
 	S.bubble(bx, by, bw, bh, { fill: '#E9E5DC' });
 	ctx.restore();
-	lines.forEach((ln, k) => S.text(ln, bx + 22, by + 50 + k * lh, { kind: 'bodyReg', size: 36, color: C.ink, alpha: pm, bg: '#E9E5DC', maxW: bw - 44 }));
-	// link bar: grey, no text
-	ctx.save(); ctx.globalAlpha = pm;
-	S.rrect(bx + 22, by + bh - 52, bw - 44, 32, 16); ctx.fillStyle = '#C9C3B6'; ctx.fill();
+	lines.forEach((ln, k) => S.text(ln, bx + 20, by + 44 + k * lh, { kind: 'bodyReg', size: 30, color: C.ink, alpha: pm, bg: '#E9E5DC', maxW: bw - 44 }));
+	// round 3: the link is real link text (blue, underlined), not a grey placeholder bar
+	const ly = by + bh - 24;
+	const lw = S.text('Tap this link', bx + 20, ly, { kind: 'body', size: 30, color: C.accent, alpha: pm, bg: '#E9E5DC', maxW: bw - 44 }).w;
+	ctx.save(); ctx.globalAlpha = pm; ctx.strokeStyle = C.accent; ctx.lineWidth = 2.5;
+	ctx.beginPath(); ctx.moveTo(bx + 20, ly + 6); ctx.lineTo(bx + 20 + lw, ly + 6); ctx.stroke();
+	// round 2: on "And watch" the link gets an amber outline (a link to check, not to tap)
+	const pw = pop(t, tWatch, 0.5);
+	if (pw > 0) { S.rrect(bx + 8, ly - 32, lw + 24, 48, 14); ctx.globalAlpha = pm * pw; ctx.lineWidth = 5; ctx.strokeStyle = ST.warn.solid; ctx.stroke(); }
 	ctx.restore();
 }
 
@@ -46,22 +50,16 @@ window.renderAt = (t) => {
 	header(t, 4, 'After a breach: check, change, watch', { chapters: CH2 });
 
 	// the narration's framing line, on screen from the start
-	const pa = pop(t, 0.2, 0.6);
+	const pa = pop(t, 0.3, 0.6);
 	S.text('As a patient, parent or ratepayer', 120, 250 + (1 - pa) * 12, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: pa, bg: C.bg });
-	// phone enters together with its example message on "know how"
-	const pp = pop(t, tKnow, 0.55);
+	// phone enters with its example message on "patient", so the stage is not empty while the framing line plays
+	const pp = pop(t, tPatient, 0.55);
 	if (pp > 0) S.phone(PX, PY + (1 - pp) * 20, PW, PH, (c, x, y, w, h) => screen(c, x, y, w, h, t), { alpha: pp });
 
-	// green note beside the phone
-	const pn = pop(t, tContact, 0.55);
-	if (pn > 0) {
-		const lines = S.wrap('Check it through the official website or number', 'body', 36, NW - 56), lh = 46;
-		const nh = 44 + lines.length * lh, ny = PY + 136 + 140 - nh / 2 + (1 - pn) * 12;
-		S.card(NX, ny, NW, nh, { alpha: pn, fill: ST.safe.bg, stroke: ST.safe.bd });
-		ctx.save(); ctx.globalAlpha = pn; ctx.fillStyle = SAFE; S.rrect(NX, ny, 8, nh, 4); ctx.fill(); ctx.restore();
-		lines.forEach((ln, k) => S.text(ln, NX + 32, ny + 56 + k * lh, { size: 36, color: ST.safe.fg, alpha: pn, bg: ST.safe.bg, maxW: NW - 56 }));
-	}
-
+	// round 2: amber "Is it really them?" tag on the phone's lower edge from "know how", so the example message
+	// does not read as a notice to act on beside the green ticks
+	const pq = pop(t, tKnow, 0.5);
+	if (pq > 0) E.badge('Is it really them?', PX + 34, PY + PH - 44 + (1 - pq) * 8, 'warn', { size: 32, alpha: pq, solid: true });
 	// steps with ticks (right)
 	let y = SY0;
 	steps.forEach((it) => {
@@ -76,7 +74,8 @@ window.renderAt = (t) => {
 		}
 		y += h + SGAP;
 	});
-	source('Source: Own Your Online · checked 11 Dec 2026', t);
+	source('Own Your Online · After a data breach · checked 11 Dec 2026', t);
+	endFade(t, D);
 	window.__ready = true;
 };
 window.__ready = true;

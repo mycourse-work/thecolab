@@ -1,0 +1,40 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s14: course close (same template as lessons 1-3, without chapter eyebrow or progress dots): centred logo,
+// disclaimer on "General", short accent rule, "Course complete: Protect our communities" on "That's the end",
+// attribution naming only the agencies whose sources appear in this video.
+import { S, at, setupSoc, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's14', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const tGeneral = at(SID, 'General'), tEnd = at(SID, "That's");
+const pop = (t, t0, d = 0.55) => S.ease.out(S.seg(t, t0, t0 + d));
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	// logo: on screen at frame 0, settles from a slight scale
+	const pl = S.ease.out(S.seg(t, 0, 0.8));
+	S.logoCentre(960, 275, 420, 0.6 + 0.4 * pl, 0.97 + 0.03 * pl);
+	// disclaimer on "General"
+	const pd = pop(t, tGeneral - 0.2, 0.6);
+	S.text('General information only, not professional security advice.', 960, 470 + (1 - pd) * 16, { size: 40, color: C.ink, align: 'center', alpha: pd, bg: C.bg, tag: 'disclaimer' });
+	// accent rule draws, then the course-complete line on "That's the end"
+	const pr = S.ease.inOut(S.seg(t, tEnd - 0.3, tEnd + 0.3));
+	if (pr > 0) {
+		ctx.save(); ctx.strokeStyle = C.accent; ctx.lineWidth = 4; ctx.lineCap = 'round';
+		ctx.beginPath(); ctx.moveTo(960 - 60 * pr, 548); ctx.lineTo(960 + 60 * pr, 548); ctx.stroke(); ctx.restore();
+	}
+	const pn = pop(t, tEnd - 0.2, 0.65);
+	S.text('Course complete: Protect our communities', 960, 628 + (1 - pn) * 20, { kind: 'display', size: 64, color: C.ink, align: 'center', alpha: pn, bg: C.bg, tag: 'complete' });
+	// attribution, settles with the disclaimer
+	const pa = pop(t, tGeneral + 0.6, 0.6);
+	// the NCSC contact, repeated on the closing card (STANDARDS 5), up with the disclaimer
+	const pk = pop(t, tGeneral + 0.6, 0.6);
+	S.text('Report scams to the NCSC: report online at ncsc.govt.nz/report or call 0800 114 115', 960, 698, { size: 34, color: C.accent, align: 'center', alpha: pk, bg: C.bg, tag: 'contact' });
+	S.text('Based on publicly available guidance from the NCSC, Own Your Online, the Privacy Commissioner and the Ministry of Justice', 960, 752, { kind: 'bodyReg', size: 30, color: C.ink2, align: 'center', alpha: pa, bg: C.bg, tag: 'attribution' });
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

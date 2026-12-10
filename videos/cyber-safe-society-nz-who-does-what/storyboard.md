@@ -24,3 +24,24 @@ through s04-s09, the active place highlighted, while the right side (x 460..1840
 | s11 | Scammers pretend to be these agencies... In 2026 NCSC warned... Hang up, call back | Left: an incoming-call phone screen with caller name "NCSC?" then switching to "Police?" (on "Police"), each with an alert badge. Right: two alert cards appear on "2026" ("29 Jul 2026: scam calls using the NCSC's name", "17 Jul 2026: scammers posing as NZ Police"). On "Hang up" the three-step flow appears along the bottom: Hang up → Look up the number yourself → Call back. | eyebrow "One warning"; title "Scammers pretend to be these agencies"; cards as quoted; flow: "Hang up" / "Look up the number yourself" / "Call back" | "Source: NCSC alerts, July 2026" |
 | s12 | Spotted a security hole... Do not test it... can be a crime... Tell the organisation or the NCSC... anonymous | A simple website card (header bar, a booking row highlighted amber with label "Someone else's booking", no real names). On "Do not test" a red STOP card with cross glyph: "Don't test it". On "crime" a small legal line. On "Tell" two route cards with check glyphs: "Tell the organisation" and "Or the NCSC, which can pass it on"; on "anonymous" a chip "You can ask to stay anonymous". | title "Found a security hole?"; "Don't test it"; legal line "Crimes Act 1961, section 252"; route cards as quoted; chip as quoted | "Source: ncsc.govt.nz (coordinated vulnerability disclosure)" |
 | s13 | This week: save these numbers... show one person 7726... bank first, then report. Disclaimer | Checklist card: three rows tick in turn as spoken. Row 1 shows mini number chips (Bank, 0800 114 115, 0508 638 723, 105). On "bank first" a two-step arrow "Bank first → then report" animates. Disclaimer line appears on "General" and holds to the end. | title "Do this week"; rows: "Save these numbers in your phone" / "Show one person how to forward a scam text to 7726" / "Bank first, then report"; disclaimer "General information only, not professional security advice." | none |
+
+## v2 changes (improve lane, 10 Dec 2026; full list in soc-int qa/fixlog-cyber-safe-society-nz-who-does-what.md)
+- s01: full-bleed photo + dark left panel; hook chips + "Who do you tell?", then title block (PROTECT OUR COMMUNITIES / Who does what in New Zealand / Lesson 3 · The Colab / light logo) on new line s01c.
+- s02: one bar on a 0-100% scale, true zero baseline, no count-up; "35%" fades in when the bar is complete (spoken in s02b). The unsourced 24% bar is gone.
+- NCSC tile/strip glyph: page with lines (no shield). Strip shows "Privacy Commissioner" in full.
+- s05: number first, then "or report online any time: ncsc.govt.nz/report" (spoken); no opening hours.
+- s07: Netsafe freephone and text rows revealed as spoken (new line s07c).
+- s09: "You" then "Privacy Commissioner" (spoken in that order).
+- s11: Hang up (red) -> Look up the number yourself -> Call back, left to right as spoken.
+- s13: number pills carry agency names; disclaimer moved to new closing card s14 ("Next: What each of us can do").
+- All scenes: content ends y <= 712; source line 32 px ink at y 770 with a date.
+
+## v3 changes (after frame QA r3, 10 Dec 2026)
+- s05: number card + phone glyph + muted "Phone or online" placeholder enter with the title; "0800 114 115" replaces it whole on "Call".
+- s06: cards and labels enter on "danger" / "fraud"; the numerals 111 / 105 fade in on their spoken words.
+- s07: Netsafe card enters with its first row (approved agency); the thread shrinks just before it.
+- s10: s10a now "Why report? Every report helps the NCSC see which scams are hitting New Zealanders."; title "Why report?" until "Your", then "Your small report adds to the picture"; small line "Reports help the NCSC see which scams hit New Zealanders".
+- s11: s11b now "In 2026 the NCSC warned about fake NCSC calls, and fake Police calls."; answer button neutral grey.
+- s12: title "Spotted a security hole?".
+- s03 / s13: combined dated source line in the band. s14: attribution on two centred lines naming the sources shown.
+- Timing: extra_after s03a/s13c removed; s05a 0.4, s05b 0.3, s06a 0.4, s07b 0.3 added; end hold 2.4 s.

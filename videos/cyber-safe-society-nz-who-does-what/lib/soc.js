@@ -49,14 +49,27 @@ export function photo(img, x, y, w, h, t, dur, o = {}) {
 export function header(eyebrow, title, t, t0 = 0.1, o = {}) {
 	const x = o.x ?? 120, size = o.size ?? 64, maxW = o.maxW ?? 1500;
 	const a = S.appear(t, t0, 0.6), b = S.appear(t, t0 + 0.15, 0.7);
-	if (eyebrow) S.text(eyebrow.toUpperCase(), x, 118 + (1 - a) * 12, { size: 30, color: C.accent, alpha: a, tag: 'eyebrow' });
+	if (eyebrow) S.text(eyebrow.toUpperCase(), x, 92 + (1 - a) * 12, { size: 30, color: C.accent, alpha: a, tag: 'eyebrow' });
 	const lines = S.wrap(title, 'display', size, maxW);
-	lines.forEach((ln, i) => S.text(ln, x, 196 + i * size * 1.12 + (1 - b) * 20, { kind: 'display', size, color: C.ink, alpha: b, tag: 'headline' }));
-	return 196 + (lines.length - 1) * size * 1.12 + 20;
+	lines.forEach((ln, i) => S.text(ln, x, 172 + i * size * 1.12 + (1 - b) * 20, { kind: 'display', size, color: C.ink, alpha: b, tag: 'headline' }));
+	return 172 + (lines.length - 1) * size * 1.12 + 20;
 }
-// Small source line, bottom-left above the caption zone. "Source: X, date".
+// Source line in the reserved band (y 728-800; nothing else may enter it): 32 px, darkest ink, x 120, baseline 770.
+// Format "Source: <publisher, document> · <date or checked 11 Dec 2026>". o.plate = solid cream plate (photo scenes).
+export const BAND_TOP = 728, CONTENT_BOTTOM = 712;
 export function source(str, alpha = 1, o = {}) {
-	S.text(str, o.x ?? 120, o.y ?? 782, { kind: 'bodyReg', size: 28, color: C.ink2, alpha, tag: 'source', bg: o.bg });
+	if (alpha <= 0) return;
+	if (o.plate) {
+		const ctx = S.getCtx(); ctx.save(); ctx.font = S.font('bodyReg', 42); const w = ctx.measureText(str).width;
+		ctx.globalAlpha *= alpha; S.rrect(96, 724, w + 48, 64, 12); ctx.fillStyle = C.bg; ctx.fill(); ctx.restore();
+	}
+	S.text(str, 120, 772, { kind: 'bodyReg', size: 42, color: C.ink, alpha, tag: 'source', bg: C.bg, maxW: 1680 });
+}
+// Cream wash for photo <-> cream joins: 0..1 over the first / last 0.4 s of the scene (STANDARDS 4).
+export function creamEdges(t, D, o = {}) {
+	const a = Math.max(o.in === false ? 0 : 1 - S.clamp(t / 0.4), o.out === false ? 0 : S.clamp((t - (D - 0.45)) / (0.45 - 1 / 30)));   // fully cream on the last frame (no jump at the join)
+	if (a <= 0) return;
+	const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.bg; ctx.fillRect(o.x ?? 0, o.y ?? 0, o.w ?? 1920, o.h ?? 1080); ctx.restore();
 }
 // Small logo, top-right.
 let logo;
@@ -65,13 +78,11 @@ export async function setupSoc() {
 	logo = await loadImg(new URL('../assets/logo.png', import.meta.url).href);
 	return ctx;
 }
-export function logoTop(alpha = 1, o = {}) {
-	const ctx = S.getCtx(), w = 150, h = (w * logo.height) / logo.width;
-	if (o.plate) { ctx.save(); ctx.globalAlpha = alpha * 0.92; S.rrect(1920 - 90 - w - 18, 70 - 14, w + 36, h + 28, 16); ctx.fillStyle = C.bg; ctx.fill(); ctx.restore(); }
-	ctx.save(); ctx.globalAlpha = alpha * 0.9; ctx.drawImage(logo, 1920 - 90 - w, 70, w, h); ctx.restore();
+export function logoTop() {
+	// no corner logo on content slides: one header pattern across the four lessons (logo is on the title and closing cards)
 }
 
-// ---------- simple glyphs (drawn, not stock): name in bank, shield, phone, chat, sms, lock, check, cross, link, people, clock, key, alert, house
+// ---------- simple glyphs (drawn, not stock): name in bank, report (page with lines), phone, chat, sms, lock, check, cross, link, people, clock, key, alert, house
 export function glyph(name, cx, cy, s, col = C.accent, lw) {
 	const ctx = S.getCtx(), r = s / 2;
 	ctx.save(); ctx.translate(cx, cy); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw ?? Math.max(3, s * 0.08); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -81,9 +92,10 @@ export function glyph(name, cx, cy, s, col = C.accent, lw) {
 			ctx.moveTo(-r, -r * 0.35); ctx.lineTo(0, -r); ctx.lineTo(r, -r * 0.35); ctx.closePath(); ctx.stroke(); ctx.beginPath();
 			for (const px of [-0.65, -0.22, 0.22, 0.65]) { ctx.moveTo(px * r, -r * 0.2); ctx.lineTo(px * r, r * 0.6); }
 			ctx.moveTo(-r, r * 0.85); ctx.lineTo(r, r * 0.85); ctx.stroke(); break;
-		case 'shield':
-			ctx.moveTo(0, -r); ctx.lineTo(r * 0.85, -r * 0.6); ctx.lineTo(r * 0.75, r * 0.2); ctx.quadraticCurveTo(r * 0.5, r * 0.75, 0, r); ctx.quadraticCurveTo(-r * 0.5, r * 0.75, -r * 0.75, r * 0.2); ctx.lineTo(-r * 0.85, -r * 0.6); ctx.closePath(); ctx.stroke();
-			ctx.beginPath(); ctx.moveTo(-r * 0.32, 0); ctx.lineTo(-r * 0.05, r * 0.28); ctx.lineTo(r * 0.38, -r * 0.25); ctx.stroke(); break;
+		case 'report': // a plain page with a folded corner and text lines (no shield, seal or badge shapes for agencies)
+			ctx.moveTo(-r * 0.62, -r * 0.9); ctx.lineTo(r * 0.3, -r * 0.9); ctx.lineTo(r * 0.62, -r * 0.58); ctx.lineTo(r * 0.62, r * 0.9); ctx.lineTo(-r * 0.62, r * 0.9); ctx.closePath(); ctx.stroke();
+			ctx.beginPath(); ctx.moveTo(r * 0.3, -r * 0.9); ctx.lineTo(r * 0.3, -r * 0.58); ctx.lineTo(r * 0.62, -r * 0.58); ctx.stroke();
+			ctx.beginPath(); for (const [ly, lw] of [[-0.25, 0.8], [0.12, 0.8], [0.49, 0.55]]) { ctx.moveTo(-r * 0.36, r * ly); ctx.lineTo(-r * 0.36 + r * lw, r * ly); } ctx.stroke(); break;
 		case 'phone':
 			ctx.moveTo(-r * 0.75, -r * 0.55); ctx.quadraticCurveTo(-r * 0.75, -r * 0.95, -r * 0.35, -r * 0.9); ctx.lineTo(-r * 0.2, -r * 0.5); ctx.lineTo(-r * 0.4, -r * 0.25);
 			ctx.quadraticCurveTo(-r * 0.1, r * 0.25, r * 0.25, r * 0.4); ctx.lineTo(r * 0.5, r * 0.2); ctx.lineTo(r * 0.9, r * 0.35); ctx.quadraticCurveTo(r * 0.95, r * 0.75, r * 0.55, r * 0.75);
@@ -118,24 +130,25 @@ export function glyph(name, cx, cy, s, col = C.accent, lw) {
 // ---------- lesson 3: the "map" of six places, carried through scenes s03-s09 ----------
 export const PLACES = [
 	{ key: 'bank', name: 'Your bank', job: 'Money lost', glyph: 'bank' },
-	{ key: 'ncsc', name: 'NCSC', job: 'Report it', glyph: 'shield' },
+	{ key: 'ncsc', name: 'NCSC', job: 'Report it', glyph: 'report' },
 	{ key: 'police', name: 'Police', job: '111 or 105', glyph: 'phone' },
 	{ key: 'netsafe', name: 'Netsafe', job: 'Online harm', glyph: 'chat' },
 	{ key: 'dia', name: '7726', job: 'Scam texts', glyph: 'sms' },
 	{ key: 'opc', name: 'Privacy Commissioner', job: 'Privacy breaches', glyph: 'lock' },
 ];
-// Left-hand strip of the six places (x 60..400, y 130..790). active = key to highlight. a = alpha.
+// Left-hand strip of the six places (x 60..400, y 140..704, clear of the source band). active = key to highlight. a = alpha.
 export function placeStrip(active, a = 1) {
-	const ctx = S.getCtx(), x = 60, w = 340, h = 96, gap = 14, y0 = 140;
+	const ctx = S.getCtx(), x = 60, w = 340, h = 84, gap = 12, y0 = 140;
 	PLACES.forEach((p, i) => {
 		const y = y0 + i * (h + gap), on = p.key === active;
 		ctx.save(); ctx.globalAlpha *= a * (on ? 1 : 0.85);
 		S.rrect(x, y, w, h, 18); ctx.fillStyle = on ? C.accent : C.surface; ctx.fill();
 		ctx.lineWidth = 2; ctx.strokeStyle = on ? C.accent : C.line; ctx.stroke();
 		ctx.restore();
-		glyph(p.glyph, x + 50, y + h / 2, 44, on ? '#FFFFFF' : C.accent);
-		const name = p.name === 'Privacy Commissioner' ? 'Privacy Comm.' : p.name;
-		S.text(name, x + 92, y + h / 2 + 1, { size: 32, color: on ? '#FFFFFF' : C.ink, baseline: 'middle', alpha: a, bg: on ? C.accent : C.surface, tag: 'strip' });
+		glyph(p.glyph, x + 50, y + h / 2, 42, on ? '#FFFFFF' : C.accent);
+		// full name; "Privacy Commissioner" on two lines
+		const lines = p.name === 'Privacy Commissioner' ? ['Privacy', 'Commissioner'] : [p.name];
+		lines.forEach((ln, k) => S.text(ln, x + 92, y + h / 2 + 1 + (k - (lines.length - 1) / 2) * 34, { size: lines.length > 1 ? 30 : 32, color: on ? '#FFFFFF' : C.ink, baseline: 'middle', alpha: a, bg: on ? C.accent : C.surface, tag: 'strip' }));
 	});
 }
 
@@ -157,4 +170,26 @@ export function circlesBadge(active, a = 1) {
 	ctx.restore();
 	const i = CIRCLES.findIndex((c) => c.key === active);
 	if (i >= 0) S.text(CIRCLES[i].name, cx, cy + R[2] + 44, { size: 30, color: C.accent, align: 'center', alpha: a, tag: 'badge' });
+}
+
+// ---------- end-of-scene fade (steer 11 Dec: joins are checked per frame, no hard cuts) ----------
+// Every scene except the last one in window.TL.scenes ends with a 0.3 s fade to the cream background.
+// Wraps whatever renderAt the scene installs, so the scenes need no change.
+{
+	let wrapped;
+	const ids = Object.keys((window.TL && window.TL.scenes) || {}), last = ids[ids.length - 1];
+	const isLast = () => !!last && new RegExp(`/${last}\\.html$`).test(location.pathname);
+	const fade = (t) => {
+		const D = window.SCENE && window.SCENE.duration;
+		if (!D || isLast()) return;
+		const a = S.ease.inOut(S.seg(t, D - 0.3, D - 1 / 30));   // fully cream on the last frame
+		if (a > 0) { const c = S.getCtx(); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = a; c.fillStyle = C.bg; c.fillRect(0, 0, 1920, 1080); c.restore(); }
+	};
+	Object.defineProperty(window, 'renderAt', {
+		configurable: true,
+		get() { return wrapped; },
+		set(f) {
+			wrapped = (t) => { const r = f(t); if (r && typeof r.then === 'function') return r.then(() => fade(t)); fade(t); return r; };
+		},
+	});
 }

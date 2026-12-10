@@ -1,6 +1,6 @@
 // Scene helpers for the cyber-safe-society-nz videos (on top of style.js + extra.js).
 // Layout rules: content stays inside y 60..790 (captions and player controls sit below), body >= 36 px,
-// titles >= 44 px, source + date line 26 px at y ~776, one focal point per scene.
+// titles >= 44 px, source + date line 32 px at y ~770, one focal point per scene.
 import * as S from './style.js';
 import { T } from '../scenes/timing.js';
 export const CH = ['Why it matters', 'Shared systems', 'Borrowed devices', 'Reporting helps', 'This week'];
@@ -20,18 +20,24 @@ export const dur = (scene) => T[scene].dur;
 // Top band: eyebrow (chapter), title, chapter pills top-right
 export function header(t, chapter, title, o = {}) {
 	const p = S.ease.out(S.seg(t, 0, 0.4));
-	S.text(`${chapter}. ${o.chapters ? o.chapters[chapter - 1] : CH[chapter - 1]}`.toUpperCase(), 120, 92, { size: 30, color: S.C.accent, alpha: p, bg: S.C.bg });
+	S.text(`${o.chapters ? o.chapters[chapter - 1] : CH[chapter - 1]}`.toUpperCase(), 120, 92, { size: 30, color: S.C.accent, alpha: p, bg: S.C.bg });
 	if (title) S.text(title, 120, 172, { kind: 'display', size: o.size || 64, color: S.C.ink, alpha: p, bg: S.C.bg, maxW: 1500 });
 	const ctx = S.getCtx();
-	for (let i = 0; i < 5; i++) {
-		ctx.beginPath(); ctx.roundRect(1630 + i * 36, 74, i === chapter - 1 ? 30 : 14, 10, 5);
-		ctx.fillStyle = i === chapter - 1 ? S.C.accent : S.C.lineStrong; ctx.fill();
-	}
+	// (no progress dots: one header pattern across the four lessons)
 }
-// Source + date line, readable (26 px), bottom of the content area
-export function source(str, t, t0 = 0.6) {
-	S.text(str, 120, 772, { kind: 'bodyReg', size: 26, color: S.C.ink2, alpha: S.ease.out(S.seg(t, t0, t0 + 0.5)), bg: S.C.bg, tag: 'source' });
+// Source + date line in the reserved band (STANDARDS 1): 32 px, darkest body ink, x 120, baseline 770.
+// Band y 728-800 is kept clear of all other content; scene content ends by y 712.
+export function source(str, t, t0 = 0.6, alpha = 1) {
+	S.text(str, 120, 772, { kind: 'bodyReg', size: 42, color: S.C.ink, maxW: 1680, alpha: alpha * S.ease.out(S.seg(t, t0, t0 + 0.5)), bg: S.C.bg, tag: 'source' });
 }
 export const pop = (t, t0, d = 0.55) => S.ease.out(S.seg(t, t0, t0 + d));
 // count-up number with thousands separators
 export function count(t, t0, t1, to) { return Math.round(to * S.ease.out(S.seg(t, t0, t1))).toLocaleString('en-NZ'); }
+// round 3 (Kev steer, per-frame boundary check): fade the whole frame to the cream background over the last
+// 0.4 s of the scene, so no join is a hard cut (photo/dark panel -> cream, or a full slide -> an empty one).
+export function endFade(t, D, d = 0.3) { // round 4: 0.3 s (course-wide)
+	const p = S.ease.inOut(S.seg(t, D - d, D));
+	if (p <= 0) return;
+	const ctx = S.getCtx();
+	ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = p; ctx.fillStyle = S.C.bg; ctx.fillRect(0, 0, S.W, S.H); ctx.restore();
+}

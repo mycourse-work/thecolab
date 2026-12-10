@@ -12,7 +12,7 @@ const t369 = at(SC, '369'), tUp = at(SC, 'up from'), tIll = at(SC, 'illustrative
 const BX = 120, BY = 520, BW = 1680, BH = 90, TOTAL = 4673;
 const W1 = BW * 3627 / TOTAL, W2 = BW * 671 / TOTAL;
 // two vertical bars
-const BASE = 620, MAXH = 300, BWID = 260;
+const BASE = 560, MAXH = 280, BWID = 260;
 const BARS = [
 	{ x: 260, v: 331, year: '2024/25', col: C.lineStrong, t0: tUp },
 	{ x: 600, v: 369, year: '2025/26', col: C.accent, t0: t369 },
@@ -22,31 +22,19 @@ window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
 	header(t, 1, 'The serious end is growing');
-	// carry-over: the reports bar shrinks into a thin strip under the header
-	const ps = ease.inOut(seg(t, 0, 0.8));
-	const y = lerp(BY, 212, ps), h = lerp(BH, 12, ps);
-	ctx.save(); S.rrect(BX, y, BW, h, lerp(12, 6, ps)); ctx.clip();
-	ctx.fillStyle = C.lineStrong; ctx.fillRect(BX, y, BW, h);
-	ctx.fillStyle = C.accent; ctx.fillRect(BX, y, W1, h);
-	ctx.fillStyle = C.ink2; ctx.fillRect(BX + W1, y, W2, h);
-	ctx.fillStyle = C.bg; ctx.fillRect(BX + W1 - 2, y, 4, h); ctx.fillRect(BX + W1 + W2 - 2, y, 4, h);
-	ctx.restore();
-	// s02's segment labels leave quickly as the bar moves
-	const la = 1 - ease.out(seg(t, 0, 0.3));
+	// s02's bar and labels fade out in place (no leftover strip under the header)
+	const la = 0; // s02 now fades to cream at its end, so no carry-over here
 	if (la > 0.01) {
-		ctx.save(); ctx.globalAlpha = la; ctx.fillStyle = C.ink2;
-		ctx.fillRect(BX + W1 + W2 / 2 - 1.5, BY + BH + 6, 3, 640 - (BY + BH + 6));
-		ctx.fillRect(BX + W1 + W2 + (BW - W1 - W2) / 2 - 1.5, BY + BH + 6, 3, 696 - (BY + BH + 6));
+		ctx.save(); ctx.globalAlpha = la; S.rrect(BX, BY, BW, BH, 12); ctx.clip();
+		ctx.fillStyle = C.lineStrong; ctx.fillRect(BX, BY, BW, BH);
+		ctx.fillStyle = C.accent; ctx.fillRect(BX, BY, W1, BH);
+		ctx.fillStyle = C.ink2; ctx.fillRect(BX + W1, BY, W2, BH);
 		ctx.restore();
-		ctx.save(); ctx.font = S.font('body', 44); const w = ctx.measureText('Individuals ').width; ctx.restore();
-		S.text('Individuals', 120, 676, { size: 44, color: C.accent, alpha: la, bg: C.bg });
-		S.text('3,627', 120 + w, 676, { kind: 'display', size: 48, color: C.accent, alpha: la, bg: C.bg });
-		S.text('Organisations 671', BX + W1 + W2, 676, { size: 36, color: C.ink2, align: 'right', alpha: la, bg: C.bg });
-		S.text('Not specified 375', 1800, 732, { size: 36, color: C.ink2, align: 'right', alpha: la, bg: C.bg });
 	}
 	// baseline under the bars
 	const pb = pop(t, t369, 0.5);
-	ctx.save(); ctx.globalAlpha = pb; ctx.fillStyle = C.lineStrong; ctx.fillRect(230, BASE, 660, 3); ctx.restore();
+	const bx0 = lerp(570, 230, ease.out(seg(t, tUp, tUp + 0.7)));
+	ctx.save(); ctx.globalAlpha = pb; ctx.fillStyle = C.lineStrong; ctx.fillRect(bx0, BASE, 890 - bx0, 4); ctx.restore();
 	// reference line at last year's height, drawn on "up from 331"
 	const pr = ease.out(seg(t, tUp + 0.3, tUp + 1.0));
 	if (pr > 0) {
@@ -61,14 +49,14 @@ window.renderAt = (t) => {
 		ctx.save(); S.rrect(b.x, BASE - bh, BWID, bh, [10, 10, 0, 0]); ctx.fillStyle = b.col; ctx.fill(); ctx.restore();
 		const pv = pop(t, b.t0 + 0.2, 0.5);
 		S.text(String(b.v), b.x + BWID / 2, BASE - hOf(b.v) - 18 + (1 - pv) * 14, { kind: 'display', size: 72, color: b.v === 369 ? C.accent : C.ink, align: 'center', alpha: pv, bg: C.bg });
-		S.text(b.year, b.x + BWID / 2, 664, { size: 36, color: C.ink2, align: 'center', alpha: p, bg: C.bg });
+		S.text(b.year, b.x + BWID / 2, 606, { size: 36, color: C.ink2, align: 'center', alpha: p, bg: C.bg });
 	}
 	const pc = pop(t, at(SC, 'incidents'), 0.6);
-	S.text('Incidents of potential national significance', 120, 720 + (1 - pc) * 12, { kind: 'bodyReg', size: 40, color: C.ink, alpha: pc, bg: C.bg });
+	S.text('Incidents of potential national significance', 120, 672 + (1 - pc) * 12, { kind: 'bodyReg', size: 40, color: C.ink, alpha: pc, bg: C.bg });
 	// calm note card
 	const pn = pop(t, tIll, 0.6);
 	if (pn > 0) {
-		const cx = 1060, cy = 400 + (1 - pn) * 20, cw = 740, ch = 176;
+		const cx = 1060, cy = 330 + (1 - pn) * 20, cw = 740, ch = 176;
 		ctx.save(); ctx.globalAlpha = pn;
 		S.rrect(cx, cy, cw, ch, 20); ctx.fillStyle = E.STATUS.info.bg; ctx.fill();
 		ctx.lineWidth = 2; ctx.strokeStyle = E.STATUS.info.bd; ctx.stroke();
@@ -77,7 +65,7 @@ window.renderAt = (t) => {
 		S.text('NCSC: figures are illustrative,', cx + 48, cy + 76, { size: 40, color: E.STATUS.info.fg, alpha: pn, bg: E.STATUS.info.bg });
 		S.text('not complete', cx + 48, cy + 132, { size: 40, color: E.STATUS.info.fg, alpha: pn, bg: E.STATUS.info.bg });
 	}
-	source('Source: NCSC Cyber Threat Report 2026 · checked 11 Dec 2026', t, -1);
+	source('NCSC · Cyber Threat Report 2026 · checked 11 Dec 2026', t, -1);
 	window.__ready = true;
 };
 window.__ready = true;

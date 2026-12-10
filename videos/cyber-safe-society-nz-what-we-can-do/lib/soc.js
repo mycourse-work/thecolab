@@ -49,14 +49,29 @@ export function photo(img, x, y, w, h, t, dur, o = {}) {
 export function header(eyebrow, title, t, t0 = 0.1, o = {}) {
 	const x = o.x ?? 120, size = o.size ?? 64, maxW = o.maxW ?? 1500;
 	const a = S.appear(t, t0, 0.6), b = S.appear(t, t0 + 0.15, 0.7);
-	if (eyebrow) S.text(eyebrow.toUpperCase(), x, 118 + (1 - a) * 12, { size: 30, color: C.accent, alpha: a, tag: 'eyebrow' });
+	if (eyebrow) S.text(eyebrow.toUpperCase(), x, 92 + (1 - a) * 12, { size: 30, color: C.accent, alpha: a, tag: 'eyebrow' });
 	const lines = S.wrap(title, 'display', size, maxW);
-	lines.forEach((ln, i) => S.text(ln, x, 196 + i * size * 1.12 + (1 - b) * 20, { kind: 'display', size, color: C.ink, alpha: b, tag: 'headline' }));
-	return 196 + (lines.length - 1) * size * 1.12 + 20;
+	lines.forEach((ln, i) => S.text(ln, x, 172 + i * size * 1.12 + (1 - b) * 20, { kind: 'display', size, color: C.ink, alpha: b, tag: 'headline' }));
+	return 172 + (lines.length - 1) * size * 1.12 + 20;
 }
-// Small source line, bottom-left above the caption zone. "Source: X, date".
+// Source line in the reserved band (y 728-800; nothing else may enter it): "Source: <publisher, document> · <date>".
+// 32 px, darkest body ink, x 120, baseline 770 (course standard 1). o.plate: solid cream plate behind it (photo scenes).
 export function source(str, alpha = 1, o = {}) {
-	S.text(str, o.x ?? 120, o.y ?? 782, { kind: 'bodyReg', size: 28, color: C.ink2, alpha, tag: 'source', bg: o.bg });
+	if (o.plate) { const ctx = S.getCtx(); ctx.save(); ctx.font = S.font('bodyReg', 42); const w = ctx.measureText(str).width; ctx.globalAlpha *= alpha; S.rrect((o.x ?? 120) - 18, 724, w + 36, 64, 12); ctx.fillStyle = C.bg; ctx.fill(); ctx.restore(); }
+	S.text(str, o.x ?? 120, o.y ?? 772, { kind: 'bodyReg', size: 42, color: C.ink, alpha, tag: 'source', bg: o.bg ?? C.bg, maxW: 1680 });
+}
+// Fade to the cream background (whole frame) by amount a (0..1): used for photo <-> cream joins.
+export function creamWash(a) {
+	if (a <= 0) return; const ctx = S.getCtx(); ctx.save(); ctx.globalAlpha = Math.min(1, a); ctx.fillStyle = C.bg; ctx.fillRect(0, 0, 1920, 1080); ctx.restore();
+}
+// Plain agency tile (no shield/crest): rounded tile, document glyph, name in text.
+export function docGlyph(cx, cy, s, col = C.accent, lw) {
+	const ctx = S.getCtx(), w = s * 0.72, h = s, x = cx - w / 2, y = cy - h / 2, f = s * 0.24;
+	ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw ?? Math.max(3, s * 0.07); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+	ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w - f, y); ctx.lineTo(x + w, y + f); ctx.lineTo(x + w, y + h); ctx.lineTo(x, y + h); ctx.closePath(); ctx.stroke();
+	ctx.beginPath(); ctx.moveTo(x + w - f, y); ctx.lineTo(x + w - f, y + f); ctx.lineTo(x + w, y + f); ctx.stroke();
+	ctx.beginPath(); for (const k of [0.42, 0.6, 0.78]) { ctx.moveTo(x + w * 0.2, y + h * k); ctx.lineTo(x + w * (k === 0.78 ? 0.6 : 0.8), y + h * k); } ctx.stroke();
+	ctx.restore();
 }
 // Small logo, top-right.
 let logo;
@@ -65,13 +80,11 @@ export async function setupSoc() {
 	logo = await loadImg(new URL('../assets/logo.png', import.meta.url).href);
 	return ctx;
 }
-export function logoTop(alpha = 1, o = {}) {
-	const ctx = S.getCtx(), w = 150, h = (w * logo.height) / logo.width;
-	if (o.plate) { ctx.save(); ctx.globalAlpha = alpha * 0.92; S.rrect(1920 - 90 - w - 18, 70 - 14, w + 36, h + 28, 16); ctx.fillStyle = C.bg; ctx.fill(); ctx.restore(); }
-	ctx.save(); ctx.globalAlpha = alpha * 0.9; ctx.drawImage(logo, 1920 - 90 - w, 70, w, h); ctx.restore();
+export function logoTop() {
+	// no corner logo on content slides: one header pattern across the four lessons (logo is on the title and closing cards)
 }
 
-// ---------- simple glyphs (drawn, not stock): name in bank, shield, phone, chat, sms, lock, check, cross, link, people, clock, key, alert, house
+// ---------- simple glyphs (drawn, not stock): name in bank, phone, chat, sms, lock, check, cross, link, people, clock, key, alert, house
 export function glyph(name, cx, cy, s, col = C.accent, lw) {
 	const ctx = S.getCtx(), r = s / 2;
 	ctx.save(); ctx.translate(cx, cy); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw ?? Math.max(3, s * 0.08); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -81,9 +94,6 @@ export function glyph(name, cx, cy, s, col = C.accent, lw) {
 			ctx.moveTo(-r, -r * 0.35); ctx.lineTo(0, -r); ctx.lineTo(r, -r * 0.35); ctx.closePath(); ctx.stroke(); ctx.beginPath();
 			for (const px of [-0.65, -0.22, 0.22, 0.65]) { ctx.moveTo(px * r, -r * 0.2); ctx.lineTo(px * r, r * 0.6); }
 			ctx.moveTo(-r, r * 0.85); ctx.lineTo(r, r * 0.85); ctx.stroke(); break;
-		case 'shield':
-			ctx.moveTo(0, -r); ctx.lineTo(r * 0.85, -r * 0.6); ctx.lineTo(r * 0.75, r * 0.2); ctx.quadraticCurveTo(r * 0.5, r * 0.75, 0, r); ctx.quadraticCurveTo(-r * 0.5, r * 0.75, -r * 0.75, r * 0.2); ctx.lineTo(-r * 0.85, -r * 0.6); ctx.closePath(); ctx.stroke();
-			ctx.beginPath(); ctx.moveTo(-r * 0.32, 0); ctx.lineTo(-r * 0.05, r * 0.28); ctx.lineTo(r * 0.38, -r * 0.25); ctx.stroke(); break;
 		case 'phone':
 			ctx.moveTo(-r * 0.75, -r * 0.55); ctx.quadraticCurveTo(-r * 0.75, -r * 0.95, -r * 0.35, -r * 0.9); ctx.lineTo(-r * 0.2, -r * 0.5); ctx.lineTo(-r * 0.4, -r * 0.25);
 			ctx.quadraticCurveTo(-r * 0.1, r * 0.25, r * 0.25, r * 0.4); ctx.lineTo(r * 0.5, r * 0.2); ctx.lineTo(r * 0.9, r * 0.35); ctx.quadraticCurveTo(r * 0.95, r * 0.75, r * 0.55, r * 0.75);
@@ -118,7 +128,7 @@ export function glyph(name, cx, cy, s, col = C.accent, lw) {
 // ---------- lesson 3: the "map" of six places, carried through scenes s03-s09 ----------
 export const PLACES = [
 	{ key: 'bank', name: 'Your bank', job: 'Money lost', glyph: 'bank' },
-	{ key: 'ncsc', name: 'NCSC', job: 'Report it', glyph: 'shield' },
+	{ key: 'ncsc', name: 'NCSC', job: 'Report it', glyph: 'phone' }, // lesson 3 helper, unused here; no shield glyphs (standard 3)
 	{ key: 'police', name: 'Police', job: '111 or 105', glyph: 'phone' },
 	{ key: 'netsafe', name: 'Netsafe', job: 'Online harm', glyph: 'chat' },
 	{ key: 'dia', name: '7726', job: 'Scam texts', glyph: 'sms' },
@@ -145,16 +155,26 @@ export const CIRCLES = [
 	{ key: 'club', name: 'Club or group' },
 	{ key: 'community', name: 'Community' },
 ];
-// Small badge of the three circles at top-right (x ~1500..1840, y 60..240), active highlighted.
-export function circlesBadge(active, a = 1) {
-	const ctx = S.getCtx(), cx = 1700, cy = 175, R = [40, 72, 104];
-	ctx.save(); ctx.globalAlpha *= a;
-	for (let i = 2; i >= 0; i--) {
-		ctx.beginPath(); ctx.arc(cx, cy, R[i], 0, Math.PI * 2);
-		ctx.fillStyle = CIRCLES[i].key === active ? C.accent : i === 0 ? '#D7ECF8' : i === 1 ? '#E7F2F9' : '#F1F6F9';
-		ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.accentLine; ctx.stroke();
-	}
-	ctx.restore();
-	const i = CIRCLES.findIndex((c) => c.key === active);
-	if (i >= 0) S.text(CIRCLES[i].name, cx, cy + R[2] + 44, { size: 30, color: C.accent, align: 'center', alpha: a, tag: 'badge' });
+// Round 4: no corner trackers on content slides (course template). The old top-right three-circle badge is retired;
+// the circle a scene belongs to is named in its eyebrow instead. Kept as a no-op so scene code stays simple.
+export function circlesBadge() {}
+
+// Every scene except the last ends with a 0.3 s fade to the cream background, so no join is a hard cut
+// (steer 11 Dec: joins are checked per frame). Wraps whatever renderAt the scene installs (as lessons 1-2).
+{
+	let wrapped;
+	Object.defineProperty(window, 'renderAt', {
+		configurable: true,
+		get() { return wrapped; },
+		set(f) {
+			wrapped = (t) => {
+				f(t);
+				const D = window.SCENE && window.SCENE.duration, ids = Object.keys((window.TL && window.TL.scenes) || {});
+				const last = ids[ids.length - 1];
+				if (!D || (last && new RegExp(last + '\\.html$').test(location.pathname))) return;
+				const a = S.ease.inOut(S.clamp((t - (D - 0.3)) / 0.3));
+				if (a > 0) { const c = S.getCtx(); c.save(); c.globalAlpha = a; c.fillStyle = C.bg; c.fillRect(0, 0, 1920, 1080); c.restore(); }
+			};
+		},
+	});
 }

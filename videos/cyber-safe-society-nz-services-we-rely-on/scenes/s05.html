@@ -2,15 +2,15 @@
 <script type="module">
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
-import { at, dur, header, source, pop } from '../lib/soc.js';
+import { at, dur, header, source, pop, endFade } from '../lib/soc.js';
 await E.setup();
 const { C, ease, seg, lerp, clamp } = S;
 const SC = 's05', D = dur(SC);
 window.SCENE = { duration: D };
-const CH2 = ['Why it matters', 'Shared suppliers', 'What good looks like', 'Where you come in', 'This week'];
+const CH2 = ['Why it matters', 'How attacks get in', 'What good looks like', 'Where you come in', 'This week'];
 const RED = E.STATUS.stop.solid;
 const tMay = at(SC, 'May'), tPlat = at(SC, 'a learning'), tUsed = at(SC, 'used by some major tertiary providers');
-const tBreach = at(SC, 'breached'), tEst = at(SC, 'an estimated'), tStu = at(SC, 'students');
+const tBreach = at(SC, 'breached'), tEst = at(SC, 'an estimated'), t110 = at(SC, '110,000'), t120 = at(SC, '120,000'), tStu = at(SC, 'students');
 // platform node (left), campus cards (right)
 const NX = 120, NY = 300, NW = 460, NH = 140;
 const CX = 1260, CW = 440, CHt = 76, CYS = [262, 360, 458, 556];
@@ -18,13 +18,18 @@ function mix(a, b, p) {
 	const pa = a.match(/\w\w/g).map((h) => parseInt(h, 16)), pb = b.match(/\w\w/g).map((h) => parseInt(h, 16));
 	return 'rgb(' + pa.map((v, i) => Math.round(v + (pb[i] - v) * clamp(p))).join(',') + ')';
 }
-// small campus glyph: building with a pediment
+// small graduation-cap glyph (tertiary study), not a pediment (read as a bank or court)
 function campus(cx, cy, a) {
 	const ctx = S.getCtx();
-	ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = C.heading;
-	ctx.beginPath(); ctx.moveTo(cx - 26, cy - 10); ctx.lineTo(cx, cy - 24); ctx.lineTo(cx + 26, cy - 10); ctx.closePath(); ctx.fill();
-	for (let i = 0; i < 4; i++) ctx.fillRect(cx - 21 + i * 13, cy - 7, 6, 22);
-	ctx.fillRect(cx - 28, cy + 16, 56, 6);
+	ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = C.heading; ctx.strokeStyle = C.heading;
+	// board (flat diamond)
+	ctx.beginPath(); ctx.moveTo(cx - 32, cy - 6); ctx.lineTo(cx, cy - 20); ctx.lineTo(cx + 32, cy - 6); ctx.lineTo(cx, cy + 8); ctx.closePath(); ctx.fill();
+	// cap band under the board
+	ctx.beginPath(); ctx.moveTo(cx - 18, cy + 1); ctx.lineTo(cx - 18, cy + 14); ctx.quadraticCurveTo(cx, cy + 24, cx + 18, cy + 14); ctx.lineTo(cx + 18, cy + 1); ctx.lineTo(cx, cy + 8); ctx.closePath(); ctx.fill();
+	// tassel
+	ctx.lineWidth = 3; ctx.lineCap = 'round';
+	ctx.beginPath(); ctx.moveTo(cx + 24, cy - 4); ctx.lineTo(cx + 24, cy + 14); ctx.stroke();
+	ctx.beginPath(); ctx.arc(cx + 24, cy + 17, 4, 0, Math.PI * 2); ctx.fill();
 	ctx.restore();
 }
 window.renderAt = (t) => {
@@ -53,7 +58,7 @@ window.renderAt = (t) => {
 		S.text('Tertiary provider', CX + 100, y + CHt / 2 + 2, { size: 36, color: C.ink, baseline: 'middle', alpha: pa, bg: C.surface });
 	});
 	// platform node, red on "breached"
-	const pn = pop(t, tPlat, 0.6);
+	const pn = pop(t, tMay, 0.6); // round 3: main visual up by ~1.2 s (was "a learning" 2.3 s)
 	if (pn > 0) {
 		ctx.save(); ctx.globalAlpha = pn;
 		ctx.shadowColor = 'rgba(38,51,65,0.16)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10;
@@ -65,17 +70,22 @@ window.renderAt = (t) => {
 	}
 	const pm = pop(t, tMay, 0.5);
 	if (pm > 0) S.chip('May 2026', NX, 222 + (1 - pm) * 10, { size: 30, alpha: pm });
-	const pb = pop(t, tBreach + 0.2, 0.5);
-	if (pb > 0) {
-		ctx.save(); ctx.font = S.font('body', 36); const w = ctx.measureText('Breached').width + 40; ctx.restore();
-		E.badge('Breached', NX + NW - w + 24, NY - 34 + (1 - pb) * -8, 'stop', { size: 36, alpha: pb });
-	}
+	// "Breached" pill sits on the node's lower left edge, clear of the connector lines (they leave from the right edge)
+	const pb = pop(t, tBreach, 0.5);
+	if (pb > 0) E.badge('Breached', NX + 28, NY + NH - 30 + (1 - pb) * 8, 'stop', { size: 36, alpha: pb });
 	// the estimate: the whole range slides in on "an estimated" (no count-up through non-fact numbers)
-	const p1 = pop(t, tEst, 0.6);
-	if (p1 > 0) S.text('110,000–120,000', 112, 648 + (1 - p1) * 16, { kind: 'display', size: 120, color: C.ink, alpha: p1, bg: C.bg });
-	const pl = pop(t, tStu, 0.6);
-	S.text('students and staff: data taken (estimate)', 120, 714 + (1 - pl) * 12, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: pl, bg: C.bg });
-	source('Source: NCSC Cyber Threat Report 2026, Judgement 3 · checked 11 Dec 2026', t, 0.6);
+	// round 2: "110,000" and its caption on "110,000", then "–120,000" on its word (each part enters at its final value)
+	// round 4: the whole range "110,000–120,000" arrives at once on "110,000" (no part shown alone: STANDARDS 2)
+	const p1 = pop(t, t110, 0.6);
+	if (p1 > 0) {
+		const sc = lerp(0.96, 1, p1);
+		ctx.save(); ctx.translate(112, 628); ctx.scale(sc, sc);
+		S.text('110,000–120,000', 0, 0, { kind: 'display', size: 120, color: C.ink, alpha: p1, bg: C.bg });
+		ctx.restore();
+		S.text('students and staff: data taken (estimate)', 120, 690 + (1 - p1) * 12, { kind: 'bodyReg', size: 40, color: C.ink, alpha: p1, bg: C.bg });
+	}
+	source('NCSC · Cyber Threat Report 2026, Judgement 3 · checked 11 Dec 2026', t, 0.6);
+	endFade(t, D);
 	window.__ready = true;
 };
 window.__ready = true;

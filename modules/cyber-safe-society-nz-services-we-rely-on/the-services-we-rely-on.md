@@ -46,13 +46,13 @@ People are targeted too. The NCSC says social engineering, meaning tricking peop
 
 ## The basics that protect a service
 
-The NCSC says "most common cybercrime could be prevented if businesses and organisations took simple actions to protect credentials and identify data, using tools such as multi-factor authentication, long strong passwords, passkeys and software allow lists."
+The NCSC says "most common cybercrime could be prevented if businesses and organisations took simple actions to protect credentials and identify data, using tools such as multi-factor authentication, long strong passwords, passkeys and software allow lists." Multi-factor authentication includes two-factor authentication (2FA): a second check, like a code sent to your phone.
 
-Its 2026 report lists the common factors across many incidents: no multi-factor authentication, more people with access than need it, and poor separation of data. It recommends basic controls including:
+Its 2026 report lists the common factors across many incidents: no two-factor authentication (2FA), more people with access than need it, and poor separation of data. It recommends basic controls including:
 
-- [ ] **Multi-factor authentication** on all systems, accounts and profiles
+- [ ] **Two-factor authentication (2FA)** on all systems, accounts and profiles
 - [ ] **Least privilege:** limiting who is authorised to access what
-- [ ] **Patch management:** applying security updates
+- [ ] **Keeping software up to date:** applying security updates (sometimes called patching)
 - [ ] **Network segmentation:** keeping systems separated so one compromise does not reach everything
 - [ ] **Firewall protection and encryption**
 
@@ -101,7 +101,7 @@ Being affected by a breach is not your fault. Own Your Online reminds people tha
 
 - [ ] **On a board or committee?** Ask how cyber risks reach the table, and whether anyone has checked the security of your main outside services. The builder above gives you the words.
 - [ ] **Check how your school, clinic and council contact you.** Note the official website and phone number for each, so you can check any unexpected message against them.
-- [ ] **Report anything suspicious** to the NCSC at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/).
+- [ ] **Report anything suspicious** to the NCSC: report online at [ncsc.govt.nz/report](https://www.ncsc.govt.nz/report/) or call 0800 114 115.
 
 ## Sources
 

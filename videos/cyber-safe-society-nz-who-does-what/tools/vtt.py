@@ -5,7 +5,7 @@ Run from this video's folder: python3 tools/vtt.py <out.vtt>"""
 import json, pathlib, sys
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
-KEEP = ["New Zealand", "New Zealanders", "0800 114 115", "Privacy Commissioner", "Department of Internal Affairs",
+KEEP = ["New Zealand", "New Zealanders", "0800 114 115", "0508 638 723", "Protect our communities", "What each of us can do", "Privacy Commissioner", "Department of Internal Affairs",
         "National Cyber Security Centre", "Own Your Online", "two-step verification", "Privacy Act", "bank details",
         "serious harm", "scam text", "official alert link"]
 MAXC = 42

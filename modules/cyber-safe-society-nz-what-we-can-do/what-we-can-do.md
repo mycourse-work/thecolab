@@ -1,5 +1,7 @@
 # What each of us can do
 
+Allow 10 minutes.
+
 Most online safety advice talks to you as one person with one phone. But scams and attacks land on families, clubs and whole communities, and the people around us are often the best protection we have. This lesson works through three circles: your family, the clubs and groups you belong to, and the wider community.
 
 > **Important:** General information only, not professional security advice. Checked 11 December 2026.
@@ -19,13 +21,13 @@ So the people who keep a scam from spreading are not only experts. They are the 
 
 **Be the person they can ring.** Say it out loud: "If anything asks for money, a code or a login, ring me first. I will never be annoyed."
 
-**Agree one rule for urgent calls and messages.** If a call or message feels urgent, hang up, then call back on a number you look up yourself. Own Your Online's advice on scam calls is to contact the organisation directly through its official phone number. That one habit protects against fake bank calls, fake Police calls, and people pretending to be the NCSC.
+**Agree one rule for urgent calls and messages.** If a call or message feels urgent, hang up. Then look up the number yourself, and call back. Own Your Online's advice on scam calls is to contact the organisation directly through its official phone number. That one habit protects against fake bank calls, fake Police calls, and people pretending to be the NCSC.
 
 **Offer an hour of help.** Sit down together and work through Own Your Online's five quick steps:
 
 - [ ] Turn on automatic updates for the phone, tablet and computer, and their apps.
 - [ ] Swap short passwords for long passphrases: four or more random words. A password manager can remember them.
-- [ ] Turn on two-step verification (also called two-factor authentication) for email, banking and social media. Own Your Online suggests choosing an option other than a text message where there is one, though text codes are still better than nothing.
+- [ ] Turn on two-factor authentication (2FA) for email, banking and social media: a second check, like a code sent to your phone. Own Your Online suggests choosing an option other than a text message where there is one, though text codes are still better than nothing.
 - [ ] Set social media profiles to private or friends only.
 - [ ] Practise thinking before clicking: check a surprising link by going to the website or app yourself.
 
@@ -37,7 +39,7 @@ So the people who keep a scam from spreading are not only experts. They are the 
 | "Why didn't you check with me?" | "Let's ring the bank now, then report it together." |
 | "Don't tell anyone." | "Lots of people get caught. Reporting helps stop the next one." |
 
-Then follow the order from the last lesson: the bank first (it can try to reverse the payment), then a report to the NCSC. Be ready for a follow-up "recovery" offer: Own Your Online warns not to send money to anyone who says they can get lost money back.
+Then follow the order from lesson 3, Who does what in New Zealand: the bank first (it can try to reverse the payment), then a report to the NCSC. Be ready for a follow-up "recovery" offer: Own Your Online warns not to send money to anyone who says they can get lost money back.
 
 ## Circle 2: clubs, charities and community groups
 
@@ -49,7 +51,7 @@ Sports clubs, church groups, kapa haka groups, playcentres, residents' associati
 
 1. **Who is our privacy officer?** If nobody, appoint one. Their job is to make sure the group follows the Privacy Act, including if something goes wrong.
 2. **How do we check a change of bank details?** Own Your Online's guidance: treat any request to change payment details as suspicious, and check it by phone or text using contact details you already have or that are publicly listed, never the ones in the message. Write this into the treasurer's routine so nobody feels awkward checking.
-3. **Which accounts do we have, and who can get in?** List the group's email, social media, website, bank and booking accounts. Give each a long passphrase and two-step verification.
+3. **Which accounts do we have, and who can get in?** List the group's email, social media, website, bank and booking accounts. Give each a long passphrase and two-factor authentication (2FA).
 4. **Where are the member lists?** Keep them where only the people who need them can see them.
 5. **What do we do on a bad day?** If an account is taken over, report it to the NCSC. If member details are exposed and the breach is likely to cause serious harm, the Privacy Act says the club must report it to its Office (through NotifyUs) and tell the people affected.
 

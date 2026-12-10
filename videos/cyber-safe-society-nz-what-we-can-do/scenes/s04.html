@@ -9,19 +9,19 @@ const SID = 's04', D = sceneDur(SID);
 window.SCENE = { duration: D };
 const { C } = S;
 
-const tCall = at(SID, 'call') - 0.3;
+const tCall = 0.15; // round 3: the phone and the example call arrive together (never an empty phone), complete by ~0.65 s
 const tHang = at(SID, 'hang up');
 const tBtn = tHang - 0.5;
-// steps enter on their own words ("call back" is spoken before "look up"), placeholders show the order
+// steps enter on their own words, in the order you do them (the voice now says them in that order too)
 const STEPS = [
 	{ label: 'Hang up', t: tHang - 0.3, w: 360, icon: 'hangup' },
-	{ label: 'Look up the number yourself', t: at(SID, 'look up') - 0.5, w: 480, icon: 'search' },
-	{ label: 'Call back', t: at(SID, 'call back') - 0.45, w: 360, icon: 'callback' },
+	{ label: 'Look up the number yourself', t: at(SID, 'look up') - 0.45, w: 480, icon: 'search' },
+	{ label: 'Call back', t: at(SID, 'call back') - 0.65, w: 360, icon: 'callback' }, // fully up ~2.2 s before the scene ends
 ];
 const FX = 520, FGAP = 60, FY = 400, FH = 270;
 let fx = FX; STEPS.forEach((s) => { s.x = fx; fx += s.w + FGAP; });
 
-const PH = { x: 120, y: 255, w: 330, h: 530 };
+const PH = { x: 120, y: 250, w: 330, h: 430 }; // ends 680 (+ shadow): clear of the source band
 
 function hangGlyph(cx, cy, s, col) {
 	const ctx = S.getCtx(); ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.PI * 0.75); glyph('phone', 0, 0, s, col); ctx.restore();
@@ -40,53 +40,48 @@ function arrow(x0, x1, y, col, a) {
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	header(null, 'One simple rule', t, -1, { maxW: 1380 });
+	header('Family', 'One simple rule', t, -1, { maxW: 1380 });
 
-	// ---- the phone (present from frame 0; dims once the call is ended so the flow leads)
+	// ---- the phone (arrives with the call on it; dims once the call is ended so the flow leads)
 	const dim = 0.5 * S.ease.inOut(S.seg(t, tHang + 0.5, tHang + 1.2)); // wash toward the background
 	const cA = S.appear(t, tCall, 0.5);
 	const drop = S.seg(t, tHang + 0.1, tHang + 0.55), dropE = Math.pow(drop, 2.2); // ease-in exit
 	const callA = cA * (1 - drop);
 	const btnA = S.appear(t, tBtn, 0.35) * (1 - S.seg(t, tHang + 0.3, tHang + 0.6));
 	const press = Math.sin(Math.PI * S.seg(t, tHang - 0.15, tHang + 0.25));
-	S.phone(PH.x, PH.y, PH.w, PH.h, (c, ix, iy, iw, ih) => {
+	S.phone(PH.x, PH.y + (1 - cA) * 24, PH.w, PH.h, (c, ix, iy, iw, ih) => {
+		// round 4: the hang-up button is drawn under the call card and its press ring is small, so it never covers the message text
+		if (btnA > 0.001) {
+			const bx = ix + iw / 2, by = iy + ih - 48, r = 38 * (1 + 0.12 * press);
+			c.save(); c.globalAlpha = btnA;
+			if (press > 0) { c.beginPath(); c.arc(bx, by, 46 + 10 * S.seg(t, tHang - 0.15, tHang + 0.35), 0, Math.PI * 2); c.strokeStyle = RED; c.lineWidth = 4; c.globalAlpha = btnA * (1 - S.seg(t, tHang - 0.15, tHang + 0.35)); c.stroke(); c.globalAlpha = btnA; }
+			c.beginPath(); c.arc(bx, by, r, 0, Math.PI * 2); c.fillStyle = RED; c.fill();
+			hangGlyph(bx, by, 46, '#FFFFFF'); c.restore();
+		}
 		if (callA > 0.001) {
 			// "Example" label + the urgent call card
-			S.chip('Example', ix + 22, iy + 46 + dropE * 40, { size: 28, fill: AMBERSOFT, stroke: '#E9C98E', color: AMBER, alpha: callA });
+			S.chip('Example', ix + 22, iy + 36 - dropE * 40, { size: 28, fill: AMBERSOFT, stroke: '#E9C98E', color: AMBER, alpha: callA });
 			const lines = S.wrap('Urgent: your account is locked', 'body', 36, iw - 76);
-			const cx = ix + 16, cy = iy + 112 + (1 - cA) * -24 + dropE * 260, cw = iw - 32, chh = 96 + lines.length * 46;
-			c.save(); c.translate(cx + cw / 2, cy + chh / 2); c.rotate(dropE * 0.12); c.translate(-(cx + cw / 2), -(cy + chh / 2));
+			const cx = ix + 16, cy = iy + 96 + (1 - cA) * -24 - dropE * 40, cw = iw - 32, chh = 76 + lines.length * 42; // ends ~iy+298: the hang-up button below never covers the text
+			c.save(); c.translate(cx + cw / 2, cy + chh / 2); c.rotate(0); c.translate(-(cx + cw / 2), -(cy + chh / 2)); // round 4: the ended call fades and lifts away (it used to drop under the hang-up button)
 			S.card(cx, cy, cw, chh, { alpha: callA, r: 22 });
 			c.save(); c.globalAlpha = callA; glyph('phone', cx + 46, cy + 46, 40, C.accent); c.restore();
-			lines.forEach((ln, i) => S.text(ln, cx + 22, cy + 120 + i * 46, { size: 36, color: C.ink, alpha: callA, bg: C.surface, tag: 'call' }));
+			lines.forEach((ln, i) => S.text(ln, cx + 22, cy + 100 + i * 42, { size: 36, color: C.ink, alpha: callA, bg: C.surface, tag: 'call' }));
 			c.restore();
 		}
 		const endA = S.appear(t, tHang + 0.5, 0.5);
 		if (endA > 0) S.text('Call ended', ix + iw / 2, iy + ih / 2, { size: 36, color: C.ink2, align: 'center', alpha: endA, bg: C.surface2, tag: 'ended' });
-		if (btnA > 0.001) {
-			const bx = ix + iw / 2, by = iy + ih - 72, r = 46 * (1 + 0.12 * press);
-			c.save(); c.globalAlpha = btnA;
-			if (press > 0) { c.beginPath(); c.arc(bx, by, 46 + 30 * S.seg(t, tHang - 0.15, tHang + 0.35), 0, Math.PI * 2); c.strokeStyle = RED; c.lineWidth = 4; c.globalAlpha = btnA * (1 - S.seg(t, tHang - 0.15, tHang + 0.35)); c.stroke(); c.globalAlpha = btnA; }
-			c.beginPath(); c.arc(bx, by, r, 0, Math.PI * 2); c.fillStyle = RED; c.fill();
-			hangGlyph(bx, by, 50, '#FFFFFF'); c.restore();
-		}
-	});
+	}, { alpha: cA });
 	if (dim > 0) { ctx.save(); ctx.globalAlpha = dim; ctx.fillStyle = C.bg; ctx.fillRect(PH.x - 60, PH.y - 50, PH.w + 120, PH.h + 120); ctx.restore(); }
 
-	// ---- the flow (the hero): placeholders appear with step 1, each step fills on its word
-	const p0 = S.appear(t, STEPS[0].t, 0.5);
+	// ---- the flow (the hero). Round 3: no dashed placeholder slots. Each step card arrives complete on its word,
+	// and the arrow into it arrives with it.
 	const midY = FY + FH / 2;
 	STEPS.forEach((s, i) => {
 		const p = S.appear(t, s.t, 0.55);
-		if (i > 0 && p0 > 0 && p < 1) {
-			ctx.save(); ctx.globalAlpha = p0 * (1 - p); ctx.setLineDash([10, 10]); ctx.lineWidth = 3; ctx.strokeStyle = C.lineStrong;
-			S.rrect(s.x, FY, s.w, FH, 22); ctx.stroke(); ctx.restore();
-		}
-		if (i > 0 && p0 > 0) {
-			const both = Math.min(S.appear(t, STEPS[i - 1].t, 0.55), p);
+		if (i > 0 && p > 0) {
 			const x0 = STEPS[i - 1].x + STEPS[i - 1].w + 10, x1 = s.x - 10;
-			arrow(x0, x1, midY, C.lineStrong, p0 * (1 - both));
-			arrow(x0, x1, midY, C.accent, both);
+			arrow(x0, x1, midY, C.accent, p);
 		}
 		if (p <= 0) return;
 		const dy = (1 - p) * 20;
@@ -102,7 +97,7 @@ window.renderAt = (t) => {
 		lines.forEach((ln, k) => S.text(ln, gx, by + k * 54, { size: 44, color: C.ink, align: 'center', alpha: p, bg: C.surface, tag: 'step' }));
 	});
 
-	source('Source: Own Your Online, Recognise scam calls', p0, { x: FX });
+	source('Own Your Online · Recognising scam calls · checked 11 Dec 2026', S.appear(t, tCall, 0.5));
 	circlesBadge('family');
 };
 window.__ready = true;

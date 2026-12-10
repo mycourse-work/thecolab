@@ -2,21 +2,21 @@
 <script src="timeline.js"></script>
 <script type="module">
 // s07: don't say this (grey, struck out) -> say this (big accent bubble).
-import { S, at, setupSoc, sceneDur, circlesBadge, glyph, RED, REDSOFT, GREEN } from '../lib/soc.js';
+import { S, at, header, setupSoc, sceneDur, creamWash, circlesBadge, glyph, RED, REDSOFT, GREEN } from '../lib/soc.js';
 await setupSoc();
 const SID = 's07', D = sceneDur(SID);
 window.SCENE = { duration: D };
 const { C } = S;
 const ctx = S.getCtx();
 const GREY = '#E6E2DA', GREYINK = C.ink2;
-const tStrike = at(SID, 'fall'), tTry = at(SID, 'try') - 0.2, tThanks = at(SID, 'thanks') - 0.45, tLets = at(SID, 'lets') - 0.45;
+const tB1 = at(SID, 'skip') - 0.2, tStrike = at(SID, 'fall'), tTry = at(SID, 'try') - 0.2, tThanks = at(SID, 'thanks') - 0.45, tLets = at(SID, 'lets') - 0.45;
 const measure = (s, size) => { ctx.save(); ctx.font = S.font('body', size); const w = ctx.measureText(s).width; ctx.restore(); return w; };
 // bubble 1 (don't say)
-const B1 = 'How did you fall for that?', S1 = 44, W1 = measure(B1, S1) + 96, H1 = 116, X1 = 160, Y1 = 262;
+const B1 = 'How did you fall for that?', S1 = 44, W1 = measure(B1, S1) + 96, H1 = 116, X1 = 160, Y1 = 252;
 // bubble 2 (say this)
 const L1 = 'Thanks for telling me.', L2 = 'Let’s ring the bank, then report it together.';
-const SA = 80, SB = 52, X2 = 340, Y2 = 452, P2 = 70;
-const W2 = Math.max(measure(L1, SA), measure(L2, SB)) + 2 * P2, H2a = 172, H2b = 292;
+const SA = 76, SB = 50, X2 = 340, Y2 = 398, P2 = 66; // bubble 2 + tail end ~688 (source band clear)
+const W2 = Math.max(measure(L1, SA), measure(L2, SB)) + 2 * P2, H2a = 160, H2b = 264;
 // a chat bubble with tail at bottom-left (own path so we can stroke it)
 function chatBubble(x, y, w, h, fill, stroke) {
 	ctx.beginPath(); ctx.roundRect(x, y, w, h, 28);
@@ -33,8 +33,9 @@ function badgeDot(cx, cy, r, p, fill, g) {
 }
 window.renderAt = (t) => {
 	S.begin();
-	// bubble 1: on screen from frame 0, struck out on "skip"
-	const dim = 1 - 0.3 * S.seg(t, tThanks, tThanks + 0.6);
+	header('Family', 'What to say instead', t, 0.1, { maxW: 1380 }); // round 4: this scene had no header
+	// bubble 1: comes in on "skip" (not shown un-negated before its words), struck out on "fall"
+	const dim = S.appear(t, tB1, 0.4) * (1 - 0.3 * S.seg(t, tThanks, tThanks + 0.6));
 	ctx.save(); ctx.globalAlpha = dim; chatBubble(X1, Y1, W1, H1, GREY, C.lineStrong); ctx.restore();
 	const ty1 = Y1 + H1 / 2 + 2;
 	S.text(B1, X1 + 48, ty1, { size: S1, color: GREYINK, baseline: 'middle', bg: GREY, alpha: dim, tag: 'b1' });
@@ -44,30 +45,23 @@ window.renderAt = (t) => {
 		ctx.beginPath(); ctx.moveTo(X1 + 36, ty1); ctx.lineTo(X1 + 36 + (W1 - 72) * k, ty1); ctx.stroke(); ctx.restore();
 	}
 	badgeDot(X1 + W1 + 4, Y1 + 8, 34, S.seg(t, tStrike + 0.15, tStrike + 0.55), RED, 'cross');
-	// typing dots on "Try", then bubble 2
-	const typ = S.appear(t, tTry, 0.35) * (1 - S.seg(t, tThanks, tThanks + 0.2));
-	if (typ > 0) {
-		ctx.save(); ctx.globalAlpha = typ; chatBubble(X2, Y2 + 20, 200, 110, C.accent); ctx.restore();
-		for (let i = 0; i < 3; i++) {
-			const b = Math.sin((t - tTry) * 6 - i * 0.9) * 0.5 + 0.5;
-			ctx.save(); ctx.globalAlpha = typ * (0.55 + 0.45 * b); ctx.fillStyle = '#FFFFFF';
-			ctx.beginPath(); ctx.arc(X2 + 60 + i * 40, Y2 + 75 - b * 6, 11, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-		}
-	}
+	// round 5: no typing bubble (it was a placeholder in the reply slot); the reply bubble arrives complete on "Thanks"
 	const a2 = S.appear(t, tThanks, 0.55);
 	if (a2 > 0) {
 		const grow = S.ease.inOut(S.seg(t, tLets, tLets + 0.5));
 		const h = S.lerp(H2a, H2b, grow), sc = S.lerp(0.92, 1, a2);
 		ctx.save(); ctx.translate(X2, Y2 + h); ctx.scale(sc, sc); ctx.translate(-X2, -(Y2 + h));
-		ctx.save(); ctx.globalAlpha = a2; ctx.shadowColor = 'rgba(3,109,160,0.25)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+		ctx.save(); ctx.globalAlpha = a2; ctx.shadowColor = 'rgba(3,109,160,0.22)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
 		chatBubble(X2, Y2, W2, h, C.accent); ctx.restore();
-		S.text(L1, X2 + P2, Y2 + 86 + SA * 0.35, { size: SA, color: '#FFFFFF', alpha: a2, bg: C.accent, tag: 'b2' });
+		S.text(L1, X2 + P2, Y2 + 80 + SA * 0.35, { size: SA, color: '#FFFFFF', alpha: a2, bg: C.accent, tag: 'b2' });
 		const a3 = S.appear(t, tLets + 0.15, 0.5);
-		if (a3 > 0) S.text(L2, X2 + P2, Y2 + 212 + (1 - a3) * 10, { size: SB, color: '#FFFFFF', alpha: a3 * a2, bg: C.accent, tag: 'b2' });
+		if (a3 > 0) S.text(L2, X2 + P2, Y2 + 196 + (1 - a3) * 10, { size: SB, color: '#FFFFFF', alpha: a3 * a2, bg: C.accent, tag: 'b2' });
 		ctx.restore();
 		badgeDot(X2 + W2 + 4, Y2 + 8, 40, S.seg(t, tThanks + 0.35, tThanks + 0.75), GREEN, 'check');
 	}
 	circlesBadge('family');
+	// round 3: the big blue bubble fades to the cream over the last 0.4 s (the cut to s08 was a 25/255 per-frame jump)
+	creamWash(S.ease.inOut(S.seg(t, D - 0.4, D)));
 };
 window.__ready = true;
 </script></body></html>

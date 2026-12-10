@@ -1,0 +1,17 @@
+{
+  "id": "cyber-safe-society-nz",
+  "title": "Protect our communities",
+  "coverImage": "cover.png",
+  "description": "A free, plain-English course for New Zealanders who care about their council, school, clinic, club, whānau and the country. Learn why cyber security is everyone's problem, how shared services get hit, who to tell in New Zealand when something goes wrong, and the few habits each of us can share with family, clubs and community groups. Based on publicly available guidance from the NCSC, Own Your Online and other New Zealand agencies.",
+  "estimatedDuration": "60 minutes, plus a 2-minute welcome",
+  "welcomePath": "welcome.md",
+  "quizPassingThreshold": 80,
+  "quizMaxAttempts": 10,
+  "quizRevealMode": "immediate",
+  "modules": [
+    "cyber-safe-society-nz-everyones-problem",
+    "cyber-safe-society-nz-services-we-rely-on",
+    "cyber-safe-society-nz-who-does-what",
+    "cyber-safe-society-nz-what-we-can-do"
+  ]
+}

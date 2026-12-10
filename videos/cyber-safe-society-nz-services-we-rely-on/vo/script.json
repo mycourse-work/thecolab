@@ -6,12 +6,16 @@
    "chapter": 1,
    "clips": [
     [
-     "Think about one ordinary week: the council’s water, the school, the medical centre, the pharmacy.",
-     "Think about one ordinary week: the council's water, the school, the medical centre, the pharmacy."
+     "One ordinary week: water, school, the medical centre, the pharmacy.",
+     "One ordinary week: water, school, the medical centre, the pharmacy."
     ],
     [
-     "Many of these services rely on outside platforms and suppliers.",
-     "Many of these services rely on outside platforms and suppliers."
+     "Many rely on outside platforms and suppliers.",
+     "Many rely on outside platforms and suppliers."
+    ],
+    [
+     "Lesson 2: the services we rely on.",
+     "Lesson two: the services we rely on."
     ]
    ]
   },
@@ -24,8 +28,16 @@
      "In the year to June twenty twenty-six, three sectors were hardest hit by incidents of potential national significance."
     ],
     [
-     "Public administration, which includes local councils. Health and social assistance. And education and training.",
-     "Public administration, which includes local councils. Health and social assistance. And education and training."
+     "Public administration, including local councils.",
+     "Public administration, including local councils."
+    ],
+    [
+     "Health and social assistance.",
+     "Health and social assistance."
+    ],
+    [
+     "And education and training.",
+     "And education and training."
     ]
    ]
   },
@@ -34,14 +46,15 @@
    "chapter": 1,
    "clips": [
     [
-     "Public administration had a third of those incidents.",
-     "Public administration had a third of those incidents."
+     "Public administration had a third of them.",
+     "Public administration had a third of them."
     ],
     [
-     "And the NCSC saw attacks on health care and education double.",
-     "And the N C S C saw attacks on health care and education double."
+     "Attacks on health care and education doubled.",
+     "Attacks on health care and education doubled."
     ]
-   ]
+   ],
+   "hold": 0.1
   },
   {
    "id": "s04",
@@ -52,8 +65,12 @@
      "A common way in is a shared supplier."
     ],
     [
-     "In February 2026, a hacked medication management platform disrupted many aged care facilities, hospices and community pharmacies.",
-     "In February twenty twenty-six, a hacked medication management platform disrupted many aged care facilities, hospices and community pharmacies."
+     "In February 2026, a medication management platform was hacked.",
+     "In February twenty twenty-six, a medication management platform was hacked."
+    ],
+    [
+     "It disrupted aged care, hospices and community pharmacies.",
+     "It disrupted aged care, hospices and community pharmacies."
     ],
     [
      "Some patient records were altered.",
@@ -84,8 +101,12 @@
      "Some attacks go straight at the service."
     ],
     [
-     "A December 2025 joint advisory warned that hacktivists were reaching infrastructure control systems in the US and elsewhere, through poorly secured remote connections.",
-     "A December twenty twenty-five joint advisory warned that hacktivists were reaching infrastructure control systems in the US and elsewhere, through poorly secured remote connections."
+     "A December 2025 advisory warned hacktivists were reaching infrastructure control systems in the US and elsewhere.",
+     "A December twenty twenty-five advisory warned hacktivists were reaching infrastructure control systems in the U S and elsewhere."
+    ],
+    [
+     "Their way in: poorly secured remote connections.",
+     "Their way in: poorly secured remote connections."
     ]
    ]
   },
@@ -94,12 +115,24 @@
    "chapter": 3,
    "clips": [
     [
-     "The NCSC says most common cybercrime could be prevented with simple actions, like multi-factor authentication and long, strong passwords.",
-     "The N C S C says most common cybercrime could be prevented with simple actions, like multi-factor authentication and long, strong passwords."
+     "The NCSC says most common cybercrime could be prevented with simple actions.",
+     "The N C S C says most common cybercrime could be prevented with simple actions."
     ],
     [
-     "Its report also lists basics: access only for people who need it, and patching.",
-     "Its report also lists basics: access only for people who need it, and patching."
+     "Two-factor authentication: a second check, like a code sent to your phone.",
+     "Two-factor authentication: a second check, like a code sent to your phone."
+    ],
+    [
+     "Long, strong passwords.",
+     "Long strong passwords."
+    ],
+    [
+     "Access only for people who need it.",
+     "Access only for people who need it."
+    ],
+    [
+     "And keeping software up to date.",
+     "And keeping software up to date."
     ]
    ]
   },
@@ -108,8 +141,16 @@
    "chapter": 3,
    "clips": [
     [
-     "When a privacy breach has caused, or is likely to cause, serious harm, the Privacy Act requires the organisation to tell the Privacy Commissioner and the people affected, as soon as they practically can.",
-     "When a privacy breach has caused, or is likely to cause, serious harm, the Privacy Act requires the organisation to tell the Privacy Commissioner and the people affected, as soon as they practically can."
+     "By law, a privacy breach causing serious harm, or likely to, must be reported.",
+     "By law, a privacy breach causing serious harm, or likely to, must be reported."
+    ],
+    [
+     "The organisation must tell the Privacy Commissioner and the people affected.",
+     "The organisation must tell the Privacy Commissioner and the people affected."
+    ],
+    [
+     "As soon as they are practically able.",
+     "As soon as they are practically able."
     ]
    ]
   },
@@ -118,12 +159,16 @@
    "chapter": 4,
    "clips": [
     [
-     "Many of us sit on a school board, a trust or a club committee.",
-     "Many of us sit on a school board, a trust or a club committee."
+     "Many of us sit on a board or committee.",
+     "Many of us sit on a board or committee."
     ],
     [
-     "The NCSC suggests leaders ask: do we check a supplier’s security before we sign? And have we planned for that supplier being breached?",
-     "The N C S C suggests leaders ask: do we check a supplier's security before we sign? And have we planned for that supplier being breached?"
+     "The NCSC suggests leaders ask: do we check a supplier’s security before we sign?",
+     "The N C S C suggests leaders ask: do we check a supplier's security before we sign?"
+    ],
+    [
+     "Have we planned for that supplier being breached?",
+     "Have we planned for that supplier being breached?"
     ]
    ]
   },
@@ -136,30 +181,31 @@
      "As a patient, parent or ratepayer, know how your services contact you."
     ],
     [
-     "After a breach, Own Your Online says change the affected passwords and watch out for phishing.",
-     "After a breach, Own Your Online says change the affected passwords and watch out for phishing."
+     "After a breach, change the affected passwords.",
+     "After a breach, change the affected passwords."
+    ],
+    [
+     "And watch out for phishing.",
+     "And watch out for phishing."
     ]
-   ]
+   ],
+   "hold": 0.1
   },
   {
    "id": "s11",
    "chapter": 5,
    "clips": [
     [
-     "This week, do three things.",
-     "This week, do three things."
-    ],
-    [
-     "On a board or committee? Ask how cyber risks reach the table.",
-     "On a board or committee? Ask how cyber risks reach the table."
+     "On a board? Ask how cyber risks reach the table.",
+     "On a board? Ask how cyber risks reach the table."
     ],
     [
      "Check how your school, clinic and council will contact you.",
      "Check how your school, clinic and council will contact you."
     ],
     [
-     "And report anything suspicious to the NCSC.",
-     "And report anything suspicious to the N C S C."
+     "And report anything suspicious online at ncsc.govt.nz/report, or call 0800 114 115.",
+     "And report anything suspicious online at N C S C dot govt dot N Z slash report, or call oh eight hundred, one one four, one one five."
     ]
    ]
   },
@@ -175,7 +221,8 @@
      "Next: who does what in New Zealand.",
      "Next: who does what in New Zealand."
     ]
-   ]
+   ],
+   "hold": 1.1
   }
  ]
 }

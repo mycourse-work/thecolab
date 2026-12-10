@@ -10,10 +10,10 @@ window.SCENE = { duration: D };
 // Each number circle enters with its own card on the card's words; the card grows out of its circle.
 const items = [
 	{ n: '1', t0: at(SC, 'Check your router'), parts: [['Check your router: change the default login, keep it updated', C.ink]] },
-	{ n: '2', t0: at(SC, 'Turn on'), parts: [['Turn on two-factor authentication for your email', C.ink]] },
-	{ n: '3', t0: at(SC, 'And report'), parts: [['Report scams at ', C.ink], ['ncsc.govt.nz/report', C.accent]] },
+	{ n: '2', t0: at(SC, 'Turn on'), parts: [['Turn on two-factor authentication (2FA) for your email', C.ink]], sub: ['A second check, like a code on your phone', at(SC, 'a second check')] },
+	{ n: '3', t0: at(SC, 'And report'), parts: [['Report online at ', C.ink], ['ncsc.govt.nz/report', C.accent], [' or call 0800 114 115', C.ink]] },
 ];
-const X = 120, W = 1680, H = 150, Y0 = 262, GAP = 24, R = 48, SIZE = 44;
+const X = 120, W = 1680, H = 136, Y0 = 250, GAP = 18, R = 48, SIZE = 44;
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
@@ -21,9 +21,9 @@ window.renderAt = (t) => {
 	items.forEach((it, i) => {
 		const y = Y0 + i * (H + GAP), cy = y + H / 2, cx = X + 36 + R;
 		// card grows from the circle to full width on its words
-		const pw = ease.out(seg(t, it.t0, it.t0 + 0.6));
+		const pw = ease.out(seg(t, i === 0 ? 0.5 : it.t0 - 0.3, i === 0 ? 1.0 : it.t0 + 0.3));
 		if (pw > 0) {
-			const w = lerp(2 * R + 72, W, pw);
+			const w = W; // the card arrives complete (number, text) on its words: no wipe, no empty shell
 			// the card being spoken gets an accent edge; earlier ones settle to the hairline
 			const next = items[i + 1];
 			const active = Math.min(pop(t, it.t0, 0.4), next ? 1 - pop(t, next.t0, 0.4) : 1);
@@ -31,15 +31,19 @@ window.renderAt = (t) => {
 			if (active > 0.01) {
 				ctx.save(); ctx.globalAlpha = active; S.rrect(X, y, 8, H, 4); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
 			}
-			const pt = pop(t, it.t0 + 0.2, 0.5);
-			let tx = cx + R + 40 + (1 - pt) * 24;
+			const pt = pw;
+			let tx = cx + R + 40;
+			const ly = it.sub ? cy - 20 : cy + 2;
+			if (it.sub) { const ps = pop(t, it.sub[1], 0.5); S.text(it.sub[0], cx + R + 40, cy + 34, { kind: 'bodyReg', size: 34, color: C.ink2, baseline: 'middle', alpha: ps, bg: C.surface }); }
 			for (const [str, col] of it.parts) {
-				const r = S.text(str, tx, cy + 2, { size: SIZE, color: col, baseline: 'middle', alpha: pt, bg: C.surface, maxW: W - (tx - X) - 40 });
+				const r = S.text(str, tx, ly, { size: SIZE, color: col, baseline: 'middle', alpha: pt, bg: C.surface, maxW: W - (tx - X) - 40 });
 				tx += r.w;
 			}
 		}
 		// number circle (the thing that carries through)
-		const pc = pop(t, it.t0, 0.5);
+		// the three numbered circles arrive together on "three things" (so the stage is never empty), dimmed until their card
+		const pc = pw;
+		const lit = pop(t, it.t0, 0.4);
 		if (pc > 0) {
 			const s = 0.8 + 0.2 * pc;
 			ctx.save(); ctx.globalAlpha = pc; ctx.translate(cx, cy); ctx.scale(s, s);

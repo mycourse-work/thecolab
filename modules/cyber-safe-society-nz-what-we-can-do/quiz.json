@@ -73,9 +73,9 @@
         },
         {
           "id": "q3_c",
-          "text": "Turn on two-step verification for email, banking and social media",
+          "text": "Turn on two-factor authentication (2FA) for email, banking and social media",
           "correct": true,
-          "feedback": "Correct. Two-step verification protects the account even if a password leaks."
+          "feedback": "Correct. Two-factor authentication (2FA) adds a second check, like a code sent to your phone, so it protects the account even if a password leaks."
         },
         {
           "id": "q3_d",
@@ -84,7 +84,7 @@
           "feedback": "Own Your Online advises the opposite: turn automatic updates on, because updates fix security weaknesses."
         }
       ],
-      "feedback": "Own Your Online's five quick steps include automatic updates, long passphrases (a password manager can remember them), two-factor authentication on important accounts, private social media settings and thinking before you click."
+      "feedback": "Own Your Online's five quick steps include automatic updates, long passphrases (a password manager can remember them), two-factor authentication (2FA) on important accounts, private social media settings and thinking before you click."
     },
     {
       "id": "q4",

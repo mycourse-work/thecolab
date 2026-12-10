@@ -60,6 +60,16 @@ export async function setup() {
 }
 const loadImg = (src) => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = src; });
 export const getCtx = () => ctx;
+// draw fn() into an offscreen layer, then composite it at one opacity (a group fade: pill and its text fade together)
+let layerCv;
+export function withLayer(alpha, fn) {
+	if (alpha <= 0) return;
+	const main = ctx;
+	if (!layerCv) { layerCv = document.createElement('canvas'); layerCv.width = W; layerCv.height = H; }
+	ctx = layerCv.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+	try { fn(); } finally { ctx = main; }
+	ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha *= alpha; ctx.drawImage(layerCv, 0, 0); ctx.restore();
+}
 
 // call at the top of every renderAt(t)
 export function begin() {

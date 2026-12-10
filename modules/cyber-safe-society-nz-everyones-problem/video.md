@@ -18,9 +18,9 @@ Scams borrow trust: in July 2026 the NCSC warned of scam calls pretending to be 
 
 > **Important:** General information only, not professional security advice. Based on publicly available guidance from the NCSC and Own Your Online. Check [ncsc.govt.nz](https://www.ncsc.govt.nz/) and [ownyouronline.govt.nz](https://www.ownyouronline.govt.nz/) for current advice.
 
-## By the end of this module
+## By the end of this lesson
 - Explain how shared suppliers, borrowed devices and scams connect your online safety to other people's.
 - Secure your home router using Own Your Online's basic steps.
 - Describe how reporting a scam to the NCSC helps protect other New Zealanders.
 
-If the video does not load, read this summary and continue to the next lesson.
+If the video does not load, read this summary and continue to the lesson page.

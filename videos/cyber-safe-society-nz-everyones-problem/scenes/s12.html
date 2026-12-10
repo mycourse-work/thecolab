@@ -2,7 +2,7 @@
 <script type="module">
 import * as S from '../lib/style.js';
 import * as E from '../lib/extra.js';
-import { at, dur, header, pop } from '../lib/soc.js';
+import { at, dur, pop } from '../lib/soc.js';
 await E.setup();
 const { C, ease, seg, lerp } = S;
 const SC = 's12', D = dur(SC);
@@ -11,7 +11,6 @@ const tGeneral = at(SC, 'General'), tNext = at(SC, 'Next');
 window.renderAt = (t) => {
 	S.begin();
 	const ctx = S.getCtx();
-	header(t, 5, '');
 	// logo: already on screen at frame 0, settles from a slight scale
 	const pl = ease.out(seg(t, 0, 0.8));
 	S.logoCentre(960, 275, 420, 0.6 + 0.4 * pl, 0.97 + 0.03 * pl);
@@ -25,7 +24,7 @@ window.renderAt = (t) => {
 		ctx.beginPath(); ctx.moveTo(960 - 60 * pr, 548); ctx.lineTo(960 + 60 * pr, 548); ctx.stroke(); ctx.restore();
 	}
 	const pn = pop(t, tNext, 0.65);
-	S.text('Next: The services we all rely on', 960, 655 + (1 - pn) * 20, { kind: 'display', size: 64, color: C.ink, align: 'center', alpha: pn, bg: C.bg });
+	S.text('Next: The services we rely on', 960, 640 + (1 - pn) * 20, { kind: 'display', size: 64, color: C.ink, align: 'center', alpha: pn, bg: C.bg });
 	// small attribution line, settles with the disclaimer
 	const pa = pop(t, tGeneral + 0.6, 0.6);
 	S.text('Based on publicly available guidance from the NCSC and Own Your Online', 960, 752, { kind: 'bodyReg', size: 30, color: C.ink2, align: 'center', alpha: pa, bg: C.bg });
