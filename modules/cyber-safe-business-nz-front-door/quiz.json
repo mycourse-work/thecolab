@@ -5,7 +5,7 @@
     {
       "id": "q1",
       "type": "MULTIPLE_CHOICE",
-      "question": "Own Your Online lists three common ways attackers get into a business. Which of these is NOT one of the three?",
+      "question": "Own Your Online lists three common ways ransomware attackers get into a business. Which of these is NOT one of the three?",
       "answers": [
         {
           "id": "q1_a",
@@ -17,7 +17,7 @@
           "id": "q1_b",
           "text": "Breaking into the office to plug in a device",
           "correct": true,
-          "feedback": "Correct. Own Your Online's three common ways in are stolen logins, weaknesses in internet-exposed systems such as email or remote access, and malware in email attachments. Physical break-ins are not on that list."
+          "feedback": "Correct. Own Your Online's three common ways ransomware attackers get in are stolen logins, weaknesses in internet-exposed systems such as email or remote access, and malware in email attachments. Physical break-ins are not on that list."
         },
         {
           "id": "q1_c",
@@ -32,7 +32,7 @@
           "feedback": "This is one of the three. A document or spreadsheet that loads malware when opened is a common way in."
         }
       ],
-      "feedback": "Own Your Online's three common ways in are: getting usernames and passwords, exploiting weaknesses in systems exposed to the internet (like email or remote access), and malware in email attachments."
+      "feedback": "Own Your Online's three common ways ransomware attackers get in are: getting usernames and passwords, exploiting weaknesses in systems exposed to the internet (like email or remote access), and malware in email attachments."
     },
     {
       "id": "q2",
@@ -73,21 +73,21 @@
       "answers": [
         {
           "id": "q3_a",
-          "text": "It can reach every computer it's installed on, so one flaw or stolen login can open them all",
+          "text": "It's reachable over the internet and can reach every computer it's on, so one flaw can open them all",
           "correct": true,
           "feedback": "Correct. In February 2024 the NCSC warned of a ScreenConnect flaw that let attackers run code without logging in. The fix was an update. Remote-support tools need current updates and two-factor sign-in."
         },
         {
           "id": "q3_b",
-          "text": "It only counts if the provider is overseas, because the NCSC checks local providers' tools",
+          "text": "It only counts if the IT provider is overseas, because the NCSC checks local providers' tools",
           "correct": false,
           "feedback": "The NCSC does not check or approve your IT provider's tools. Where the provider is based makes no difference to whether the tool is a way in."
         },
         {
           "id": "q3_c",
-          "text": "It doesn't, because remote-support tools sit inside the office where attackers can't reach them",
+          "text": "It doesn't, because remote-support tools sit inside the office network where attackers can't reach them",
           "correct": false,
-          "feedback": "Remote-support tools are built to be reached over the internet. That is what makes them useful, and why the NCSC has issued alerts about them."
+          "feedback": "Remote-support tools are built to be reached over the internet. That is what makes them useful, and why the NCSC has issued an alert about one."
         }
       ],
       "feedback": "A remote-support tool is built to reach your computers over the internet. Keep it updated, limit who can use it, and require two-factor sign-in."

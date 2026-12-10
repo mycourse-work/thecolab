@@ -12,7 +12,7 @@ CLIPS = J / "vo/clips"; CLIPS.mkdir(parents=True, exist_ok=True)
 SAY = [  # caption form -> spoken form (acronyms letter by letter, numbers as words)
     ("NCSC’s", "N C S C's"), ("NCSC", "N C S C"), ("CISA", "C I S A"), ("VPNs", "V P Ns"), ("VPN", "V P N"),
     (" US ", " U S "), (" IT ", " I T "), (" AI ", " A I "),
-    ("1,821", "one thousand, eight hundred and twenty-one"), ("99,000", "ninety-nine thousand"),
+    ("about 186", "about one hundred and eighty-six"), ("1,821", "one thousand, eight hundred and twenty-one"), ("99,000", "ninety-nine thousand"),
     ("363", "three hundred and sixty-three"), ("187", "one hundred and eighty-seven"),
     ("245", "two hundred and forty-five"), ("337", "three hundred and thirty-seven"),
     ("9 December", "the ninth of December"), ("24 to 48", "twenty-four to forty-eight"),
