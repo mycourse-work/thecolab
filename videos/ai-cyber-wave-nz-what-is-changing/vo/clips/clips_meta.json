@@ -267,13 +267,13 @@
   "scene": "s12",
   "chapter": 3,
   "id": "s12b",
-  "caption": "AI will almost certainly shrink it further. So updates can\u2019t wait.",
-  "tts": "A I will almost certainly shrink it further. So updates can't wait.",
-  "words": 11,
-  "speech_start": 0.05,
-  "speech_end": 4.91,
-  "speech_dur": 4.86,
-  "file_dur": 5.12
+  "caption": "It says AI is almost certain to shrink it further. So updates can\u2019t wait.",
+  "tts": "It says A I is almost certain to shrink it further. So updates can't wait.",
+  "words": 14,
+  "speech_start": 0.06,
+  "speech_end": 5.86,
+  "speech_dur": 5.8,
+  "file_dur": 6.08
  },
  {
   "scene": "s13",

@@ -60,11 +60,14 @@ export function header(eyebrow, title, t, ch, nCh = 3, o = {}) {
 	return 176 + (lines.length - 1) * (size + 10) + 40;
 }
 
-// source + date: top-right, two lines max, 26 px
+// source + date (r3 spec): one line under the headline at a fixed y (never reflowed), 32 px, dark ink (C.ink2).
+// Throws if the line would wrap, so every source is written short enough to stay on one line.
 export function source(str, t, o = {}) {
 	const a = (o.alpha ?? 1) * appear(t, o.t0 ?? 0.3, 0.5);
-	const lines = S.wrap(str, 'bodyReg', 26, o.maxW || 760);
-	lines.forEach((ln, i) => S.text(ln, 1800, 124 + i * 34, { kind: 'bodyReg', size: 26, color: C.muted, align: 'right', alpha: a, tag: 'source' }));
+	const maxW = o.maxW || 1680;
+	const lines = S.wrap(str, 'bodyReg', 32, maxW);
+	if (lines.length > 1) throw new Error(`source line wraps: ${str}`);
+	S.text(str, o.x ?? 120, o.y ?? 246, { kind: 'bodyReg', size: 32, color: C.ink2, alpha: a, tag: 'source' });
 }
 
 export function para(str, x, y, maxW, o = {}) {
@@ -101,10 +104,12 @@ export function stepCard(n, title, x, y, w, h, a, o = {}) {
 	ctx.beginPath(); ctx.arc(x + 56, yy + h / 2, 30, 0, Math.PI * 2); ctx.fillStyle = o.badge || C.accent; ctx.fill();
 	ctx.restore();
 	S.text(String(n), x + 56, yy + h / 2 + 1, { size: 36, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: o.badge || C.accent });
-	const lines = S.wrap(title, 'body', o.size || 40, w - 140);
+	const lines = o.lines || S.wrap(title, 'body', o.size || 40, w - 140); // o.lines: hand-set break (no orphan word)
 	const lh = (o.size || 40) * 1.22;
-	const y0 = yy + h / 2 - ((lines.length - 1) * lh) / 2;
+	// with a sub line the layout is reserved from the entrance: title sits above centre, sub fades in below it
+	const y0 = o.sub ? yy + h / 2 - 22 : yy + h / 2 - ((lines.length - 1) * lh) / 2;
 	lines.forEach((ln, i) => S.text(ln, x + 112, y0 + i * lh, { size: o.size || 40, color: C.ink, baseline: 'middle', alpha: a, bg: o.fill || C.surface }));
+	if (o.sub) S.text(o.sub, x + 112, yy + h / 2 + 30, { size: 34, color: C.ink2, baseline: 'middle', alpha: a * (o.subA ?? 1), bg: o.fill || C.surface });
 }
 
 export function pill(label, x, y, o = {}) {
@@ -120,4 +125,5 @@ export function pill(label, x, y, o = {}) {
 	return w;
 }
 
-export function end() { S.logoCorner(); }
+// r3 spec: the logo appears only on the final end card (s14), so the per-scene corner mark is gone
+export function end() {}

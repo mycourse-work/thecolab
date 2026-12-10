@@ -16,6 +16,7 @@ cfg = json.loads((J / "vo" / "pace.json").read_text()) if (J / "vo" / "pace.json
 P_COMMA = cfg.get("comma", 0.42); P_SENT = cfg.get("sentence", 0.85); P_CLIP = cfg.get("clip", 1.2)
 LEAD = cfg.get("lead", 0.5); TAIL = cfg.get("tail", 1.0); END_HOLD = cfg.get("end_hold", 2.6)
 SCENE_MIN = cfg.get("scene_min", {})  # optional per-scene minimum durations
+TAIL_EXTRA = cfg.get("tail_extra", {})  # optional extra hold after the last word of a scene (reading time)
 SR = 44100
 
 def norm(w):
@@ -34,7 +35,7 @@ def tts_words(al):
     return out
 
 EXPAND = {"337": 4, "9": 3, "0800": 3, "114": 3, "115": 3, "7726": 4, "ai": 2, "ai-driven": 3, "cisa": 4, "us": 2,
-          "uk's": 2, "ncsc": 4, "ncsc's": 4, "fbi": 3}
+          "uk's": 2, "ncsc": 4, "ncsc's": 4, "fbi": 3, "111": 3}
 def n_tts(cap_tok):
     n = norm(cap_tok)
     if n in EXPAND: return EXPAND[n]
@@ -90,7 +91,7 @@ for sid in sorted(by_scene):
                            "src": [round(a0, 3), round(a1, 3)]})
             pieces_audio.append((t + pos, seg))
             pos += len(seg) / SR
-    dur = pos + (END_HOLD if sid == sorted(by_scene)[-1] else TAIL)
+    dur = pos + (END_HOLD if sid == sorted(by_scene)[-1] else TAIL) + TAIL_EXTRA.get(sid, 0)
     dur = max(dur, SCENE_MIN.get(sid, 0))
     dur = round(dur * 30) / 30  # whole frames
     words = [w for p in pieces for w in p["words"]]
