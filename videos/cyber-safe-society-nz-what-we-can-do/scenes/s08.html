@@ -1,0 +1,41 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s08: circle 2, clubs and groups. Photo wide from frame 0, narrows to the left half as two fact cards stack on the right.
+import { S, at, header, source, setupSoc, sceneDur, circlesBadge, glyph, photo, loadImg } from '../lib/soc.js';
+await setupSoc();
+const img = await loadImg(new URL('../assets/l4-club-treasurer.png', import.meta.url).href);
+const SID = 's08', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const ctx = S.getCtx();
+const CARDS = [
+	{ label: 'The Privacy Act applies', g: 'lock', t: at(SID, 'Privacy Act') - 0.3 },
+	{ label: 'Each needs a privacy officer', g: 'people', t: at(SID, 'each needs') - 0.3 }, // on "each": held > 2 s
+];
+// the photo gives the right half to the cards earlier, on "They hold people's details" (not 9 s full-width)
+const PX = 120, PY = 262, PH = 420, tShrink = at(SID, 'Privacy Act') - 0.9; // gate round: shrink just before the first card (0.6 s before it), not 2.9 s early
+const CX = 940, CW = 900, CH = 145, CY0 = 345, GAP = 24; // cards end 659; photo ends 682 (band clear)
+window.renderAt = (t) => {
+	S.begin();
+	header('Clubs and groups', 'Clubs hold people’s details too', t, -1, { maxW: 1380 });
+	// photo fills the stage first, then gives the right half to the cards
+	const PW = S.lerp(1680, 780, S.ease.inOut(S.seg(t, tShrink, tShrink + 0.7))); // polish round: full content width first (no half-empty stage)
+	// photo fades in from the cream (first 0.4 s) and out to it (last 0.4 s): no hard luminance jump at the joins
+	const pa = S.ease.inOut(S.seg(t, 0, 0.4)) * (1 - S.ease.inOut(S.seg(t, D - 0.4, D)));
+	photo(img, PX, PY, PW, PH, t, D, { fx: 0.42, fy: 0.1, z0: 1.0, z1: 1.05, alpha: pa });
+	CARDS.forEach((c, i) => {
+		const a = S.appear(t, c.t, 0.6); if (a <= 0) return;
+		const y = CY0 + i * (CH + GAP), dx = (1 - a) * 30;
+		ctx.save(); ctx.translate(dx, 0);
+		S.card(CX, y, CW, CH, { alpha: a, r: 24 });
+		ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(CX + 86, y + CH / 2, 50, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.restore();
+		if (a > 0.02) { ctx.save(); ctx.globalAlpha = a; glyph(c.g, CX + 86, y + CH / 2 + (c.g === 'lock' ? -4 : 0), 56, C.accent); ctx.restore(); }
+		S.text(c.label, CX + 162, y + CH / 2 + 2, { size: 48, color: C.ink, baseline: 'middle', alpha: a, bg: C.surface, tag: 'card', maxW: CW - 190 });
+		ctx.restore();
+	});
+	source('Privacy Commissioner · Clubs and societies · checked 11 Dec 2026', S.appear(t, CARDS[0].t, 0.6));
+	circlesBadge('club');
+};
+window.__ready = true;
+</script></body></html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who should I tell?</title>
+<style>
+:root{color-scheme:light;--bg:#F4F1EA;--surface:#FFFFFF;--ink:#263341;--ink2:#465565;--line:#DCD6C8;--accent:#036DA0;--accent-soft:#E4F4FD;--red:#8E1B1B;--red-bg:#FDECEC;--red-bd:#E59898}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.4;padding:14px}
+h1{font-size:19px;line-height:1.25;margin-bottom:4px}
+.sub{color:var(--ink2);font-size:14px;margin-bottom:10px}
+.danger{background:var(--red-bg);border:1px solid var(--red-bd);color:var(--red);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:600;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.opt{font:inherit;font-size:14px;text-align:left;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:8px 9px;cursor:pointer;min-height:44px;line-height:1.25}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:120px}
+.result h2{font-size:16px;margin-bottom:6px}
+.result ol{padding-left:20px}
+.result li{margin-bottom:4px;font-size:14.5px}
+.result li b{color:var(--ink)}
+.empty{color:var(--ink2);font-size:14.5px}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.btn{font:inherit;font-size:15px;font-weight:600;border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px;border:1.5px solid var(--accent)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+#status{font-size:14px;color:var(--ink2)}
+.foot{font-size:12.5px;color:var(--ink2);margin-top:8px}
+body.focus-mode{padding:18px}
+</style>
+</head>
+<body>
+<h1>Who should I tell?</h1>
+<p class="sub">Pick what happened to see who to contact.</p>
+<div class="danger" role="note">In danger, or happening now? Call 111.</div>
+<div class="opts" role="group" aria-label="What happened">
+  <button class="opt" type="button" data-k="money" aria-pressed="false">I sent money or card details</button>
+  <button class="opt" type="button" data-k="text" aria-pressed="false">I got a scam text</button>
+  <button class="opt" type="button" data-k="hacked" aria-pressed="false">An account was taken over</button>
+  <button class="opt" type="button" data-k="harm" aria-pressed="false">I'm harassed or threatened online</button>
+  <button class="opt" type="button" data-k="call" aria-pressed="false">A caller says they're an agency or bank</button>
+  <button class="opt" type="button" data-k="breach" aria-pressed="false">Our club or business had a privacy breach</button>
+  <button class="opt" type="button" data-k="hole" aria-pressed="false">I spotted a security hole on a website</button>
+</div>
+<div class="result" id="result" aria-live="polite"><p class="empty">Choose one option above.</p></div>
+<div class="row">
+  <button class="btn primary" type="button" id="copy" disabled>Copy these steps</button>
+  <button class="btn ghost" type="button" id="done">Done</button>
+  <span id="status" role="status"></span>
+</div>
+<p class="foot">General information only, not professional security advice. Checked 11 Dec 2026.</p>
+<script>
+(function () {
+  var NCSC = 'Report it to the NCSC: report online at ncsc.govt.nz/report or call 0800 114 115.';
+  var S = {
+    money: { t: 'Money or card details sent to a scammer', steps: [
+      'Ring your bank now, on the number from its website or your card. The bank can try to reverse the payment.',
+      NCSC,
+      'To report it to Police as a crime: call 105, or use 105 online and choose "Fraud/Scam/Cyber".',
+      'Ignore offers to recover your money for a fee: that is a second scam.'] },
+    text: { t: 'A scam text', steps: [
+      'Do not tap the link or reply.',
+      'Forward the text, free, to 7726 (Department of Internal Affairs). It will reply asking you to finish the report.',
+      'Already tapped and typed in card or bank details? Ring your bank now, then report it to the NCSC.'] },
+    hacked: { t: 'An account was taken over', steps: [
+      'If banking details or money are involved, ring your bank first.',
+      NCSC + ' It can help you work out what happened and what to do next.',
+      'If it is a club or business account holding people\'s details, tell your privacy officer.'] },
+    harm: { t: 'Harassment or threats online', steps: [
+      'If you feel unsafe right now, call 111.',
+      'Contact Netsafe: freephone 0508 638 723, text "Netsafe" to 4282, or email help@netsafe.org.nz.',
+      'Police can also take a report: call 105, or use 105 online.'] },
+    call: { t: 'A caller says they are an agency or your bank', steps: [
+      'Hang up. Do not move money or share codes or passwords.',
+      'If you want to check, call back on a number you look up yourself on the official website.',
+      NCSC] },
+    breach: { t: 'A privacy breach at your club or business', steps: [
+      'Your privacy officer works out what was exposed and who is affected.',
+      'If the breach is likely to cause anyone serious harm, the organisation must notify the Privacy Commissioner (NotifyUs at privacy.org.nz) and the people affected, as soon as practicable.',
+      'If it came from a cyber attack or a hacked account, also report it to the NCSC.'] },
+    hole: { t: 'A security hole on someone else\'s website', steps: [
+      'Stop there. Do not test it, download anything or share it.',
+      'Tell the organisation through its published contact details.',
+      'Or report it to the NCSC\'s coordinated vulnerability disclosure service, which can pass it on. You can ask to stay anonymous.'] }
+  };
+  var opts = Array.prototype.slice.call(document.querySelectorAll('.opt'));
+  var result = document.getElementById('result'), copyBtn = document.getElementById('copy'), statusEl = document.getElementById('status');
+  var current = null;
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function render() {
+    opts.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === current)); });
+    statusEl.textContent = '';
+    if (!current) { result.innerHTML = '<p class="empty">Choose one option above.</p>'; copyBtn.disabled = true; return; }
+    var s = S[current];
+    result.innerHTML = '<h2>' + esc(s.t) + '</h2><ol>' + s.steps.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+    copyBtn.disabled = false;
+    sendResize();
+  }
+  function plain() {
+    var s = S[current];
+    return 'Who to tell: ' + s.t + '\n' + s.steps.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') +
+      '\nSomeone in danger, or happening now? Call 111.\nGeneral information only, not professional security advice.';
+  }
+  opts.forEach(function (b) { b.addEventListener('click', function () { current = b.dataset.k; render(); }); });
+  copyBtn.addEventListener('click', function () {
+    if (!current) return;
+    var text = plain();
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      statusEl.textContent = ok ? 'Copied.' : 'Copy did not work here. Select the steps and copy them yourself.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { statusEl.textContent = 'Copied.'; }, fallback);
+    } else { fallback(); }
+  });
+  document.getElementById('done').addEventListener('click', function () { window.parent.postMessage({ type: 'widget-focus-exit' }, '*'); });
+  window.addEventListener('message', function (event) {
+    var msg = event && event.data;
+    if (!msg || msg.type !== 'widget-mode') return;
+    document.body.classList.toggle('focus-mode', msg.mode === 'focus');
+    sendResize();
+  });
+  function sendResize() { window.parent.postMessage({ type: 'widget-resize', height: document.documentElement.scrollHeight }, '*'); }
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sendResize).observe(document.body);
+  render();
+  window.parent.postMessage({ type: 'widget-ready' }, '*');
+  setTimeout(sendResize, 60);
+})();
+</script>
+</body>
+</html>

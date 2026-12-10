@@ -1,0 +1,53 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s02: the three circles (reference scene for this video's structure)
+import { S, at, header, setupSoc, logoTop, sceneDur, glyph } from '../lib/soc.js';
+await setupSoc();
+const SID = 's02', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const CX = 960, CY = 482, R = [100, 165, 222]; // outer ring ends ~707 (source band stays clear)
+const RINGS = [
+	{ name: 'Family', t: at(SID, 'family') - 0.3, fill: '#CFE7F5' },
+	{ name: 'Club or group', t: at(SID, 'club') - 0.3, fill: '#E1EFF8' },
+	{ name: 'Community', t: at(SID, 'and the wider') - 0.3, fill: '#EEF5FA' }, // in on "and the wider": label held >= 2 s before the end fade
+];
+// round 4: no unlabelled rings. "The answer is each other" opens on a group of people (complete from ~0.8 s); each ring
+// then arrives together with its label on its word (Family, Club or group, Community), so no ring ever waits empty.
+const tPeople = 0.25, tPeopleOut = RINGS[0].t - 0.45; // gate round: icon fully out (0.4 s fade) 0.05 s before the Family ring starts (no cross-fade)
+window.renderAt = (t) => {
+	S.begin();
+	header('Who can help', 'The answer is each other', t, 0.1);
+	const ctx = S.getCtx();
+	// opening visual: people in a soft circle, fading as the Family ring arrives
+	const pA = S.appear(t, tPeople, 0.5) * (1 - S.seg(t, tPeopleOut, tPeopleOut + 0.4));
+	if (pA > 0) {
+		ctx.save(); ctx.globalAlpha = pA; ctx.beginPath(); ctx.arc(CX, CY, 170, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
+		ctx.lineWidth = 2; ctx.strokeStyle = C.accentLine; ctx.stroke(); ctx.restore();
+		ctx.save(); ctx.globalAlpha = pA; glyph('people', CX, CY + 10, 230, C.accent, 9); ctx.restore();
+	}
+	// rings: outer drawn first so the inner sits on top; each grows out from the ring inside it, with its label
+	for (let i = 2; i >= 0; i--) {
+		const p = S.ease.out(S.seg(t, RINGS[i].t, RINGS[i].t + 0.5));
+		if (p <= 0) continue;
+		const r0 = i ? R[i - 1] : R[0] * 0.6;
+		ctx.save(); ctx.globalAlpha = Math.min(1, p * 1.5); ctx.beginPath(); ctx.arc(CX, CY, S.lerp(r0, R[i], p), 0, Math.PI * 2);
+		const lit = S.seg(t, RINGS[i].t, RINGS[i].t + 0.5);
+		ctx.fillStyle = RINGS[i].fill; ctx.fill();
+		ctx.lineWidth = 3 + 3 * lit; ctx.strokeStyle = lit > 0 ? C.accent : C.accentLine; ctx.stroke(); ctx.restore();
+	}
+	// labels: Family in the centre; the outer two as callouts to the right with a short leader line
+	RINGS.forEach((r, i) => {
+		const a = S.appear(t, r.t, 0.5); if (a <= 0) return;
+		if (i === 0) { S.text(r.name, CX, CY + 14, { size: 40, color: C.ink, align: 'center', alpha: a, bg: r.fill, tag: 'ring' }); return; }
+		const th = i === 1 ? 0.35 : -0.55, px = CX + R[i] * Math.cos(th), py = CY + R[i] * Math.sin(th), lx = 1330;
+		ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = C.accent; ctx.lineWidth = 3;
+		ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(lx - 20, py); ctx.stroke();
+		ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+		S.text(r.name, lx + (1 - a) * 12, py + 14, { size: 44, color: C.ink, alpha: a, tag: 'ring' });
+	});
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

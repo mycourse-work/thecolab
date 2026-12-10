@@ -1,0 +1,73 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s07: don't say this (grey, struck out) -> say this (big accent bubble).
+import { S, at, header, setupSoc, sceneDur, creamWash, circlesBadge, glyph, RED, REDSOFT, GREEN } from '../lib/soc.js';
+await setupSoc();
+const SID = 's07', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const ctx = S.getCtx();
+const GREY = '#E6E2DA', GREYINK = C.ink2;
+const tB1 = at(SID, 'skip') - 0.2, tStrike = at(SID, 'fall'), tTry = at(SID, 'try') - 0.2, tThanks = at(SID, 'thanks') - 0.3, tLets = at(SID, 'lets') - 0.3;
+const measure = (s, size) => { ctx.save(); ctx.font = S.font('body', size); const w = ctx.measureText(s).width; ctx.restore(); return w; };
+// bubble 1 (don't say)
+const B1 = 'How did you fall for that?', S1 = 44, W1 = measure(B1, S1) + 96, H1 = 116, XE = 160, YE = 252;
+// gate round: while it is alone (~6 s before "Thanks"), bubble 1 sits centred on the stage; it moves to the top left
+// just before the reply bubble arrives (done by tThanks, so the two never overlap)
+const XC = (1920 - W1) / 2, YC = 420;
+let X1 = XC, Y1 = YC;
+// bubble 2 (say this)
+const L1 = 'Thanks for telling me.', L2 = 'Let’s ring the bank, then report it together.';
+const SA = 76, SB = 50, X2 = 340, Y2 = 398, P2 = 66; // bubble 2 + tail end ~688 (source band clear)
+const W2 = Math.max(measure(L1, SA), measure(L2, SB)) + 2 * P2, H2a = 160, H2b = 264;
+// a chat bubble with tail at bottom-left (own path so we can stroke it)
+function chatBubble(x, y, w, h, fill, stroke) {
+	ctx.beginPath(); ctx.roundRect(x, y, w, h, 28);
+	ctx.moveTo(x + 34, y + h - 2); ctx.lineTo(x + 16, y + h + 26); ctx.lineTo(x + 70, y + h - 2); ctx.closePath();
+	ctx.fillStyle = fill; ctx.fill();
+	if (stroke) { ctx.lineWidth = 2; ctx.strokeStyle = stroke; ctx.stroke(); }
+}
+function badgeDot(cx, cy, r, p, fill, g) {
+	if (p <= 0) return; const s = S.ease.back(S.clamp(p));
+	ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
+	ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill();
+	ctx.lineWidth = 5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke(); ctx.restore();
+	if (s > 0.6) glyph(g, cx, cy, r * 1.5 * s, '#FFFFFF', r * 0.22);
+}
+window.renderAt = (t) => {
+	S.begin();
+	header('Family', 'What to say instead', t, 0.1, { maxW: 1380 }); // round 4: this scene had no header
+	const mv = S.ease.inOut(S.seg(t, tThanks - 0.5, tThanks));
+	X1 = S.lerp(XC, XE, mv); Y1 = S.lerp(YC, YE, mv);
+	// bubble 1: comes in on "skip" (not shown un-negated before its words), struck out on "fall"
+	const dim = S.appear(t, tB1, 0.4) * (1 - 0.3 * S.seg(t, tThanks, tThanks + 0.6));
+	ctx.save(); ctx.globalAlpha = dim; chatBubble(X1, Y1, W1, H1, GREY, C.lineStrong); ctx.restore();
+	const ty1 = Y1 + H1 / 2 + 2;
+	S.text(B1, X1 + 48, ty1, { size: S1, color: GREYINK, baseline: 'middle', bg: GREY, alpha: dim, tag: 'b1' });
+	const k = S.ease.out(S.seg(t, tStrike - 0.1, tStrike + 0.35));
+	if (k > 0) {
+		ctx.save(); ctx.globalAlpha = dim; ctx.strokeStyle = RED; ctx.lineWidth = 7; ctx.lineCap = 'round';
+		ctx.beginPath(); ctx.moveTo(X1 + 36, ty1); ctx.lineTo(X1 + 36 + (W1 - 72) * k, ty1); ctx.stroke(); ctx.restore();
+	}
+	badgeDot(X1 + W1 + 4, Y1 + 8, 34, S.seg(t, tStrike + 0.15, tStrike + 0.55), RED, 'cross');
+	// round 5: no typing bubble (it was a placeholder in the reply slot); the reply bubble arrives complete on "Thanks"
+	const a2 = S.appear(t, tThanks, 0.55);
+	if (a2 > 0) {
+		const grow = S.ease.inOut(S.seg(t, tLets, tLets + 0.5));
+		const h = S.lerp(H2a, H2b, grow), sc = S.lerp(0.92, 1, a2);
+		ctx.save(); ctx.translate(X2, Y2 + h); ctx.scale(sc, sc); ctx.translate(-X2, -(Y2 + h));
+		ctx.save(); ctx.globalAlpha = a2; ctx.shadowColor = 'rgba(3,109,160,0.22)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+		chatBubble(X2, Y2, W2, h, C.accent); ctx.restore();
+		S.text(L1, X2 + P2, Y2 + 80 + SA * 0.35, { size: SA, color: '#FFFFFF', alpha: a2, bg: C.accent, tag: 'b2' });
+		const a3 = S.appear(t, tLets + 0.15, 0.5);
+		if (a3 > 0) S.text(L2, X2 + P2, Y2 + 196 + (1 - a3) * 10, { size: SB, color: '#FFFFFF', alpha: a3 * a2, bg: C.accent, tag: 'b2' });
+		ctx.restore();
+		badgeDot(X2 + W2 + 4, Y2 + 8, 40, S.seg(t, tThanks + 0.35, tThanks + 0.75), C.accent, 'check'); // POLISH-SPEC 4: every tick is accent blue
+	}
+	circlesBadge('family');
+	// round 3: the big blue bubble fades to the cream over the last 0.4 s (the cut to s08 was a 25/255 per-frame jump)
+	creamWash(S.ease.inOut(S.seg(t, D - 0.4, D)));
+};
+window.__ready = true;
+</script></body></html>

@@ -1,0 +1,57 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s06: Police. Two big number cards, each built complete with its numeral: 111 (red) on "danger", 105 (blue) on "fraud".
+import { S, at, header, source, setupSoc, logoTop, glyph, sceneDur, RED, REDSOFT } from '../lib/soc.js';
+await setupSoc();
+const SID = 's06', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const tA = at(SID, 'danger') - 0.4, tCall = at(SID, 'call') - 0.2, tB = at(SID, 'fraud') - 0.4;
+const tN1 = at(SID, '111') - 0.3, tN2 = at(SID, '105') - 0.3;   // big numerals fade in on their spoken words
+const CW = 810, CH = 392, GX = 60, X0 = 120, Y0 = 288; // cards end y 680, clear of the source band
+// description fits on one line: biggest size from 40 down to 36, else wrap at 36
+function fit(str, maxW) {
+	return { size: 40, lines: S.wrap(str, 'bodyReg', 40, maxW) };   // never below 40 px
+}
+const CARDS = [
+	{ num: '111', desc: 'Danger, or happening now', col: RED, soft: REDSOFT, t0: tA, tn: tN1 },
+	{ num: '105', desc: 'Fraud or scams', or: 'or online', tor: at(SID, 'or online') - 0.2, col: C.accent, soft: C.accentSoft, t0: tB, tn: tN2 },
+].map((c) => ({ ...c, fit: fit(c.desc, CW - 96) }));
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header('Danger or fraud?', 'Police', t, -1, { x: 120, maxW: 1680 });
+	CARDS.forEach((c, i) => {
+		// the card arrives complete (glyph, description AND numeral) on its words: no card with a gap for a number
+		const a = S.appear(t, c.t0, 0.6); if (a <= 0) return;
+		const H = CH;
+		const x = X0 + i * (CW + GX), y = Y0 + (1 - a) * 28;
+		ctx.save(); ctx.globalAlpha = a;
+		S.card(x, y, CW, H, { r: 26 });
+		// colour band along the top edge
+		ctx.save(); S.rrect(x, y, CW, H, 26); ctx.clip(); ctx.fillStyle = c.col; ctx.fillRect(x, y, CW, 14); ctx.restore();
+		// card 1 border firms up in red as "call 111" is spoken
+		if (i === 0) {
+			const k = S.ease.out(S.seg(t, tCall, tCall + 0.35));
+			if (k > 0) { ctx.globalAlpha = a * k; S.rrect(x, y, CW, H, 26); ctx.lineWidth = 4; ctx.strokeStyle = RED; ctx.stroke(); ctx.globalAlpha = a; }
+		}
+		ctx.beginPath(); ctx.arc(x + 88, y + 76, 38, 0, Math.PI * 2); ctx.fillStyle = c.soft; ctx.fill();
+		ctx.restore();
+		ctx.save(); ctx.globalAlpha = a; glyph('phone', x + 88, y + 76, 42, c.col); ctx.restore();
+		const f = c.fit;
+		f.lines.forEach((ln, k) => S.text(ln, x + 48, y + 166 + k * (f.size + 8), { kind: 'bodyReg', size: f.size, color: C.ink, alpha: a, bg: C.surface, tag: 'desc' }));
+		const na = a;
+		if (na > 0) S.text(c.num, x + 44, y + 360, { kind: 'body', size: 170, color: c.col, alpha: na, bg: C.surface, tag: 'number' });
+		// "or online" joins the numeral on its own words (nothing on the card before the voice says it)
+		if (c.or && na > 0) {
+			const oa = a * S.appear(t, c.tor, 0.4);
+			if (oa > 0) { ctx.save(); ctx.font = S.font('body', 170); const nw = ctx.measureText(c.num).width; ctx.restore();
+				S.text(c.or, x + 44 + nw + 32, y + 360 + (1 - S.appear(t, c.tor, 0.4)) * 10, { kind: 'bodyReg', size: 48, color: C.ink, alpha: oa, bg: C.surface, tag: 'desc' }); }
+		}
+	});
+	source('NZ Police · 111 emergencies, 105 non-urgent · checked 11 Dec 2026');
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

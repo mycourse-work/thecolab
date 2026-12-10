@@ -1,0 +1,34 @@
+{
+  "id": "cyber-safe-society-nz-who-does-what",
+  "title": "Who does what in New Zealand",
+  "description": "Know who to tell when something goes wrong online in New Zealand: your bank, the NCSC, Police, Netsafe, 7726 and the Privacy Commissioner, and what to do if you spot a security hole in someone else's system.",
+  "estimatedDuration": "20 minutes",
+  "tags": [
+    "reporting",
+    "scams",
+    "ncsc",
+    "netsafe",
+    "privacy-act-2020",
+    "nz-public"
+  ],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Who does what in New Zealand video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "who-does-what",
+      "title": "Who to tell, in what order",
+      "type": "content",
+      "markdownPath": "who-does-what.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Who does what quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

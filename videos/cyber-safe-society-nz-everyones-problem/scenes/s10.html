@@ -1,0 +1,110 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg, lerp } = S;
+const SC = 's10', D = dur(SC);
+window.SCENE = { duration: D };
+const tReport = at(SC, 'one report'), tProtects = at(SC, 'protects'), tShape = at(SC, 'Reports also shape');
+const tAlerts = at(SC, 'alerts'), tAdvice = at(SC, 'advice');
+const GREEN = E.STATUS.safe.solid;
+// ripple centre and the people around it (two rings, slightly jittered so it is not a clock face)
+const CX = 720, CY = 456, XS = 1.35, YS = 0.9;
+const people = [];
+const rings = [[178, 12, 0.04], [248, 18, 0.0]];
+for (const [r, n, off] of rings) for (let i = 0; i < n; i++) {
+	const a = (i / n + off) * Math.PI * 2;
+	const rr = r + ((i * 37) % 11 - 5) * 2;
+	people.push({ x: CX + Math.cos(a) * rr * XS, y: CY + Math.sin(a) * rr * YS, r: rr });
+}
+const SPEED = 230; // px per second for the first ripple
+const RIP = [tProtects, tProtects + 0.45, tProtects + 0.9];
+const MAXR = 280;
+function person(x, y, col, s = 1) {
+	const ctx = S.getCtx();
+	ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = col;
+	ctx.beginPath(); ctx.arc(0, -10, 9, 0, Math.PI * 2); ctx.fill();
+	ctx.beginPath(); ctx.moveTo(-15, 16); ctx.quadraticCurveTo(-15, 2, 0, 2); ctx.quadraticCurveTo(15, 2, 15, 16); ctx.closePath(); ctx.fill();
+	ctx.restore();
+}
+const mix = (a, b, p) => {
+	const h = (s) => s.match(/\w\w/g).map((x) => parseInt(x, 16));
+	const A = h(a), B = h(b);
+	return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], p))).join(',')})`;
+};
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 4, 'One report protects the next person');
+	// the ring sits centred on the stage until the second line, then moves left to make room for the chips
+	const dx = lerp(240, 0, ease.inOut(seg(t, tShape - 0.8, tShape - 0.1)));
+	ctx.save(); ctx.translate(dx, 0);
+	// ripples
+	for (const t0 of RIP) {
+		if (t < t0) continue;
+		const r = (t - t0) * SPEED;
+		if (r > MAXR) continue;
+		const a = 0.45 * (1 - r / MAXR);
+		ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = C.accent; ctx.lineWidth = 4;
+		ctx.beginPath(); ctx.ellipse(CX, CY, r * XS, r * YS, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+	}
+	// a calm settled halo once the ripples are done
+	const halo = pop(t, RIP[2] + MAXR / SPEED - 0.4, 0.8);
+	if (halo > 0) {
+		ctx.save(); ctx.globalAlpha = 0.5 * halo; ctx.strokeStyle = C.accentLine; ctx.lineWidth = 2; ctx.setLineDash([6, 10]);
+		ctx.beginPath(); ctx.ellipse(CX, CY, 270 * XS, 270 * YS, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+	}
+	// people: grey until the first ripple passes them, then safe green
+	people.forEach((p, i) => {
+		const tHit = RIP[0] + p.r / SPEED;
+		const g = ease.out(seg(t, tHit, tHit + 0.35));
+		const bump = 1 + 0.18 * Math.sin(Math.PI * seg(t, tHit, tHit + 0.4));
+		// centre first (POLISH-SPEC 7): the people arrive after "Your report", inner ring then outer ring, growing out from it
+		const tin = (p.r < 213 ? 0.55 : 0.75) + (i % 6) * 0.02, pin = pop(t, tin, 0.5);
+		ctx.save(); ctx.globalAlpha = pin; ctx.translate(lerp(CX - p.x, 0, pin), lerp(CY - p.y, 0, pin));
+		person(p.x, p.y, mix(C.ink2.slice(1), GREEN.slice(1), g), 1.2 * bump);
+		ctx.restore();
+	});
+	ctx.restore();
+	// links to the chips (drawn under the centre pill)
+	const chips = [
+		{ label: 'NCSC alerts', t0: tAlerts, y: 390 },
+		{ label: 'Advice for everyone', t0: tAdvice, y: 510 },
+	];
+	const CHX = 1210, LX = CX + 270 * XS;
+	for (const c of chips) {
+		const pl = ease.inOut(seg(t, c.t0 - 0.05, c.t0 + 0.5));
+		if (pl <= 0) continue;
+		const y1 = c.y + 38;
+		ctx.save(); ctx.strokeStyle = C.accentLine; ctx.lineWidth = 4; ctx.lineCap = 'round';
+		ctx.beginPath(); ctx.moveTo(LX + dx, CY);
+		const x1 = lerp(LX, CHX - 14, pl), y = lerp(CY, y1, pl);
+		ctx.bezierCurveTo(LX + (x1 - LX) * 0.5, CY, LX + (x1 - LX) * 0.5, y, x1, y);
+		ctx.stroke(); ctx.restore();
+	}
+	// centre: Your report (scales in on "one report", pulses as each ripple leaves)
+	const pr = pop(t, 0.2, 0.45); // on stage first, before the ring builds around it (was on "one report")
+	if (pr > 0) {
+		let s = 0.85 + 0.15 * pr;
+		for (const t0 of RIP) s += 0.04 * Math.sin(Math.PI * seg(t, t0, t0 + 0.3));
+		ctx.save(); ctx.globalAlpha = pr; ctx.translate(CX + dx, CY); ctx.scale(s, s);
+		ctx.shadowColor = 'rgba(3,109,160,0.28)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+		S.rrect(-160, -44, 320, 88, 44); ctx.fillStyle = C.accent; ctx.fill();
+		ctx.restore();
+		S.text('Your report', CX + dx, CY + 2, { size: 40, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: pr, bg: C.accent });
+	}
+	// chips: alerts and advice
+	for (const c of chips) {
+		const pc = pop(t, c.t0 + 0.05, 0.55);
+		if (pc <= 0) continue;
+		ctx.save(); ctx.translate((1 - pc) * -16, 0);
+		S.chip(c.label, CHX, c.y, { size: 40, alpha: pc });
+		ctx.restore();
+	}
+	source('NCSC · Report it page · checked 11 Dec 2026', t);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

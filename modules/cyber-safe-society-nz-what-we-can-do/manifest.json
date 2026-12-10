@@ -1,0 +1,33 @@
+{
+  "id": "cyber-safe-society-nz-what-we-can-do",
+  "title": "What each of us can do",
+  "description": "Practical ways to protect family, clubs and community groups from scams and account takeover, and how to talk about scams without shame.",
+  "estimatedDuration": "15 minutes",
+  "tags": [
+    "scams",
+    "families",
+    "community-groups",
+    "privacy-act-2020",
+    "nz-public"
+  ],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "What each of us can do video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "what-we-can-do",
+      "title": "Family, clubs and community",
+      "type": "content",
+      "markdownPath": "what-we-can-do.md"
+    },
+    {
+      "id": "quiz",
+      "title": "What each of us can do quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

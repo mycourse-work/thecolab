@@ -1,0 +1,69 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s05: then report it to the NCSC (NCSC tile, number card, all-sizes scale; one left edge x 120)
+import { S, at, endOf, header, source, setupSoc, logoTop, glyph, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's05', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const X = 120, R = 1800, HX = 120; // content x range; header x (shared header, no step number)
+const tTitle = Math.min(0.6, at(SID, 'ncsc') - 0.4);              // title + tile within ~0.6 s of the scene change
+const tTile = tTitle;                                                   // plain NCSC tile (document glyph + name) with the title, complete
+const tWeb = at(SID, 'report online') - 0.3;                            // web address row, complete, on "Report online at" (first)
+const tNum = at(SID, '0800') - 0.4;                                     // phone row, complete, on its words (second)
+const tScale = at(SID, 'every size') - 0.4, tSmall = at(SID, 'one phishing') - 0.45, tBig = at(SID, 'major breach') - 0.5;
+const CY = 236, TW = 300, TH = 276;                                     // NCSC tile (ends y 512, with the two rows)
+const RX = X + TW + 30, RW = R - RX, RH = 130, RG = 16;                 // contact rows (ends y 506)
+const LY = 620, L0 = X + 40, L1 = R - 90; // scale line y (labels end ~690, clear of the source band)
+// one contact row card: glyph, small label, big value; arrives complete
+function contact(t, t0, y, g, label, value, valueCol, note) {
+	const ctx = S.getCtx(), a = S.appear(t, t0, 0.5); if (a <= 0) return;
+	const oy = (1 - a) * 14;
+	ctx.save(); ctx.globalAlpha = a; S.card(RX, y + oy, RW, RH, { r: 22 });
+	ctx.beginPath(); ctx.arc(RX + 72, y + RH / 2 + oy, 40, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
+	glyph(g, RX + 72, y + RH / 2 + oy, 44, C.accent); ctx.restore();
+	S.text(label, RX + 140, y + 48 + oy, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: a, bg: C.surface, tag: 'card' });
+	S.text(value, RX + 140, y + 110 + oy, { kind: 'body', size: 58, color: valueCol, alpha: a, bg: C.surface, tag: 'card' });
+	if (note) S.text(note, RX + RW - 40, y + 108 + oy, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'right', alpha: a, bg: C.surface, tag: 'card' });
+}
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header('Then report it', '', t, -1, { x: HX });
+	header(null, 'NCSC, the National Cyber Security Centre', t, tTitle, { x: HX, size: 64, maxW: 1680 });
+	// plain NCSC tile: document glyph + name (no shield, tick or crest)
+	const a = S.appear(t, tTile, 0.5);
+	if (a > 0) {
+		const oy = (1 - a) * 16;
+		ctx.save(); ctx.globalAlpha = a; S.card(X, CY + oy, TW, TH, { r: 24 });
+		ctx.beginPath(); ctx.arc(X + TW / 2, CY + 114 + oy, 64, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
+		glyph('report', X + TW / 2, CY + 114 + oy, 72, C.accent); ctx.restore();
+		S.text('NCSC', X + TW / 2, CY + 230 + oy, { kind: 'body', size: 52, color: C.ink, align: 'center', alpha: a, bg: C.surface, tag: 'tile' });
+	}
+	// contact rows in the spoken order: web address first, then the phone number
+	contact(t, tWeb, CY, 'link', 'Report online at', 'ncsc.govt.nz/report', C.accent);
+	contact(t, tNum, CY + RH + RG, 'phone', 'or call', '0800 114 115', C.ink, 'Free to call in NZ');
+	// all sizes welcome: a scale line from a small dot to a big dot
+	const s = S.appear(t, tScale, 0.6);
+	if (s > 0) S.text('All sizes welcome', X, LY - 48 + (1 - s) * 14, { size: 40, color: C.ink, alpha: s, tag: 'scale' });
+	const d0 = S.appear(t, tSmall, 0.4);
+	if (d0 > 0) {
+		const p = S.ease.inOut(S.seg(t, tSmall + 0.2, tBig + 0.3));
+		ctx.save(); ctx.globalAlpha = d0;
+		ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.strokeStyle = C.accentLine;
+		ctx.beginPath(); ctx.moveTo(L0, LY); ctx.lineTo(S.lerp(L0, L1, p), LY); ctx.stroke();
+		ctx.beginPath(); ctx.arc(L0, LY, 10, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
+		ctx.restore();
+		S.text('One phishing message', X, LY + 60, { size: 40, color: C.ink, alpha: d0, tag: 'scale' });
+	}
+	const d1 = S.appear(t, tBig, 0.4);
+	if (d1 > 0) {
+		ctx.save(); ctx.beginPath(); ctx.arc(L1, LY, 30 * S.ease.back(S.clamp(d1)), 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.globalAlpha = S.clamp(d1 * 2); ctx.fill(); ctx.restore();
+		S.text('A major breach', R, LY + 60, { size: 40, color: C.ink, align: 'right', alpha: d1, tag: 'scale' });
+	}
+	source('NCSC · Report it page · checked 11 Dec 2026', a);
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

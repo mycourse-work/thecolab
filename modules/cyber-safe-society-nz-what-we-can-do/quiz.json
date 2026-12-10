@@ -1,0 +1,142 @@
+{
+  "title": "What each of us can do quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your uncle tells you he lost money to an online scam and feels stupid. Which response best fits the advice in this lesson?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "\"How did you fall for that? Didn't you check with anyone first?\"",
+          "correct": false,
+          "feedback": "Blame adds to the harm and makes people less likely to report next time."
+        },
+        {
+          "id": "q1_b",
+          "text": "\"Keep it quiet for now so nobody at the family dinner finds out about it.\"",
+          "correct": false,
+          "feedback": "Secrecy is what shame-based scams rely on, and it delays the bank call that might recover the money."
+        },
+        {
+          "id": "q1_c",
+          "text": "\"Thanks for telling me. Let's ring the bank now, then report it together.\"",
+          "correct": true,
+          "feedback": "Correct. No blame, then quick action: the bank can try to reverse the payment, and a report helps others."
+        }
+      ],
+      "feedback": "A report on scams in New Zealand found experts see shame as a significant influence on scams going unreported, and that victim blaming makes harm worse. Thank them, then act: the bank first, then a report to the NCSC."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_CHOICE",
+      "question": "What is the 'hang up and call back' rule?",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "Hang up on every unknown caller and never return any missed calls at all.",
+          "correct": false,
+          "feedback": "The rule is about checking urgent requests, not ignoring everyone."
+        },
+        {
+          "id": "q2_b",
+          "text": "If it feels urgent, hang up and call back on a number you look up yourself.",
+          "correct": true,
+          "feedback": "Correct. Use a number you found yourself, never one supplied in the call or message."
+        },
+        {
+          "id": "q2_c",
+          "text": "Hang up, then call back the number that just rang you to check who it was.",
+          "correct": false,
+          "feedback": "The number that rang you could be the scammer's. Scammers can make a call appear to come from an official number."
+        }
+      ],
+      "feedback": "If a call or message feels urgent, hang up and contact the organisation on a number you look up yourself, such as its official website or the back of your card. Calling back the number that rang you may reach the scammer, and scammers can make a number look official."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which steps are in Own Your Online's five quick steps you could help an older relative with? Select all that apply.",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "Turn on automatic updates for devices and apps",
+          "correct": true,
+          "feedback": "Correct. Updates fix known security holes."
+        },
+        {
+          "id": "q3_b",
+          "text": "Use long passphrases of four or more random words",
+          "correct": true,
+          "feedback": "Correct. A random phrase of four or more words is stronger than a short password."
+        },
+        {
+          "id": "q3_c",
+          "text": "Turn on two-factor authentication (2FA) for email, banking and social media",
+          "correct": true,
+          "feedback": "Correct. Two-factor authentication (2FA) adds a second check, like a code sent to your phone, so it protects the account even if a password leaks."
+        },
+        {
+          "id": "q3_d",
+          "text": "Turn off automatic updates so apps never change without warning",
+          "correct": false,
+          "feedback": "Own Your Online advises the opposite: turn automatic updates on, because updates fix security weaknesses."
+        }
+      ],
+      "feedback": "Own Your Online's five quick steps include automatic updates, long passphrases (a password manager can remember them), two-factor authentication (2FA) on important accounts, private social media settings and thinking before you click."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your netball club's treasurer gets an email from a regular supplier saying it has changed banks. What should the club do?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "Pay into the new account, because the email came from the right address.",
+          "correct": false,
+          "feedback": "Email accounts can be taken over or imitated, so a familiar address is not proof."
+        },
+        {
+          "id": "q4_b",
+          "text": "Reply to the email and ask the sender to confirm the new account details.",
+          "correct": false,
+          "feedback": "If the email is fake or the account is compromised, the reply goes straight to the scammer."
+        },
+        {
+          "id": "q4_c",
+          "text": "Check by phone on a number the club already has before anyone pays.",
+          "correct": true,
+          "feedback": "Correct. Check on a number you already have, and build it into the treasurer's routine."
+        }
+      ],
+      "feedback": "Own Your Online advises treating any request to change payment details as suspicious and checking it using contact details you already have or that are publicly listed, never the details in the message."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Does the Privacy Act 2020 apply to a volunteer-run club that keeps a member list?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Yes. It applies to clubs and community groups, which need a privacy officer.",
+          "correct": true,
+          "feedback": "Correct. A volunteer or member can be the privacy officer, and a breach likely to cause serious harm must be reported to the Privacy Commissioner."
+        },
+        {
+          "id": "q5_b",
+          "text": "No. It only applies to businesses and government departments that pay staff.",
+          "correct": false,
+          "feedback": "The Act applies to any person or organisation that collects and holds personal information, including clubs and community groups."
+        },
+        {
+          "id": "q5_c",
+          "text": "Only if the club has more than a hundred members on its list.",
+          "correct": false,
+          "feedback": "There is no member-count threshold in the Privacy Commissioner's guidance for clubs."
+        }
+      ],
+      "feedback": "The Privacy Commissioner says the Privacy Act applies to social clubs, charities, societies and community groups regardless of the age of their members, and that each needs a Privacy Officer, who can be a volunteer or member."
+    }
+  ]
+}

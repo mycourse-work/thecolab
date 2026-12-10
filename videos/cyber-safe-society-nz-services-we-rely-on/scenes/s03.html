@@ -1,0 +1,62 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop, endFade } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg, lerp } = S;
+const SC = 's03', D = dur(SC);
+window.SCENE = { duration: D };
+const CH2 = ['Why it matters', 'How attacks get in', 'What good looks like', 'Where you come in', 'This week'];
+const tPub = at(SC, 'Public administration'), tThird = at(SC, 'a third');
+const tAtt = at(SC, 'Attacks'), tHealth = at(SC, 'health care'), tEdu = at(SC, 'and education'), tEduW = at(SC, 'education');
+// round 2: heading and x2 badges wait for the last row word ("education"), ~0.9 s before "doubled": entering on
+// "doubled" itself would leave them up < 2 s, and the scene end cannot move (1.5 s silence cap)
+// donut (left), lifted so its two-line label ends above y 712
+const DX = 440, DY = 382, DR = 162, DT = 50;
+// right: "Attacks doubled" as two labelled rows with a x2 badge. The NCSC gives no earlier figure, so no bars
+// (bars would imply a baseline the source does not state).
+const BX = 980, BW = 820, RH = 120;
+const ROWS = [
+	{ label: 'Health care', y: 400, t0: tHealth },
+	{ label: 'Education', y: 540, t0: tHealth },
+];
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 1, 'A third, and doubling', { chapters: CH2 });
+	// donut (round 3: no empty grey track first): track and the one-third arc arrive together on "Public administration",
+	// the arc sweeping up from zero; its "A third" label waits for the words "a third"
+	const pd = pop(t, tPub, 0.4);
+	ctx.save(); ctx.globalAlpha = pd; ctx.lineWidth = DT; ctx.strokeStyle = C.line; ctx.lineCap = 'butt';
+	ctx.beginPath(); ctx.arc(DX, DY, DR, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+	const pa = ease.inOut(seg(t, tPub + 0.1, tPub + 0.9));
+	if (pa > 0) {
+		ctx.save(); ctx.lineWidth = DT; ctx.strokeStyle = C.accent; ctx.lineCap = 'butt';
+		ctx.beginPath(); ctx.arc(DX, DY, DR, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 / 3) * pa); ctx.stroke(); ctx.restore();
+	}
+	// gate fix: the centre value arrives with the ring (same frame), never an empty centre
+	const pc = pop(t, tPub, 0.4);
+	S.text('A third', DX, DY + 22 + (1 - pc) * 12, { kind: 'display', size: 60, color: C.accent, align: 'center', alpha: pc, bg: C.bg });
+	const pl = pop(t, tPub, 0.6);
+	['Public administration', 'and safety'].forEach((ln, k) => S.text(ln, DX, 624 + k * 48 + (1 - pl) * 12, { size: 40, color: C.ink, align: 'center', alpha: pl, bg: C.bg }));
+	// right: attacks doubled
+	// round 4: heading, both rows and their x2 badges arrive together, complete, on "health care" (hold >= 2 s)
+	const ph = pop(t, tHealth, 0.5);
+	S.text('Attacks doubled', BX, 300 + (1 - ph) * 12, { size: 48, color: C.ink, alpha: ph, bg: C.bg });
+	S.text('Observed by the NCSC in 2025/26', BX, 352 + (1 - ph) * 12, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: ph, bg: C.bg });
+	ROWS.forEach((r) => {
+		const pr = pop(t, r.t0, 0.5);
+		if (pr <= 0) return;
+		const y = r.y + (1 - pr) * 14;
+		S.card(BX, y, BW, RH, { alpha: pr, r: 20 });
+		S.text(r.label, BX + 44, y + RH / 2 + 2, { size: 44, color: C.ink, baseline: 'middle', alpha: pr, bg: C.surface });
+		const px2 = 1;
+		if (px2 > 0) E.badge('×2', BX + BW - 44 - 110, y + RH / 2 - 40, 'info', { size: 44, h: 80, padX: 28, alpha: pr * px2, solid: true });
+	});
+	source('NCSC · Cyber Threat Report 2026, incident analysis · checked 11 Dec 2026', t, 0.4);
+	endFade(t, D);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

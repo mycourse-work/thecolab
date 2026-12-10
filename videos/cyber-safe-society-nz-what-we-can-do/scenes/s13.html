@@ -1,0 +1,49 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s13: this week (POLISH-SPEC 2: the shared closing-checklist component of all four lessons, as lesson 1 s11).
+// Header: eyebrow THIS WEEK, title "This week, do three things". Rows X 120, W 1680, H 136, Y0 250, GAP 18 (rows at
+// y 250 / 404 / 558, last ends 694); filled accent-blue number disc R 48 at cx X+84 with a white display numeral 64 px;
+// main text 44 px ink from cx+R+40; the row being spoken has an 8 px accent edge. No ring diagram, no ticks, no panels:
+// the NCSC reporting line is on the closing card (s14). Row 1 is in at the scene start (the main visual); rows 2 and 3
+// arrive complete on their words.
+import { S, at, header, setupSoc, logoTop, sceneDur } from '../lib/soc.js';
+await setupSoc();
+// gate round: lining numerals in the discs, as lesson 1 s11 (lib/extra.js setup): Playfair re-registered with "lnum" 1
+for (const f of [...document.fonts]) if (f.family.includes('Playfair')) document.fonts.delete(f);
+document.fonts.add(await new FontFace('Playfair Display', `url(${new URL('../assets/fonts/playfair-display-latin.woff2', import.meta.url).href})`, { weight: '500', featureSettings: '"lnum" 1' }).load());
+{ const cv = document.getElementById('c'); cv.style.fontVariantNumeric = 'lining-nums'; cv.style.fontFeatureSettings = '"lnum" 1'; }
+const SID = 's13', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const pop = (t, t0, d = 0.4) => S.ease.out(S.seg(t, t0, t0 + d));
+
+const ROWS = [
+	{ n: '1', t0: 0.5, tOn: at(SID, 'call'), str: 'Call one older relative: agree the hang up and call back rule' },
+	{ n: '2', t0: at(SID, 'ask') - 0.3, tOn: at(SID, 'ask'), str: 'Ask your club who checks a change of bank details' },
+	{ n: '3', t0: at(SID, 'and share') - 0.3, tOn: at(SID, 'and share'), str: 'Share one official alert link, not a screenshot' },
+];
+const X = 120, W = 1680, H = 136, Y0 = 250, GAP = 18, R = 48, SIZE = 44;
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header('This week', 'This week, do three things', t, 0.1);
+	ROWS.forEach((it, i) => {
+		const pw = S.ease.out(S.seg(t, it.t0, it.t0 + 0.5));
+		if (pw <= 0) return;
+		const y = Y0 + i * (H + GAP), cy = y + H / 2, cx = X + 36 + R;
+		const next = ROWS[i + 1];
+		const active = Math.min(pop(t, i === 0 ? it.t0 : it.tOn - 0.3), next ? 1 - pop(t, next.t0) : 1);
+		S.card(X, y, W, H, { alpha: Math.min(1, pw * 1.6), stroke: active > 0.5 ? C.accentLine : C.line });
+		if (active > 0.01) { ctx.save(); ctx.globalAlpha = active * pw; S.rrect(X, y, 8, H, 4); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore(); }
+		const sc = 0.8 + 0.2 * pw;
+		ctx.save(); ctx.globalAlpha = pw; ctx.translate(cx, cy); ctx.scale(sc, sc);
+		ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+		S.text(it.n, cx, cy + 4, { kind: 'display', size: 64, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: pw, bg: C.accent, tag: 'num' });
+		S.text(it.str, cx + R + 40, cy + 2, { size: SIZE, color: C.ink, baseline: 'middle', alpha: pw, bg: C.surface, tag: 'row', maxW: W - (cx + R + 40 - X) - 40 });
+	});
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

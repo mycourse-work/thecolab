@@ -1,0 +1,2042 @@
+{
+ "total": 202.1,
+ "scenes": {
+  "s01": {
+   "start": 0.0,
+   "dur": 16.3,
+   "chapter": 1,
+   "clips": [
+    {
+     "id": "s01a",
+     "caption": "Lesson 2: the services we rely on.",
+     "on": 0.4,
+     "off": 3.68,
+     "mp3_at": 0.4,
+     "words": [
+      {
+       "w": "Lesson",
+       "s": 0.4,
+       "e": 0.8
+      },
+      {
+       "w": "2:",
+       "s": 0.88,
+       "e": 1.68
+      },
+      {
+       "w": "the",
+       "s": 1.72,
+       "e": 1.76
+      },
+      {
+       "w": "services",
+       "s": 1.92,
+       "e": 2.48
+      },
+      {
+       "w": "we",
+       "s": 2.56,
+       "e": 2.64
+      },
+      {
+       "w": "rely",
+       "s": 2.72,
+       "e": 3.12
+      },
+      {
+       "w": "on.",
+       "s": 3.24,
+       "e": 3.68
+      }
+     ]
+    },
+    {
+     "id": "s01b",
+     "caption": "One ordinary week: water, school, the medical centre, the pharmacy.",
+     "on": 4.98,
+     "off": 10.66,
+     "mp3_at": 4.98,
+     "words": [
+      {
+       "w": "One",
+       "s": 4.98,
+       "e": 5.22
+      },
+      {
+       "w": "ordinary",
+       "s": 5.38,
+       "e": 5.86
+      },
+      {
+       "w": "week:",
+       "s": 5.94,
+       "e": 6.82
+      },
+      {
+       "w": "water,",
+       "s": 6.9,
+       "e": 7.62
+      },
+      {
+       "w": "school,",
+       "s": 7.7,
+       "e": 8.5
+      },
+      {
+       "w": "the",
+       "s": 8.54,
+       "e": 8.58
+      },
+      {
+       "w": "medical",
+       "s": 8.66,
+       "e": 8.98
+      },
+      {
+       "w": "centre,",
+       "s": 9.06,
+       "e": 9.7
+      },
+      {
+       "w": "the",
+       "s": 9.74,
+       "e": 9.78
+      },
+      {
+       "w": "pharmacy.",
+       "s": 9.86,
+       "e": 10.66
+      }
+     ]
+    },
+    {
+     "id": "s01c",
+     "caption": "Many rely on outside platforms and suppliers.",
+     "on": 11.96,
+     "off": 15.32,
+     "mp3_at": 11.96,
+     "words": [
+      {
+       "w": "Many",
+       "s": 11.96,
+       "e": 12.28
+      },
+      {
+       "w": "rely",
+       "s": 12.36,
+       "e": 12.68
+      },
+      {
+       "w": "on",
+       "s": 12.8,
+       "e": 12.92
+      },
+      {
+       "w": "outside",
+       "s": 13.16,
+       "e": 13.4
+      },
+      {
+       "w": "platforms",
+       "s": 13.48,
+       "e": 14.12
+      },
+      {
+       "w": "and",
+       "s": 14.16,
+       "e": 14.2
+      },
+      {
+       "w": "suppliers.",
+       "s": 14.28,
+       "e": 15.32
+      }
+     ]
+    }
+   ]
+  },
+  "s02": {
+   "start": 16.3,
+   "dur": 20.2,
+   "chapter": 1,
+   "clips": [
+    {
+     "id": "s02a",
+     "caption": "In the year to June 2026, three sectors were hardest hit by incidents of potential national significance.",
+     "on": 0.4,
+     "off": 7.84,
+     "mp3_at": 0.4,
+     "words": [
+      {
+       "w": "In",
+       "s": 0.4,
+       "e": 0.56
+      },
+      {
+       "w": "the",
+       "s": 0.6,
+       "e": 0.64
+      },
+      {
+       "w": "year",
+       "s": 0.72,
+       "e": 0.88
+      },
+      {
+       "w": "to",
+       "s": 0.96,
+       "e": 1.04
+      },
+      {
+       "w": "June",
+       "s": 1.12,
+       "e": 1.36
+      },
+      {
+       "w": "2026,",
+       "s": 1.44,
+       "e": 2.96
+      },
+      {
+       "w": "three",
+       "s": 3.04,
+       "e": 3.28
+      },
+      {
+       "w": "sectors",
+       "s": 3.36,
+       "e": 3.76
+      },
+      {
+       "w": "were",
+       "s": 3.84,
+       "e": 4.0
+      },
+      {
+       "w": "hardest",
+       "s": 4.08,
+       "e": 4.48
+      },
+      {
+       "w": "hit",
+       "s": 4.56,
+       "e": 4.8
+      },
+      {
+       "w": "by",
+       "s": 4.88,
+       "e": 4.96
+      },
+      {
+       "w": "incidents",
+       "s": 5.04,
+       "e": 5.52
+      },
+      {
+       "w": "of",
+       "s": 5.56,
+       "e": 5.6
+      },
+      {
+       "w": "potential",
+       "s": 5.68,
+       "e": 6.24
+      },
+      {
+       "w": "national",
+       "s": 6.32,
+       "e": 6.72
+      },
+      {
+       "w": "significance.",
+       "s": 6.8,
+       "e": 7.84
+      }
+     ]
+    },
+    {
+     "id": "s02b",
+     "caption": "Public administration, including local councils.",
+     "on": 9.14,
+     "off": 12.5,
+     "mp3_at": 9.14,
+     "words": [
+      {
+       "w": "Public",
+       "s": 9.14,
+       "e": 9.46
+      },
+      {
+       "w": "administration,",
+       "s": 9.54,
+       "e": 10.66
+      },
+      {
+       "w": "including",
+       "s": 10.94,
+       "e": 11.22
+      },
+      {
+       "w": "local",
+       "s": 11.3,
+       "e": 11.54
+      },
+      {
+       "w": "councils.",
+       "s": 11.62,
+       "e": 12.5
+      }
+     ]
+    },
+    {
+     "id": "s02c",
+     "caption": "Health and social assistance.",
+     "on": 13.8,
+     "off": 15.88,
+     "mp3_at": 13.8,
+     "words": [
+      {
+       "w": "Health",
+       "s": 13.8,
+       "e": 14.2
+      },
+      {
+       "w": "and",
+       "s": 14.28,
+       "e": 14.36
+      },
+      {
+       "w": "social",
+       "s": 14.52,
+       "e": 14.84
+      },
+      {
+       "w": "assistance.",
+       "s": 14.92,
+       "e": 15.88
+      }
+     ]
+    },
+    {
+     "id": "s02d",
+     "caption": "And education and training.",
+     "on": 17.18,
+     "off": 19.26,
+     "mp3_at": 17.18,
+     "words": [
+      {
+       "w": "And",
+       "s": 17.18,
+       "e": 17.42
+      },
+      {
+       "w": "education",
+       "s": 17.58,
+       "e": 18.22
+      },
+      {
+       "w": "and",
+       "s": 18.3,
+       "e": 18.38
+      },
+      {
+       "w": "training.",
+       "s": 18.46,
+       "e": 19.26
+      }
+     ]
+    }
+   ]
+  },
+  "s03": {
+   "start": 36.5,
+   "dur": 8.5,
+   "chapter": 1,
+   "clips": [
+    {
+     "id": "s03a",
+     "caption": "Public administration had a third of them.",
+     "on": 0.4,
+     "off": 3.12,
+     "mp3_at": 0.4,
+     "words": [
+      {
+       "w": "Public",
+       "s": 0.4,
+       "e": 0.72
+      },
+      {
+       "w": "administration",
+       "s": 0.8,
+       "e": 1.68
+      },
+      {
+       "w": "had",
+       "s": 1.76,
+       "e": 1.92
+      },
+      {
+       "w": "a",
+       "s": 2.0,
+       "e": 2.08
+      },
+      {
+       "w": "third",
+       "s": 2.16,
+       "e": 2.4
+      },
+      {
+       "w": "of",
+       "s": 2.44,
+       "e": 2.48
+      },
+      {
+       "w": "them.",
+       "s": 2.56,
+       "e": 3.12
+      }
+     ]
+    },
+    {
+     "id": "s03b",
+     "caption": "Attacks on health care and education doubled.",
+     "on": 4.42,
+     "off": 7.46,
+     "mp3_at": 4.42,
+     "words": [
+      {
+       "w": "Attacks",
+       "s": 4.42,
+       "e": 4.82
+      },
+      {
+       "w": "on",
+       "s": 4.9,
+       "e": 4.98
+      },
+      {
+       "w": "health",
+       "s": 5.14,
+       "e": 5.38
+      },
+      {
+       "w": "care",
+       "s": 5.46,
+       "e": 5.62
+      },
+      {
+       "w": "and",
+       "s": 5.7,
+       "e": 5.78
+      },
+      {
+       "w": "education",
+       "s": 5.86,
+       "e": 6.58
+      },
+      {
+       "w": "doubled.",
+       "s": 6.74,
+       "e": 7.46
+      }
+     ]
+    }
+   ]
+  },
+  "s04": {
+   "start": 45.0,
+   "dur": 19.6,
+   "chapter": 2,
+   "clips": [
+    {
+     "id": "s04a",
+     "caption": "A common way in is a shared supplier.",
+     "on": 0.4,
+     "off": 3.28,
+     "mp3_at": 0.4,
+     "words": [
+      {
+       "w": "A",
+       "s": 0.4,
+       "e": 0.56
+      },
+      {
+       "w": "common",
+       "s": 0.72,
+       "e": 0.88
+      },
+      {
+       "w": "way",
+       "s": 0.96,
+       "e": 1.12
+      },
+      {
+       "w": "in",
+       "s": 1.28,
+       "e": 1.6
+      },
+      {
+       "w": "is",
+       "s": 1.76,
+       "e": 1.84
+      },
+      {
+       "w": "a",
+       "s": 1.92,
+       "e": 2.0
+      },
+      {
+       "w": "shared",
+       "s": 2.08,
+       "e": 2.32
+      },
+      {
+       "w": "supplier.",
+       "s": 2.4,
+       "e": 3.28
+      }
+     ]
+    },
+    {
+     "id": "s04b",
+     "caption": "In February 2026, a medication management platform was hacked.",
+     "on": 4.58,
+     "off": 9.3,
+     "mp3_at": 4.58,
+     "words": [
+      {
+       "w": "In",
+       "s": 4.58,
+       "e": 4.74
+      },
+      {
+       "w": "February",
+       "s": 4.82,
+       "e": 5.22
+      },
+      {
+       "w": "2026,",
+       "s": 5.3,
+       "e": 6.58
+      },
+      {
+       "w": "a",
+       "s": 6.62,
+       "e": 6.66
+      },
+      {
+       "w": "medication",
+       "s": 6.74,
+       "e": 7.3
+      },
+      {
+       "w": "management",
+       "s": 7.38,
+       "e": 7.78
+      },
+      {
+       "w": "platform",
+       "s": 7.86,
+       "e": 8.34
+      },
+      {
+       "w": "was",
+       "s": 8.42,
+       "e": 8.5
+      },
+      {
+       "w": "hacked.",
+       "s": 8.58,
+       "e": 9.3
+      }
+     ]
+    },
+    {
+     "id": "s04c",
+     "caption": "It disrupted aged care, hospices and community pharmacies.",
+     "on": 10.6,
+     "off": 15.0,
+     "mp3_at": 10.6,
+     "words": [
+      {
+       "w": "It",
+       "s": 10.6,
+       "e": 10.76
+      },
+      {
+       "w": "disrupted",
+       "s": 10.88,
+       "e": 11.32
+      },
+      {
+       "w": "aged",
+       "s": 11.4,
+       "e": 11.72
+      },
+      {
+       "w": "care,",
+       "s": 11.8,
+       "e": 12.28
+      },
+      {
+       "w": "hospices",
+       "s": 12.32,
+       "e": 13.08
+      },
+      {
+       "w": "and",
+       "s": 13.24,
+       "e": 13.4
+      },
+      {
+       "w": "community",
+       "s": 13.48,
+       "e": 13.96
+      },
+      {
+       "w": "pharmacies.",
+       "s": 14.04,
+       "e": 15.0
+      }
+     ]
+    },
+    {
+     "id": "s04d",
+     "caption": "Some patient records were altered.",
+     "on": 16.3,
+     "off": 18.7,
+     "mp3_at": 16.3,
+     "words": [
+      {
+       "w": "Some",
+       "s": 16.3,
+       "e": 16.62
+      },
+      {
+       "w": "patient",
+       "s": 16.7,
+       "e": 17.1
+      },
+      {
+       "w": "records",
+       "s": 17.18,
+       "e": 17.66
+      },
+      {
+       "w": "were",
+       "s": 17.78,
+       "e": 17.9
+      },
+      {
+       "w": "altered.",
+       "s": 17.98,
+       "e": 18.7
+      }
+     ]
+    }
+   ]
+  },
+  "s05": {
+   "start": 64.6,
+   "dur": 15.4,
+   "chapter": 2,
+   "clips": [
+    {
+     "id": "s05a",
+     "caption": "In May 2026, a learning platform used by some major tertiary providers was breached.",
+     "on": 0.4,
+     "off": 6.4,
+     "mp3_at": 0.4,
+     "words": [
+      {
+       "w": "In",
+       "s": 0.4,
+       "e": 0.56
+      },
+      {
+       "w": "May",
+       "s": 0.64,
+       "e": 0.8
+      },
+      {
+       "w": "2026,",
+       "s": 0.96,
+       "e": 2.16
+      },
+      {
+       "w": "a",
+       "s": 2.2,
+       "e": 2.24
+      },
+      {
+       "w": "learning",
+       "s": 2.32,
+       "e": 2.56
+      },
+      {
+       "w": "platform",
+       "s": 2.64,
+       "e": 3.12
+      },
+      {
+       "w": "used",
+       "s": 3.2,
+       "e": 3.36
+      },
+      {
+       "w": "by",
+       "s": 3.44,
+       "e": 3.52
+      },
+      {
+       "w": "some",
+       "s": 3.68,
+       "e": 3.84
+      },
+      {
+       "w": "major",
+       "s": 3.92,
+       "e": 4.24
+      },
+      {
+       "w": "tertiary",
+       "s": 4.32,
+       "e": 4.72
+      },
+      {
+       "w": "providers",
+       "s": 4.8,
+       "e": 5.28
+      },
+      {
+       "w": "was",
+       "s": 5.36,
+       "e": 5.52
+      },
+      {
+       "w": "breached.",
+       "s": 5.6,
+       "e": 6.4
+      }
+     ]
+    },
+    {
+     "id": "s05b",
+     "caption": "Data was taken from an estimated 110,000 to 120,000 students and staff.",
+     "on": 7.7,
+     "off": 14.5,
+     "mp3_at": 7.7,
+     "words": [
+      {
+       "w": "Data",
+       "s": 7.7,
+       "e": 8.02
+      },
+      {
+       "w": "was",
+       "s": 8.1,
+       "e": 8.18
+      },
+      {
+       "w": "taken",
+       "s": 8.26,
+       "e": 8.58
+      },
+      {
+       "w": "from",
+       "s": 8.66,
+       "e": 8.74
+      },
+      {
+       "w": "an",
+       "s": 8.82,
+       "e": 8.9
+      },
+      {
+       "w": "estimated",
+       "s": 8.98,
+       "e": 9.54
+      },
+      {
+       "w": "110,000",
+       "s": 9.7,
+       "e": 11.22
+      },
+      {
+       "w": "to",
+       "s": 11.38,
+       "e": 11.54
+      },
+      {
+       "w": "120,000",
+       "s": 11.62,
+       "e": 12.98
+      },
+      {
+       "w": "students",
+       "s": 13.06,
+       "e": 13.54
+      },
+      {
+       "w": "and",
+       "s": 13.58,
+       "e": 13.62
+      },
+      {
+       "w": "staff.",
+       "s": 13.78,
+       "e": 14.5
+      }
+     ]
+    }
+   ]
+  },
+  "s06": {
+   "start": 80.0,
+   "dur": 17.9,
+   "chapter": 2,
+   "clips": [
+    {
+     "id": "s06a",
+     "caption": "Some attacks go straight at the service.",
+     "on": 0.4,
+     "off": 3.04,
+     "mp3_at": 0.4,
+     "words": [
+      {
+       "w": "Some",
+       "s": 0.4,
+       "e": 0.64
+      },
+      {
+       "w": "attacks",
+       "s": 0.88,
+       "e": 1.12
+      },
+      {
+       "w": "go",
+       "s": 1.2,
+       "e": 1.28
+      },
+      {
+       "w": "straight",
+       "s": 1.44,
+       "e": 1.84
+      },
+      {
+       "w": "at",
+       "s": 1.92,
+       "e": 2.0
+      },
+      {
+       "w": "the",
+       "s": 2.04,
+       "e": 2.08
+      },
+      {
+       "w": "service.",
+       "s": 2.16,
+       "e": 3.04
+      }
+     ]
+    },
+    {
+     "id": "s06b",
+     "caption": "A December 2025 advisory warned hacktivists were reaching infrastructure control systems in the US and elsewhere.",
+     "on": 4.34,
+     "off": 11.86,
+     "mp3_at": 4.34,
+     "words": [
+      {
+       "w": "A",
+       "s": 4.34,
+       "e": 4.42
+      },
+      {
+       "w": "December",
+       "s": 4.66,
+       "e": 4.9
+      },
+      {
+       "w": "2025",
+       "s": 4.98,
+       "e": 5.78
+      },
+      {
+       "w": "advisory",
+       "s": 5.9,
+       "e": 6.66
+      },
+      {
+       "w": "warned",
+       "s": 6.78,
+       "e": 6.98
+      },
+      {
+       "w": "hacktivists",
+       "s": 7.1,
+       "e": 7.62
+      },
+      {
+       "w": "were",
+       "s": 7.7,
+       "e": 7.78
+      },
+      {
+       "w": "reaching",
+       "s": 7.86,
+       "e": 8.26
+      },
+      {
+       "w": "infrastructure",
+       "s": 8.38,
+       "e": 8.9
+      },
+      {
+       "w": "control",
+       "s": 8.98,
+       "e": 9.38
+      },
+      {
+       "w": "systems",
+       "s": 9.46,
+       "e": 9.94
+      },
+      {
+       "w": "in",
+       "s": 9.98,
+       "e": 10.02
+      },
+      {
+       "w": "the",
+       "s": 10.1,
+       "e": 10.18
+      },
+      {
+       "w": "US",
+       "s": 10.26,
+       "e": 10.74
+      },
+      {
+       "w": "and",
+       "s": 10.82,
+       "e": 11.06
+      },
+      {
+       "w": "elsewhere.",
+       "s": 11.14,
+       "e": 11.86
+      }
+     ]
+    },
+    {
+     "id": "s06c",
+     "caption": "Their way in: poorly secured remote connections.",
+     "on": 13.16,
+     "off": 17.0,
+     "mp3_at": 13.16,
+     "words": [
+      {
+       "w": "Their",
+       "s": 13.16,
+       "e": 13.4
+      },
+      {
+       "w": "way",
+       "s": 13.48,
+       "e": 13.72
+      },
+      {
+       "w": "in:",
+       "s": 13.8,
+       "e": 14.6
+      },
+      {
+       "w": "poorly",
+       "s": 14.68,
+       "e": 15.0
+      },
+      {
+       "w": "secured",
+       "s": 15.08,
+       "e": 15.56
+      },
+      {
+       "w": "remote",
+       "s": 15.64,
+       "e": 15.96
+      },
+      {
+       "w": "connections.",
+       "s": 16.04,
+       "e": 17.0
+      }
+     ]
+    }
+   ]
+  },
+  "s07": {
+   "start": 97.9,
+   "dur": 24.6,
+   "chapter": 3,
+   "clips": [
+    {
+     "id": "s07a",
+     "caption": "The NCSC says most common cybercrime could be prevented with simple actions.",
+     "on": 0.4,
+     "off": 6.24,
+     "mp3_at": 0.4,
+     "words": [
+      {
+       "w": "The",
+       "s": 0.4,
+       "e": 0.56
+      },
+      {
+       "w": "NCSC",
+       "s": 0.64,
+       "e": 1.52
+      },
+      {
+       "w": "says",
+       "s": 1.68,
+       "e": 1.92
+      },
+      {
+       "w": "most",
+       "s": 2.16,
+       "e": 2.4
+      },
+      {
+       "w": "common",
+       "s": 2.48,
+       "e": 2.72
+      },
+      {
+       "w": "cybercrime",
+       "s": 2.8,
+       "e": 3.52
+      },
+      {
+       "w": "could",
+       "s": 3.68,
+       "e": 3.84
+      },
+      {
+       "w": "be",
+       "s": 3.92,
+       "e": 4.0
+      },
+      {
+       "w": "prevented",
+       "s": 4.08,
+       "e": 4.64
+      },
+      {
+       "w": "with",
+       "s": 4.72,
+       "e": 4.88
+      },
+      {
+       "w": "simple",
+       "s": 4.96,
+       "e": 5.28
+      },
+      {
+       "w": "actions.",
+       "s": 5.44,
+       "e": 6.24
+      }
+     ]
+    },
+    {
+     "id": "s07b",
+     "caption": "Two-factor authentication: a second check, like a code sent to your phone.",
+     "on": 7.54,
+     "off": 12.66,
+     "mp3_at": 7.54,
+     "words": [
+      {
+       "w": "Two-factor",
+       "s": 7.54,
+       "e": 8.18
+      },
+      {
+       "w": "authentication:",
+       "s": 8.26,
+       "e": 9.62
+      },
+      {
+       "w": "a",
+       "s": 9.7,
+       "e": 9.78
+      },
+      {
+       "w": "second",
+       "s": 9.94,
+       "e": 10.1
+      },
+      {
+       "w": "check,",
+       "s": 10.18,
+       "e": 10.74
+      },
+      {
+       "w": "like",
+       "s": 10.82,
+       "e": 10.9
+      },
+      {
+       "w": "a",
+       "s": 10.98,
+       "e": 11.06
+      },
+      {
+       "w": "code",
+       "s": 11.26,
+       "e": 11.46
+      },
+      {
+       "w": "sent",
+       "s": 11.54,
+       "e": 11.7
+      },
+      {
+       "w": "to",
+       "s": 11.74,
+       "e": 11.78
+      },
+      {
+       "w": "your",
+       "s": 11.86,
+       "e": 11.94
+      },
+      {
+       "w": "phone.",
+       "s": 12.02,
+       "e": 12.66
+      }
+     ]
+    },
+    {
+     "id": "s07c",
+     "caption": "Long, strong passwords.",
+     "on": 13.96,
+     "off": 16.2,
+     "mp3_at": 13.96,
+     "words": [
+      {
+       "w": "Long,",
+       "s": 13.96,
+       "e": 14.44
+      },
+      {
+       "w": "strong",
+       "s": 14.6,
+       "e": 15.0
+      },
+      {
+       "w": "passwords.",
+       "s": 15.08,
+       "e": 16.2
+      }
+     ]
+    },
+    {
+     "id": "s07d",
+     "caption": "Access only for people who need it.",
+     "on": 17.5,
+     "off": 20.06,
+     "mp3_at": 17.5,
+     "words": [
+      {
+       "w": "Access",
+       "s": 17.5,
+       "e": 18.06
+      },
+      {
+       "w": "only",
+       "s": 18.22,
+       "e": 18.54
+      },
+      {
+       "w": "for",
+       "s": 18.62,
+       "e": 18.7
+      },
+      {
+       "w": "people",
+       "s": 18.78,
+       "e": 19.1
+      },
+      {
+       "w": "who",
+       "s": 19.18,
+       "e": 19.26
+      },
+      {
+       "w": "need",
+       "s": 19.42,
+       "e": 19.58
+      },
+      {
+       "w": "it.",
+       "s": 19.7,
+       "e": 20.06
+      }
+     ]
+    },
+    {
+     "id": "s07e",
+     "caption": "And keeping software up to date.",
+     "on": 21.36,
+     "off": 23.6,
+     "mp3_at": 21.36,
+     "words": [
+      {
+       "w": "And",
+       "s": 21.36,
+       "e": 21.6
+      },
+      {
+       "w": "keeping",
+       "s": 21.8,
+       "e": 22.0
+      },
+      {
+       "w": "software",
+       "s": 22.08,
+       "e": 22.56
+      },
+      {
+       "w": "up",
+       "s": 22.64,
+       "e": 22.72
+      },
+      {
+       "w": "to",
+       "s": 22.8,
+       "e": 22.88
+      },
+      {
+       "w": "date.",
+       "s": 22.96,
+       "e": 23.6
+      }
+     ]
+    }
+   ]
+  },
+  "s08": {
+   "start": 122.5,
+   "dur": 15.9,
+   "chapter": 3,
+   "clips": [
+    {
+     "id": "s08a",
+     "caption": "By law, a privacy breach causing serious harm, or likely to, must be reported.",
+     "on": 0.4,
+     "off": 6.32,
+     "mp3_at": 0.4,
+     "words": [
+      {
+       "w": "By",
+       "s": 0.4,
+       "e": 0.64
+      },
+      {
+       "w": "law,",
+       "s": 0.72,
+       "e": 1.28
+      },
+      {
+       "w": "a",
+       "s": 1.36,
+       "e": 1.44
+      },
+      {
+       "w": "privacy",
+       "s": 1.68,
+       "e": 1.92
+      },
+      {
+       "w": "breach",
+       "s": 2.0,
+       "e": 2.24
+      },
+      {
+       "w": "causing",
+       "s": 2.32,
+       "e": 2.64
+      },
+      {
+       "w": "serious",
+       "s": 2.8,
+       "e": 3.2
+      },
+      {
+       "w": "harm,",
+       "s": 3.28,
+       "e": 3.76
+      },
+      {
+       "w": "or",
+       "s": 3.84,
+       "e": 3.92
+      },
+      {
+       "w": "likely",
+       "s": 4.0,
+       "e": 4.4
+      },
+      {
+       "w": "to,",
+       "s": 4.48,
+       "e": 5.04
+      },
+      {
+       "w": "must",
+       "s": 5.16,
+       "e": 5.28
+      },
+      {
+       "w": "be",
+       "s": 5.36,
+       "e": 5.44
+      },
+      {
+       "w": "reported.",
+       "s": 5.52,
+       "e": 6.32
+      }
+     ]
+    },
+    {
+     "id": "s08b",
+     "caption": "The organisation must tell the Privacy Commissioner and the people affected.",
+     "on": 7.62,
+     "off": 12.02,
+     "mp3_at": 7.62,
+     "words": [
+      {
+       "w": "The",
+       "s": 7.62,
+       "e": 7.7
+      },
+      {
+       "w": "organisation",
+       "s": 7.78,
+       "e": 8.5
+      },
+      {
+       "w": "must",
+       "s": 8.66,
+       "e": 8.9
+      },
+      {
+       "w": "tell",
+       "s": 8.98,
+       "e": 9.14
+      },
+      {
+       "w": "the",
+       "s": 9.18,
+       "e": 9.22
+      },
+      {
+       "w": "Privacy",
+       "s": 9.3,
+       "e": 9.7
+      },
+      {
+       "w": "Commissioner",
+       "s": 9.78,
+       "e": 10.42
+      },
+      {
+       "w": "and",
+       "s": 10.5,
+       "e": 10.74
+      },
+      {
+       "w": "the",
+       "s": 10.78,
+       "e": 10.82
+      },
+      {
+       "w": "people",
+       "s": 10.9,
+       "e": 11.14
+      },
+      {
+       "w": "affected.",
+       "s": 11.22,
+       "e": 12.02
+      }
+     ]
+    },
+    {
+     "id": "s08c",
+     "caption": "As soon as practicable.",
+     "on": 13.32,
+     "off": 15.0,
+     "mp3_at": 13.32,
+     "words": [
+      {
+       "w": "As",
+       "s": 13.32,
+       "e": 13.56
+      },
+      {
+       "w": "soon",
+       "s": 13.68,
+       "e": 13.8
+      },
+      {
+       "w": "as",
+       "s": 13.88,
+       "e": 13.96
+      },
+      {
+       "w": "practicable.",
+       "s": 14.04,
+       "e": 15.0
+      }
+     ]
+    }
+   ]
+  },
+  "s09": {
+   "start": 138.4,
+   "dur": 15.6,
+   "chapter": 4,
+   "clips": [
+    {
+     "id": "s09a",
+     "caption": "Many of us sit on a board or committee.",
+     "on": 0.4,
+     "off": 3.04,
+     "mp3_at": 0.4,
+     "words": [
+      {
+       "w": "Many",
+       "s": 0.4,
+       "e": 0.64
+      },
+      {
+       "w": "of",
+       "s": 0.72,
+       "e": 0.8
+      },
+      {
+       "w": "us",
+       "s": 0.88,
+       "e": 0.96
+      },
+      {
+       "w": "sit",
+       "s": 1.04,
+       "e": 1.2
+      },
+      {
+       "w": "on",
+       "s": 1.24,
+       "e": 1.28
+      },
+      {
+       "w": "a",
+       "s": 1.36,
+       "e": 1.44
+      },
+      {
+       "w": "board",
+       "s": 1.52,
+       "e": 1.92
+      },
+      {
+       "w": "or",
+       "s": 2.0,
+       "e": 2.16
+      },
+      {
+       "w": "committee.",
+       "s": 2.24,
+       "e": 3.04
+      }
+     ]
+    },
+    {
+     "id": "s09b",
+     "caption": "The NCSC suggests leaders ask: do we check a supplier\u2019s security before we sign?",
+     "on": 4.34,
+     "off": 10.58,
+     "mp3_at": 4.34,
+     "words": [
+      {
+       "w": "The",
+       "s": 4.34,
+       "e": 4.5
+      },
+      {
+       "w": "NCSC",
+       "s": 4.58,
+       "e": 5.46
+      },
+      {
+       "w": "suggests",
+       "s": 5.54,
+       "e": 6.02
+      },
+      {
+       "w": "leaders",
+       "s": 6.1,
+       "e": 6.42
+      },
+      {
+       "w": "ask:",
+       "s": 6.58,
+       "e": 6.98
+      },
+      {
+       "w": "do",
+       "s": 7.46,
+       "e": 7.54
+      },
+      {
+       "w": "we",
+       "s": 7.62,
+       "e": 7.78
+      },
+      {
+       "w": "check",
+       "s": 7.9,
+       "e": 8.02
+      },
+      {
+       "w": "a",
+       "s": 8.06,
+       "e": 8.1
+      },
+      {
+       "w": "supplier\u2019s",
+       "s": 8.18,
+       "e": 8.66
+      },
+      {
+       "w": "security",
+       "s": 8.98,
+       "e": 9.3
+      },
+      {
+       "w": "before",
+       "s": 9.38,
+       "e": 9.7
+      },
+      {
+       "w": "we",
+       "s": 9.78,
+       "e": 9.86
+      },
+      {
+       "w": "sign?",
+       "s": 9.94,
+       "e": 10.58
+      }
+     ]
+    },
+    {
+     "id": "s09c",
+     "caption": "Have we planned for that supplier being breached?",
+     "on": 11.88,
+     "off": 14.6,
+     "mp3_at": 11.88,
+     "words": [
+      {
+       "w": "Have",
+       "s": 11.88,
+       "e": 12.12
+      },
+      {
+       "w": "we",
+       "s": 12.2,
+       "e": 12.28
+      },
+      {
+       "w": "planned",
+       "s": 12.36,
+       "e": 12.68
+      },
+      {
+       "w": "for",
+       "s": 12.76,
+       "e": 12.84
+      },
+      {
+       "w": "that",
+       "s": 12.92,
+       "e": 13.0
+      },
+      {
+       "w": "supplier",
+       "s": 13.24,
+       "e": 13.48
+      },
+      {
+       "w": "being",
+       "s": 13.56,
+       "e": 13.72
+      },
+      {
+       "w": "breached?",
+       "s": 13.8,
+       "e": 14.6
+      }
+     ]
+    }
+   ]
+  },
+  "s10": {
+   "start": 154.0,
+   "dur": 14.4,
+   "chapter": 4,
+   "clips": [
+    {
+     "id": "s10a",
+     "caption": "As a patient, parent or ratepayer, know how your services contact you.",
+     "on": 0.4,
+     "off": 5.6,
+     "mp3_at": 0.4,
+     "words": [
+      {
+       "w": "As",
+       "s": 0.4,
+       "e": 0.56
+      },
+      {
+       "w": "a",
+       "s": 0.6,
+       "e": 0.64
+      },
+      {
+       "w": "patient,",
+       "s": 0.72,
+       "e": 1.44
+      },
+      {
+       "w": "parent",
+       "s": 1.68,
+       "e": 1.92
+      },
+      {
+       "w": "or",
+       "s": 2.08,
+       "e": 2.16
+      },
+      {
+       "w": "ratepayer,",
+       "s": 2.24,
+       "e": 3.28
+      },
+      {
+       "w": "know",
+       "s": 3.44,
+       "e": 3.68
+      },
+      {
+       "w": "how",
+       "s": 3.76,
+       "e": 3.84
+      },
+      {
+       "w": "your",
+       "s": 3.92,
+       "e": 4.08
+      },
+      {
+       "w": "services",
+       "s": 4.16,
+       "e": 4.64
+      },
+      {
+       "w": "contact",
+       "s": 4.72,
+       "e": 5.12
+      },
+      {
+       "w": "you.",
+       "s": 5.2,
+       "e": 5.6
+      }
+     ]
+    },
+    {
+     "id": "s10b",
+     "caption": "After a breach, change the affected passwords.",
+     "on": 6.9,
+     "off": 10.26,
+     "mp3_at": 6.9,
+     "words": [
+      {
+       "w": "After",
+       "s": 6.9,
+       "e": 7.22
+      },
+      {
+       "w": "a",
+       "s": 7.3,
+       "e": 7.38
+      },
+      {
+       "w": "breach,",
+       "s": 7.5,
+       "e": 8.18
+      },
+      {
+       "w": "change",
+       "s": 8.26,
+       "e": 8.58
+      },
+      {
+       "w": "the",
+       "s": 8.66,
+       "e": 8.7
+      },
+      {
+       "w": "affected",
+       "s": 8.74,
+       "e": 9.14
+      },
+      {
+       "w": "passwords.",
+       "s": 9.22,
+       "e": 10.26
+      }
+     ]
+    },
+    {
+     "id": "s10c",
+     "caption": "And watch out for phishing.",
+     "on": 11.56,
+     "off": 13.32,
+     "mp3_at": 11.56,
+     "words": [
+      {
+       "w": "And",
+       "s": 11.56,
+       "e": 11.8
+      },
+      {
+       "w": "watch",
+       "s": 11.96,
+       "e": 12.12
+      },
+      {
+       "w": "out",
+       "s": 12.2,
+       "e": 12.28
+      },
+      {
+       "w": "for",
+       "s": 12.36,
+       "e": 12.44
+      },
+      {
+       "w": "phishing.",
+       "s": 12.6,
+       "e": 13.32
+      }
+     ]
+    }
+   ]
+  },
+  "s11": {
+   "start": 168.4,
+   "dur": 23.0,
+   "chapter": 5,
+   "clips": [
+    {
+     "id": "s11a",
+     "caption": "On a board? Ask how cyber risks reach the table.",
+     "on": 0.4,
+     "off": 4.4,
+     "mp3_at": 0.4,
+     "words": [
+      {
+       "w": "On",
+       "s": 0.4,
+       "e": 0.56
+      },
+      {
+       "w": "a",
+       "s": 0.6,
+       "e": 0.64
+      },
+      {
+       "w": "board?",
+       "s": 0.72,
+       "e": 1.44
+      },
+      {
+       "w": "Ask",
+       "s": 1.76,
+       "e": 2.0
+      },
+      {
+       "w": "how",
+       "s": 2.08,
+       "e": 2.24
+      },
+      {
+       "w": "cyber",
+       "s": 2.4,
+       "e": 2.72
+      },
+      {
+       "w": "risks",
+       "s": 2.8,
+       "e": 3.2
+      },
+      {
+       "w": "reach",
+       "s": 3.28,
+       "e": 3.52
+      },
+      {
+       "w": "the",
+       "s": 3.56,
+       "e": 3.6
+      },
+      {
+       "w": "table.",
+       "s": 3.68,
+       "e": 4.4
+      }
+     ]
+    },
+    {
+     "id": "s11b",
+     "caption": "Check how your school, clinic and council will contact you.",
+     "on": 5.7,
+     "off": 9.54,
+     "mp3_at": 5.7,
+     "words": [
+      {
+       "w": "Check",
+       "s": 5.7,
+       "e": 5.94
+      },
+      {
+       "w": "how",
+       "s": 6.06,
+       "e": 6.18
+      },
+      {
+       "w": "your",
+       "s": 6.26,
+       "e": 6.34
+      },
+      {
+       "w": "school,",
+       "s": 6.42,
+       "e": 7.06
+      },
+      {
+       "w": "clinic",
+       "s": 7.26,
+       "e": 7.46
+      },
+      {
+       "w": "and",
+       "s": 7.62,
+       "e": 7.78
+      },
+      {
+       "w": "council",
+       "s": 7.86,
+       "e": 8.34
+      },
+      {
+       "w": "will",
+       "s": 8.42,
+       "e": 8.58
+      },
+      {
+       "w": "contact",
+       "s": 8.82,
+       "e": 9.06
+      },
+      {
+       "w": "you.",
+       "s": 9.14,
+       "e": 9.54
+      }
+     ]
+    },
+    {
+     "id": "s11c",
+     "caption": "And report anything suspicious online at ncsc.govt.nz/report, or call 0800 114 115.",
+     "on": 10.84,
+     "off": 22.04,
+     "mp3_at": 10.84,
+     "words": [
+      {
+       "w": "And",
+       "s": 10.84,
+       "e": 11.0
+      },
+      {
+       "w": "report",
+       "s": 11.24,
+       "e": 11.48
+      },
+      {
+       "w": "anything",
+       "s": 11.68,
+       "e": 11.88
+      },
+      {
+       "w": "suspicious",
+       "s": 11.92,
+       "e": 12.44
+      },
+      {
+       "w": "online",
+       "s": 12.52,
+       "e": 13.0
+      },
+      {
+       "w": "at",
+       "s": 13.08,
+       "e": 13.32
+      },
+      {
+       "w": "ncsc.govt.nz/report,",
+       "s": 13.4,
+       "e": 18.04
+      },
+      {
+       "w": "or",
+       "s": 18.16,
+       "e": 18.28
+      },
+      {
+       "w": "call",
+       "s": 18.44,
+       "e": 18.6
+      },
+      {
+       "w": "0800",
+       "s": 18.84,
+       "e": 19.88
+      },
+      {
+       "w": "114",
+       "s": 19.96,
+       "e": 20.88
+      },
+      {
+       "w": "115.",
+       "s": 20.92,
+       "e": 22.04
+      }
+     ]
+    }
+   ]
+  },
+  "s12": {
+   "start": 191.4,
+   "dur": 10.7,
+   "chapter": 5,
+   "clips": [
+    {
+     "id": "s12a",
+     "caption": "General information only, not professional security advice.",
+     "on": 0.4,
+     "off": 4.4,
+     "mp3_at": 0.4,
+     "words": [
+      {
+       "w": "General",
+       "s": 0.4,
+       "e": 0.72
+      },
+      {
+       "w": "information",
+       "s": 0.88,
+       "e": 1.36
+      },
+      {
+       "w": "only,",
+       "s": 1.52,
+       "e": 2.24
+      },
+      {
+       "w": "not",
+       "s": 2.32,
+       "e": 2.48
+      },
+      {
+       "w": "professional",
+       "s": 2.56,
+       "e": 3.04
+      },
+      {
+       "w": "security",
+       "s": 3.12,
+       "e": 3.52
+      },
+      {
+       "w": "advice.",
+       "s": 3.6,
+       "e": 4.4
+      }
+     ]
+    },
+    {
+     "id": "s12b",
+     "caption": "Next: who does what in New Zealand.",
+     "on": 5.7,
+     "off": 8.66,
+     "mp3_at": 5.7,
+     "words": [
+      {
+       "w": "Next:",
+       "s": 5.7,
+       "e": 6.58
+      },
+      {
+       "w": "who",
+       "s": 6.66,
+       "e": 6.82
+      },
+      {
+       "w": "does",
+       "s": 6.9,
+       "e": 7.14
+      },
+      {
+       "w": "what",
+       "s": 7.22,
+       "e": 7.54
+      },
+      {
+       "w": "in",
+       "s": 7.62,
+       "e": 7.78
+      },
+      {
+       "w": "New",
+       "s": 7.86,
+       "e": 7.94
+      },
+      {
+       "w": "Zealand.",
+       "s": 8.02,
+       "e": 8.66
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

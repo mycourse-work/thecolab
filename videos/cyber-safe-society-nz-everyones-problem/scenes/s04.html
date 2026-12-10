@@ -1,0 +1,96 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg, lerp } = S;
+const SC = 's04', D = dur(SC);
+window.SCENE = { duration: D };
+const tOrgs0 = at(SC, 'Many organisations'), tNode = tOrgs0 - 0.2, tOrgs = tOrgs0 + 0.3, tFail = at(SC, 'one failure');
+const tCard = at(SC, 'can cascade'), tCasc = at(SC, 'cascade');
+const RED = E.STATUS.stop.solid;
+// centre node: built first (on the scene's first words), then the cards and the lines that join them to it
+const NX = 960, NY = 400, NW = 440, NH = 120;
+// organisation cards: left column right-aligned at 520, right column left-aligned at 1400
+const ROWS = [260, 400, 540];
+const ORGS = ['Council', 'School', 'Medical centre', 'Pharmacy', 'Sports club', 'Small business'].map((name, i) => ({
+	name, side: i % 2 ? 1 : -1, cy: ROWS[i >> 1],
+}));
+const mix = (a, b, p) => {
+	const h = (s) => [1, 3, 5].map((k) => parseInt(s.slice(k, k + 2), 16));
+	const A = h(a), B = h(b);
+	return '#' + A.map((v, k) => Math.round(lerp(v, B[k], p)).toString(16).padStart(2, '0')).join('');
+};
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 2, 'One supplier, many organisations');
+	ctx.save(); ctx.font = S.font('body', 40);
+	for (const o of ORGS) o.w = ctx.measureText(o.name).width + 72;
+	ctx.restore();
+	const pf = ease.inOut(seg(t, tFail, tFail + 0.5));
+	// connection lines (drawn under the cards), then outward red pulses on "cascade"
+	ORGS.forEach((o, i) => {
+		const t0 = tOrgs + i * 0.2;
+		const p = ease.out(seg(t, t0 + 0.15, t0 + 0.75));
+		if (p <= 0) return;
+		const ox = o.side < 0 ? 520 : 1400, oy = o.cy;
+		const nx = o.side < 0 ? NX - NW / 2 : NX + NW / 2, ny = NY + (o.cy - NY) * 0.3;
+		o.line = [nx, ny, ox, oy];
+		ctx.save(); ctx.strokeStyle = C.lineStrong; ctx.lineWidth = 4; ctx.lineCap = 'round';
+		ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(lerp(ox, nx, p), lerp(oy, ny, p)); ctx.stroke(); ctx.restore();
+		const tp = tCasc + i * 0.2, q = ease.inOut(seg(t, tp, tp + 0.6));
+		o.hit = q >= 1 ? ease.out(seg(t, tp + 0.6, tp + 0.9)) : 0;
+		if (q > 0) {
+			const px = lerp(nx, ox, q), py = lerp(ny, oy, q);
+			ctx.save(); ctx.strokeStyle = RED; ctx.lineWidth = 4; ctx.lineCap = 'round';
+			ctx.beginPath(); ctx.moveTo(nx, ny); ctx.lineTo(px, py); ctx.stroke();
+			if (q < 1) { ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(px, py, 11, 0, Math.PI * 2); ctx.fill(); }
+			ctx.restore();
+		}
+	});
+	// organisation cards
+	ORGS.forEach((o, i) => {
+		const a = pop(t, tOrgs + i * 0.2, 0.5);
+		if (a <= 0) return;
+		const x = o.side < 0 ? 520 - o.w : 1400, y = o.cy - 42 + (1 - a) * 14;
+		S.card(x, y, o.w, 84, { alpha: a, r: 18 });
+		if (o.hit > 0) { ctx.save(); ctx.globalAlpha = o.hit; S.rrect(x, y, o.w, 84, 18); ctx.lineWidth = 4; ctx.strokeStyle = RED; ctx.stroke(); ctx.restore(); }
+		S.text(o.name, x + o.w / 2, y + 44, { size: 40, color: C.ink, align: 'center', baseline: 'middle', alpha: a, bg: C.surface });
+	});
+	// centre node: accent, turns red on "one failure"
+	const pn = pop(t, tNode, 0.6);
+	if (pn > 0) {
+		const fill = mix(C.accent, RED, pf);
+		ctx.save(); ctx.globalAlpha = pn;
+		ctx.shadowColor = 'rgba(38,51,65,0.16)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10;
+		const s = lerp(0.94, 1, pn);
+		ctx.translate(NX, NY); ctx.scale(s, s);
+		S.rrect(-NW / 2, -NH / 2, NW, NH, 26); ctx.fillStyle = fill; ctx.fill();
+		ctx.restore();
+		S.text('Shared supplier', NX, NY + 2, { size: 44, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: pn, bg: pf > 0.5 ? RED : C.accent });
+	}
+	// "Compromised" label under the node
+	const pc = pop(t, tFail + 0.25, 0.5);
+	if (pc > 0) {
+		ctx.save(); ctx.font = S.font('body', 40); const w = ctx.measureText('Compromised').width + 56; ctx.restore();
+		const y = 488 + (1 - pc) * -12;
+		ctx.save(); ctx.globalAlpha = pc; S.rrect(NX - w / 2, y, w, 68, 34); ctx.fillStyle = E.STATUS.stop.bg; ctx.fill();
+		ctx.lineWidth = 2; ctx.strokeStyle = E.STATUS.stop.bd; ctx.stroke(); ctx.restore();
+		S.text('Compromised', NX, y + 35, { size: 40, color: E.STATUS.stop.fg, align: 'center', baseline: 'middle', alpha: pc, bg: E.STATUS.stop.bg });
+	}
+	// bottom statement card
+	const pb = pop(t, tCard - 0.3, 0.6);
+	if (pb > 0) {
+		const str = 'One failure can cascade into multiple compromises';
+		ctx.save(); ctx.font = S.font('body', 40); const w = ctx.measureText(str).width + 96; ctx.restore();
+		const y = 612 + (1 - pb) * 16;
+		S.card(NX - w / 2, y, w, 84, { alpha: pb, r: 20 });
+		S.text(str, NX, y + 44, { size: 40, color: C.ink, align: 'center', baseline: 'middle', alpha: pb, bg: C.surface });
+	}
+	source('NCSC · Cyber Threat Report 2026, Judgement 4 · checked 11 Dec 2026', t, tNode);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

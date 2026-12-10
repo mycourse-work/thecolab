@@ -1,0 +1,98 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s12: every report adds to the pattern. Round 2: no columns, no trend line, no implied numbers. Houses (two rows) send
+// report dots into one plain NCSC tile (rounded tile + document glyph + name in text: no shield, crest or tick), where
+// they gather into one cluster that grows from the centre out; a soft halo marks the cluster on "what is hitting".
+// Dots never cross a house: each rises from its own house to a clear lane (above row 1, or between the rows), runs right
+// along it, then drops into the tile.
+import { S, at, header, source, setupSoc, glyph, docGlyph, circlesBadge, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's12', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const ctx = S.getCtx();
+
+const XS = [200, 410, 620, 830, 1040], ROW = [400, 590], LANE = [305, 495], HR = 44; // houses end 634
+const HOUSES = [];
+ROW.forEach((y, r) => XS.forEach((x) => HOUSES.push([x, y, r])));
+// the NCSC area (x 1180..1740, y 345..697): reports gather in the open above a small name tile
+const TX = 1180, TY = 345, TW = 560, TH = 345;
+const NW = 270, NH = 90, NX = TX + (TW - NW) / 2, NY = TY + 262; // name tile 607..697 under the cluster
+// cluster slots: sunflower packing around the tile's centre, filled from the middle out (a growing pile, no axis)
+const GX = TX + TW / 2, GY = TY + 130, SLOT = [];
+for (let k = 0; k < 20; k++) { const r = 22 * Math.sqrt(k + 0.5), a = k * 2.39996; SLOT.push([GX + r * Math.cos(a), GY + r * Math.sin(a)]); }
+const WAVES = [at(SID, 'report') - 0.3, at(SID, 'help') - 0.3];
+const ORDER = [3, 0, 6, 1, 8, 4, 2, 9, 5, 7]; // fixed launch order so the dots feel scattered
+const FLY = 1.3;
+const DOTS = [];
+WAVES.forEach((w0) => HOUSES.forEach(([hx, hy, r], i) => DOTS.push({ hx, hy, r, t0: w0 + ORDER[i] * 0.11 })));
+DOTS.sort((a, b) => a.t0 - b.t0).forEach((d, k) => {
+	[d.tx, d.ty] = SLOT[k]; d.t1 = d.t0 + FLY;
+	d.pts = [[d.hx, d.hy - HR - 14], [d.hx, LANE[d.r]], [TX - 50, LANE[d.r]], [d.tx, d.ty]];
+	d.seg = d.pts.slice(1).map((p, j) => Math.hypot(p[0] - d.pts[j][0], p[1] - d.pts[j][1]));
+	d.len = d.seg.reduce((a, b) => a + b, 0);
+});
+const along = (d, q) => { // point at fraction q of the path length
+	let l = S.clamp(q) * d.len;
+	for (let j = 0; j < d.seg.length; j++) {
+		if (l <= d.seg[j] || j === d.seg.length - 1) { const u = d.seg[j] ? Math.min(1, l / d.seg[j]) : 1; return [S.lerp(d.pts[j][0], d.pts[j + 1][0], u), S.lerp(d.pts[j][1], d.pts[j + 1][1], u)]; }
+		l -= d.seg[j];
+	}
+};
+const tHalo = at(SID, 'what is hitting') - 0.2;
+const tTile = at(SID, 'ncsc') - 0.3;
+
+window.renderAt = (t) => {
+	S.begin();
+	header('Why report', 'Every report shows the pattern', t, -1, { maxW: 1380 });
+	source('NCSC · Report it page · checked 11 Dec 2026');
+	// polish round (POLISH-SPEC 7): the dots carry no data, so the graphic is labelled as an illustration
+	S.text('Illustration', GX, 318, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'center', alpha: S.appear(t, DOTS[0].t1 - 0.2, 0.5), tag: 'illus' }); // with the first report that lands
+
+	// plain NCSC name tile (round 3: no empty gathering box; the tile is just the name, complete from frame 0,
+	// and the reports gather on the cream above it)
+	// round 4: the tile arrives (complete) on "shows the NCSC"; until then the reports gather into an unlabelled cluster
+	const na = S.appear(t, tTile, 0.5), ny = NY + (1 - na) * 16;
+	if (na > 0) {
+		S.card(NX, ny, NW, NH, { r: 24, alpha: na });
+		ctx.save(); ctx.globalAlpha = na; ctx.fillStyle = C.accentSoft; S.rrect(NX + 30, ny + 19, 52, 52, 12); ctx.fill();
+		docGlyph(NX + 56, ny + 45, 36, C.accent, 3.5); ctx.restore();
+		S.text('NCSC', NX + 102, ny + 62, { size: 48, color: C.ink, bg: C.surface, alpha: na, tag: 'tile' });
+	}
+
+	// soft halo behind the cluster on "what is hitting": the reports together show the pattern
+	const h = S.ease.out(S.seg(t, tHalo, tHalo + 0.7));
+	if (h > 0) { ctx.save(); ctx.globalAlpha = h; ctx.beginPath(); ctx.arc(GX, GY, S.lerp(96, 122, h), 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.accentLine; ctx.stroke(); ctx.restore(); }
+
+	// landed dots stay in their place in the cluster
+	for (const d of DOTS) {
+		const l = S.ease.out(S.seg(t, d.t1 - 0.05, d.t1 + 0.25));
+		if (l <= 0) continue;
+		ctx.save(); ctx.beginPath(); ctx.arc(d.tx, d.ty, 13 * S.lerp(0.8, 1, l), 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+	}
+
+	// houses (present from frame 0)
+	HOUSES.forEach(([hx, hy]) => {
+		ctx.save(); ctx.shadowColor = 'rgba(38,51,65,0.10)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
+		ctx.beginPath(); ctx.arc(hx, hy, HR, 0, Math.PI * 2); ctx.fillStyle = C.surface; ctx.fill(); ctx.restore();
+		ctx.save(); ctx.beginPath(); ctx.arc(hx, hy, HR, 0, Math.PI * 2); ctx.lineWidth = 2; ctx.strokeStyle = C.line; ctx.stroke(); ctx.restore();
+		glyph('house', hx, hy + 2, 50, C.accent, 4);
+	});
+
+	// dots in flight (short fading trail along the same clear path); each grows above its house just before launch
+	for (const d of DOTS) {
+		if (t < d.t0 - 0.25 || t > d.t1) continue;
+		const g = S.ease.out(S.seg(t, d.t0 - 0.25, d.t0));
+		const p = S.seg(t, d.t0, d.t1);
+		for (let j = 3; j >= 0; j--) {
+			if (j > 0 && p - j * 0.03 <= 0) continue;
+			const [x, y] = along(d, S.ease.inOut(S.clamp(p - j * 0.03)));
+			ctx.save(); ctx.globalAlpha = j === 0 ? 1 : 0.3 - j * 0.07;
+			ctx.beginPath(); ctx.arc(x, y, (j === 0 ? 11 : 9 - j) * g, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+		}
+	}
+	circlesBadge('community');
+};
+window.__ready = true;
+</script></body></html>

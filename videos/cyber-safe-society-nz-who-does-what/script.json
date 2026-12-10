@@ -1,0 +1,211 @@
+{
+"module": "cyber-safe-society-nz-who-does-what",
+"clips": [
+[
+"s01",
+"s01c",
+"This is lesson 3 of Protect our communities: Who does what in New Zealand.",
+"This is lesson three of Protect our communities: Who does what in New Zealand."
+],
+[
+"s01",
+"s01a",
+"Something online goes wrong. A scam text, a hacked account, money gone.",
+"Something online goes wrong. A scam text, a hacked account, money gone."
+],
+[
+"s01",
+"s01b",
+"Who do you tell?",
+"Who do you tell?"
+],
+[
+"s02",
+"s02a",
+"In a 2025 survey, the most common reason New Zealanders gave for not reporting a scam was simple.",
+"In a twenty twenty-five survey, the most common reason New Zealanders gave for not reporting a scam was simple."
+],
+[
+"s02",
+"s02b",
+"35% were not sure who to report it to.",
+"Thirty-five percent were not sure who to report it to."
+],
+[
+"s03",
+"s03a",
+"So here is the map. Six places, each with its own job.",
+"So here is the map. Six places, each with its own job."
+],
+[
+"s04",
+"s04a",
+"Lost money? Call your bank first, as soon as you can.",
+"Lost money? Call your bank first, as soon as you can."
+],
+[
+"s04",
+"s04b",
+"Your bank can try to reverse the payment.",
+"Your bank can try to reverse the payment."
+],
+[
+"s05",
+"s05a",
+"Then report it to the NCSC, the National Cyber Security Centre.",
+"Then report it to the N C S C, the National Cyber Security Centre."
+],
+[
+"s05",
+"s05b",
+"Report online at ncsc.govt.nz/report, or call 0800 114 115.",
+"Report online at N C S C dot govt dot N Z slash report, or call oh eight hundred, one one four, one one five."
+],
+[
+"s05",
+"s05c",
+"It takes reports of every size, from one phishing message to a major breach.",
+"It takes reports of every size, from one phishing message to a major breach."
+],
+[
+"s06",
+"s06a",
+"If someone is in danger, or it is happening now, call 111.",
+"If someone is in danger, or it is happening now, call one one one."
+],
+[
+"s06",
+"s06b",
+"For fraud or scams, Police take reports on 105, or online.",
+"For fraud or scams, Police take reports on ten five, or online."
+],
+[
+"s07",
+"s07a",
+"Harassed or threatened online? Netsafe can help.",
+"Harassed or threatened online? Netsafe can help."
+],
+[
+"s07",
+"s07b",
+"It is the approved agency for harmful digital communications.",
+"It is the approved agency for harmful digital communications."
+],
+[
+"s07",
+"s07c",
+"Call 0508 638 723, or text Netsafe to 4282.",
+"Call oh five oh eight, six three eight, seven two three, or text Netsafe to four two eight two."
+],
+[
+"s08",
+"s08a",
+"Scam texts? Forward them, free, to 7726, for the Department of Internal Affairs.",
+"Scam texts? Forward them, free, to seven seven two six, for the Department of Internal Affairs."
+],
+[
+"s09",
+"s09a",
+"And if a club or business has a privacy breach that is likely to cause you serious harm,",
+"And if a club or business has a privacy breach that is likely to cause you serious harm,"
+],
+[
+"s09",
+"s09b",
+"it must tell you, and the Privacy Commissioner.",
+"it must tell you, and the Privacy Commissioner."
+],
+[
+"s10",
+"s10a",
+"Why report? Every report helps the NCSC see which scams are hitting New Zealanders.",
+"Why report? Every report helps the N C S C see which scams are hitting New Zealanders."
+],
+[
+"s10",
+"s10b",
+"Your small report adds to the picture that protects everyone.",
+"Your small report adds to the picture that protects everyone."
+],
+[
+"s11",
+"s11a",
+"One warning. Scammers pretend to be these agencies too.",
+"One warning. Scammers pretend to be these agencies too."
+],
+[
+"s11",
+"s11b",
+"In 2026 the NCSC warned about fake NCSC calls, and fake Police calls.",
+"In twenty twenty-six the N C S C warned about fake N C S C calls, and fake Police calls."
+],
+[
+"s11",
+"s11c",
+"Hang up, look up the number yourself, then call back.",
+"Hang up, look up the number yourself, then call back."
+],
+[
+"s12",
+"s12a",
+"Spotted a security hole in someone else's website? Do not test it.",
+"Spotted a security hole in someone else's website? Do not test it."
+],
+[
+"s12",
+"s12b",
+"Getting into a system without permission can be a crime.",
+"Getting into a system without permission can be a crime."
+],
+[
+"s12",
+"s12c",
+"Tell the organisation, or the NCSC, which can pass it on. You can ask to stay anonymous.",
+"Tell the organisation, or the N C S C, which can pass it on. You can ask to stay anonymous."
+],
+[
+"s13",
+"s13a",
+"This week: save these numbers in your phone.",
+"This week: save these numbers in your phone."
+],
+[
+"s13",
+"s13b",
+"Show one person how to forward a scam text to 7726.",
+"Show one person how to forward a scam text to seven seven two six."
+],
+[
+"s13",
+"s13c",
+"And remember the order: bank first, then report.",
+"And remember the order: bank first, then report."
+],
+[
+"s14",
+"s13d",
+"General information only, not professional security advice.",
+"General information only, not professional security advice."
+],
+[
+"s14",
+"s14b",
+"Next: What each of us can do.",
+"Next: What each of us can do."
+]
+],
+"timing": {
+"lead": 0.25,
+"gap_sentence": 1.1,
+"gap_clause": 0.7,
+"gap_clip": 1.1,
+"gap_scene": 1.5,
+"end_hold": 2.4,
+"extra_after": {
+"s05a": 0.4,
+"s05b": 0.3,
+"s06a": 0.4,
+"s07b": 0.3
+}
+}
+}

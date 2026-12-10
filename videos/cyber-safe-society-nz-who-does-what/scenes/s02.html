@@ -1,0 +1,46 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s02: why scams go unreported. A row of 20 people (each 5%) is the main visual from ~0.6 s (labelled, nothing empty);
+// on "35%" one complete element arrives together: 7 of the 20 turn accent blue, a bracket under them, "35%" and its label.
+// No growing bar, no empty track, no count-up. The year is shown once (in the source title).
+import { S, at, header, source, setupSoc, logoTop, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's02', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const tMain = 0.5;                                     // people row + its label: the main visual, in within ~1 s of the join
+const tRev = at(SID, '35%') - 0.25;                    // highlight + bracket + "35%" + label, one element, on "35%"
+const N = 20, HIT = 7;                                 // 7 of 20 = 35%
+const FX0 = 148, FP = (1680 - 56) / (N - 1), FTOP = 340;  // figure centres x 148..1772, figures y 340..468
+const GREY = [178, 187, 197], BLUE = [3, 109, 160];
+const mix = (a, b, p) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * p)).join(',')})`;
+function person(cx, top, col) {
+	const ctx = S.getCtx();
+	ctx.beginPath(); ctx.arc(cx, top + 22, 21, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+	ctx.beginPath(); ctx.roundRect(cx - 29, top + 52, 58, 76, [29, 29, 8, 8]); ctx.fill();
+}
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header('A survey', 'Why people don’t report scams', t, -1);
+	const a = S.appear(t, tMain, 0.5), v = S.appear(t, tRev, 0.35);
+	if (a > 0) {
+		S.text('New Zealanders in the survey who didn’t report a scam', 120, 290, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: a, tag: 'label' });
+		ctx.save(); ctx.globalAlpha = a;
+		for (let i = 0; i < N; i++) person(FX0 + i * FP, FTOP + (1 - a) * 12, mix(GREY, BLUE, i < HIT ? v : 0));
+		ctx.restore();
+	}
+	if (v > 0) {
+		const x1 = FX0 + (HIT - 1) * FP + 29, by = 500;
+		ctx.save(); ctx.globalAlpha = v; ctx.strokeStyle = C.accent; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+		ctx.beginPath(); ctx.moveTo(FX0 - 29, by - 16); ctx.lineTo(FX0 - 29, by); ctx.lineTo(x1, by); ctx.lineTo(x1, by - 16); ctx.stroke(); ctx.restore();
+		ctx.save(); ctx.font = S.font('body', 76); const w = ctx.measureText('35%').width; ctx.restore();
+		S.text('35%', 120, 600, { kind: 'body', size: 76, color: C.accent, alpha: v, tag: 'value' });
+		S.text('unsure who to report it to', 120 + w + 28, 600, { size: 44, color: C.ink, alpha: v, tag: 'label' });
+	}
+	source('GASA and Netsafe · State of Scams in NZ 2025 · checked 11 Dec 2026', a);
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

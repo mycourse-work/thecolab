@@ -1,0 +1,86 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s09: a serious privacy breach. A "Club members" list (grey bars, no names) cracks on "breach";
+// on "must tell" two arrows branch to "Privacy Commissioner" and "You".
+import { S, at, header, source, setupSoc, logoTop, glyph, sceneDur, RED } from '../lib/soc.js';
+await setupSoc();
+const SID = 's09', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const tBreach = at(SID, 'breach') - 0.35;
+const tHarm = at(SID, 'likely') - 0.4;
+// each branch arrives with its box: the box fades in first, its arrow draws into it 0.1 s later (POLISH-SPEC 7)
+const tYou = at(SID, 'tell you') - 0.3;              // "You" box + stem + upper branch + "Must tell" on "must tell you"
+const tPC = at(SID, 'privacy commissioner') - 0.3;   // "Privacy Commissioner" box + lower branch on its words
+// list card
+const LX = 120, LY = 250, LW = 560, LH = 432;   // ends y 682, clear of the source band
+const ROWS = ['Names', 'Emails', 'Phone numbers', 'Addresses', 'Birthdays', 'Photos'];   // what a club list holds (generic words, no names)
+// crack across the card (zigzag), top-right to lower-left
+const CRACK = [[LX + LW - 70, LY + 116], [LX + LW - 130, LY + 200], [LX + LW - 70, LY + 260], [LX + LW - 140, LY + 340], [LX + LW - 90, LY + 380], [LX + LW - 140, LY + LH - 16]];   // inside the card (>= 16 px from its edges), below the badge, right of the row words
+// fork
+const SX0 = LX + LW + 8, SY = LY + LH / 2 + 20, FX = SX0 + 54, RX = 1190;
+const CARDS = [{ label: 'You', y: 380, t0: tYou }, { label: 'Privacy Commissioner', y: 560, t0: tPC }]; // spoken order, top to bottom
+const CW = 610, CH = 130;
+function arrowHead(x, y) { const ctx = S.getCtx(); ctx.beginPath(); ctx.moveTo(x + 10, y); ctx.lineTo(x - 14, y - 13); ctx.lineTo(x - 14, y + 13); ctx.closePath(); ctx.fillStyle = C.accent; ctx.fill(); }
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header('Clubs and businesses', 'A serious privacy breach', t, -1);
+	// list card
+	const br = S.ease.out(S.seg(t, tBreach, tBreach + 0.5));
+	S.card(LX, LY, LW, LH, { r: 24, stroke: br > 0.5 ? RED : C.line });
+	S.text('Club members', LX + 40, LY + 74, { kind: 'body', size: 44, color: C.ink, bg: C.surface, tag: 'list' });
+	ctx.fillStyle = C.line; ctx.fillRect(LX + 40, LY + 104, LW - 80, 2);
+	ROWS.forEach((w, i) => {
+		const y = LY + 146 + i * 50;
+		ctx.beginPath(); ctx.arc(LX + 58, y, 10, 0, Math.PI * 2); ctx.fillStyle = C.accentLine; ctx.fill();
+		S.text(w, LX + 84, y + 1, { kind: 'bodyReg', size: 40, color: C.ink, baseline: 'middle', bg: C.surface, tag: 'list' });
+	});
+	if (br > 0) {
+		ctx.save(); S.rrect(LX, LY, LW, LH, 24); ctx.clip();
+		S.trace(CRACK, br, { width: 5, color: RED });
+		ctx.restore();
+		// alert badge inside the card's top-right corner (18 px clear of the edges; the crack starts below it)
+		const s = S.ease.back(S.seg(t, tBreach + 0.2, tBreach + 0.55));
+		if (s > 0) {
+			ctx.save(); ctx.translate(LX + LW - 56, LY + 56); ctx.scale(s, s);
+			ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.fillStyle = RED; ctx.fill();
+			ctx.restore();
+			ctx.save(); ctx.translate(LX + LW - 56, LY + 56); ctx.scale(s, s); glyph('alert', 0, -2, 44, '#FFFFFF'); ctx.restore();
+		}
+	}
+	// "Likely to cause serious harm" badge grows out of the alert
+	const ha = S.appear(t, tHarm, 0.5);
+	if (ha > 0) {
+		const label = 'Likely to cause serious harm', size = 40;
+		ctx.save(); ctx.font = S.font('body', size); const tw = ctx.measureText(label).width; ctx.restore();
+		const bx = LX + LW + 40, by = LY, bw = tw + 64, bh = 76;
+		ctx.save(); ctx.globalAlpha = ha; S.rrect(bx + (1 - ha) * -20, by, bw, bh, bh / 2); ctx.fillStyle = RED; ctx.fill(); ctx.restore();
+		S.text(label, bx + 32 + (1 - ha) * -20, by + bh / 2 + 1, { kind: 'body', size, color: '#FFFFFF', baseline: 'middle', alpha: ha, bg: RED, tag: 'badge' });
+	}
+	// fork: the stem + upper branch draw with "You", the lower branch draws with "Privacy Commissioner"
+	const r = 22;
+	CARDS.forEach((c, k) => {
+		const pa = S.ease.inOut(S.seg(t, c.t0 + 0.1, c.t0 + 0.6)); if (pa <= 0) return;
+		const cy = c.y + CH / 2, dir = Math.sign(cy - SY);
+		const pts = k === 0 ? [[SX0, SY], [FX, SY], [FX, cy - dir * r], [FX + r, cy], [RX - 22, cy]] : [[FX, SY], [FX, cy - dir * r], [FX + r, cy], [RX - 22, cy]];
+		S.trace(pts, pa, { width: 6, color: C.accent });
+		if (pa > 0.97) arrowHead(RX - 22, cy);
+	});
+	const ml = S.appear(t, tYou + 0.1, 0.5);
+	if (ml > 0) S.text('Must tell', (FX + RX) / 2 + 6, SY + 2, { kind: 'body', size: 40, color: C.accent, align: 'center', baseline: 'middle', alpha: ml, tag: 'caption' });
+	// the two cards
+	CARDS.forEach((c) => {
+		const a = S.appear(t, c.t0, 0.55); if (a <= 0) return;
+		const x = RX + (1 - a) * 30;
+		ctx.save(); ctx.globalAlpha = a; S.card(x, c.y, CW, CH, { r: 22 });
+		S.rrect(x, c.y, 12, CH, [22, 0, 0, 22]); ctx.fillStyle = C.accent; ctx.fill();
+		ctx.restore();
+		S.text(c.label, x + 48, c.y + CH / 2 + 2, { kind: 'body', size: 48, color: C.ink, baseline: 'middle', alpha: a, bg: C.surface, tag: 'card' });
+	});
+	source('Privacy Commissioner · Privacy breaches · checked 11 Dec 2026');
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

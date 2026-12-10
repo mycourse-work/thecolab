@@ -1,0 +1,64 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s05: an hour of help. A decorative clock ring fills like a timer; the checklist (the hero) ticks row by row.
+import { S, at, endOf, header, source, glyph, setupSoc, circlesBadge, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's05', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+
+const tRing0 = at(SID, 'offer') - 0.3, tRing1 = endOf(SID, 'phone');
+const ROWS = [
+	{ label: 'Turn on automatic updates', t: at(SID, 'turn') - 0.3 },
+	{ label: 'Use a long passphrase', t: at(SID, 'set') - 0.3 },
+	{ label: 'Two-factor authentication (2FA)', sub: 'on email and banking', t: at(SID, 'two-factor') - 0.3 },
+];
+const tGloss = at(SID, 'a second') - 0.3;
+const RX0 = 320, RY = 478, RR = 140;            // clock ends ~629
+const KX = 560, KY = 270, KW = 980, ROWHS = [100, 100, 150]; // round 3: three row cards, 12 px apart; last ends 644, the gloss sits under it on the cream (ends ~700); x < 1560 keeps the badge clear
+const ROWY = [0, 112, 224];
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header('Family', 'An hour of help', t, -1, { maxW: 1380 });
+
+	// ---- clock ring (decorative): track, hour marks, fill like a timer (constant rate = linear)
+	const p = S.seg(t, tRing0, tRing1);
+	// polish round: the clock starts centred on the stage and moves left as the first row arrives (no half-empty stage)
+	const RX = S.lerp(960, RX0, S.ease.inOut(S.seg(t, ROWS[0].t - 0.4, ROWS[0].t + 0.3)));
+	ctx.save();
+	ctx.lineWidth = 22; ctx.strokeStyle = C.line; ctx.beginPath(); ctx.arc(RX, RY, RR, 0, Math.PI * 2); ctx.stroke();
+	if (p > 0) { ctx.strokeStyle = C.accentLine; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(RX, RY, RR, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); ctx.stroke(); }
+	ctx.lineCap = 'round'; ctx.lineWidth = 4; ctx.strokeStyle = C.lineStrong;
+	for (let i = 0; i < 12; i++) {
+		const a = (i / 12) * Math.PI * 2, r0 = RR - 44, r1 = RR - (i % 3 === 0 ? 66 : 56);
+		ctx.beginPath(); ctx.moveTo(RX + r0 * Math.sin(a), RY - r0 * Math.cos(a)); ctx.lineTo(RX + r1 * Math.sin(a), RY - r1 * Math.cos(a)); ctx.stroke();
+	}
+	// hand sweeps with the fill
+	const ha = p * Math.PI * 2;
+	ctx.strokeStyle = C.accent; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(RX, RY); ctx.lineTo(RX + (RR - 78) * Math.sin(ha), RY - (RR - 78) * Math.cos(ha)); ctx.stroke();
+	ctx.beginPath(); ctx.arc(RX, RY, 10, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
+	ctx.restore();
+
+	// ---- checklist (the hero). Round 3: no empty card or empty boxes. Each row is its own card and arrives complete
+	// (card, box, label) on its words; the tick lands just after.
+	ROWS.forEach((r, i) => {
+		const a = S.appear(t, r.t, 0.5); if (a <= 0) return;
+		const ry = KY + ROWY[i] + (1 - a) * 16, cy = ry + (i < 2 ? ROWHS[i] / 2 : 62);
+		S.card(KX, ry, KW, ROWHS[i], { r: 22, alpha: a });
+		ctx.save(); ctx.globalAlpha = a; ctx.lineWidth = 3; ctx.strokeStyle = C.lineStrong; ctx.beginPath(); ctx.arc(KX + 80, cy, 30, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+		S.tick(KX + 80, cy, 32, S.seg(t, r.t + 0.15, r.t + 0.5));
+		S.text(r.label, KX + 140, cy + 15, { size: 40, color: C.ink, alpha: a, bg: C.surface, tag: 'row', maxW: KW - 180 });
+		if (r.sub) S.text(r.sub, KX + 140, cy + 63, { size: 40, color: C.ink, alpha: a, bg: C.surface, tag: 'row', maxW: KW - 180 });
+		const g = S.appear(t, tGloss, 0.5);
+		// the gloss is its own line under the card (so the card never holds empty space for it)
+		if (r.sub && g > 0) S.text('A second check, like a code sent to your phone', KX + 24, KY + ROWY[i] + ROWHS[i] + 46 + (1 - g) * 10, { kind: 'bodyReg', size: 40, color: C.ink2, alpha: g, bg: C.bg, tag: 'gloss', maxW: KW - 40 });
+	});
+
+	source('Own Your Online · Five quick steps · checked 11 Dec 2026', S.appear(t, ROWS[0].t, 0.5));
+	circlesBadge('family');
+};
+window.__ready = true;
+</script></body></html>

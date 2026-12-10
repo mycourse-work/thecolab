@@ -1,0 +1,5 @@
+out/
+build/
+*.wav
+assets/l3-*.png
+assets/l4-*.png

@@ -1,0 +1,65 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop, endFade } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg } = S;
+const SC = 's07', D = dur(SC);
+window.SCENE = { duration: D };
+const CH2 = ['Why it matters', 'How attacks get in', 'What good looks like', 'Where you come in', 'This week'];
+const tQuote = at(SC, 'The NCSC says'), tSimple = at(SC, 'simple actions'); // round 2: was "most common" (2.1 s title-only open)
+const items = [
+	{ label: 'Two-factor authentication (2FA)', gloss: 'Like a code sent to your phone', t: at(SC, 'Two-factor') },
+	{ label: 'Long, strong passwords', t: at(SC, 'Long, strong passwords') },
+	{ label: 'Access only if needed', t: at(SC, 'Access only') },
+	{ label: 'Keeping software up to date', t: at(SC, 'keeping software') },
+];
+const INFO = E.STATUS.info, TICK = C.accent; // polish round: one tick colour (accent blue)
+// quote card (full width), then a 2x2 grid of action tiles
+// polish round: the quote card starts centred on the empty stage and rises to QY just before the first tile;
+// attribution and 2FA gloss now 40 px; all tile text starts at x + 120
+const QX = 120, QY = 226, QW = 1680, QH = 152;
+const GX = 120, GY = 396, TW = 828, TH = 134, GAPX = 24, GAPY = 16; // grid + shadow ends above y 712
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 3, 'Simple actions work', { chapters: CH2 });
+
+	// quote card on "The NCSC says"
+	const pq = pop(t, tQuote, 0.6);
+	if (pq > 0) {
+		// gate fix: rises just before the tile preview on "simple actions"; one credit only (the source line)
+		// final fix (D1): no dimmed tile preview; the quote stays centred alone until the first tile, then rises as it arrives
+		const y = QY + (1 - pq) * 14 + 150 * (1 - ease.inOut(seg(t, items[0].t - 0.75, items[0].t - 0.2)));
+		S.card(QX, y, QW, QH, { alpha: pq, fill: INFO.bg, stroke: INFO.bd });
+		ctx.save(); ctx.globalAlpha = pq; ctx.fillStyle = C.accent; S.rrect(QX, y, 8, QH, 4); ctx.fill(); ctx.restore();
+		S.text('Most common cybercrime could be prevented with simple actions', QX + 48, y + QH / 2 + 14, { kind: 'bodyReg', size: 44, color: C.ink, alpha: pq, bg: INFO.bg, maxW: 1580 });
+	}
+
+	// tiles: each enters whole (card, tick and label) on its words
+	items.forEach((it, i) => {
+		const col = i % 2, row = (i / 2) | 0;
+		const x = GX + col * (TW + GAPX), y = GY + row * (TH + GAPY);
+		// final fix (D1): no 30% preview; each tile (card, tick, label) fades in over the 0.3 s before its words, full on the word
+		const p = pop(t, it.t - 0.3, 0.3);
+		if (p <= 0) return;
+		const dy = 0;
+		S.card(x, y + dy, TW, TH, { alpha: p, r: 20 });
+		S.tick(x + 70, y + TH / 2 + dy, 30, p, { fill: TICK });
+		if (it.gloss) {
+			S.text(it.label, x + 120, y + 56 + dy, { size: 40, color: C.ink, alpha: p, bg: C.surface, maxW: TW - 140 });
+			S.text(it.gloss, x + 120, y + 108 + dy, { kind: 'bodyReg', size: 40, color: C.ink, alpha: p, bg: C.surface, maxW: TW - 140 });
+			return;
+		}
+		const lines = S.wrap(it.label, 'body', 44, TW - 160);
+		const lh = 54, y0 = y + TH / 2 - ((lines.length - 1) * lh) / 2 + 16 + dy;
+		lines.forEach((ln, k) => S.text(ln, x + 120, y0 + k * lh, { size: 44, color: C.ink, alpha: p, bg: C.surface, maxW: TW - 160 }));
+	});
+	source('NCSC · Cyber Threat Report 2026, Judgements 3 and 4 · checked 11 Dec 2026', t);
+	endFade(t, D);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

@@ -1,0 +1,58 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop, endFade } from '../lib/soc.js';
+await E.setup();
+const img = await E.loadImage('../assets/img/school-board-meeting.jpg');
+const { C, ease, seg, lerp } = S;
+const SC = 's09', D = dur(SC);
+window.SCENE = { duration: D };
+const CH2 = ['Why it matters', 'How attacks get in', 'What good looks like', 'Where you come in', 'This week'];
+const tNcsc = at(SC, 'NCSC'), tSugg = at(SC, 'suggests');
+const qs = [
+	{ str: 'Do we check a supplier’s security before we sign?', t: at(SC, 'do we check') },
+	{ str: 'Have we planned for that supplier being breached?', t: at(SC, 'have we planned') },
+];
+// photo: same 3:2 ratio as the image (1536x1024) so all five faces and the agenda stay in frame.
+// On screen from frame 0. It opens centred, then slides into the left 46% as the questions arrive.
+const PW = 690, PH = 460, PY = 222, PX_END = 120, PX_START = (1920 - PW) / 2; // photo + shadow ends above y 712
+const RX = 900, RW = 900, QH = 172, QY = [296, 488];
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 4, 'Questions any board can ask', { chapters: CH2 });
+
+	const sc = 1.0 + 0.04 * ease.inOut(seg(t, 0, D));
+	// polish round: while alone the photo is a wider centred card (900 px, crop keeps all faces) and the source line is
+	// up from 0.6 s, so the stage is not half-empty; it narrows to 690 px as it slides into the left column
+	const pm = ease.inOut(seg(t, tNcsc, tSugg)), pw = lerp(900, PW, pm);
+	const px = lerp((1920 - 900) / 2, PX_END, pm);
+	// round 3: photo fades in over the first 0.4 s (was full from frame 0: hard cut from the cream s08)
+	ctx.save(); ctx.globalAlpha = ease.inOut(seg(t, 0, 0.4));
+	E.photoCard(img, px, PY, pw, PH, { scale: sc });
+	ctx.restore();
+
+	// label above the cards on "suggests"
+	const pl = pop(t, tSugg, 0.5);
+	S.text('Questions the NCSC suggests leaders ask', RX, 266 + (1 - pl) * 10, { size: 40, color: C.accent, alpha: pl, bg: C.bg, maxW: RW });
+
+	qs.forEach((q, i) => {
+		const p = pop(t, q.t, 0.6);
+		if (p <= 0) return;
+		const y = QY[i] + (1 - p) * 16;
+		// the card being asked keeps an accent edge; the first settles to the hairline when the second arrives
+		const active = i === qs.length - 1 ? 1 : 1 - pop(t, qs[i + 1].t, 0.4);
+		S.card(RX, y, RW, QH, { alpha: p, stroke: active > 0.5 ? C.accentLine : C.line });
+		ctx.save(); ctx.globalAlpha = p * (0.35 + 0.65 * active); ctx.fillStyle = C.accent; S.rrect(RX, y, 8, QH, 4); ctx.fill(); ctx.restore();
+		const lines = S.wrap(q.str, 'display', 44, RW - 100), lh = 58;
+		const y0 = y + QH / 2 - ((lines.length - 1) * lh) / 2 + 15;
+		lines.forEach((ln, k) => S.text(ln, RX + 52, y0 + k * lh, { kind: 'display', size: 44, color: C.ink, alpha: p, bg: C.surface, maxW: RW - 100 }));
+	});
+	source('NCSC · Cyber Threat Report 2026, Judgement 4 · checked 11 Dec 2026', t, 0.6); // polish round: with the photo (was on "The NCSC")
+	endFade(t, D);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

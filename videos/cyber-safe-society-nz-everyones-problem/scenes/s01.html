@@ -1,0 +1,98 @@
+<!doctype html><html><body style="margin:0;background:#1F2B38"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, pop } from '../lib/soc.js';
+await E.setup();
+const img = await E.loadImage('../assets/img/home-router-evening.jpg');
+const logo = await E.loadImage('../assets/logo-light.png');
+const { C, ease, seg } = S;
+const SC = 's01', D = dur(SC);
+window.SCENE = { duration: D };
+const tRouter = at(SC, 'router'), tAttack = at(SC, 'attack someone else'), tHook = at(SC, 'Your home router');
+// title card is complete at frame 0 (thumbnail = poster) and holds while the title is spoken; it fades out (0.4 s) before the hook
+// router position in the source image (1536x1024): centre ~ (1240, 690)
+const RX = 1240 / 1536, RY = 690 / 1024;
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	// full-bleed photo with slow push (cover 1920x1080), anchored on the router
+	const sc = 1.0 + 0.05 * ease.inOut(seg(t, 0, D));
+	const base = Math.max(1920 / img.width, 1080 / img.height) * sc;
+	const dw = img.width * base, dh = img.height * base;
+	const ax = 1480, ay = 600; // where the router sits on screen
+	const dx = ax - RX * dw, dy = Math.min(0, Math.max(1080 - dh, ay - RY * dh));
+	const dxc = Math.min(0, Math.max(1920 - dw, dx));
+	ctx.drawImage(img, dxc, dy, dw, dh);
+	const rx = dxc + RX * dw, ry = dy + RY * dh;
+	// left dark panel for text
+	const g = ctx.createLinearGradient(0, 0, 1100, 0);
+	g.addColorStop(0, 'rgba(24,33,44,0.92)'); g.addColorStop(0.62, 'rgba(24,33,44,0.80)'); g.addColorStop(1, 'rgba(24,33,44,0)');
+	ctx.fillStyle = g; ctx.fillRect(0, 0, 1100, 1080);
+	// hook annotations (ring, red line, pill) arrive after the title block has gone and stay to the scene-end fade
+	const hookOut = 1;
+	// router highlight ring
+	const pr = pop(t, tRouter - 0.1, 0.6) * hookOut;
+	if (pr > 0) {
+		const pulse = 0.5 + 0.5 * Math.sin((t - tRouter) * 3.2);
+		ctx.save(); ctx.globalAlpha = pr * (0.55 + 0.35 * pulse);
+		ctx.beginPath(); ctx.ellipse(rx + 10, ry - 45, 255 + 12 * pulse, 195 + 8 * pulse, 0, 0, Math.PI * 2);
+		ctx.lineWidth = 9; ctx.strokeStyle = C.accent; ctx.stroke();
+		// thin white outer stroke so the accent ring reads on the photo
+		ctx.beginPath(); ctx.ellipse(rx + 10, ry - 45, 255 + 12 * pulse + 6, 195 + 8 * pulse + 6, 0, 0, Math.PI * 2);
+		ctx.lineWidth = 3; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+		ctx.restore();
+	}
+	// red line from router out of frame (to someone else)
+	const pa = ease.inOut(seg(t, tAttack, tAttack + 1.1));
+	if (pa > 0 && hookOut > 0.01) {
+		ctx.save(); ctx.globalAlpha = hookOut;
+		// the arc leaves the top of the router and ends, with an arrowhead, at the "to someone else" pill (top left of the router)
+		const PX = 1040, PY = 116, PW = 400, PH = 72;
+		const x0 = rx + 90, y0 = ry - 160, x1 = PX + PW + 14, y1 = PY + PH / 2;
+		const cx = x0 + 60, cy = y1 - 10;
+		const qb = (u) => [(1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * cx + u * u * x1, (1 - u) * (1 - u) * y0 + 2 * u * (1 - u) * cy + u * u * y1];
+		ctx.save(); ctx.strokeStyle = E.STATUS.stop.solid; ctx.lineWidth = 7; ctx.lineCap = 'round';
+		ctx.setLineDash([22, 14]); ctx.lineDashOffset = -t * 40;
+		ctx.beginPath(); ctx.moveTo(x0, y0);
+		const N = 40; for (let i = 1; i <= N * pa; i++) { const [qx, qy] = qb(i / N); ctx.lineTo(qx, qy); }
+		ctx.stroke(); ctx.restore();
+		if (pa > 0.97) {
+			// arrowhead along the end tangent
+			const ang = Math.atan2(y1 - cy, x1 - cx), L = 30;
+			ctx.save(); ctx.fillStyle = E.STATUS.stop.solid; ctx.beginPath();
+			ctx.moveTo(x1 - 4 * Math.cos(ang), y1 - 4 * Math.sin(ang));
+			ctx.lineTo(x1 - L * Math.cos(ang) + 16 * Math.sin(ang), y1 - L * Math.sin(ang) - 16 * Math.cos(ang));
+			ctx.lineTo(x1 - L * Math.cos(ang) - 16 * Math.sin(ang), y1 - L * Math.sin(ang) + 16 * Math.cos(ang));
+			ctx.closePath(); ctx.fill(); ctx.restore();
+		}
+		const pl = pop(t, tAttack + 0.6, 0.5);
+		if (pl > 0) {
+			ctx.save(); ctx.globalAlpha = pl * hookOut; S.rrect(PX, PY, PW, PH, PH / 2); ctx.fillStyle = E.STATUS.stop.solid; ctx.fill(); ctx.restore();
+			S.text('to someone else', PX + PW / 2, PY + PH / 2 + 1, { size: 40, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: pl, bg: E.STATUS.stop.solid });
+		}
+		ctx.restore();
+	}
+	// left text: hook headline, then the course title
+	const hookA = pop(t, tHook - 0.3, 0.6);
+	if (hookA > 0.01) {
+		const lines = ['Your home router could be', 'used to attack', 'someone else'];
+		lines.forEach((ln, i) => S.text(ln, 120, 380 + i * 96, { kind: 'display', size: 80, color: '#FFFFFF', alpha: hookA, bg: C.dark }));
+	}
+	const tA = 1 - ease.inOut(seg(t, tHook - 0.9, tHook - 0.5));
+	if (tA > 0.01) {
+		const y = 250;
+		S.text('PROTECT OUR COMMUNITIES', 120, y, { size: 34, color: '#B5DFF6', alpha: tA, bg: C.dark, tag: 'eyebrow' });
+		['Why cyber security', 'is everyone’s problem'].forEach((ln, i) => S.text(ln, 120, y + 110 + i * 96, { kind: 'display', size: 80, color: '#FFFFFF', alpha: tA, bg: C.dark }));
+		S.text('Lesson 1 · TheColab', 120, y + 360, { size: 40, color: '#E4F4FD', alpha: tA, bg: C.dark });
+		// logo (light version) under the lesson line, on the dark panel
+		const la = tA, LW = 240, LH = LW * logo.height / logo.width;
+		if (la > 0) { ctx.save(); ctx.globalAlpha = la; ctx.drawImage(logo, 120, y + 400, LW, LH); ctx.restore(); }
+	}
+	// fade to the cream background over the last 0.4 s (no luminance jump into the first cream slide)
+	const fo = ease.inOut(seg(t, D - 0.4, D));
+	if (fo > 0) { ctx.save(); ctx.globalAlpha = fo; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, 1920, 1080); ctx.restore(); }
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

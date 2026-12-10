@@ -1,0 +1,45 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s14: course close (POLISH-SPEC 3, L4 variant): lesson 1 s12 layout with the whole block moved up 60 px so everything
+// ends by y 772. Centred logo, disclaimer on "General", accent rule (draws on "That's the end", never shown as a dot),
+// "Course complete: Protect our communities" (display 64), the NCSC reporting line (40 px accent), then the attribution
+// (40 px ink2, two lines) naming only the agencies whose sources appear in this video.
+import { S, at, setupSoc, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's14', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const tGeneral = at(SID, 'General'), tEnd = at(SID, "That's");
+const pop = (t, t0, d = 0.55) => S.ease.out(S.seg(t, t0, t0 + d));
+const UP = 60;
+const ATTR = ['Based on publicly available guidance from the NCSC,', 'Own Your Online and the Privacy Commissioner'];
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	// logo: on screen at frame 0, settles from a slight scale
+	const pl = S.ease.out(S.seg(t, 0, 0.8));
+	S.logoCentre(960, 275 - UP, 420, 0.6 + 0.4 * pl, 0.97 + 0.03 * pl);
+	// disclaimer on "General"
+	const pd = pop(t, tGeneral - 0.2, 0.6);
+	S.text('General information only, not professional security advice.', 960, 470 - UP + (1 - pd) * 16, { size: 40, color: C.ink, align: 'center', alpha: pd, bg: C.bg, tag: 'disclaimer' });
+	// accent rule: draws from the centre on "That's the end" (starts at 12 px wide, so it is never a dot)
+	const pr = S.ease.inOut(S.seg(t, tEnd - 0.3, tEnd + 0.3));
+	if (pr > 0) {
+		const hw = 6 + 54 * pr;
+		ctx.save(); ctx.globalAlpha = Math.min(1, pr * 4); ctx.strokeStyle = C.accent; ctx.lineWidth = 4; ctx.lineCap = 'round';
+		ctx.beginPath(); ctx.moveTo(960 - hw, 548 - UP); ctx.lineTo(960 + hw, 548 - UP); ctx.stroke(); ctx.restore();
+	}
+	const pn = pop(t, tEnd - 0.2, 0.65);
+	S.text('Course complete: Protect our communities', 960, 640 - UP + (1 - pn) * 20, { kind: 'display', size: 64, color: C.ink, align: 'center', alpha: pn, bg: C.bg, tag: 'complete' });
+	// the NCSC reporting line (moved here from the checklist), with the course-complete line
+	const pk = pop(t, tEnd + 0.2, 0.6);
+	S.text('NCSC: report online at ncsc.govt.nz/report or call 0800 114 115', 960, 646 + (1 - pk) * 12, { size: 40, color: C.accent, align: 'center', alpha: pk, bg: C.bg, tag: 'contact' });
+	// attribution (40 px, ink2): gate round, in with the course-complete block, just after the NCSC line (as L1 s12), so no
+	// 170 px hole sits between the disclaimer and an early attribution; last line ends by y 772
+	const pa = pop(t, tEnd + 0.4, 0.6);
+	ATTR.forEach((ln, i) => S.text(ln, 960, 712 + i * 50, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'center', alpha: pa, bg: C.bg, tag: 'attribution' }));
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

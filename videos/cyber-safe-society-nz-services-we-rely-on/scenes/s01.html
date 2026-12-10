@@ -1,0 +1,111 @@
+<!doctype html><html><body style="margin:0;background:#1F2B38"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, pop } from '../lib/soc.js';
+import { T } from './timing.js';
+await E.setup();
+const img = await E.loadImage('../assets/img/country-town-main-street.jpg');
+const logo = await E.loadImage('../assets/logo-light.png');
+const { C, ease, seg, lerp } = S;
+const SC = 's01', D = dur(SC);
+window.SCENE = { duration: D };
+// polish round: the title card is complete at frame 0 (thumbnail = poster) and holds while "Lesson 2: the services
+// we rely on" is spoken (clip a); it fades out (0.4 s) before the hook, whose annotations then stay to the scene-end fade
+const tHook = at(SC, 'One ordinary'), tOut = at(SC, 'outside platforms'), tRely = at(SC, 'rely on', 1);
+const hookOut = () => 1;
+// pins in source-image pixels (1536x1024); stem length in px; label sits above the dot
+const PINS = [
+	// (no "Water" pin: the photo shows no reservoir or tank; the voice still names water)
+	{ label: 'School', ix: 1290, iy: 372, stem: 52, t0: at(SC, 'school') },
+	{ label: 'Medical centre', ix: 893, iy: 398, stem: 64, t0: at(SC, 'medical centre') },
+	{ label: 'Pharmacy', ix: 630, iy: 392, stem: 52, t0: at(SC, 'pharmacy') },
+];
+// push about a fixed screen point so the pins stay on their spots
+// "Outside suppliers" is itself a pill at the top; dashed lines run from the top of each label pill to its edge,
+// so no line crosses a label (STANDARDS 10)
+const FX = 1300, FY = 420, HUB = { x: 1250, y: 100, w: 340, h: 62 };
+function pin(p, x, y, a, k = 1) {
+	const ctx = S.getCtx();
+	const pd = ease.out(seg(a, 0, 0.5)), ps = ease.out(seg(a, 0.2, 0.7)), pl = ease.out(seg(a, 0.35, 1));
+	ctx.save();
+	// dot with white ring
+	ctx.globalAlpha = pd * k;
+	ctx.beginPath(); ctx.arc(x, y, 13 * lerp(0.4, 1, pd), 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+	ctx.beginPath(); ctx.arc(x, y, 7 * lerp(0.4, 1, pd), 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
+	// stem
+	ctx.globalAlpha = ps * k; ctx.fillStyle = '#FFFFFF';
+	ctx.fillRect(x - 2, y - 13 - p.stem * ps, 4, p.stem * ps);
+	ctx.restore();
+	ctx.save(); ctx.font = S.font('body', 36); const w = ctx.measureText(p.label).width + 48; ctx.restore();
+	const h = 64, ly = y - 13 - p.stem - h + (1 - pl) * 12;
+	if (pl <= 0) return { x, y: ly, w, h };
+	ctx.save(); ctx.globalAlpha = pl * k;
+	ctx.shadowColor = 'rgba(20,28,38,0.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+	S.rrect(x - w / 2, ly, w, h, 16); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+	ctx.restore();
+	S.text(p.label, x, ly + h / 2 + 1, { size: 36, color: C.ink, align: 'center', baseline: 'middle', alpha: pl * k, bg: '#FFFFFF' });
+	return { x, y: ly, w, h };
+}
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	// full-bleed photo (cover 1920x1280 at scale 1.25, centred vertically) with a slow push about (FX, FY)
+	const sc = 1.0 + 0.05 * ease.inOut(seg(t, 0, D));
+	const k = 1.25 * sc;
+	const dx = FX + (0 - FX) * sc, dy = FY + (-100 - FY) * sc;
+	ctx.drawImage(img, dx, dy, img.width * k, img.height * k);
+	const P = (ix, iy) => [dx + ix * k, dy + iy * k];
+	// left dark panel for text
+	const g = ctx.createLinearGradient(0, 0, 1100, 0); // lesson 1 s01 panel (POLISH-SPEC 1)
+	g.addColorStop(0, 'rgba(24,33,44,0.92)'); g.addColorStop(0.62, 'rgba(24,33,44,0.80)'); g.addColorStop(1, 'rgba(24,33,44,0)');
+	ctx.fillStyle = g; ctx.fillRect(0, 0, 1100, 1080);
+	const pts = PINS.map((p) => P(p.ix, p.iy));
+	const ho = hookOut(t);
+	// pins first (lines are drawn from their label tops)
+	const pills = PINS.map((p, i) => pin(p, pts[i][0], pts[i][1], seg(t, p.t0, p.t0 + 0.7), ho));
+	// "outside platforms and suppliers": the hub pill on "rely on", then dashed lines from each label top to the pill edge
+	const ph = pop(t, tRely, 0.5) * ho;
+	const pc = ease.inOut(seg(t, tOut, tOut + 1.0));
+	if (pc > 0 && ho > 0.01) {
+		ctx.save(); ctx.globalAlpha = ho; ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 3; ctx.setLineDash([10, 9]); ctx.lineCap = 'round';
+		const bottom = HUB.y + HUB.h / 2;
+		const ends = [[HUB.x + 110, bottom + 6], [HUB.x - 10, bottom + 6], [HUB.x - 110, bottom + 6]];
+		pills.forEach((b, i) => {
+			const q = ease.inOut(seg(pc * 1.3 - i * 0.1, 0, 1));
+			if (q <= 0) return;
+			const [x1, y1] = ends[i];
+			const x0 = b.x, y0 = b.y - 6; // from the top edge of each label
+			ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(lerp(x0, x1, q), lerp(y0, y1, q)); ctx.stroke();
+		});
+		ctx.restore();
+	}
+	if (ph > 0.01) {
+		ctx.save(); ctx.globalAlpha = ph;
+		ctx.shadowColor = 'rgba(20,28,38,0.35)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+		S.rrect(HUB.x - HUB.w / 2, HUB.y - HUB.h / 2 + (1 - ph) * 10, HUB.w, HUB.h, 16); ctx.fillStyle = '#FFFFFF'; ctx.fill();
+		ctx.restore();
+		S.text('Outside suppliers', HUB.x, HUB.y + 1 + (1 - ph) * 10, { size: 36, color: C.ink, align: 'center', baseline: 'middle', alpha: ph, bg: '#FFFFFF' });
+	}
+	// left text: hook line after the title block has gone
+	const hookA = pop(t, tHook - 0.3, 0.6);
+	if (hookA > 0.01) {
+		['One ordinary', 'week'].forEach((ln, i) => S.text(ln, 120, 470 + i * 96 + (1 - hookA) * 20, { kind: 'display', size: 80, color: '#FFFFFF', alpha: hookA, bg: C.dark }));
+	}
+	// title block = lesson 1 s01 geometry: eyebrow y 250, title y 360 + i*96, lesson line y 610, light logo y 650
+	const tA = 1 - ease.inOut(seg(t, tHook - 0.9, tHook - 0.5));
+	if (tA > 0.01) {
+		const y = 250;
+		S.text('PROTECT OUR COMMUNITIES', 120, y, { size: 34, color: '#B5DFF6', alpha: tA, bg: C.dark });
+		['The services', 'we rely on'].forEach((ln, i) => S.text(ln, 120, y + 110 + i * 96, { kind: 'display', size: 80, color: '#FFFFFF', alpha: tA, bg: C.dark }));
+		S.text('Lesson 2 · TheColab', 120, y + 360, { size: 40, color: '#E4F4FD', alpha: tA, bg: C.dark });
+		const LW = 240, LH = LW * logo.height / logo.width;
+		ctx.save(); ctx.globalAlpha = tA; ctx.drawImage(logo, 120, y + 400, LW, LH); ctx.restore();
+	}
+	// fade to the cream background over the last 0.4 s, so the cut to the cream slides is not a hard luminance jump
+	const fo = ease.inOut(seg(t, D - 0.3, D)); // round 4: 0.3 s
+	if (fo > 0) { ctx.save(); ctx.globalAlpha = fo; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, 1920, 1080); ctx.restore(); }
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

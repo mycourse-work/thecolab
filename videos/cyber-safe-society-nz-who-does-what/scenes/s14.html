@@ -1,0 +1,34 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s14 (last scene): closing card, same template as lesson 1 s12 without the chapter eyebrow and progress dots.
+// Centred logo, disclaimer on "General", accent rule + next lesson on "Next", attribution naming only the agencies sourced in this video.
+import { S, at, setupSoc, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's14', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const tGeneral = at(SID, 'general'), tNext = at(SID, 'next');
+const pop = (t, t0, d = 0.55) => S.ease.out(S.seg(t, t0, t0 + d));
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	const pl = S.ease.out(S.seg(t, 0, 0.8));
+	S.logoCentre(960, 275, 420, 0.6 + 0.4 * pl, 0.97 + 0.03 * pl);
+	const pd = pop(t, tGeneral - 0.1, 0.6);
+	S.text('General information only, not professional security advice.', 960, 470 + (1 - pd) * 16, { size: 40, color: C.ink, align: 'center', alpha: pd, tag: 'disclaimer' });
+	const pr = S.ease.inOut(S.seg(t, tNext - 0.1, tNext + 0.5));
+	if (pr > 0) {
+		ctx.save(); ctx.strokeStyle = C.accent; ctx.lineWidth = 4; ctx.lineCap = 'round';
+		ctx.beginPath(); ctx.moveTo(960 - 60 * pr, 548); ctx.lineTo(960 + 60 * pr, 548); ctx.stroke(); ctx.restore();
+	}
+	const pn = pop(t, tNext - 0.1, 0.65);
+	S.text('Next: What each of us can do', 960, 640 + (1 - pn) * 20, { kind: 'display', size: 64, color: C.ink, align: 'center', alpha: pn, tag: 'next' });
+	const pa = pop(t, tGeneral + 0.6, 0.6);
+	// two centred lines; names match the source lines shown in this video
+	// 40 px, two centred lines ending by y 772; names = the publishers of this video's source lines
+	S.text('Based on publicly available guidance from the NCSC, Own Your Online,', 960, 718, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'center', alpha: pa, tag: 'attribution', maxW: 1680 });
+	S.text('NZ Police, DIA, Privacy Commissioner, Victims Information, Netsafe and GASA', 960, 768, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'center', alpha: pa, tag: 'attribution', maxW: 1680 });
+};
+window.__ready = true;
+</script></body></html>

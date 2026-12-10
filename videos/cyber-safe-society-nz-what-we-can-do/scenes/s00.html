@@ -1,0 +1,38 @@
+<!doctype html><html><body style="margin:0;background:#1F2B38"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s00: course open (same template as lessons 1-3): full-bleed photo, dark left gradient panel, course eyebrow,
+// lesson title, "Lesson 4 · TheColab", light logo. Fades to the cream background over the last 0.4 s.
+import { S, at, setupSoc, sceneDur, loadImg, creamWash } from '../lib/soc.js';
+await setupSoc();
+const img = await loadImg(new URL('../assets/l4-family-help.png', import.meta.url).href);
+const logo = await loadImg(new URL('../assets/logo-light.png', import.meta.url).href);
+const SID = 's00', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	// full-bleed photo, slow push, anchored right so the two people sit clear of the text panel
+	const sc = 1.0 + 0.04 * S.ease.inOut(S.seg(t, 0, D));
+	const base = Math.max(1920 / img.width, 1080 / img.height) * 1.15 * sc;
+	const dw = img.width * base, dh = img.height * base;
+	const dx = 1920 - dw, dy = Math.max(1080 - dh, -30 * sc);
+	ctx.drawImage(img, dx, dy, dw, dh);
+	// left dark panel for text
+	const g = ctx.createLinearGradient(0, 0, 1100, 0);
+	g.addColorStop(0, 'rgba(24,33,44,0.92)'); g.addColorStop(0.62, 'rgba(24,33,44,0.80)'); g.addColorStop(1, 'rgba(24,33,44,0)');
+	ctx.fillStyle = g; ctx.fillRect(0, 0, 1100, 1080);
+	// title block (polish round, POLISH-SPEC 1): complete from frame 0 (frame 0 = thumbnail = poster), at lesson 1 s01's
+	// geometry: x 120, eyebrow y 250, title lines y 360 + i*96, lesson line y 610, light logo 240 px wide at y 650
+	S.text('PROTECT OUR COMMUNITIES', 120, 250, { size: 34, color: '#B5DFF6', bg: C.dark, tag: 'eyebrow' });
+	['What each of us', 'can do'].forEach((ln, i) => S.text(ln, 120, 360 + i * 96, { kind: 'display', size: 80, color: '#FFFFFF', bg: C.dark, tag: 'title' }));
+	S.text('Lesson 4 · TheColab', 120, 610, { size: 40, color: '#E4F4FD', bg: C.dark, tag: 'lesson' });
+	const LW = 240, LH = LW * logo.height / logo.width;
+	ctx.drawImage(logo, 120, 650, LW, LH);
+	// photo -> cream join with the next scene
+	creamWash(S.ease.inOut(S.seg(t, D - 0.4, D)));
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

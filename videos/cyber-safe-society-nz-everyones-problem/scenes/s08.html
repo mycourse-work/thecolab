@@ -1,0 +1,92 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop } from '../lib/soc.js';
+await E.setup();
+const img = await E.loadImage('../assets/img/scam-call-kitchen.jpg');
+const { C, ease, seg, clamp, lerp } = S;
+const SC = 's08', D = dur(SC);
+window.SCENE = { duration: D };
+const tJul = at(SC, 'July 2026'), tCall = at(SC, 'scam calls'), tPret = at(SC, 'pretending');
+const tNot = at(SC, 'does not generally make unsolicited calls'), tHang = at(SC, 'Hang up'), tRep = at(SC, 'report it');
+const RED = E.STATUS.stop.solid;
+// call card geometry (right column)
+const CX = 1000, CY = 220, CW = 800, CH = 220;
+const AV = { x: CX + 112, y: CY + CH / 2, r: 58 };
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 4, 'Scams borrow trust too');
+	// (no date chip: the date is in the source line, once per scene)
+
+	// the photo, slow push (centre crop keeps his face and the phone in frame); centred on the stage until the
+	// call card comes, then it slides to the left column (no half-empty stage)
+	const sc = 1.0 + 0.05 * ease.inOut(seg(t, 0, D));
+	const px = lerp(550, 120, ease.inOut(seg(t, tCall - 0.8, tCall - 0.1)));
+	E.photoCard(img, px, 220, 820, 470, { scale: sc, alpha: pop(t, 0, 0.5) });
+
+	// right: incoming call card
+	const pc = pop(t, tCall, 0.55);
+	if (pc > 0) {
+		const dy = (1 - pc) * 18;
+		ctx.save(); ctx.globalAlpha = pc;
+		ctx.shadowColor = 'rgba(38,51,65,0.22)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 12;
+		S.rrect(CX, CY + dy, CW, CH, 36); ctx.fillStyle = C.dark; ctx.fill();
+		ctx.shadowColor = 'transparent';
+		// ringing pulses around the caller avatar, which stop once the call is called out
+		const ring = 1 - ease.out(seg(t, tPret, tPret + 0.4));
+		for (let k = 0; k < 2; k++) {
+			const ph = ((t - tCall) * 0.8 + k * 0.5) % 1;
+			ctx.globalAlpha = pc * ring * (1 - ph) * 0.55;
+			ctx.beginPath(); ctx.arc(AV.x, AV.y + dy, AV.r + 6 + ph * 34, 0, Math.PI * 2);
+			ctx.lineWidth = 3; ctx.strokeStyle = C.accentLine; ctx.stroke();
+		}
+		ctx.globalAlpha = pc;
+		ctx.beginPath(); ctx.arc(AV.x, AV.y + dy, AV.r, 0, Math.PI * 2); ctx.fillStyle = '#34465A'; ctx.fill();
+		ctx.fillStyle = '#8FA3B8';
+		ctx.beginPath(); ctx.arc(AV.x, AV.y + dy - 14, 20, 0, Math.PI * 2); ctx.fill();
+		ctx.save(); ctx.beginPath(); ctx.arc(AV.x, AV.y + dy, AV.r, 0, Math.PI * 2); ctx.clip();
+		ctx.beginPath(); ctx.ellipse(AV.x, AV.y + dy + 44, 38, 30, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+		ctx.restore();
+		S.text('Incoming call', CX + 210, CY + 92 + dy, { size: 40, color: '#B5DFF6', alpha: pc, bg: C.dark });
+		S.text('Says: NCSC', CX + 210, CY + 158 + dy, { size: 48, color: '#FFFFFF', alpha: pc, bg: C.dark });
+	}
+	// stamp-like "Scam" pill on "pretending"
+	const ps = clamp((t - tPret) / 0.35);
+	if (ps > 0) {
+		const s = 1 + 0.35 * (1 - ease.out(ps)), a = ease.out(ps);
+		ctx.save(); ctx.translate(CX + CW - 120, CY + CH / 2); ctx.rotate(-0.1); ctx.scale(s, s);
+		ctx.globalAlpha = a;
+		S.rrect(-82, -38, 164, 76, 38); ctx.fillStyle = RED; ctx.fill();
+		S.rrect(-90, -46, 180, 92, 46); ctx.lineWidth = 3; ctx.strokeStyle = RED; ctx.stroke();
+		ctx.restore();
+		ctx.save(); ctx.translate(CX + CW - 120, CY + CH / 2); ctx.rotate(-0.1); ctx.scale(s, s);
+		S.text('Scam', 0, 2, { size: 40, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: a, bg: RED });
+		ctx.restore();
+	}
+	// statement card
+	const pn = pop(t, tNot, 0.6);
+	if (pn > 0) {
+		const y = 474 + (1 - pn) * 14;
+		S.card(CX, y, CW, 140, { alpha: pn });
+		ctx.save(); ctx.globalAlpha = pn; ctx.fillStyle = C.accent; S.rrect(CX, y, 8, 140, 4); ctx.fill(); ctx.restore();
+		E.para('The NCSC does not generally make unsolicited calls', CX + 44, y + 60, CW - 88, { size: 40, kind: 'body', color: C.ink, bg: C.surface, alpha: pn, lineHeight: 52 });
+	}
+	// actions
+	// final fix (M1): each pill fades in over the 0.3 s before its own words (full on the word); the scene's
+	// end hold (vo/script.json "hold") keeps both fully visible >= 3 s before the end fade
+	const ph = pop(t, tHang - 0.3, 0.3), pr = pop(t, tRep - 0.3, 0.3);
+	if (ph > 0) E.badge('Hang up', CX, 636 + (1 - ph) * 12, 'stop', { solid: true, size: 40, padX: 34, alpha: ph });
+	if (pr > 0) {
+		ctx.save(); ctx.font = S.font('body', 40); const hw = ctx.measureText('Hang up').width + 68; ctx.restore();
+		E.badge('Report it', CX + hw + 20, 636 + (1 - pr) * 12, 'info', { solid: true, size: 40, padX: 34, alpha: pr });
+	}
+	source('NCSC alert · Scammers impersonating the NCSC · published 29 Jul 2026', t);
+	const fo = ease.inOut(seg(t, D - 0.3, D)); // final fix: 0.3 s end fade (course-wide endFade)
+	if (fo > 0) { ctx.save(); ctx.globalAlpha = fo; ctx.fillStyle = C.bg; ctx.fillRect(0, 0, 1920, 1080); ctx.restore(); }
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>

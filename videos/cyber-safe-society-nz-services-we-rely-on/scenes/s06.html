@@ -1,0 +1,125 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script type="module">
+import * as S from '../lib/style.js';
+import * as E from '../lib/extra.js';
+import { at, dur, header, source, pop, endFade } from '../lib/soc.js';
+await E.setup();
+const { C, ease, seg, lerp } = S;
+const SC = 's06', D = dur(SC);
+window.SCENE = { duration: D };
+const CH2 = ['Why it matters', 'How attacks get in', 'What good looks like', 'Where you come in', 'This week'];
+const RED = E.STATUS.stop.solid;
+const tGo = at(SC, 'go straight'), tDec = at(SC, 'December 2025'), tHack = at(SC, 'hacktivists'), tInfra = at(SC, 'infrastructure');
+const tAdv = at(SC, 'advisory'), tUS = at(SC, 'in the US'), tPoor = at(SC, 'poorly secured remote connections'), tWay = at(SC, 'Their way in');
+// control panel (left), internet globe (right), link between them
+// polish round: the panel starts centred (no half-empty stage) and slides left just before the internet globe arrives
+let PX = 120; const PY = 300, PW = 700, PH = 320; // panel + shadow end above y 660; label ends by 700
+const GX = 1560, GY = 456, GR = 130;
+const LY = 456; let MX = (PX + PW + GX - GR) / 2;
+const STEEL = '#5A6B7D', WATER = '#9FD3EE', LIGHT = '#E4F4FD';
+function panel(t, a) {
+	const ctx = S.getCtx();
+	ctx.save(); ctx.globalAlpha *= a;
+	ctx.shadowColor = 'rgba(38,51,65,0.22)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
+	S.rrect(PX, PY, PW, PH, 24); ctx.fillStyle = C.dark; ctx.fill();
+	ctx.shadowColor = 'transparent';
+	// screen bezel line
+	S.rrect(PX + 18, PY + 18, PW - 36, PH - 36, 14); ctx.strokeStyle = '#33414F'; ctx.lineWidth = 2; ctx.stroke();
+	// two gauges
+	[[PX + 130, PY + 140, 0.35], [PX + 300, PY + 140, 0.62]].forEach(([cx, cy, v], i) => {
+		ctx.lineCap = 'round'; ctx.lineWidth = 12;
+		ctx.strokeStyle = STEEL; ctx.beginPath(); ctx.arc(cx, cy, 62, Math.PI, Math.PI * 2); ctx.stroke();
+		ctx.strokeStyle = WATER; ctx.beginPath(); ctx.arc(cx, cy, 62, Math.PI, Math.PI * (1 + v)); ctx.stroke();
+		const ang = Math.PI * (1 + v) + 0.06 * Math.sin(t * 1.3 + i * 2);
+		ctx.strokeStyle = LIGHT; ctx.lineWidth = 5;
+		ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * 48, cy + Math.sin(ang) * 48); ctx.stroke();
+		ctx.fillStyle = LIGHT; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
+	});
+	// status lights
+	for (let i = 0; i < 4; i++) { ctx.fillStyle = i === 1 ? WATER : STEEL; ctx.beginPath(); ctx.arc(PX + 80 + i * 34, PY + 196, 9, 0, Math.PI * 2); ctx.fill(); }
+	// tank
+	const tx = PX + 500, ty = PY + 56, tw = 120, th = 140;
+	S.rrect(tx, ty, tw, th, 10); ctx.strokeStyle = WATER; ctx.lineWidth = 4; ctx.stroke();
+	const lv = 0.62 + 0.02 * Math.sin(t * 0.9);
+	ctx.save(); S.rrect(tx, ty, tw, th, 10); ctx.clip();
+	ctx.fillStyle = 'rgba(159,211,238,0.45)'; ctx.fillRect(tx, ty + th * (1 - lv), tw, th * lv); ctx.restore();
+	// pipe with pump and valve
+	const py = PY + 258;
+	ctx.strokeStyle = WATER; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+	ctx.beginPath(); ctx.moveTo(PX + 60, py); ctx.lineTo(tx + tw / 2, py); ctx.lineTo(tx + tw / 2, ty + th); ctx.stroke();
+	// pump
+	const pcx = PX + 190;
+	ctx.fillStyle = C.dark; ctx.beginPath(); ctx.arc(pcx, py, 30, 0, Math.PI * 2); ctx.fill();
+	ctx.strokeStyle = LIGHT; ctx.lineWidth = 5; ctx.stroke();
+	ctx.save(); ctx.translate(pcx, py); ctx.rotate(t * 0.8);
+	ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(16, 10); ctx.lineTo(-16, 10); ctx.closePath(); ctx.fillStyle = LIGHT; ctx.fill(); ctx.restore();
+	// valve (bow tie) with stem
+	const vx = PX + 360;
+	ctx.fillStyle = C.dark; ctx.fillRect(vx - 30, py - 24, 60, 48);
+	ctx.beginPath(); ctx.moveTo(vx - 28, py - 22); ctx.lineTo(vx + 28, py + 22); ctx.lineTo(vx + 28, py - 22); ctx.lineTo(vx - 28, py + 22); ctx.closePath();
+	ctx.fillStyle = LIGHT; ctx.fill();
+	ctx.strokeStyle = LIGHT; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(vx, py); ctx.lineTo(vx, py - 46); ctx.moveTo(vx - 20, py - 46); ctx.lineTo(vx + 20, py - 46); ctx.stroke();
+	ctx.restore();
+}
+function globe(a) {
+	const ctx = S.getCtx();
+	ctx.save(); ctx.globalAlpha *= a;
+	ctx.beginPath(); ctx.arc(GX, GY, GR, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
+	ctx.lineWidth = 5; ctx.strokeStyle = C.accent; ctx.stroke();
+	ctx.lineWidth = 3;
+	ctx.beginPath(); ctx.ellipse(GX, GY, GR * 0.45, GR, 0, 0, Math.PI * 2); ctx.stroke();
+	ctx.beginPath(); ctx.moveTo(GX, GY - GR); ctx.lineTo(GX, GY + GR); ctx.stroke();
+	ctx.beginPath(); ctx.moveTo(GX - GR, GY); ctx.lineTo(GX + GR, GY); ctx.stroke();
+	for (const k of [-1, 1]) { const yy = GY + k * GR * 0.55, hw = Math.sqrt(GR * GR - (GR * 0.55) ** 2); ctx.beginPath(); ctx.moveTo(GX - hw, yy); ctx.lineTo(GX + hw, yy); ctx.stroke(); }
+	ctx.restore();
+}
+function padlock(cx, cy, a) {
+	const ctx = S.getCtx();
+	ctx.save(); ctx.globalAlpha *= a; ctx.translate(cx, cy); ctx.scale(lerp(0.8, 1, a), lerp(0.8, 1, a));
+	// open shackle: lifted and swung to the left
+	ctx.strokeStyle = RED; ctx.lineWidth = 7; ctx.lineCap = 'round';
+	ctx.beginPath(); ctx.moveTo(-18, -14); ctx.lineTo(-18, -40); ctx.arc(-40, -40, 22, 0, Math.PI, true); ctx.lineTo(-62, -30); ctx.stroke();
+	S.rrect(-34, -14, 68, 54, 10); ctx.fillStyle = C.bg; ctx.fill(); ctx.lineWidth = 6; ctx.stroke();
+	ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(0, 8, 7, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(-3, 8, 6, 16);
+	ctx.restore();
+}
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(t, 2, 'Some attacks go straight at the service', { chapters: CH2 });
+	// gate fix: the panel's label arrives with the panel; the panel slides left and the globe arrives on "advisory"
+	PX = lerp(960 - PW / 2, 120, ease.inOut(seg(t, tAdv - 0.8, tAdv - 0.05))); MX = (PX + PW + GX - GR) / 2;
+	// polish round: no date chip (the source line carries the advisory date once); the scope line is a subtitle
+	const pu = pop(t, tUS, 0.5);
+	S.text('Advisory covers the US and elsewhere', 120, 251 + (1 - pu) * 8, { kind: 'bodyReg', size: 40, color: C.ink2, baseline: 'middle', alpha: pu, bg: C.bg });
+	// the service, on "go straight" (round 2; was frame 0)
+	const pv = pop(t, 0.3, 0.6); // round 3: complete by ~0.9 s (title no longer alone ~1.2 s)
+	if (pv > 0) panel(t, pv);
+	const pi = pv;
+	S.text('Infrastructure control system', PX, 686 + (1 - pi) * 12, { size: 40, color: C.ink, alpha: pi, bg: C.bg });
+	// the internet
+	const pg = pop(t, tAdv, 0.6);
+	if (pg > 0) globe(pg);
+	S.text('Internet', GX, GY + GR + 64 + (1 - pg) * 12, { size: 40, color: C.ink, align: 'center', alpha: pg, bg: C.bg });
+	// poorly secured remote connection: link draws from the internet into the panel, open padlock at its midpoint
+	const pl = ease.inOut(seg(t, tWay, tWay + 0.8));
+	if (pl > 0) {
+		const x0 = GX - GR - 10, x1 = PX + PW + 10;
+		ctx.save(); ctx.strokeStyle = RED; ctx.lineWidth = 6; ctx.lineCap = 'round';
+		ctx.setLineDash([18, 12]); ctx.lineDashOffset = t * 30;
+		ctx.beginPath(); ctx.moveTo(x0, LY); ctx.lineTo(lerp(x0, x1, pl), LY); ctx.stroke(); ctx.restore();
+		if (pl >= 1) { ctx.save(); ctx.fillStyle = RED; ctx.beginPath(); ctx.arc(x1, LY, 9, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+	}
+	const pk = pop(t, tWay + 0.5, 0.5);
+	if (pk > 0) {
+		ctx.save(); ctx.globalAlpha = pk; ctx.fillStyle = C.bg; ctx.beginPath(); ctx.arc(MX, LY + 8, 58, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+		padlock(MX, LY - 2, pk);
+	}
+	const pt = pop(t, tPoor, 0.5);
+	['Poorly secured', 'remote connection'].forEach((ln, i) => S.text(ln, MX, 580 + i * 52 + (1 - pt) * 10, { size: 40, color: C.ink, align: 'center', alpha: pt, bg: C.bg }));
+	source('NCSC joint alert · Pro-Russia hacktivists · published 15 Dec 2025', t, tDec); // round 4: on its words
+	endFade(t, D);
+	window.__ready = true;
+};
+window.__ready = true;
+</script></body></html>
