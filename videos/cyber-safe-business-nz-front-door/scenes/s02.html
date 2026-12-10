@@ -1,7 +1,7 @@
 <!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
 <script type="module">
-// s02: the three common ways in, as three tall door cards. Faint door outlines from frame 0;
-// each door fills in when its words are spoken. s03 starts from exactly this end state.
+// s02: the three common ways in. Opens on the Own Your Online (NCSC) identity card, which settles into a
+// strip over three door cards; each door fills in when its words are spoken. s03 starts from this end state.
 import * as B from '../lib/biz.js';
 import { TIMING, at } from './timing.js';
 const { S, C, ease, seg } = B;
@@ -9,8 +9,8 @@ await B.setup();
 const ID = 's02', D = TIMING[ID].dur;
 window.SCENE = { duration: D };
 
-// shared geometry with s03 (keep in sync)
-const CW = (1680 - 80) / 3, CY = 236, CH = 548;
+// shared geometry with s03 (keep in sync): identity strip on top, three doors under it
+const CW = (1680 - 80) / 3, CY = 316, CH = 470;
 const cx = (i) => 120 + i * (CW + 40);
 const DOORS = [
 	{ icon: 'key', title: ['Stolen usernames', 'and passwords'], sub: [], cue: 'Stolen' },
@@ -21,43 +21,66 @@ const DARK = { solid: C.ink };
 
 // door-shaped outline: big top radius, small bottom radius
 function doorPath(c, x, y, w, h) { c.beginPath(); c.roundRect(x, y, w, h, [56, 56, 14, 14]); }
+// door handle: short vertical bar on the right edge at the icon row (well away from the text)
+function handle(c, x, y, col) { c.beginPath(); c.roundRect(x + CW - 40, y + 80, 10, 56, 5); c.fillStyle = col; c.fill(); }
 
-function doorCard(i, a) {
+// ghost: 0..1 faint outline (only in the short gap between the identity card and the first door)
+function doorCard(i, a, ghost) {
 	const c = B.ctx(), x = cx(i), d = DOORS[i];
-	// scaffolding: faint dashed outline + faint number, always there
-	c.save();
-	doorPath(c, x, CY, CW, CH);
-	c.setLineDash([14, 12]); c.lineWidth = 3; c.strokeStyle = C.lineStrong; c.stroke();
-	c.setLineDash([]); c.beginPath(); c.arc(x + CW - 40, CY + 340, 9, 0, Math.PI * 2); c.fillStyle = C.lineStrong; c.fill(); // knob
-	c.restore();
-	if (a < 1) {
-		c.save(); c.globalAlpha = 1 - a;
-		c.beginPath(); c.arc(x + 60, CY + 58, 30, 0, Math.PI * 2); c.lineWidth = 3; c.strokeStyle = C.lineStrong; c.stroke();
+	const g = ghost * (1 - a);
+	if (g > 0.01) {
+		c.save(); c.globalAlpha = g * 0.6;
+		doorPath(c, x, CY, CW, CH);
+		c.setLineDash([14, 12]); c.lineWidth = 3; c.strokeStyle = C.lineStrong; c.stroke();
+		c.setLineDash([]); handle(c, x, CY, C.lineStrong);
 		c.restore();
-		S.text(String(i + 1), x + 60, CY + 60, { kind: 'display', size: 34, color: C.lineStrong, align: 'center', baseline: 'middle', alpha: (1 - a) * 0.45, tag: 'ghost' });
 	}
 	if (a <= 0.01) return;
-	// filled door
 	const dy = (1 - a) * 16;
 	c.save(); c.globalAlpha = a;
 	c.shadowColor = 'rgba(38,51,65,0.12)'; c.shadowBlur = 24; c.shadowOffsetY = 8;
 	doorPath(c, x, CY, CW, CH); c.fillStyle = C.surface; c.fill();
 	c.shadowColor = 'transparent'; c.lineWidth = 2; c.strokeStyle = C.line; c.stroke();
-	c.beginPath(); c.arc(x + CW - 40, CY + 340 + dy, 9, 0, Math.PI * 2); c.fillStyle = C.lineStrong; c.fill(); // knob
+	handle(c, x, CY + dy, C.lineStrong);
 	c.restore();
-	B.stepNum(i + 1, x + 60, CY + 58 + dy, 60, DARK, a);
-	B.iconDisc(d.icon, x + CW / 2, CY + 170 + dy, 130, B.RED, a);
-	d.title.forEach((ln, k) => S.text(ln, x + CW / 2, CY + 300 + k * 56 + dy, { size: 44, color: C.ink, align: 'center', alpha: a, bg: C.surface, tag: 'title' }));
-	const y0 = CY + 300 + d.title.length * 56 + 12;
-	d.sub.forEach((ln, k) => S.text(ln, x + CW / 2, y0 + k * 46 + dy, { kind: 'bodyReg', size: 36, color: C.ink2, align: 'center', alpha: a, bg: C.surface, tag: 'sub' }));
+	B.stepNum(i + 1, x + 58, CY + 54 + dy, 56, DARK, a);
+	B.iconDisc(d.icon, x + CW / 2, CY + 108 + dy, 112, B.RED, a);
+	d.title.forEach((ln, k) => S.text(ln, x + CW / 2, CY + 230 + k * 54 + dy, { size: 44, color: C.ink, align: 'center', alpha: a, bg: C.surface, tag: 'title' }));
+	const y0 = CY + 230 + d.title.length * 54 + 8;
+	d.sub.forEach((ln, k) => S.text(ln, x + CW / 2, y0 + k * 48 + dy, { kind: 'bodyReg', size: 40, color: C.ink2, align: 'center', alpha: a, bg: C.surface, tag: 'sub' }));
+}
+
+// identity: who made the list. Big card first (the opening line), then it settles into a strip over the doors.
+const ID_T = 'Own Your Online (NCSC)', ID_L = 'Most common ways ransomware attackers get in';
+function identityCard(t, a, line) {
+	if (a <= 0.01) return;
+	const x = 260, w = 1400, y = 330, h = 330;
+	B.card(x, y, w, h, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: a });
+	B.iconDisc('shield', x + 150, y + h / 2, 170, B.BLUE, a);
+	S.text(ID_T, x + 290, y + 140, { kind: 'display', size: 72, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
+	if (line > 0.01) S.text(ID_L, x + 290 + (1 - line) * 10, y + 232, { size: 44, color: C.ink, alpha: a * line, bg: B.BLUE.bg, tag: 'id' });
+}
+function identityStrip(a) {
+	if (a <= 0.01) return;
+	const y = 236 + (1 - a) * 12;
+	B.iconDisc('shield', 152, y + 28, 60, B.BLUE, a);
+	const c = B.ctx(); c.save(); c.font = S.font('body', 40); const w0 = c.measureText(ID_T + ':').width; c.restore();
+	S.text(ID_T + ':', 198, y + 42, { size: 40, color: B.BLUE.fg, alpha: a, tag: 'strip' });
+	S.text('most common ways ransomware attackers get in', 198 + w0 + 14, y + 42, { kind: 'bodyReg', size: 40, color: C.ink, alpha: a, tag: 'strip' });
 }
 
 const tIn = DOORS.map((d) => at(ID, d.cue) - 0.15);
+const tLine = at(ID, 'most') - 0.2;
+const tSettle = tIn[0] - 1.0; // identity card hands over to the strip just before the first door
 
 window.renderAt = (t) => {
 	S.begin();
 	B.header(t, 'Protect your business · Lesson 1', 'Three common ways in', ['Source: Own Your Online (NCSC), ransomware guide', 'checked 10 Dec 2026']);
-	DOORS.forEach((_, i) => doorCard(i, B.enter(t, tIn[i], 0.55)));
+	const big = (0.9 + 0.1 * ease.out(seg(t, 0, 0.35))) * B.exit(t, tSettle, 0.4);
+	identityCard(t, big, B.enter(t, tLine, 0.5));
+	identityStrip(B.enter(t, tSettle + 0.2, 0.5));
+	const ghost = B.enter(t, tSettle + 0.2, 0.5);
+	DOORS.forEach((_, i) => doorCard(i, B.enter(t, tIn[i], 0.55), ghost));
 	B.grain(t, 0.04);
 	B.finish(t);
 };

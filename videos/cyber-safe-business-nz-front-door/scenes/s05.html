@@ -41,6 +41,11 @@ window.renderAt = (t) => {
 	const fixed = ease.inOut(seg(t, tFix, tFix + 0.5));
 	const lineCol = mix(B.BLUE.bd, B.RED.solid, bad), pktCol = mix(B.BLUE.solid, B.RED.solid, bad);
 
+	// faint dashed links from frame 0 (scaffolding), drawn solid at their words
+	const c0 = B.ctx(); c0.save(); c0.globalAlpha = 0.45; c0.setLineDash([6, 12]); c0.strokeStyle = C.lineStrong; c0.lineWidth = 3; c0.lineCap = 'round';
+	c0.beginPath(); c0.moveTo(PV.x + PV.w, TL.y); c0.lineTo(TL.x - TL.d / 2, TL.y);
+	LYS.forEach((y) => { c0.moveTo(TL.x + TL.d / 2, TL.y); c0.lineTo(LX - 70, y); });
+	c0.stroke(); c0.restore();
 	// lines (drawn first, under the nodes)
 	const pl = ease.inOut(seg(t, tProv + 0.2, tProv + 0.8));
 	line(PV.x + PV.w, TL.y, TL.x - TL.d / 2, TL.y, pl, lineCol);
@@ -66,10 +71,10 @@ window.renderAt = (t) => {
 	if (bug > 0.01) B.iconDisc('bug', TL.x + 62, TL.y - 62, 80 * (0.85 + 0.15 * bug), B.RED, bug);
 	if (fixed > 0.01) B.iconDisc('refresh', TL.x + 62, TL.y - 62, 80 * (0.85 + 0.15 * fixed), B.GREEN, fixed);
 
-	// provider card
-	const pv = B.enter(t, tProv, 0.5);
-	if (pv > 0.01) {
-		const y = PV.y + (1 - pv) * 16;
+	// provider card: faint from frame 0, full at its words
+	const pv = 0.35 + 0.65 * B.enter(t, tProv, 0.5);
+	{
+		const y = PV.y;
 		B.card(PV.x, y, PV.w, PV.h, { alpha: pv });
 		B.iconDisc('headset', PV.x + 90, y + PV.h / 2, 110, B.BLUE, pv);
 		S.text('Your IT', PV.x + 170, y + 88, { size: 44, color: C.ink, alpha: pv, bg: C.surface, tag: 'prov' });
@@ -77,11 +82,11 @@ window.renderAt = (t) => {
 	}
 	// laptops + label
 	LYS.forEach((y, j) => {
-		const a = B.enter(t, tFan + 0.25 + j * 0.08, 0.45);
-		if (a > 0.01) { c.save(); c.globalAlpha = a; B.icon('laptop', LX, y, 92, C.ink); c.restore(); }
+		const a = 0.3 + 0.7 * B.enter(t, tFan + 0.25 + j * 0.08, 0.45);
+		c.save(); c.globalAlpha = a; B.icon('laptop', LX, y, 92, C.ink); c.restore();
 	});
-	const lb = B.enter(t, tFan + 0.3, 0.5);
-	S.text('Your computers', LX + 80, 414 + (1 - lb) * 12, { size: 40, color: C.ink, alpha: lb, tag: 'pcs' });
+	const lb = 0.35 + 0.65 * B.enter(t, tFan + 0.3, 0.5);
+	S.text('Your computers', LX + 80, 414, { size: 40, color: C.ink, alpha: lb, tag: 'pcs' });
 
 	// alert card at "flaw"
 	const al = B.enter(t, tFlaw - 0.05, 0.5);
@@ -90,8 +95,8 @@ window.renderAt = (t) => {
 		B.card(120, y, 1000, 195, { fill: B.RED.bg, stroke: B.RED.bd, alpha: al });
 		B.iconDisc('bell', 205, y + 97, 100, B.RED, al);
 		S.text('NCSC alert, Feb 2024:', 290, y + 62, { size: 44, color: B.RED.fg, alpha: al, bg: B.RED.bg, tag: 'alert' });
-		S.text('a flaw in ScreenConnect let attackers', 290, y + 118, { kind: 'bodyReg', size: 36, color: C.ink, alpha: al, bg: B.RED.bg, tag: 'alert' });
-		S.text('in without logging in', 290, y + 166, { kind: 'bodyReg', size: 36, color: C.ink, alpha: al, bg: B.RED.bg, tag: 'alert' });
+		S.text('a flaw in ScreenConnect let attackers', 290, y + 118, { kind: 'bodyReg', size: 40, color: C.ink, alpha: al, bg: B.RED.bg, tag: 'alert' });
+		S.text('in without logging in', 290, y + 168, { kind: 'bodyReg', size: 40, color: C.ink, alpha: al, bg: B.RED.bg, tag: 'alert' });
 	}
 	// fix card at "The fix"
 	const fx = B.enter(t, tFixCard, 0.5);

@@ -4,6 +4,7 @@
 # Chromium (via tools/cdp.mjs) and ffmpeg on PATH.
 #   ./build.sh            full build: timeline, all scenes, music, mix, join, captions, poster
 #   ./build.sh s05        re-render one scene, then re-join (see BUILD.md)
+#   ./build.sh --join     re-join only (scenes already rendered in out/scenes)
 # On the shared build machine set HEAVY=/home/kev/kev-data/cyber-courses/build/bin/heavy so every
 # render/ffmpeg command queues for a shared slot.
 set -euo pipefail
@@ -15,7 +16,7 @@ mkdir -p out
 python3 tools/timeline.py > out/timeline.log
 SCENES=$(python3 -c "import json;print(' '.join(s['id'] for s in json.load(open('vo/timeline.json'))['scenes']))")
 TOTAL=$(python3 -c "import json;print(json.load(open('vo/timeline.json'))['total'])")
-if [ $# -gt 0 ]; then TODO="$*"; else TODO=$SCENES; fi
+if [ "${1:-}" = "--join" ]; then TODO=""; elif [ $# -gt 0 ]; then TODO="$*"; else TODO=$SCENES; fi
 for s in $TODO; do $H node tools/render.mjs "$s"; done
 $H python3 tools/music.py "$TOTAL" out/music-bed.wav > /dev/null
 $H python3 tools/mix.py

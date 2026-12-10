@@ -1,0 +1,175 @@
+WEBVTT
+
+1
+00:00:00.430 --> 00:00:03.050
+Your business has doors onto the internet.
+
+2
+00:00:04.250 --> 00:00:09.850
+New Zealand’s NCSC says leaving them
+unsecured is like leaving the doors open.
+
+3
+00:00:11.060 --> 00:00:14.820
+Let’s look at which doors get
+tried, and how to lock them.
+
+4
+00:00:16.033 --> 00:00:19.253
+Own Your Online, from the NCSC,
+
+5
+00:00:19.853 --> 00:00:23.113
+lists the most common ways
+ransomware attackers get in.
+
+6
+00:00:24.333 --> 00:00:26.753
+Stolen usernames and passwords.
+
+7
+00:00:27.963 --> 00:00:33.303
+Weak spots in systems open to the
+internet, like email or remote access.
+
+8
+00:00:34.483 --> 00:00:36.933
+And malware in email attachments.
+
+9
+00:00:38.203 --> 00:00:40.293
+That middle one is the front door.
+
+10
+00:00:41.473 --> 00:00:44.503
+The NCSC calls these edge devices:
+
+11
+00:00:44.933 --> 00:00:50.653
+firewalls, routers, VPN gateways
+and internet-facing servers.
+
+12
+00:00:51.893 --> 00:00:55.433
+Five Eyes agencies,
+including New Zealand’s,
+
+13
+00:00:55.713 --> 00:00:57.893
+have seen more targeted attacks on them.
+
+14
+00:00:59.130 --> 00:01:02.240
+You can see it in the NCSC’s own alerts.
+
+15
+00:01:03.430 --> 00:01:08.810
+Since 2023, it has warned again
+and again about firewalls,
+
+16
+00:01:09.090 --> 00:01:11.620
+VPNs and remote-access gateways.
+
+17
+00:01:12.863 --> 00:01:15.573
+Remote-support tools are doors too.
+
+18
+00:01:16.743 --> 00:01:20.283
+Your IT provider may use one
+to look after your computers.
+
+19
+00:01:21.483 --> 00:01:28.293
+In 2024, the NCSC warned of a flaw in one
+that let attackers in without logging in.
+
+20
+00:01:29.473 --> 00:01:31.163
+The fix was an update.
+
+21
+00:01:32.457 --> 00:01:40.727
+CISA, the US cyber agency, links
+363 exploited flaws to ransomware.
+
+22
+00:01:41.937 --> 00:01:44.277
+Microsoft software has the most.
+
+23
+00:01:45.497 --> 00:01:49.837
+Three of the next four make
+firewalls and remote-access gateways.
+
+24
+00:01:51.063 --> 00:01:53.733
+A stolen password opens a door too.
+
+25
+00:01:54.923 --> 00:01:59.893
+In late 2025, a criminal logged
+in to a New Zealand patient portal
+
+26
+00:01:59.913 --> 00:02:04.693
+with a user’s stolen password,
+then used a weakness in the portal.
+
+27
+00:02:05.923 --> 00:02:10.253
+Two-factor sign-in was available,
+but not required for everyone.
+
+28
+00:02:11.483 --> 00:02:15.173
+Data on more than
+99,000 patients was taken.
+
+29
+00:02:16.437 --> 00:02:21.807
+So, three habits. First, know your doors.
+
+30
+00:02:22.997 --> 00:02:27.387
+Ask your IT provider which of your
+systems can be reached from the internet.
+
+31
+00:02:28.670 --> 00:02:31.790
+Second, shut the doors you don’t need.
+
+32
+00:02:32.990 --> 00:02:37.090
+If a system doesn’t need to
+face the internet, take it off.
+
+33
+00:02:38.380 --> 00:02:41.440
+Third, lock the doors you keep.
+
+34
+00:02:42.640 --> 00:02:46.100
+Keep them updated,
+change default passwords,
+
+35
+00:02:46.340 --> 00:02:49.470
+and require two-factor sign-in
+for remote logins.
+
+36
+00:02:50.767 --> 00:02:54.517
+This week, ask your
+IT provider for that list.
+
+37
+00:02:55.717 --> 00:02:59.127
+Check every remote login
+needs two-factor sign-in.
+
+38
+00:03:00.327 --> 00:03:05.367
+And subscribe to NCSC alerts,
+so you hear about the next flaw early.

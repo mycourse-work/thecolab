@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Narration + quiet music bed -> out/mix.wav (then loudness-normalised by build.sh).
-usage: python3 tools/mix.py        (needs vo/timeline.json, vo/clips/*.wav, out/music-bed.wav)
+usage: python3 tools/mix.py        (needs vo/timeline.json, vo/clips/*.mp3, out/music-bed.wav)
 Music sits about 20 dB under the voice and ducks a further 8 dB while the voice plays."""
 import json, pathlib, subprocess, wave, numpy as np
 J = pathlib.Path(__file__).resolve().parent.parent

@@ -11,6 +11,7 @@ This folder rebuilds the module's video, captions and poster from source.
 ## Commands
 - Full build: `./build.sh` (writes out/ and copies the mp4, vtt and poster into `../../modules/<this folder>/assets/`).
 - Re-render one scene and re-join: `./build.sh s05` (re-runs the timeline, renders only s05, then re-mixes, re-joins, rebuilds captions and poster).
+- Re-join only (scenes already rendered): `./build.sh --join`.
 - Stills and a layout check for one scene: `node tools/render.mjs s05 --stills 2,6,9.5`.
 - After changing narration: `python3 tools/vo_gen.py --only <clip>` then `./build.sh` (all scenes, because later scene start times move; a scene's own timing only changes if its clips change).
 - On the shared build host prefix heavy work: `HEAVY=/home/kev/kev-data/cyber-courses/build/bin/heavy ./build.sh s05`.

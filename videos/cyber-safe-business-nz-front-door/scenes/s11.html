@@ -27,7 +27,7 @@ window.renderAt = (t) => {
 		if (a > 0.02) S.text(label, X + 150 + (1 - a) * 10, y + H / 2 + 1, { size: 42, baseline: 'middle', color: C.ink, alpha: a, bg: C.surface, maxW: W - 320 });
 		S.tick(X + W - 76, y + H / 2, 38, done, { fill: B.GREEN.solid });
 	});
-	S.text('General information, not professional security advice.', X, 780, { kind: 'bodyReg', size: 30, color: C.muted, tag: 'disclaimer' });
+	S.text('General information, not professional security advice.', X, 780, { kind: 'bodyReg', size: 32, color: C.muted, tag: 'disclaimer' });
 	B.grain(t, 0.04);
 	B.finish(t);
 };

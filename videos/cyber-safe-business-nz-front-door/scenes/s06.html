@@ -22,25 +22,51 @@ const ROWS = [
 ];
 const BX = 360, PX = 1300 / 117, RY0 = 478, RG = 64, BH = 40; // linear scale: 117 -> 1300 px
 const GREY = '#A9B2BC';
-const tCisa = 0.2, tStat = at(ID, '363') - 0.15, tMs = at(ID, 'Microsoft') - 0.1;
+const tUS = at(ID, 'the US') - 0.2, tStat = at(ID, '363') - 0.15, tMs = at(ID, 'Microsoft') - 0.1;
 const tFour = at(ID, 'next four') - 0.1, tFw = at(ID, 'firewalls') - 0.1;
+const tSettle = tStat - 0.6; // identity card hands over to a strip just before the 363
+
+// who says so: a big identity card first, then a strip over the chart
+function identityCard(a, us) {
+	if (a <= 0.01) return;
+	const x = 260, w = 1400, y = 330, h = 330;
+	B.card(x, y, w, h, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: a });
+	B.iconDisc('shield', x + 150, y + h / 2, 170, B.BLUE, a);
+	S.text('CISA: Known Exploited', x + 290, y + 118, { kind: 'display', size: 64, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
+	S.text('Vulnerabilities catalog', x + 290, y + 196, { kind: 'display', size: 64, color: B.BLUE.fg, alpha: a, bg: B.BLUE.bg, tag: 'id' });
+	if (us > 0.01) S.text('the US cyber agency', x + 290 + (1 - us) * 10, y + 270, { size: 44, color: C.ink, alpha: a * us, bg: B.BLUE.bg, tag: 'id' });
+}
+function identityStrip(a) {
+	if (a <= 0.01) return;
+	const y = 236 + (1 - a) * 12, lead = 'CISA (US cyber agency):';
+	B.iconDisc('shield', 152, y + 28, 60, B.BLUE, a);
+	const c = B.ctx(); c.save(); c.font = S.font('body', 40); const w0 = c.measureText(lead).width; c.restore();
+	S.text(lead, 198, y + 42, { size: 40, color: B.BLUE.fg, alpha: a, tag: 'strip' });
+	S.text('Known Exploited Vulnerabilities catalog', 198 + w0 + 14, y + 42, { kind: 'bodyReg', size: 40, color: C.ink, alpha: a, tag: 'strip' });
+}
 
 window.renderAt = (t) => {
 	S.begin();
 	const c = B.ctx();
 	B.header(t, 'Protect your business · Lesson 1', 'Ransomware uses these doors', ['Source: CISA KEV catalog v2026.12.09', 'as at 9 Dec 2026 (US date)']);
-	// who says so
-	const ci = B.enter(t, tCisa, 0.5);
-	S.text('CISA, the US cyber agency:', 120, 282 + (1 - ci) * 10, { size: 32, color: C.muted, alpha: ci, tag: 'who' });
+	// who says so (from frame 0: the scene opens on "CISA")
+	identityCard((0.9 + 0.1 * ease.out(seg(t, 0, 0.35))) * B.exit(t, tSettle, 0.4), B.enter(t, tUS, 0.5));
+	identityStrip(B.enter(t, tSettle + 0.2, 0.5));
 	// the big stat
 	const st = B.enter(t, tStat, 0.45);
 	if (st > 0.01) {
-		S.text(B.count(t, tStat, tStat + 1.3, 363), 120, 400 + (1 - st) * 14, { kind: 'display', size: 128, color: B.RED.solid, alpha: st, tag: 'stat' });
-		S.text('exploited flaws linked to ransomware', 390, 384 + (1 - st) * 14, { size: 44, color: C.ink, alpha: st, tag: 'statlabel' });
+		S.text(B.count(t, tStat, tStat + 1.3, 363), 120, 410 + (1 - st) * 14, { kind: 'display', size: 128, color: B.RED.solid, alpha: st, tag: 'stat' });
+		S.text('exploited flaws linked to ransomware', 390, 394 + (1 - st) * 14, { size: 44, color: C.ink, alpha: st, tag: 'statlabel' });
 	}
-	// axis (scaffolding, from frame 0)
-	c.save(); c.strokeStyle = C.lineStrong; c.lineWidth = 3;
-	c.beginPath(); c.moveTo(BX, RY0 - 32); c.lineTo(BX, RY0 + 4 * RG + 32); c.stroke(); c.restore();
+	// axis: arrives with the first bar and draws downwards
+	const ax = ease.out(seg(t, tMs - 0.15, tMs + 0.45));
+	if (ax > 0.01) {
+		c.save(); c.globalAlpha = B.enter(t, tMs - 0.15, 0.3); c.strokeStyle = C.lineStrong; c.lineWidth = 3;
+		// grows with the rows: first row, then one row step per bar as the next four arrive
+		let len = 64 * ax;
+		for (let i = 1; i < ROWS.length; i++) { const t0 = tFour + (i - 1) * 0.2; len += RG * ease.out(seg(t, t0, t0 + 0.4)); }
+		c.beginPath(); c.moveTo(BX, RY0 - 32); c.lineTo(BX, RY0 - 32 + len); c.stroke(); c.restore();
+	}
 	// bars
 	const fw = ease.inOut(seg(t, tFw, tFw + 0.45));
 	ROWS.forEach((r, i) => {
@@ -66,8 +92,8 @@ window.renderAt = (t) => {
 		c.restore();
 		B.card(TX, ty, TWd, THt, { fill: B.BLUE.bg, stroke: B.BLUE.bd, alpha: fw });
 		B.iconDisc('firewall', TX + 80, ty + THt / 2, 100, B.BLUE, fw);
-		S.text('Make firewalls and', TX + 160, ty + 70, { size: 44, color: B.BLUE.fg, alpha: fw, bg: B.BLUE.bg, tag: 'tag' });
-		S.text('remote-access gateways', TX + 160, ty + 124, { size: 44, color: B.BLUE.fg, alpha: fw, bg: B.BLUE.bg, tag: 'tag' });
+		S.text('These three make firewalls', TX + 160, ty + 70, { size: 42, color: B.BLUE.fg, alpha: fw, bg: B.BLUE.bg, tag: 'tag' });
+		S.text('and remote-access gateways', TX + 160, ty + 124, { size: 42, color: B.BLUE.fg, alpha: fw, bg: B.BLUE.bg, tag: 'tag' });
 	}
 	B.grain(t, 0.04);
 	B.finish(t);
