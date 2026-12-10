@@ -1,0 +1,27 @@
+{
+  "id": "cyber-safe-business-nz-front-door",
+  "title": "How businesses actually get hit: the front door",
+  "description": "See which internet-facing systems attackers try first (firewalls, VPNs, remote-support tools, mail and file servers), what New Zealand's own NCSC alerts show, and the three habits that close and lock those doors.",
+  "estimatedDuration": "20 minutes",
+  "tags": ["cyber-security", "edge-devices", "remote-access", "mfa", "nz-sme"],
+  "lessons": [
+    {
+      "id": "video",
+      "title": "The front door video",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "the-front-door",
+      "title": "Find, shut and lock your front doors",
+      "type": "content",
+      "markdownPath": "the-front-door.md"
+    },
+    {
+      "id": "quiz",
+      "title": "The front door quiz",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "title": "The front door quiz",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Own Your Online lists three common ways attackers get into a business. Which of these is NOT one of the three?",
+      "answers": [
+        {
+          "id": "q1_a",
+          "text": "Using stolen or guessed usernames and passwords",
+          "correct": false,
+          "feedback": "This is one of the three. Stolen or guessed logins are a common way in, often after phishing."
+        },
+        {
+          "id": "q1_b",
+          "text": "Breaking into the office to plug in a device",
+          "correct": true,
+          "feedback": "Correct. Own Your Online's three common ways in are stolen logins, weaknesses in internet-exposed systems such as email or remote access, and malware in email attachments. Physical break-ins are not on that list."
+        },
+        {
+          "id": "q1_c",
+          "text": "Exploiting weaknesses in systems exposed to the internet",
+          "correct": false,
+          "feedback": "This is one of the three, and the focus of this module: email, remote access and other systems that face the internet."
+        },
+        {
+          "id": "q1_d",
+          "text": "Sending malware in email attachments",
+          "correct": false,
+          "feedback": "This is one of the three. A document or spreadsheet that loads malware when opened is a common way in."
+        }
+      ],
+      "feedback": "Own Your Online's three common ways in are: getting usernames and passwords, exploiting weaknesses in systems exposed to the internet (like email or remote access), and malware in email attachments."
+    },
+    {
+      "id": "q2",
+      "type": "MULTIPLE_RESPONSE",
+      "question": "Which of these are 'edge devices' or front doors, in the NCSC's sense? Select all that apply.",
+      "answers": [
+        {
+          "id": "q2_a",
+          "text": "The office firewall and router",
+          "correct": true,
+          "feedback": "Correct. Firewalls and routers are on the NCSC's list of edge devices."
+        },
+        {
+          "id": "q2_b",
+          "text": "The VPN gateway staff use to work from home",
+          "correct": true,
+          "feedback": "Correct. VPN gateways are on the NCSC's list of edge devices."
+        },
+        {
+          "id": "q2_c",
+          "text": "A file server that clients can reach over the internet",
+          "correct": true,
+          "feedback": "Correct. Internet-facing servers are on the NCSC's list of edge devices."
+        },
+        {
+          "id": "q2_d",
+          "text": "A spare laptop kept switched off in a locked drawer",
+          "correct": false,
+          "feedback": "A switched-off laptop is not reachable from the internet, so it isn't a front door. It still needs updating before anyone uses it again."
+        }
+      ],
+      "feedback": "The NCSC's edge devices include firewalls, routers, VPN gateways, internet-of-things devices, internet-facing servers and internet-facing operational technology. Anything reachable from the internet is a door."
+    },
+    {
+      "id": "q3",
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your IT provider uses a remote-support tool to fix your office computers. Why does that tool count as a front door?",
+      "answers": [
+        {
+          "id": "q3_a",
+          "text": "It can reach every computer it's installed on, so one flaw or stolen login can open them all",
+          "correct": true,
+          "feedback": "Correct. In February 2024 the NCSC warned of a ScreenConnect flaw that let attackers run code without logging in. The fix was an update. Remote-support tools need current updates and two-factor sign-in."
+        },
+        {
+          "id": "q3_b",
+          "text": "It only counts if the provider is overseas, because the NCSC checks local providers' tools",
+          "correct": false,
+          "feedback": "The NCSC does not check or approve your IT provider's tools. Where the provider is based makes no difference to whether the tool is a way in."
+        },
+        {
+          "id": "q3_c",
+          "text": "It doesn't, because remote-support tools sit inside the office where attackers can't reach them",
+          "correct": false,
+          "feedback": "Remote-support tools are built to be reached over the internet. That is what makes them useful, and why the NCSC has issued alerts about them."
+        }
+      ],
+      "feedback": "A remote-support tool is built to reach your computers over the internet. Keep it updated, limit who can use it, and require two-factor sign-in."
+    },
+    {
+      "id": "q4",
+      "type": "MULTIPLE_CHOICE",
+      "question": "In the NCSC's Cyber Threat Report 2026, a criminal got into a New Zealand patient portal in late 2025. How did they get in?",
+      "answers": [
+        {
+          "id": "q4_a",
+          "text": "They broke the portal's encryption using specialist hardware and custom code",
+          "correct": false,
+          "feedback": "No. The report says the attacker used a real user's username and password. The review found the attack was neither technically sophisticated nor particularly uncommon."
+        },
+        {
+          "id": "q4_b",
+          "text": "They logged in with a user's stolen password; two-factor sign-in wasn't required for all",
+          "correct": true,
+          "feedback": "Correct. The login details had been stolen earlier by password-stealing malware. Two-factor sign-in was available but not mandatory for all users, and the Ministry of Health concluded the breach was largely preventable."
+        },
+        {
+          "id": "q4_c",
+          "text": "A staff member accidentally posted the full patient database on a public website",
+          "correct": false,
+          "feedback": "No. The report describes a criminal logging in with stolen credentials, not an accidental leak."
+        }
+      ],
+      "feedback": "A stolen password is only useful if there's a login the attacker can reach. Requiring two-factor sign-in on every internet-facing login is the NCSC's top control against unauthorised access."
+    },
+    {
+      "id": "q5",
+      "type": "MULTIPLE_CHOICE",
+      "question": "You run a 12-person business with an outside IT provider. Which first step does this module recommend for this week?",
+      "answers": [
+        {
+          "id": "q5_a",
+          "text": "Scan your own network from home to see which ports and services are open",
+          "correct": false,
+          "feedback": "Leave testing to your IT provider. Your job is to ask for the list and make sure someone owns each item."
+        },
+        {
+          "id": "q5_b",
+          "text": "Replace the firewall with a different brand, since some brands appear in NCSC alerts",
+          "correct": false,
+          "feedback": "Every vendor has flaws from time to time. What matters is whether your device is supported, patched and needed on the internet at all."
+        },
+        {
+          "id": "q5_c",
+          "text": "Ask your IT provider for a written list of every system reachable from the internet",
+          "correct": true,
+          "feedback": "Correct. You can't lock doors you don't know about. The NCSC's advice starts with identifying which of your systems can be reached from the internet."
+        }
+      ],
+      "feedback": "Know your doors, shut the ones you don't need, and lock the rest with current updates, changed default passwords and two-factor sign-in."
+    }
+  ]
+}
