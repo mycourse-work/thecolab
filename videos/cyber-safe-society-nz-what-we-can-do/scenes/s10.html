@@ -1,0 +1,66 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s10: lock the group's accounts. Two big account tiles; each gains "Long passphrase" then "Two-step verification".
+import { S, at, header, setupSoc, glyph, circlesBadge, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's10', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+
+const TILES = [
+	{ name: 'Group email', icon: 'mail', x: 120, t: at(SID, 'email') - 0.5 },
+	{ name: 'Social media', icon: 'people', x: 980, t: at(SID, 'social') - 0.5 },
+];
+const TY = 350, TW = 780, TH = 400;
+const ROWS = [
+	{ label: 'Long passphrase', glyph: 'key', t: at(SID, 'long') - 0.4 },
+	{ label: 'Two-step verification', glyph: 'sms', t: at(SID, 'two-step') - 0.4 },
+];
+const tLock = at(SID, 'verification') - 0.4;
+
+function mail(cx, cy, s, col) {
+	const ctx = S.getCtx(), w = s, h = s * 0.68;
+	ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = s * 0.08; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+	S.rrect(cx - w / 2, cy - h / 2, w, h, s * 0.08); ctx.stroke();
+	ctx.beginPath(); ctx.moveTo(cx - w / 2 + 6, cy - h / 2 + 6); ctx.lineTo(cx, cy + h * 0.1); ctx.lineTo(cx + w / 2 - 6, cy - h / 2 + 6); ctx.stroke();
+	ctx.restore();
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(null, "Lock the group's accounts", t, -1, { maxW: 1380 });
+	TILES.forEach((tile, k) => {
+		const a = S.appear(t, tile.t, 0.6); if (a <= 0) return;
+		const x = tile.x, y = TY + (1 - a) * 24;
+		S.card(x, y, TW, TH, { alpha: a, r: 28 });
+		ctx.save(); ctx.globalAlpha = a;
+		ctx.beginPath(); ctx.arc(x + 92, y + 92, 52, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
+		if (tile.icon === 'mail') mail(x + 92, y + 92, 58, C.accent); else glyph('people', x + 92, y + 94, 64, C.accent);
+		ctx.fillStyle = C.line; ctx.fillRect(x + 40, y + 170, TW - 80, 2);
+		ctx.restore();
+		S.text(tile.name, x + 170, y + 110, { size: 52, color: C.ink, alpha: a, bg: C.surface, tag: 'tile' });
+		// lock closes once both badges are on
+		const l = S.seg(t, tLock + k * 0.12, tLock + k * 0.12 + 0.45);
+		if (l > 0) {
+			const s = S.ease.back(l), lx = x + TW - 84, ly = y + 92;
+			ctx.save(); ctx.globalAlpha = a * Math.min(1, l * 3); ctx.translate(lx, ly); ctx.scale(s, s);
+			ctx.beginPath(); ctx.arc(0, 0, 46, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+			ctx.save(); ctx.globalAlpha = a * Math.min(1, l * 3); ctx.translate(lx, ly); ctx.scale(s, s); glyph('lock', 0, 0, 50, '#FFFFFF', 5); ctx.restore();
+		}
+		ROWS.forEach((r, j) => {
+			const b = S.appear(t, r.t + k * 0.12, 0.5); if (b <= 0) return;
+			const rx = x + 40 + (1 - b) * 20, ry = y + 205 + j * 100, rw = TW - 80, rh = 80;
+			ctx.save(); ctx.globalAlpha = a * b;
+			S.rrect(rx, ry, rw, rh, rh / 2); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.accentLine; ctx.stroke();
+			ctx.beginPath(); ctx.arc(rx + 42, ry + rh / 2, 30, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
+			ctx.restore();
+			ctx.save(); ctx.globalAlpha = a * b; glyph(r.glyph, rx + 42, ry + rh / 2, 36, '#FFFFFF', 4); ctx.restore();
+			S.text(r.label, rx + 94, ry + rh / 2 + 2, { size: 40, color: C.accent, baseline: 'middle', alpha: a * b, bg: C.accentSoft, tag: 'badge-row' });
+		});
+	});
+	circlesBadge('club');
+};
+window.__ready = true;
+</script></body></html>

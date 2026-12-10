@@ -1,0 +1,49 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s06: Police. Two big number cards: 111 (red) on "danger", 105 (blue) on "fraud".
+import { S, at, header, source, setupSoc, logoTop, glyph, placeStrip, sceneDur, RED, REDSOFT } from '../lib/soc.js';
+await setupSoc();
+const SID = 's06', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const tA = at(SID, 'danger') - 0.4, tCall = at(SID, 'call') - 0.2, tB = at(SID, 'fraud') - 0.4;
+const CW = 660, CH = 436, GX = 60, X0 = 460, Y0 = 290;
+// description fits on one line: biggest size from 40 down to 36, else wrap at 36
+function fit(str, maxW) {
+	for (let s = 40; s >= 36; s--) if (S.wrap(str, 'bodyReg', s, maxW).length === 1) return { size: s, lines: [str] };
+	return { size: 36, lines: S.wrap(str, 'bodyReg', 36, maxW) };
+}
+const CARDS = [
+	{ num: '111', desc: 'Danger, or happening now', col: RED, soft: REDSOFT, t0: tA },
+	{ num: '105', desc: 'Fraud or scams, or report online', col: C.accent, soft: C.accentSoft, t0: tB },
+].map((c) => ({ ...c, fit: fit(c.desc, CW - 96) }));
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	placeStrip('police');
+	header(null, 'Police', t, -1, { x: 460, maxW: 1380 });
+	CARDS.forEach((c, i) => {
+		const a = S.appear(t, c.t0, 0.6); if (a <= 0) return;
+		const x = X0 + i * (CW + GX), y = Y0 + (1 - a) * 28;
+		ctx.save(); ctx.globalAlpha = a;
+		S.card(x, y, CW, CH, { r: 26 });
+		// colour band along the top edge
+		ctx.save(); S.rrect(x, y, CW, CH, 26); ctx.clip(); ctx.fillStyle = c.col; ctx.fillRect(x, y, CW, 14); ctx.restore();
+		// card 1 border firms up in red as "call 111" is spoken
+		if (i === 0) {
+			const k = S.ease.out(S.seg(t, tCall, tCall + 0.35));
+			if (k > 0) { ctx.globalAlpha = a * k; S.rrect(x, y, CW, CH, 26); ctx.lineWidth = 4; ctx.strokeStyle = RED; ctx.stroke(); ctx.globalAlpha = a; }
+		}
+		ctx.beginPath(); ctx.arc(x + 88, y + 90, 42, 0, Math.PI * 2); ctx.fillStyle = c.soft; ctx.fill();
+		ctx.restore();
+		ctx.save(); ctx.globalAlpha = a; glyph('phone', x + 88, y + 90, 46, c.col); ctx.restore();
+		S.text(c.num, x + 44, y + 306, { kind: 'body', size: 196, color: c.col, alpha: a, bg: C.surface, tag: 'number' });
+		const f = c.fit, y1 = y + 392 - (f.lines.length - 1) * (f.size + 8);
+		f.lines.forEach((ln, k) => S.text(ln, x + 48, y1 + k * (f.size + 8), { kind: 'bodyReg', size: f.size, color: C.ink, alpha: a, bg: C.surface, tag: 'desc' }));
+	});
+	source('Source: police.govt.nz (checked 11 Dec 2026)', 1, { x: 460 });
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

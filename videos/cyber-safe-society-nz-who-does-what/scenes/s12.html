@@ -1,0 +1,85 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s12: found a security hole? A plain booking page with one row that is someone else's; don't test it; tell them or the NCSC.
+import { S, at, header, source, setupSoc, logoTop, glyph, sceneDur, RED, GREEN, GREENSOFT, AMBER, AMBERSOFT } from '../lib/soc.js';
+await setupSoc();
+const SID = 's12', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+
+const tSome = at(SID, 'someone'), tDo = at(SID, 'do not'), tCrime = at(SID, 'crime');
+const tTell = at(SID, 'tell'), tOr = at(SID, 'or the ncsc'), tAnon = at(SID, 'anonymous');
+
+const WX = 120, WY = 250, WW = 780, WH = 490;   // website card
+const RX = 1000, RW = 800;                      // right column
+const HL = 2;                                   // highlighted row
+
+function site(t) {
+	const ctx = S.getCtx();
+	S.card(WX, WY, WW, WH, { r: 22 });
+	// browser bar: three dots and an empty address pill (no URL)
+	ctx.save(); S.rrect(WX, WY, WW, 64, [22, 22, 0, 0]); ctx.fillStyle = C.surface2; ctx.fill();
+	ctx.fillStyle = C.line; ctx.fillRect(WX, WY + 63, WW, 2);
+	[0, 1, 2].forEach((i) => { ctx.beginPath(); ctx.arc(WX + 36 + i * 26, WY + 32, 8, 0, Math.PI * 2); ctx.fillStyle = C.lineStrong; ctx.fill(); });
+	S.rrect(WX + 130, WY + 18, 420, 28, 14); ctx.fillStyle = '#ECE8DF'; ctx.fill();
+	// page heading bar
+	S.rrect(WX + 40, WY + 96, 260, 24, 12); ctx.fillStyle = C.lineStrong; ctx.fill();
+	ctx.restore();
+	const h = S.ease.inOut(S.seg(t, tSome - 0.4, tSome + 0.15));
+	for (let i = 0; i < 4; i++) {
+		const y = WY + 148 + i * 82, x = WX + 30, w = WW - 60, rh = 68, on = i === HL ? h : 0;
+		ctx.save();
+		S.rrect(x, y, w, rh, 14); ctx.fillStyle = C.surface2; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = C.line; ctx.stroke();
+		if (on > 0) { ctx.globalAlpha = on; S.rrect(x, y, w, rh, 14); ctx.fillStyle = AMBERSOFT; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = AMBER; ctx.stroke(); ctx.globalAlpha = 1; }
+		const g = i === HL && on > 0.5 ? '#E2B970' : C.lineStrong, g2 = i === HL && on > 0.5 ? '#EDD3A3' : C.line;
+		S.rrect(x + 18, y + 16, 36, 36, 8); ctx.fillStyle = g; ctx.fill();
+		S.rrect(x + 72, y + 18, 190 - (i % 2) * 40, 16, 8); ctx.fill();
+		S.rrect(x + 72, y + 42, 120 + (i % 3) * 20, 10, 5); ctx.fillStyle = g2; ctx.fill();
+		if (i !== HL) { S.rrect(x + w - 110, y + 20, 90, 28, 14); ctx.fillStyle = C.line; ctx.fill(); }
+		ctx.restore();
+		if (i === HL && on > 0) {
+			ctx.save(); ctx.font = S.font('body', 30); const cw = ctx.measureText("Someone else's booking").width + 42; ctx.restore();
+			S.chip("Someone else's booking", x + w - cw - 14, y + 6, { size: 30, fill: AMBER, stroke: AMBER, color: '#FFFFFF', alpha: on });
+		}
+	}
+}
+
+function route(str, y, a) {
+	if (a <= 0) return;
+	const ctx = S.getCtx(), x = RX + (1 - a) * 24, h = 88;
+	ctx.save(); ctx.globalAlpha = a; S.card(x, y, RW, h, { r: 20 });
+	ctx.beginPath(); ctx.arc(x + 56, y + h / 2, 28, 0, Math.PI * 2); ctx.fillStyle = GREENSOFT; ctx.fill(); ctx.restore();
+	glyph('check', x + 56, y + h / 2, 40, GREEN, 5);
+	S.text(str, x + 106, y + h / 2 + 2, { size: 38, color: C.ink, baseline: 'middle', alpha: a, bg: C.surface, tag: 'route', maxW: RW - 130 });
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(null, 'Found a security hole?', t, -0.8);
+	site(t);
+
+	// STOP card
+	const s = S.appear(t, tDo - 0.4, 0.5);
+	if (s > 0) {
+		const x = RX + (1 - s) * 30, y = 250, h = 150;
+		ctx.save(); ctx.globalAlpha = s; ctx.shadowColor = 'rgba(38,51,65,0.15)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+		S.rrect(x, y, RW, h, 22); ctx.fillStyle = RED; ctx.fill(); ctx.shadowColor = 'transparent';
+		ctx.beginPath(); ctx.arc(x + 85, y + h / 2, 46, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.restore();
+		glyph('cross', x + 85, y + h / 2, 56, RED, 8);
+		S.text("Don't test it", x + 160, y + h / 2 + 2, { size: 60, color: '#FFFFFF', baseline: 'middle', alpha: s, bg: RED, tag: 'stop' });
+	}
+	const l = S.appear(t, tCrime - 0.4, 0.5);
+	S.text('Crimes Act 1961, section 252', RX + 4, 452 + (1 - l) * 10, { kind: 'bodyReg', size: 30, color: C.ink2, alpha: l, tag: 'legal' });
+
+	route('Tell the organisation', 490, S.appear(t, tTell - 0.4, 0.5));
+	route('Or the NCSC, which can pass it on', 594, S.appear(t, tOr - 0.4, 0.5));
+	const c = S.appear(t, tAnon - 0.55, 0.5);
+	if (c > 0) S.chip('You can ask to stay anonymous', RX, 706 + (1 - c) * 12, { size: 30, alpha: c });
+
+	source('Source: ncsc.govt.nz (coordinated vulnerability disclosure)', s);
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

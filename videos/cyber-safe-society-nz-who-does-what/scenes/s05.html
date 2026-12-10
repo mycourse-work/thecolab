@@ -1,0 +1,67 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s05: then report it to the NCSC (strip: ncsc; step 2, number card, all-sizes scale)
+import { S, at, endOf, header, source, setupSoc, logoTop, placeStrip, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's05', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const X = 460, R = 1840, HX = 600; // content x range; header x (right of the step marker)
+const tTitle = at(SID, 'ncsc') - 0.4;
+const tCard = at(SID, 'report online') - 0.4;
+const tNum = [at(SID, '0800'), at(SID, '114'), at(SID, '115')].map((v) => v - 0.4);
+const tFree = endOf(SID, '115') + 0.3;
+const tScale = at(SID, 'every size') - 0.4, tSmall = at(SID, 'one phishing') - 0.4, tBig = at(SID, 'major breach') - 0.4;
+const GROUPS = ['0800', '114', '115'];
+const CY = 236, CH = 282; // number card
+const LY = 654, L0 = X + 40, L1 = R - 90; // scale line y, x from small dot to big dot centre
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	placeStrip('ncsc');
+	// step marker "2" beside the header, present from frame 0
+	ctx.beginPath(); ctx.arc(X + 50, 160, 50, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
+	S.text('2', X + 50, 162, { kind: 'body', size: 60, color: '#FFFFFF', align: 'center', baseline: 'middle', bg: C.accent, tag: 'step' });
+	header('Then report it', '', t, -1, { x: HX });
+	header(null, 'NCSC, the National Cyber Security Centre', t, tTitle, { x: HX, size: 58, maxW: 1240 });
+	// number card
+	const a = S.appear(t, tCard, 0.6);
+	if (a > 0) {
+		ctx.save(); ctx.globalAlpha = a; S.card(X, CY + (1 - a) * 16, R - X, CH, { r: 24 }); ctx.restore();
+		const oy = (1 - a) * 16;
+		S.text('Report online: ncsc.govt.nz/report', X + 50, CY + 62 + oy, { size: 40, color: C.accent, alpha: a, bg: C.surface, tag: 'card' });
+		ctx.save(); ctx.font = S.font('body', 120); const sp = ctx.measureText(' ').width;
+		let gx = X + 46;
+		GROUPS.forEach((g, i) => {
+			const w = ctx.measureText(g).width, b = S.appear(t, tNum[i], 0.5);
+			if (b > 0) S.text(g, gx, CY + 186 + (1 - b) * 14, { kind: 'body', size: 120, color: C.ink, alpha: b, bg: C.surface, tag: 'number' });
+			gx += w + sp * 1.2;
+		});
+		ctx.restore();
+		const f = S.appear(t, tFree, 0.5);
+		if (f > 0) S.text('Free in NZ, 7am to 7pm weekdays, not public holidays', X + 50, CY + 246, { kind: 'bodyReg', size: 32, color: C.ink2, alpha: f, bg: C.surface, tag: 'card' });
+	}
+	// all sizes welcome: a scale line from a small dot to a big dot
+	const s = S.appear(t, tScale, 0.6);
+	if (s > 0) S.text('All sizes welcome', X, LY - 70 + (1 - s) * 14, { size: 40, color: C.ink, alpha: s, tag: 'scale' });
+	const d0 = S.appear(t, tSmall, 0.4);
+	if (d0 > 0) {
+		const p = S.ease.inOut(S.seg(t, tSmall + 0.2, tBig + 0.3));
+		ctx.save(); ctx.globalAlpha = d0;
+		ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.strokeStyle = C.accentLine;
+		ctx.beginPath(); ctx.moveTo(L0, LY); ctx.lineTo(S.lerp(L0, L1, p), LY); ctx.stroke();
+		ctx.beginPath(); ctx.arc(L0, LY, 10, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill();
+		ctx.restore();
+		S.text('One phishing message', X, LY + 80, { size: 36, color: C.ink, alpha: d0, tag: 'scale' });
+	}
+	const d1 = S.appear(t, tBig, 0.6);
+	if (d1 > 0) {
+		ctx.save(); ctx.beginPath(); ctx.arc(L1, LY, 46 * S.ease.back(S.clamp(d1)), 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.globalAlpha = S.clamp(d1 * 2); ctx.fill(); ctx.restore();
+		S.text('A major breach', R, LY + 80, { size: 36, color: C.ink, align: 'right', alpha: d1, tag: 'scale' });
+	}
+	source('Source: ncsc.govt.nz (checked 11 Dec 2026)', 1, { x: X });
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

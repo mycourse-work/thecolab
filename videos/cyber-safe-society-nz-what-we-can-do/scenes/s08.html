@@ -1,0 +1,38 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s08: circle 2, clubs and groups. Photo wide from frame 0, narrows to the left half as two fact cards stack on the right.
+import { S, at, header, source, setupSoc, sceneDur, circlesBadge, glyph, photo, loadImg } from '../lib/soc.js';
+await setupSoc();
+const img = await loadImg(new URL('../assets/l4-club-treasurer.png', import.meta.url).href);
+const SID = 's08', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const ctx = S.getCtx();
+const CARDS = [
+	{ label: 'The Privacy Act applies', g: 'lock', t: at(SID, 'Privacy Act') - 0.45 },
+	{ label: 'Each needs a privacy officer', g: 'people', t: at(SID, 'privacy officer') - 0.45 },
+];
+const PX = 120, PY = 262, PH = 470, tShrink = CARDS[0].t - 0.8;
+const CX = 940, CW = 900, CH = 160, CY0 = 352, GAP = 30;
+window.renderAt = (t) => {
+	S.begin();
+	header('Circle 2: clubs and groups', 'Clubs hold people’s details too', t, -1, { maxW: 1380 });
+	// photo fills the stage first, then gives the right half to the cards
+	const PW = S.lerp(1420, 780, S.ease.inOut(S.seg(t, tShrink, tShrink + 0.8)));
+	photo(img, PX, PY, PW, PH, t, D, { fx: 0.42, fy: 0.08, z0: 1.0, z1: 1.05 });
+	CARDS.forEach((c, i) => {
+		const a = S.appear(t, c.t, 0.6); if (a <= 0) return;
+		const y = CY0 + i * (CH + GAP), dx = (1 - a) * 30;
+		ctx.save(); ctx.translate(dx, 0);
+		S.card(CX, y, CW, CH, { alpha: a, r: 24 });
+		ctx.save(); ctx.globalAlpha = a; ctx.beginPath(); ctx.arc(CX + 86, y + CH / 2, 50, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.restore();
+		if (a > 0.02) { ctx.save(); ctx.globalAlpha = a; glyph(c.g, CX + 86, y + CH / 2 + (c.g === 'lock' ? -4 : 0), 56, C.accent); ctx.restore(); }
+		S.text(c.label, CX + 162, y + CH / 2 + 2, { size: 48, color: C.ink, baseline: 'middle', alpha: a, bg: C.surface, tag: 'card', maxW: CW - 190 });
+		ctx.restore();
+	});
+	source('Source: privacy.org.nz, Clubs and societies', S.appear(t, CARDS[0].t, 0.6));
+	circlesBadge('club');
+};
+window.__ready = true;
+</script></body></html>

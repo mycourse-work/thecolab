@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# One build command: ./build.sh            (rebuild everything from the checked-in narration clips)
+#                    ./build.sh s04 s05    (re-render only these scenes, then re-join and re-mix)
+# Needs Python 3 + numpy, Node 22+ (/usr/bin/node), Playwright Chromium, FFmpeg. No API key needed unless
+# the narration changes: then run `python3 tools/vo_gen.py <clip ids>` first (ElevenLabs eleven_v4, normal speed).
+# On the shared build machine, prefix heavy steps with the slot queue: HEAVY=/home/kev/kev-data/cyber-courses/build/bin/heavy ./build.sh
+set -euo pipefail
+cd "$(dirname "$0")"
+NAME=$(basename "$PWD")
+MOD=../../modules/$NAME/assets
+NODEBIN=${NODEBIN:-/usr/bin/node}
+HEAVY=${HEAVY:-}
+mkdir -p build out/scenes
+cp "$MOD"/*.png assets/ 2>/dev/null || true          # lesson images are kept once, in the module
+python3 tools/timeline.py > build/timeline.txt
+SCENES=$(python3 -c "import json;print(' '.join(s['id'] for s in json.load(open('build/timeline.json'))['scenes']))")
+TOTAL=$(python3 -c "import json;print(json.load(open('build/timeline.json'))['summary']['total'])")
+TODO=${*:-$SCENES}
+for s in $TODO; do $HEAVY "$NODEBIN" tools/render.mjs "$s"; done
+# picture: concat scene renders (all H.264 30 fps 1920x1080)
+: > build/concat.txt; for s in $SCENES; do echo "file '$PWD/out/scenes/$s.mp4'" >> build/concat.txt; done
+$HEAVY ffmpeg -y -v error -f concat -safe 0 -i build/concat.txt -c copy build/picture.mp4
+# music bed (stdlib synth, exact length) at -22 LUFS, then narration on top with 9 dB ducking, master -14 LUFS / -1 dBTP
+python3 tools/music.py "$TOTAL" build/music-raw.wav
+$HEAVY ffmpeg -y -v error -i build/music-raw.wav -af loudnorm=I=-22:TP=-3:LRA=11 -ar 48000 build/music.wav
+python3 tools/mix.py
+$HEAVY ffmpeg -y -v error -i build/mix-pre.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 build/mix.wav
+$HEAVY ffmpeg -y -v error -i build/picture.mp4 -i build/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t "$TOTAL" -movflags +faststart "build/$NAME.mp4"
+python3 tools/vtt.py "build/$NAME.vtt"
+POSTER_T=$(python3 -c "import json;tl=json.load(open('build/timeline.json'));s=[x for x in tl['scenes'] if x['id']=='s03'][0];print(s['start']+s['dur']-0.5)")
+$HEAVY ffmpeg -y -v error -ss "$POSTER_T" -i "build/$NAME.mp4" -frames:v 1 -q:v 3 "build/$NAME-poster.jpg"
+cp "build/$NAME.mp4" "build/$NAME.vtt" "build/$NAME-poster.jpg" "$MOD/"
+ffprobe -v error -show_entries format=duration -of csv=p=0 "build/$NAME.mp4"
+cat build/timeline.txt | head -1

@@ -1,0 +1,64 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s01: the uncomfortable point. A calm cluster of people (dots); on "shame" one turns grey and drifts away.
+import { S, at, header, source, setupSoc, logoTop, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's01', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+
+// fixed, hand-placed cluster (deterministic); the last one is the dot that drifts away
+const DOTS = [
+	[1180, 425], [1275, 395], [1370, 430], [1120, 515], [1215, 500], [1310, 485], [1405, 520],
+	[1165, 605], [1260, 585], [1355, 575], [1210, 680], [1305, 665], [1400, 690], [1450, 605],
+];
+const R = 25, LONE = DOTS.length - 1, AWAY = [1790, 640];
+const SOFT = '#3F8FBC', GREY = '#AEB6BF';
+
+const tCard = at(SID, 'some scams') - 0.5;
+const tShame = at(SID, 'shame');
+const tLine2 = at(SID, 'isolated') - 0.5;
+const tDriftEnd = at(SID, 'quiet');
+
+const QX = 120, QY = 290, QW = 820;
+const mix = (a, b, p) => {
+	const h = (s) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16));
+	const A = h(a), B = h(b);
+	return '#' + A.map((v, i) => Math.round(S.lerp(v, B[i], p)).toString(16).padStart(2, '0')).join('');
+};
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header('A 2025 New Zealand report on scams', 'The uncomfortable point', t, -1);
+
+	// the group: still from frame 0
+	const grey = S.ease.inOut(S.seg(t, tShame - 0.3, tShame + 0.6));
+	const drift = S.ease.inOut(S.seg(t, tShame, tDriftEnd));
+	DOTS.forEach(([x, y], i) => {
+		let px = x, py = y, col = SOFT;
+		if (i === LONE) { px = S.lerp(x, AWAY[0], drift); py = S.lerp(y, AWAY[1], drift); col = mix(SOFT, GREY, grey); }
+		ctx.beginPath(); ctx.arc(px, py, R, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+	});
+
+	// quote card (main text) on the left
+	const a = S.appear(t, tCard, 0.6), b = S.appear(t, tLine2, 0.6);
+	if (a > 0) {
+		const q1 = S.wrap('Some scams may be designed to create shame', 'display', 56, QW - 120);
+		const q2 = S.wrap('so victims stay isolated and quiet', 'body', 40, QW - 120);
+		const b1 = QY + 190, b2 = b1 + (q1.length - 1) * 66 + 82; // baselines of the first quote line and of line 2
+		const h = b2 + (q2.length - 1) * 52 + 58 - QY;
+		const dy = (1 - a) * 20;
+		S.card(QX, QY + dy, QW, h, { alpha: a, r: 24 });
+		// decorative quote mark (not text to read, so drawn without a layout box)
+		ctx.save(); ctx.globalAlpha = a; ctx.font = S.font('display', 120); ctx.fillStyle = C.accent; ctx.fillText('“', QX + 56, QY + 150 + dy); ctx.restore();
+		q1.forEach((ln, i) => S.text(ln, QX + 60, b1 + i * 66 + dy, { kind: 'display', size: 56, color: C.ink, alpha: a, bg: C.surface, tag: 'quote' }));
+		const dy2 = (1 - b) * 14;
+		q2.forEach((ln, i) => S.text(ln, QX + 60, b2 + i * 52 + dy + dy2, { kind: 'body', size: 40, color: C.ink2, alpha: b, bg: C.surface, tag: 'quote2' }));
+		source("Source: The crime of the future that's here today (2025), justice.govt.nz", a);
+	}
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

@@ -1,0 +1,109 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s11: scammers pretend to be these agencies. Incoming call "NCSC?" -> "Police?", two alert cards, then the safe flow.
+import { S, at, header, source, setupSoc, logoTop, glyph, sceneDur, RED, REDSOFT, GREEN } from '../lib/soc.js';
+await setupSoc();
+const SID = 's11', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+
+const tScam = at(SID, 'scammers'), tAg = at(SID, 'agencies'), t2026 = at(SID, '2026');
+const tPolCard = at(SID, 'about fake police'), tPol = at(SID, 'police');
+const tHang = at(SID, 'hang up'), tCall = at(SID, 'call back'), tLook = at(SID, 'look up');
+
+const PX = 130, PY = 250, PW = 330, PH = 530;          // phone
+const RX = 560, RW = 1240;                              // right column
+const CARDS = [
+	{ date: '29 Jul 2026:', rest: " scam calls using the NCSC's name", t: t2026 - 0.4, y: 270 },
+	{ date: '17 Jul 2026:', rest: ' scammers posing as NZ Police', t: tPolCard - 0.25, y: 420 },
+];
+const FLOW = [
+	{ s: 'Hang up', t: tHang - 0.4 },
+	{ s: 'Look up the number yourself', t: tLook - 0.45 },
+	{ s: 'Call back', t: tCall - 0.4 },
+];
+const FS = 36, FH = FS * 1.9, FY = 630;
+const ctx0 = S.getCtx();
+ctx0.save(); ctx0.font = S.font('body', FS); FLOW.forEach((f) => (f.w = ctx0.measureText(f.s).width + FS * 1.4)); ctx0.restore();
+const GAP = (RW - FLOW.reduce((a, f) => a + f.w, 0)) / 2;
+let fx = RX; FLOW.forEach((f) => { f.x = fx; fx += f.w + GAP; });
+
+function arrow(x1, x2, y, p, col) {
+	if (p <= 0) return;
+	const ctx = S.getCtx(), xe = S.lerp(x1, x2, p);
+	ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 5; ctx.lineCap = 'round';
+	ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(xe - 8, y); ctx.stroke();
+	ctx.beginPath(); ctx.moveTo(xe, y); ctx.lineTo(xe - 18, y - 12); ctx.lineTo(xe - 18, y + 12); ctx.closePath(); ctx.fill();
+	ctx.restore();
+}
+
+function phoneScreen(t) {
+	return (ctx, ix, iy, iw, ih) => {
+		const cx = ix + iw / 2, ay = iy + 150, hung = S.ease.inOut(S.seg(t, tHang - 0.1, tHang + 0.4));
+		// ring pulses while the call is live
+		if (t < tHang) for (let k = 0; k < 2; k++) {
+			const q = (((t + k * 0.7) / 1.4) % 1 + 1) % 1;
+			ctx.save(); ctx.globalAlpha = (1 - q) * 0.45; ctx.strokeStyle = C.accent; ctx.lineWidth = 3;
+			ctx.beginPath(); ctx.arc(cx, ay, 64 + q * 56, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+		}
+		ctx.beginPath(); ctx.arc(cx, ay, 64, 0, Math.PI * 2); ctx.fillStyle = C.accentSoft; ctx.fill();
+		glyph('phone', cx, ay, 60, C.accent);
+		// caller name: grey placeholder, then "NCSC?", then "Police?"
+		const n1 = S.appear(t, tAg - 0.4, 0.45), out1 = S.ease.inOut(S.seg(t, tPol - 0.4, tPol - 0.15)), n2 = S.appear(t, tPol - 0.25, 0.45);
+		const ny = iy + 300;
+		if (n1 < 1) { ctx.save(); ctx.globalAlpha = 1 - n1; S.rrect(cx - 90, ny - 30, 180, 28, 14); ctx.fillStyle = C.line; ctx.fill(); ctx.restore(); }
+		const name = (s, a, dy) => S.text(s, cx, ny + dy, { size: 56, color: C.ink, align: 'center', alpha: a, bg: C.surface2, tag: 'caller' });
+		if (n1 * (1 - out1) > 0) name('NCSC?', n1 * (1 - out1), (1 - n1) * 14 - out1 * 14);
+		if (n2 > 0) name('Police?', n2, (1 - n2) * 14);
+		// alert badge on the avatar
+		const b = S.appear(t, tAg - 0.3, 0.4);
+		if (b > 0) {
+			const bx = cx + 50, by = ay - 50, s = S.ease.back(S.clamp(b));
+			ctx.save(); ctx.translate(bx, by); ctx.scale(s, s);
+			ctx.beginPath(); ctx.arc(0, 0, 28, 0, Math.PI * 2); ctx.fillStyle = RED; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+			ctx.restore();
+			if (s > 0.5) glyph('alert', bx, by - 2, 34 * s, '#FFFFFF', 4);
+		}
+		// call buttons: decline (red) and answer (green); on "Hang up" the red one is pressed
+		const by2 = iy + ih - 100, dx = ix + iw * 0.27, gx = ix + iw * 0.73;
+		ctx.save(); ctx.globalAlpha = 1 - hung * 0.75;
+		ctx.beginPath(); ctx.arc(gx, by2, 42, 0, Math.PI * 2); ctx.fillStyle = GREEN; ctx.fill(); ctx.restore();
+		glyph('phone', gx, by2, 44, '#FFFFFF');
+		if (hung > 0) { ctx.save(); ctx.globalAlpha = hung; ctx.strokeStyle = RED; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(dx, by2, 42 + 12 * hung, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+		ctx.beginPath(); ctx.arc(dx, by2, 42, 0, Math.PI * 2); ctx.fillStyle = RED; ctx.fill();
+		ctx.save(); ctx.translate(dx, by2); ctx.rotate(Math.PI * 0.75); glyph('phone', 0, 0, 44, '#FFFFFF'); ctx.restore();
+	};
+}
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	S.text('ONE WARNING', 120, 118, { size: 30, color: C.accent, tag: 'eyebrow' });
+	header(null, 'Scammers pretend to be these agencies', t, tScam - 0.6);
+
+	S.phone(PX, PY, PW, PH, phoneScreen(t));
+
+	CARDS.forEach((c) => {
+		const a = S.appear(t, c.t, 0.55); if (a <= 0) return;
+		const x = RX + (1 - a) * 30, h = 120;
+		ctx.save(); ctx.globalAlpha = a; S.card(x, c.y, RW, h, { r: 22 }); ctx.fillStyle = RED; ctx.fillRect(x, c.y + 18, 6, h - 36);
+		ctx.beginPath(); ctx.arc(x + 76, c.y + h / 2, 36, 0, Math.PI * 2); ctx.fillStyle = REDSOFT; ctx.fill(); ctx.restore();
+		glyph('alert', x + 76, c.y + h / 2 - 2, 42, RED);
+		const d = S.text(c.date, x + 136, c.y + h / 2 + 2, { size: 40, color: RED, baseline: 'middle', alpha: a, bg: C.surface, tag: 'card' });
+		S.text(c.rest, x + 136 + d.w, c.y + h / 2 + 2, { kind: 'bodyReg', size: 40, color: C.ink, baseline: 'middle', alpha: a, bg: C.surface, tag: 'card' });
+	});
+	source('Source: NCSC alerts, July 2026', S.appear(t, CARDS[0].t, 0.55), { x: RX });
+
+	// safe flow along the bottom: appears in spoken order (hang up, call back, then the middle step)
+	const fl = S.appear(t, FLOW[1].t, 0.5);
+	arrow(FLOW[0].x + FLOW[0].w + 16, FLOW[1].x - 16, FY + FH / 2, S.ease.out(S.seg(t, FLOW[1].t, FLOW[1].t + 0.4)), C.accent);
+	arrow(FLOW[1].x + FLOW[1].w + 16, FLOW[2].x - 16, FY + FH / 2, S.ease.out(S.seg(t, FLOW[1].t + 0.15, FLOW[1].t + 0.55)), C.accent);
+	FLOW.forEach((f) => {
+		const a = S.appear(t, f.t, 0.5); if (a <= 0) return;
+		S.chip(f.s, f.x, FY + (1 - a) * 16, { size: FS, fill: C.accent, stroke: C.accent, color: '#FFFFFF', alpha: a });
+	});
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

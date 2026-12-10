@@ -1,0 +1,43 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s02: the three circles (reference scene for this video's structure)
+import { S, at, header, setupSoc, logoTop, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's02', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const CX = 960, CY = 520, R = [110, 190, 270];
+const RINGS = [
+	{ name: 'Family', t: at(SID, 'family'), fill: '#CFE7F5' },
+	{ name: 'Club or group', t: at(SID, 'club'), fill: '#E1EFF8' },
+	{ name: 'Community', t: at(SID, 'community'), fill: '#EEF5FA' },
+];
+const tGrow = at(SID, 'three circles') - 0.3;
+window.renderAt = (t) => {
+	S.begin();
+	header(null, 'The answer is each other', t, -1);
+	const ctx = S.getCtx();
+	// rings grow outward from "three circles": outer drawn first so inner sits on top
+	for (let i = 2; i >= 0; i--) {
+		const p = S.ease.out(S.seg(t, tGrow + i * 0.35, tGrow + i * 0.35 + 0.9));
+		if (p <= 0) continue;
+		ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, R[i] * p, 0, Math.PI * 2);
+		const lit = S.seg(t, RINGS[i].t - 0.3, RINGS[i].t + 0.2);
+		ctx.fillStyle = RINGS[i].fill; ctx.fill();
+		ctx.lineWidth = 3 + 3 * lit; ctx.strokeStyle = lit > 0 ? C.accent : C.accentLine; ctx.stroke(); ctx.restore();
+	}
+	// labels: Family in the centre; the outer two as callouts to the right with a short leader line
+	RINGS.forEach((r, i) => {
+		const a = S.appear(t, r.t - 0.3, 0.5); if (a <= 0) return;
+		if (i === 0) { S.text(r.name, CX, CY + 14, { size: 40, color: C.ink, align: 'center', alpha: a, bg: r.fill, tag: 'ring' }); return; }
+		const th = i === 1 ? 0.35 : -0.55, px = CX + R[i] * Math.cos(th), py = CY + R[i] * Math.sin(th), lx = 1330;
+		ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = C.accent; ctx.lineWidth = 3;
+		ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(lx - 20, py); ctx.stroke();
+		ctx.beginPath(); ctx.arc(px, py, 7, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+		S.text(r.name, lx + (1 - a) * 12, py + 14, { size: 44, color: C.ink, alpha: a, tag: 'ring' });
+	});
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

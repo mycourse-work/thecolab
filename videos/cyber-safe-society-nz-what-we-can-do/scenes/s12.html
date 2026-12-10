@@ -1,0 +1,82 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s12: every report shows the pattern. Houses send dots (deterministic curves) into one NCSC shield that fills.
+import { S, at, header, source, setupSoc, glyph, circlesBadge, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's12', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+
+const HOUSES = [[220, 380], [450, 340], [690, 420], [940, 350], [320, 560], [580, 540], [840, 600], [1040, 470], [250, 690], [560, 700]];
+const SX = 1390, SY = 520, SR = 185; // shield centre + half-height
+const WAVES = [at(SID, 'report') - 0.3, at(SID, 'help') - 0.3];
+const ORDER = [3, 0, 6, 1, 8, 4, 2, 9, 5, 7]; // fixed launch order so the dots feel scattered
+const FLY = 1.3;
+const DOTS = [];
+WAVES.forEach((w0, w) => HOUSES.forEach(([hx, hy], i) => {
+	const t0 = w0 + ORDER[i] * 0.11;
+	const tx = SX + ((i * 37 + w * 23) % 9 - 4) * 14, ty = SY + 40 + ((i * 53 + w * 31) % 7 - 3) * 16;
+	DOTS.push({ hx, hy, tx, ty, cx: (hx + tx) / 2, cy: Math.min(hy, ty) - 140 - ((i + w) % 3) * 40, t0, t1: t0 + FLY });
+}));
+const tCheck = at(SID, 'ncsc') - 0.3;
+
+function shieldPath(ctx, r) {
+	ctx.beginPath();
+	ctx.moveTo(0, -r); ctx.lineTo(r * 0.85, -r * 0.6); ctx.lineTo(r * 0.75, r * 0.2); ctx.quadraticCurveTo(r * 0.5, r * 0.75, 0, r);
+	ctx.quadraticCurveTo(-r * 0.5, r * 0.75, -r * 0.75, r * 0.2); ctx.lineTo(-r * 0.85, -r * 0.6); ctx.closePath();
+}
+const bez = (a, c, b, p) => (1 - p) * (1 - p) * a + 2 * (1 - p) * p * c + p * p * b;
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(null, 'Every report shows the pattern', t, -1, { maxW: 1380 });
+	source('Source: ncsc.govt.nz/report');
+
+	// shield: outline, fill rises as dots land
+	let f = 0;
+	for (const d of DOTS) f += S.ease.out(S.seg(t, d.t1, d.t1 + 0.35));
+	f /= DOTS.length;
+	ctx.save(); ctx.translate(SX, SY);
+	shieldPath(ctx, SR); ctx.fillStyle = C.surface; ctx.fill();
+	ctx.save(); ctx.clip();
+	const top = SR - 2 * SR * f;
+	ctx.fillStyle = C.accent; ctx.fillRect(-SR, top, SR * 2, SR * 2);
+	ctx.restore();
+	shieldPath(ctx, SR); ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.strokeStyle = C.accent; ctx.stroke();
+	ctx.restore();
+	// check pops when the shield is full
+	const k = 0; // no tick: a ticked NCSC shield could read as an official seal (frame QA)
+	if (k > 0) {
+		const s = S.ease.back(k), r = SR;
+		ctx.save(); ctx.translate(SX, SY); ctx.scale(s, s); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+		ctx.beginPath(); ctx.moveTo(-r * 0.32, 0); ctx.lineTo(-r * 0.05, r * 0.28); ctx.lineTo(r * 0.38, -r * 0.25); ctx.stroke(); ctx.restore();
+	}
+	S.text('NCSC', SX, SY + SR + 66, { size: 48, color: C.ink, align: 'center', tag: 'shield' });
+
+	// houses (present from frame 0)
+	HOUSES.forEach(([hx, hy]) => {
+		ctx.save(); ctx.shadowColor = 'rgba(38,51,65,0.10)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
+		ctx.beginPath(); ctx.arc(hx, hy, 44, 0, Math.PI * 2); ctx.fillStyle = C.surface; ctx.fill(); ctx.restore();
+		ctx.save(); ctx.beginPath(); ctx.arc(hx, hy, 44, 0, Math.PI * 2); ctx.lineWidth = 2; ctx.strokeStyle = C.line; ctx.stroke(); ctx.restore();
+		glyph('house', hx, hy + 2, 50, C.accent, 4);
+	});
+
+	// dots in flight (with a short trail); each grows on its house just before launch
+	for (const d of DOTS) {
+		if (t < d.t0 - 0.25 || t > d.t1) continue;
+		const g = S.ease.out(S.seg(t, d.t0 - 0.25, d.t0));
+		const p = S.seg(t, d.t0, d.t1);
+		for (let j = 3; j >= 0; j--) {
+			const q = S.ease.inOut(S.clamp(p - j * 0.035));
+			if (j > 0 && p - j * 0.035 <= 0) continue;
+			const x = bez(d.hx, d.cx, d.tx, q), y = bez(d.hy - 56, d.cy, d.ty, q);
+			ctx.save(); ctx.globalAlpha = j === 0 ? 1 : 0.35 - j * 0.08;
+			ctx.beginPath(); ctx.arc(x, y, (j === 0 ? 11 : 9 - j) * g, 0, Math.PI * 2); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+		}
+	}
+	circlesBadge('community');
+};
+window.__ready = true;
+</script></body></html>

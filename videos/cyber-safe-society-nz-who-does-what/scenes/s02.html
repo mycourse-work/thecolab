@@ -1,0 +1,45 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s02: why scams go unreported (2-bar ranked chart, top bar counts up to 35% on "not sure who")
+import { S, at, header, source, setupSoc, logoTop, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's02', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const tChart = at(SID, 'most common reason') - 0.4;   // chart frame + second bar
+const tTop = at(SID, 'not sure who') - 0.3;          // top bar grows, value counts up
+const X = 120, MAXW = 1400, MAXV = 40;               // 0..40% across 1400 px
+const ROWS = [
+	{ label: 'Unsure who to report it to', v: 35, top: true, ly: 360 },
+	{ label: "Didn't think they needed to", v: 24, top: false, ly: 560 },
+];
+const BH = 96;
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header('A 2025 survey', 'Why people don\'t report scams', t, -1);
+	const a = S.appear(t, tChart, 0.6);
+	if (a > 0) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.lineStrong; ctx.fillRect(X - 4, ROWS[0].ly + 14, 3, ROWS[1].ly + 24 + BH - ROWS[0].ly - 4); ctx.restore(); }
+	ROWS.forEach((r, i) => {
+		const ra = S.appear(t, tChart + i * 0.2, 0.6); if (ra <= 0) return;
+		const by = r.ly + 24 + (1 - ra) * 16;
+		S.text(r.label, X, r.ly + (1 - ra) * 16, { size: 40, color: C.ink, alpha: ra, tag: 'label' });
+		const p = S.ease.out(S.seg(t, tChart + 0.3 + i * 0.2, tChart + 1.3 + i * 0.2));
+		const hi = r.top ? S.ease.inOut(S.seg(t, tTop, tTop + 0.6)) : 0;
+		const w = (MAXW * r.v / MAXV) * p;
+		if (w > 1) {
+			ctx.save(); ctx.globalAlpha = ra;
+			ctx.beginPath(); ctx.roundRect(X, by, w, BH, [0, 4, 4, 0]); ctx.fillStyle = C.lineStrong; ctx.fill();
+			if (hi > 0) { ctx.globalAlpha = ra * hi; ctx.fillStyle = C.accent; ctx.fill(); }
+			ctx.restore();
+			const val = Math.round(r.v * p) + '%';
+			S.text(val, X + w + 24, by + BH / 2 + 2, { kind: 'body', size: 64, color: hi > 0.5 ? C.accent : C.ink2, baseline: 'middle', alpha: ra, tag: 'value' });
+		}
+	});
+	S.text('People who didn\'t report a scam', X, 738, { kind: 'bodyReg', size: 32, color: C.ink2, alpha: a, tag: 'note' });
+	source('Source: Global Anti-Scam Alliance with Netsafe, State of Scams in NZ 2025', a);
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

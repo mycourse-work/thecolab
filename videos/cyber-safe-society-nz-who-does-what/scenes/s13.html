@@ -1,0 +1,67 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s13 (last scene): "Do this week" checklist; three rows tick as spoken, settled by "report.", disclaimer from "General" to the end.
+import { S, at, header, setupSoc, logoTop, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's13', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+
+const CX = 120, CY = 244, CW = 1680, CH = 496;   // checklist card (y 244..740)
+const TX = 300, TICKX = 212, TS = 48;
+const ROWS = [
+	{ s: 'Save these numbers in your phone', y0: CY, y1: CY + 230, ty: CY + 80, t: at(SID, 'save') - 0.4, tick: at(SID, 'phone') },
+	{ s: 'Show one person how to forward a scam text to 7726', y0: CY + 230, y1: CY + 366, ty: CY + 314, t: at(SID, 'show') - 0.4, tick: at(SID, '7726') },
+	{ s: 'Bank first, then report', y0: CY + 366, y1: CY + CH, ty: CY + 447, t: at(SID, 'bank first') - 0.45, tick: at(SID, 'report') },
+];
+const NUMS = ['Bank', '0800 114 115', '0508 638 723', '105'];
+const tNums = at(SID, 'these numbers') - 0.3, tRem = at(SID, 'remember'), tThen = at(SID, 'then'), tGen = at(SID, 'general');
+
+const ctx0 = S.getCtx();
+const pw = (s, size) => { ctx0.save(); ctx0.font = S.font('body', size); const w = ctx0.measureText(s).width + size * 1.4; ctx0.restore(); return w; };
+const NX = []; { let x = TX; NUMS.forEach((n) => { NX.push(x); x += pw(n, 32) + 20; }); }
+const P1 = { s: 'Bank first', x: 1040, w: pw('Bank first', 36) }, P2 = { s: 'then report', w: pw('then report', 36) };
+const AX0 = P1.x + P1.w + 18, AX1 = AX0 + 110; P2.x = AX1 + 18;
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(null, 'Do this week', t, -0.8);
+	S.card(CX, CY, CW, CH, { r: 26 });
+	// row 3 slot lights up on "remember the order"
+	const hl = S.ease.inOut(S.seg(t, tRem - 0.2, tRem + 0.4));
+	if (hl > 0) { ctx.save(); ctx.globalAlpha = hl; S.rrect(CX + 14, ROWS[2].y0 + 12, CW - 28, ROWS[2].y1 - ROWS[2].y0 - 24, 18); ctx.fillStyle = C.accentSoft; ctx.fill(); ctx.restore(); }
+	const rowBg = (i) => (i === 2 && hl > 0.5 ? C.accentSoft : C.surface);
+	ctx.save(); ctx.fillStyle = C.line; ctx.fillRect(CX + 40, CY + 230, CW - 80, 2); ctx.fillRect(CX + 40, CY + 366, CW - 80, 2); ctx.restore();
+
+	ROWS.forEach((r, i) => {
+		// empty check circle (visible from frame 0), filled tick when the row is done
+		ctx.save(); ctx.lineWidth = 4; ctx.strokeStyle = C.lineStrong; ctx.beginPath(); ctx.arc(TICKX, r.ty - 16, 34, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+		S.tick(TICKX, r.ty - 16, 37, S.seg(t, r.tick - 0.1, r.tick + 0.35));
+		const a = S.appear(t, r.t, 0.55);
+		S.text(r.s, TX + (1 - a) * 20, r.ty, { size: TS, color: C.ink, alpha: a, bg: rowBg(i), tag: 'row', maxW: CX + CW - 40 - TX });
+	});
+	// row 1: the numbers to save
+	NUMS.forEach((n, i) => {
+		const a = S.appear(t, tNums + i * 0.22, 0.45); if (a <= 0) return;
+		S.chip(n, NX[i], ROWS[0].ty + 44 + (1 - a) * 12, { size: 32, alpha: a });
+	});
+	// row 3: Bank first -> then report
+	const py = ROWS[2].ty - 16 - 36 * 0.95;
+	const a1 = S.appear(t, ROWS[2].t + 0.15, 0.5), a2 = S.appear(t, tThen - 0.4, 0.5), ar = S.ease.out(S.seg(t, tThen - 0.55, tThen - 0.1));
+	if (a1 > 0) S.chip(P1.s, P1.x, py + (1 - a1) * 12, { size: 36, fill: C.accent, stroke: C.accent, color: '#FFFFFF', alpha: a1 });
+	if (ar > 0) {
+		const xe = S.lerp(AX0, AX1, ar), y = ROWS[2].ty - 16;
+		ctx.save(); ctx.strokeStyle = C.accent; ctx.fillStyle = C.accent; ctx.lineWidth = 5; ctx.lineCap = 'round';
+		ctx.beginPath(); ctx.moveTo(AX0, y); ctx.lineTo(xe - 8, y); ctx.stroke();
+		ctx.beginPath(); ctx.moveTo(xe, y); ctx.lineTo(xe - 18, y - 12); ctx.lineTo(xe - 18, y + 12); ctx.closePath(); ctx.fill(); ctx.restore();
+	}
+	if (a2 > 0) S.chip(P2.s, P2.x, py + (1 - a2) * 12, { size: 36, fill: C.accent, stroke: C.accent, color: '#FFFFFF', alpha: a2 });
+
+	const d = S.appear(t, tGen - 0.4, 0.6);
+	S.text('General information only, not professional security advice.', CX, 790, { kind: 'bodyReg', size: 30, color: C.ink2, alpha: d, tag: 'disclaimer' });
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

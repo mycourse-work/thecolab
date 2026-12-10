@@ -1,0 +1,36 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s01: something goes wrong (photo + three chips), then "Who do you tell?"
+import { S, at, setupSoc, logoTop, photo, loadImg, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const img = await loadImg(new URL('../assets/l3-scam-text.png', import.meta.url).href);
+const SID = 's01', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const PX = 680; // cream panel 0..PX, photo PX-40..1920 (panel edge overlaps it)
+const CHIPS = [
+	['A scam text', at(SID, 'scam') - 0.4],
+	['A hacked account', at(SID, 'hacked') - 0.4],
+	['Money gone', at(SID, 'money') - 0.4],
+];
+const tQ = at(SID, 'who') - 0.4;
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	photo(img, PX - 40, 0, 1920 - PX + 40, 1080, t, D, { r: 0, shadow: false, fx: 0.15, fy: 0.25, z0: 1.0, z1: 1.06 });
+	ctx.fillStyle = C.bg; ctx.fillRect(0, 0, PX, 1080);
+	ctx.fillStyle = C.accent; ctx.fillRect(PX - 6, 0, 6, 1080);
+	CHIPS.forEach(([label, t0], i) => {
+		const a = S.appear(t, t0, 0.5); if (a <= 0) return;
+		S.chip(label, 120, 170 + i * 92 + (1 - a) * 16, { size: 36, alpha: a, fill: C.surface, stroke: C.line, color: C.ink });
+	});
+	const b = S.appear(t, tQ, 0.7);
+	if (b > 0) {
+		const lines = S.wrap('Who do you tell?', 'display', 112, PX - 200);
+		lines.forEach((ln, k) => S.text(ln, 120, 560 + k * 122 + (1 - b) * 24, { kind: 'display', size: 112, color: C.ink, alpha: b, tag: 'headline' }));
+	}
+	logoTop(1, { plate: true });
+};
+window.__ready = true;
+</script></body></html>

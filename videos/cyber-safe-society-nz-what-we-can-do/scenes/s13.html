@@ -1,0 +1,60 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s13: do this week. Recap circles small on the left (each ring lights with its row), checklist card on the right,
+// rows tick as spoken; disclaimer on "General" holds to the end. No badge: logoTop() again.
+import { S, at, header, setupSoc, logoTop, sceneDur } from '../lib/soc.js';
+await setupSoc();
+const SID = 's13', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+
+const ROWS = [
+	{ str: 'Call one older relative: agree the hang up and call back rule', t: at(SID, 'call') - 0.4, tick: at(SID, 'rule') - 0.2 },
+	{ str: 'Ask your club who checks a change of bank details', t: at(SID, 'ask') - 0.4, tick: at(SID, 'details') - 0.2 },
+	{ str: 'Share one official alert link, not a screenshot', t: at(SID, 'share') - 0.4, tick: at(SID, 'screenshot') - 0.35 },
+];
+const tCard = ROWS[0].t - 0.2, tDisc = at(SID, 'general') - 0.4;
+const CX = 360, CY = 500, R = [70, 130, 190];
+const PALE = ['#D7ECF8', '#E7F2F9', '#F1F6F9'], LIT = ['#BFE0F3', '#D3E9F6', '#E3F0F8'];
+const KX = 640, KY = 270, KW = 1160, KH = 440, ROWH = KH / 3;
+
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	header(null, 'Do this week', t, -1);
+
+	// recap circles (present from frame 0); ring i lights when its row is spoken
+	for (let i = 2; i >= 0; i--) {
+		const l = S.ease.out(S.seg(t, ROWS[i].t, ROWS[i].t + 0.5));
+		ctx.beginPath(); ctx.arc(CX, CY, R[i], 0, Math.PI * 2);
+		ctx.fillStyle = PALE[i]; ctx.fill();
+		if (l > 0) { ctx.save(); ctx.globalAlpha = l; ctx.fillStyle = LIT[i]; ctx.fill(); ctx.restore(); }
+		ctx.lineWidth = 2 + 4 * l; ctx.strokeStyle = l > 0.05 ? C.accent : C.accentLine; ctx.stroke();
+	}
+
+	// checklist card
+	const a = S.appear(t, tCard, 0.6);
+	if (a > 0) {
+		const y0 = KY + (1 - a) * 24;
+		S.card(KX, y0, KW, KH, { alpha: a, r: 28 });
+		ROWS.forEach((r, i) => {
+			const ry = y0 + i * ROWH;
+			if (i > 0) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = C.line; ctx.fillRect(KX + 40, ry, KW - 80, 2); ctx.restore(); }
+			const b = S.appear(t, r.t, 0.5); if (b <= 0) return;
+			const bx = KX + 84, by = ry + ROWH / 2;
+			ctx.save(); ctx.globalAlpha = a * b; ctx.beginPath(); ctx.arc(bx, by, 30, 0, Math.PI * 2);
+			ctx.lineWidth = 3; ctx.strokeStyle = C.lineStrong; ctx.stroke(); ctx.restore();
+			S.tick(bx, by, 32, S.seg(t, r.tick, r.tick + 0.4));
+			const lines = i === 0 ? ['Call one older relative:', 'agree the hang up and call back rule'] : S.wrap(r.str, 'body', 38, 960), lh = 50, top = by - ((lines.length - 1) * lh) / 2 + 13;
+			lines.forEach((ln, k) => S.text(ln, KX + 150 + (1 - b) * 16, top + k * lh, { size: 38, color: C.ink, alpha: a * b, bg: C.surface, tag: 'row' }));
+		});
+	}
+
+	// disclaimer
+	const d = S.appear(t, tDisc, 0.6);
+	if (d > 0) S.text('General information only, not professional security advice.', 120, 772, { kind: 'bodyReg', size: 32, color: C.ink2, alpha: d, tag: 'disclaimer' });
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>

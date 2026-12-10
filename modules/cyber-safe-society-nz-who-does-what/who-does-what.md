@@ -87,6 +87,9 @@ A report can feel pointless when the money is gone or nothing seems to have happ
 Pick what happened and the tool shows who to contact, in order, with the numbers. Copy the list to keep or share.
 
 :::widget society-who-to-tell
+title: Who should I tell?
+description: Pick what happened online and see who to contact in New Zealand, in order, then copy the steps.
+:::
 
 ## Do this week
 

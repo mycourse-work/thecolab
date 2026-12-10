@@ -1,0 +1,109 @@
+<!doctype html><html><body style="margin:0;background:#F4F1EA"><canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script type="module">
+// s08: Forward scam texts to 7726. Example text in a phone; on "Forward" a copy flies along an arrow to the 7726 pill.
+import { S, at, source, setupSoc, logoTop, glyph, placeStrip, sceneDur, GREEN, GREENSOFT } from '../lib/soc.js';
+await setupSoc();
+const SID = 's08', D = sceneDur(SID);
+window.SCENE = { duration: D };
+const { C } = S;
+const tMsg = -1;                                   // the example text is the subject: on screen from frame 0
+const tFwd = at(SID, 'forward') - 0.25;              // arrow draws, copy flies
+const tFree = at(SID, 'free') - 0.4;                 // "Free" stamp on the arrow
+const tLand = tFwd + 1.3;                            // copy lands, pill pops (before "7726")
+const tPill = Math.min(tLand - 0.15, at(SID, '7726') - 0.45);
+const tDia = at(SID, 'department') - 0.45;
+// phone
+const PX = 500, PY = 240, PW = 420, PH = 500, PAD = PW * 0.045, IX = PX + PAD, IY = PY + PAD, IW = PW - 2 * PAD;
+const MSG = 'Your parcel is on hold. Pay a small fee here.';
+const BX = IX + 18, BY = IY + 128, BW = IW - 44, TS = 36, LH = 46;
+let LINES = null;
+// pill
+const LW = 560, LHt = 200, LX = 1250, LY = 290, LCX = LX + LW / 2;
+// arrow: quadratic curve from the phone edge to the pill
+const A0 = [PX + PW + 20, 530], A1 = [1110, 540], A2 = [LX - 24, LY + LHt / 2 + 10];
+const bez = (q) => [0, 1].map((k) => (1 - q) * (1 - q) * A0[k] + 2 * (1 - q) * q * A1[k] + q * q * A2[k]);
+const PTS = Array.from({ length: 41 }, (_, i) => bez(i / 40));
+function title(t) {
+	// "Forward scam texts to" in Playfair, the number in Inter (lining digits)
+	const ctx = S.getCtx(), a = S.appear(t, -1, 0.6);
+	ctx.save(); ctx.font = S.font('display', 64); const w = ctx.measureText('Forward scam texts to ').width; ctx.restore();
+	S.text('Forward scam texts to', 460, 196, { kind: 'display', size: 64, color: C.ink, alpha: a, tag: 'headline' });
+	S.text('7726', 460 + w, 196, { kind: 'body', size: 60, color: C.ink, alpha: a, tag: 'headline' });
+}
+function msgBubble(t) {
+	const ctx = S.getCtx();
+	if (!LINES) LINES = S.wrap(MSG, 'bodyReg', TS, BW - 48);
+	const a = S.appear(t, tMsg, 0.5); if (a <= 0) return;
+	const bh = 30 + LINES.length * LH + 58, y = BY + (1 - a) * 16;
+	ctx.save(); ctx.globalAlpha *= a; S.bubble(BX, y, BW, bh, { fill: '#E9E5DC' }); ctx.restore();
+	LINES.forEach((ln, i) => S.text(ln, BX + 24, y + 30 + TS * 0.8 + i * LH, { kind: 'bodyReg', size: TS, color: C.ink, alpha: a, bg: '#E9E5DC', tag: 'msg' }));
+	// fake link: a grey bar, never readable
+	const ly = y + 30 + LINES.length * LH + 8;
+	ctx.save(); ctx.globalAlpha *= a;
+	glyph('link', BX + 42, ly + 13, 30, '#9C968A');
+	S.rrect(BX + 72, ly, BW - 120, 26, 13); ctx.fillStyle = '#C9C3B6'; ctx.fill();
+	ctx.restore();
+}
+window.renderAt = (t) => {
+	S.begin();
+	const ctx = S.getCtx();
+	placeStrip('dia');
+	title(t);
+	// phone with the example label and the incoming text
+	S.phone(PX, PY, PW, PH, () => {});
+	ctx.save(); ctx.font = S.font('body', 30); const ew = ctx.measureText('Example').width + 42; ctx.restore();
+	S.chip('Example', IX + IW / 2 - ew / 2, IY + 52, { size: 30, fill: C.surface, stroke: C.lineStrong, color: C.ink2 });
+	msgBubble(t);
+	// arrow from phone to pill
+	const pa = S.ease.inOut(S.seg(t, tFwd, tFwd + 0.8));
+	if (pa > 0) {
+		S.trace(PTS, pa, { width: 6, color: C.accent });
+		if (pa > 0.97) {
+			const [x1, y1] = PTS[39], [x2, y2] = PTS[40], ang = Math.atan2(y2 - y1, x2 - x1);
+			ctx.save(); ctx.translate(x2, y2); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(10, 0); ctx.lineTo(-16, -14); ctx.lineTo(-16, 14); ctx.closePath(); ctx.fillStyle = C.accent; ctx.fill(); ctx.restore();
+		}
+	}
+	// copy of the text flies along the arrow (bars only) and lands in the pill
+	const q = S.seg(t, tFwd + 0.1, tLand);
+	if (q > 0 && q < 1) {
+		const e = S.ease.inOut(q), [cx, cy] = bez(e), s = S.lerp(1, 0.6, e);
+		ctx.save(); ctx.globalAlpha = 1 - S.seg(q, 0.8, 1); ctx.translate(cx, cy); ctx.scale(s, s);
+		ctx.shadowColor = 'rgba(38,51,65,0.18)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
+		S.bubble(-70, -40, 140, 72, { fill: '#E9E5DC' }); ctx.shadowColor = 'transparent';
+		S.rrect(-50, -24, 100, 14, 7); ctx.fillStyle = '#C9C3B6'; ctx.fill();
+		S.rrect(-50, 2, 64, 14, 7); ctx.fill();
+		ctx.restore();
+	}
+	// "Free" stamp above the arrow
+	const fa = S.seg(t, tFree, tFree + 0.35);
+	if (fa > 0) {
+		const s = S.ease.back(fa), fx = 1040, fy = 400;
+		ctx.save(); ctx.translate(fx, fy); ctx.scale(s, s); ctx.rotate(-0.06); ctx.globalAlpha = Math.min(1, fa * 2);
+		S.rrect(-74, -36, 148, 72, 14); ctx.fillStyle = GREENSOFT; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = GREEN; ctx.stroke();
+		S.text('Free', 0, 2, { kind: 'body', size: 40, color: GREEN, align: 'center', baseline: 'middle', bg: GREENSOFT, tag: 'stamp' });
+		ctx.restore();
+	}
+	// the 7726 pill
+	const pp = S.appear(t, tPill, 0.5);
+	if (pp > 0) {
+		const y = LY + (1 - pp) * 20;
+		ctx.save(); ctx.globalAlpha = pp;
+		ctx.shadowColor = 'rgba(3,109,160,0.25)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+		S.rrect(LX, y, LW, LHt, LHt / 2); ctx.fillStyle = C.accent; ctx.fill();
+		ctx.restore();
+		// landing ring
+		const r = S.seg(t, tLand, tLand + 0.55);
+		if (r > 0 && r < 1) { ctx.save(); ctx.globalAlpha = 1 - r; ctx.lineWidth = 4; ctx.strokeStyle = C.accent; const g = 6 + 22 * S.ease.out(r); S.rrect(LX - g, y - g, LW + 2 * g, LHt + 2 * g, LHt / 2 + g); ctx.stroke(); ctx.restore(); }
+		S.text('7726', LCX, y + LHt / 2 + 4, { kind: 'body', size: 150, color: '#FFFFFF', align: 'center', baseline: 'middle', alpha: pp, bg: C.accent, tag: 'pill' });
+	}
+	const da = S.appear(t, tDia, 0.5);
+	if (da > 0) {
+		ctx.save(); ctx.font = S.font('body', 36); const cw = ctx.measureText('Department of Internal Affairs').width + 36 * 1.4; ctx.restore();
+		S.chip('Department of Internal Affairs', LCX - cw / 2, LY + LHt + 50 + (1 - da) * 14, { size: 36, alpha: da });
+	}
+	source('Source: dia.govt.nz (checked 11 Dec 2026)', 1, { x: 460 });
+	logoTop();
+};
+window.__ready = true;
+</script></body></html>
