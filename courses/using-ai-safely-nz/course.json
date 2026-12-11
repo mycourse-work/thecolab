@@ -3,6 +3,9 @@
   "title": "Using AI safely at work",
   "coverImage": "cover.png",
   "description": "Practical AI safety training for New Zealand small and medium businesses using ChatGPT, Claude, or Microsoft Copilot. Learn what to keep out of prompts under the Privacy Act 2020, set up work accounts and vet vendors, manage prompt injection and AI agents, and build a one-page AI use policy with cost controls.",
+  "catalogueCategories": [
+    "AI Essentials"
+  ],
   "estimatedDuration": "100 minutes, plus a 2-minute welcome",
   "welcomePath": "welcome.md",
   "quizPassingThreshold": 80,

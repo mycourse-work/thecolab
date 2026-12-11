@@ -3,6 +3,9 @@
   "title": "Protect yourself online",
   "coverImage": "cover.png",
   "description": "A free, practical course for any adult in New Zealand. See how scams and attacks actually reach people, lock your accounts, keep your devices up to date, and know what to do and who to contact in New Zealand when something goes wrong. Based on publicly available guidance from the National Cyber Security Centre (NCSC) and Own Your Online.",
+  "catalogueCategories": [
+    "Cyber Security"
+  ],
   "estimatedDuration": "85 minutes, plus a 2-minute welcome",
   "welcomePath": "welcome.md",
   "quizPassingThreshold": 80,

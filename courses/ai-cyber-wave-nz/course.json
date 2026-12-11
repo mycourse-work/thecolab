@@ -3,6 +3,10 @@
   "title": "The AI wave: getting ready for faster cyber threats",
   "coverImage": "cover.png",
   "description": "A calm, practical guide for New Zealanders to what AI is changing in cyber attacks and scams, based on public NCSC and Own Your Online guidance. See what the evidence actually shows, beat AI-powered scams with simple checking habits, learn how defence is speeding up too, and leave with a short plan for home, work and community.",
+  "catalogueCategories": [
+    "Cyber Security",
+    "AI Essentials"
+  ],
   "estimatedDuration": "80 minutes, plus a 2-minute welcome",
   "welcomePath": "welcome.md",
   "quizPassingThreshold": 80,
