@@ -3,6 +3,9 @@
   "title": "AI for Small Business",
   "coverImage": "cover.png",
   "description": "Learn how to use AI for everyday work in a New Zealand small business. Pick low-risk tasks, draft emails and quotes, check customer and marketing copy, and make a 30-day plan for your team.",
+  "catalogueCategories": [
+    "AI by Industry"
+  ],
   "estimatedDuration": "127 minutes, plus a 2-minute welcome",
   "welcomePath": "welcome.md",
   "quizPassingThreshold": 80,

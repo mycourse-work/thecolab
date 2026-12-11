@@ -3,6 +3,9 @@
   "title": "AI for NZ accountants and bookkeepers",
   "coverImage": "cover.png",
   "description": "Practise using AI to draft client communications, check month-end commentary and prepare tax research and correspondence while protecting confidential information.",
+  "catalogueCategories": [
+    "AI by Industry"
+  ],
   "estimatedDuration": "105 minutes, plus a 2-minute welcome",
   "welcomePath": "welcome.md",
   "quizPassingThreshold": 80,
