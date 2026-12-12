@@ -75,28 +75,28 @@
           "id": "q3_a",
           "text": "Work email creates Business.",
           "correct": false,
-          "feedback": "Business is a managed team workspace requiring at least two Standard or Premium seats. A work email or personal plan does not create that workspace."
+          "feedback": "Business is a managed team workspace, and a new one can start with one paid Standard or Premium seat. A work email or personal plan does not create that workspace."
         },
         {
           "id": "q3_b",
           "text": "Plus supplies Enterprise controls.",
           "correct": false,
-          "feedback": "Business is a managed team workspace requiring at least two Standard or Premium seats. A work email or personal plan does not create that workspace."
+          "feedback": "Business is a managed team workspace, and a new one can start with one paid Standard or Premium seat. A work email or personal plan does not create that workspace."
         },
         {
           "id": "q3_c",
           "text": "Business needs no workspace.",
           "correct": false,
-          "feedback": "Business is a managed team workspace requiring at least two Standard or Premium seats. A work email or personal plan does not create that workspace."
+          "feedback": "Business is a managed team workspace, and a new one can start with one paid Standard or Premium seat. A work email or personal plan does not create that workspace."
         },
         {
           "id": "q3_d",
-          "text": "Business is a team workspace requiring two seats.",
+          "text": "Business is a managed team workspace.",
           "correct": true,
-          "feedback": "Business is a managed team workspace requiring at least two Standard or Premium seats. A work email or personal plan does not create that workspace."
+          "feedback": "Business is a managed team workspace, and a new one can start with one paid Standard or Premium seat. A work email or personal plan does not create that workspace."
         }
       ],
-      "feedback": "Business is a managed team workspace requiring at least two Standard or Premium seats. A work email or personal plan does not create that workspace."
+      "feedback": "Business is a managed team workspace, and a new one can start with one paid Standard or Premium seat. A work email or personal plan does not create that workspace."
     },
     {
       "id": "q4",

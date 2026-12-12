@@ -16,7 +16,7 @@ Do not share one person's login across the team. Ask your manager which account 
 | Go | A paid individual plan with more access than Free. |
 | Plus | A paid individual plan with more tools and capacity. |
 | Pro | A paid individual plan with higher usage options. |
-| Business | A managed team workspace with billing and admin controls. It needs at least two Standard or Premium seats. |
+| Business | A managed team workspace with billing and admin controls. A new workspace can start with one paid Standard or Premium seat. |
 | Enterprise | An organisation plan for deployments that need more advanced controls. Discuss it with your IT team. |
 
 **ChatGPT Team is now called ChatGPT Business.** A paid personal plan does not become a Business workspace simply because you use it for work.
