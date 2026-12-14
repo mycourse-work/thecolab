@@ -1,0 +1,312 @@
+[
+  {
+    "chapter": "01 / Scope",
+    "title": "A quote without guesswork?",
+    "kind": "photo",
+    "photo": "deck-visit.png",
+    "rows": [
+      [
+        "The job",
+        "Repair deck boards"
+      ],
+      [
+        "The challenge",
+        "Unknown framing condition"
+      ],
+      [
+        "Aim",
+        "Draft from checked facts"
+      ]
+    ]
+  },
+  {
+    "chapter": "01 / Scope",
+    "title": "Separate the site notes",
+    "kind": "photo",
+    "photo": "deck-visit.png",
+    "rows": [
+      [
+        "Proposed",
+        "Replace damaged boards"
+      ],
+      [
+        "Excluded",
+        "Staining"
+      ],
+      [
+        "Pending",
+        "Framing assessment"
+      ]
+    ]
+  },
+  {
+    "chapter": "01 / Scope",
+    "title": "Give AI a bounded task",
+    "kind": "pair",
+    "left": {
+      "label": "Your input",
+      "rows": [
+        "Checked site notes",
+        "Proposed work",
+        "Unknown details"
+      ]
+    },
+    "right": {
+      "label": "Request a draft",
+      "rows": [
+        "Scope of works",
+        "Exclusions",
+        "Questions to resolve"
+      ]
+    }
+  },
+  {
+    "chapter": "01 / Scope",
+    "title": "Catch a new commitment",
+    "kind": "pair",
+    "left": {
+      "label": "Unchecked draft",
+      "tone": "warn",
+      "rows": [
+        "Replace all damaged framing",
+        "No assessment in the notes"
+      ]
+    },
+    "right": {
+      "label": "Checked wording",
+      "rows": [
+        "Replace identified boards",
+        "Assess framing when exposed"
+      ]
+    }
+  },
+  {
+    "chapter": "01 / Scope",
+    "title": "Keep client information private",
+    "kind": "photo",
+    "photo": "quote-review.png",
+    "rows": [
+      [
+        "Job system",
+        "Names, addresses, codes"
+      ],
+      [
+        "Approved AI tool",
+        "Necessary authorised facts"
+      ],
+      [
+        "Final quote",
+        "Restore details in job system"
+      ]
+    ]
+  },
+  {
+    "chapter": "02 / Takeoff",
+    "title": "Check a partial material list",
+    "kind": "photo",
+    "photo": "takeoff-check.png",
+    "rows": [
+      [
+        "Fictional section A",
+        "4 pieces × 1.8 m"
+      ],
+      [
+        "Fictional section B",
+        "3 pieces × 2.4 m"
+      ],
+      [
+        "Source",
+        "Estimator's measured notes"
+      ]
+    ]
+  },
+  {
+    "chapter": "02 / Takeoff",
+    "title": "Compare source and draft",
+    "kind": "table",
+    "head": [
+      "Source",
+      "Draft"
+    ],
+    "rows": [
+      [
+        "4 × 1.8 m",
+        "7.2 m"
+      ],
+      [
+        "3 × 2.4 m",
+        "6.2 m"
+      ]
+    ],
+    "note": "Check section B independently."
+  },
+  {
+    "chapter": "02 / Takeoff",
+    "title": "Recalculate the discrepancy",
+    "kind": "math",
+    "equation": "3 × 2.4 m = 7.2 m",
+    "old": "Draft: 6.2 m",
+    "note": "Short by 1 m. Correct the spreadsheet."
+  },
+  {
+    "chapter": "02 / Takeoff",
+    "title": "Leave unanswered items open",
+    "kind": "pair",
+    "left": {
+      "label": "Known",
+      "rows": [
+        "Measured lengths",
+        "Section B correction"
+      ]
+    },
+    "right": {
+      "label": "Pending",
+      "tone": "warn",
+      "rows": [
+        "Stock lengths",
+        "Fixing specification",
+        "Cutting allowance"
+      ]
+    }
+  },
+  {
+    "chapter": "02 / Takeoff",
+    "title": "Review before issuing",
+    "kind": "photo",
+    "photo": "quote-review.png",
+    "rows": [
+      [
+        "Estimator",
+        "Rates, quantities, totals"
+      ],
+      [
+        "Authorised reviewer",
+        "Approve and issue"
+      ],
+      [
+        "Job folder",
+        "Keep the approved record"
+      ]
+    ]
+  },
+  {
+    "chapter": "03 / Customer contact",
+    "title": "Follow up without new promises",
+    "kind": "pair",
+    "left": {
+      "label": "Prompt limits",
+      "rows": [
+        "Quote sent",
+        "No acceptance yet",
+        "No new dates or discounts"
+      ]
+    },
+    "right": {
+      "label": "Draft email",
+      "rows": [
+        "Any questions about the quote?",
+        "Reply if you'd like to proceed."
+      ]
+    }
+  },
+  {
+    "chapter": "03 / Customer contact",
+    "title": "Keep the actual response",
+    "kind": "pair",
+    "left": {
+      "label": "Original quote",
+      "rows": [
+        "Approved scope",
+        "Confirmed price"
+      ]
+    },
+    "right": {
+      "label": "Job record",
+      "rows": [
+        "Actual customer response",
+        "Accepted version of quote"
+      ]
+    }
+  },
+  {
+    "chapter": "04 / Variations",
+    "title": "What if the scope changes?",
+    "kind": "photo",
+    "photo": "hidden-damage.png",
+    "rows": [
+      [
+        "Finding",
+        "Deteriorated framing"
+      ],
+      [
+        "Action",
+        "Record and assess"
+      ],
+      [
+        "Decision",
+        "Responsible tradesperson"
+      ]
+    ]
+  },
+  {
+    "chapter": "04 / Variations",
+    "title": "Create a separate variation record",
+    "kind": "pair",
+    "left": {
+      "label": "Original quote",
+      "rows": [
+        "Identified deck boards",
+        "Framing work not priced"
+      ]
+    },
+    "right": {
+      "label": "Variation draft",
+      "tone": "warn",
+      "rows": [
+        "Proposed change: pending",
+        "Price and programme: pending",
+        "Approval: pending"
+      ]
+    }
+  },
+  {
+    "chapter": "04 / Variations",
+    "title": "Seek the actual decision",
+    "kind": "pair",
+    "left": {
+      "label": "Before sending",
+      "rows": [
+        "Trade assessment",
+        "Checked pricing",
+        "Programme impact"
+      ]
+    },
+    "right": {
+      "label": "Customer record",
+      "rows": [
+        "Proposed change",
+        "Actual decision",
+        "Agreed process"
+      ]
+    }
+  },
+  {
+    "chapter": "04 / Variations",
+    "title": "Try it with fictional notes",
+    "kind": "recap",
+    "rows": [
+      [
+        "01",
+        "Draft from checked facts"
+      ],
+      [
+        "02",
+        "Recalculate independently"
+      ],
+      [
+        "03",
+        "Keep scope and approvals on record"
+      ]
+    ]
+  }
+]

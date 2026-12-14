@@ -1,0 +1,38 @@
+{
+  "id": "ai-for-trades-nz-quoting-and-estimating",
+  "title": "Quoting, estimating and variations",
+  "description": "Draft quotes from checked site notes, reconcile material takeoffs and document changes without inventing commitments.",
+  "estimatedDuration": "32 minutes",
+  "lessons": [
+    {
+      "id": "video",
+      "title": "Video: Quote with checked facts",
+      "type": "content",
+      "markdownPath": "video.md"
+    },
+    {
+      "id": "scope-and-quote",
+      "title": "Turn site notes into a quote draft",
+      "type": "content",
+      "markdownPath": "scope-and-quote.md"
+    },
+    {
+      "id": "check-an-estimate",
+      "title": "Check a material takeoff before pricing",
+      "type": "content",
+      "markdownPath": "check-an-estimate.md"
+    },
+    {
+      "id": "follow-ups-and-variations",
+      "title": "Draft follow-ups and variation records",
+      "type": "content",
+      "markdownPath": "follow-ups-and-variations.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Module 1: check your understanding",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}
