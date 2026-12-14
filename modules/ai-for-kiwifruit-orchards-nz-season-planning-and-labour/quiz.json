@@ -1,0 +1,270 @@
+{
+  "title": "Quiz: Season planning and labour",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "kiwi-m3-q01-frost",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A seasonal outlook suggests a cooler period. What should you use to decide whether to activate your frost protection tonight?",
+      "answers": [
+        {
+          "id": "kiwi-m3-q01-frost-a",
+          "text": "The seasonal outlook by itself.",
+          "correct": false,
+          "feedback": "It describes a whole season, not frost conditions in a particular row."
+        },
+        {
+          "id": "kiwi-m3-q01-frost-b",
+          "text": "The current local forecast, orchard measurements and approved frost plan.",
+          "correct": true,
+          "feedback": "Use current evidence from your place and follow the checked plan."
+        },
+        {
+          "id": "kiwi-m3-q01-frost-c",
+          "text": "An AI-generated temperature threshold for kiwifruit.",
+          "correct": false,
+          "feedback": "AI may invent a threshold or omit important conditions."
+        },
+        {
+          "id": "kiwi-m3-q01-frost-d",
+          "text": "The date frost protection was used last season.",
+          "correct": false,
+          "feedback": "Historical records can inform preparation, but cannot establish tonight's conditions."
+        }
+      ],
+      "feedback": "The responsible orchard manager follows the approved frost plan using current evidence."
+    },
+    {
+      "id": "kiwi-m3-q02-irrigation",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A sensor reading is missing from Block A and AI has supplied an estimated value. What do you do?",
+      "answers": [
+        {
+          "id": "kiwi-m3-q02-irrigation-a",
+          "text": "Accept the value if it resembles last week's readings.",
+          "correct": false,
+          "feedback": "A past value does not establish current soil moisture."
+        },
+        {
+          "id": "kiwi-m3-q02-irrigation-b",
+          "text": "Ask AI to calculate a more precise value.",
+          "correct": false,
+          "feedback": "Precision does not turn a guess into a measurement."
+        },
+        {
+          "id": "kiwi-m3-q02-irrigation-c",
+          "text": "Replace the estimate with NOT CHECKED and retrieve a dated reading.",
+          "correct": true,
+          "feedback": "Keep the gap visible and verify the units and sensor location."
+        },
+        {
+          "id": "kiwi-m3-q02-irrigation-d",
+          "text": "Leave the value in and ask for an irrigation schedule.",
+          "correct": false,
+          "feedback": "Any schedule based on an invented measurement is suspect."
+        }
+      ],
+      "feedback": "Keep measured values and unverified claims separate."
+    },
+    {
+      "id": "kiwi-m3-q03-canopy",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your note describes dense growth in one row of Block B. AI says every row should be pruned. What is wrong?",
+      "answers": [
+        {
+          "id": "kiwi-m3-q03-canopy-a",
+          "text": "The draft extends one observation to an uninspected area and prescribes work.",
+          "correct": true,
+          "feedback": "Correct the scope and ask the supervisor to inspect the other rows."
+        },
+        {
+          "id": "kiwi-m3-q03-canopy-b",
+          "text": "The note needs to use more technical terms.",
+          "correct": false,
+          "feedback": "Terminology does not supply additional evidence."
+        },
+        {
+          "id": "kiwi-m3-q03-canopy-c",
+          "text": "The recommendation is fine because AI knows the orchard type.",
+          "correct": false,
+          "feedback": "The tool has no verified observations for the other rows."
+        },
+        {
+          "id": "kiwi-m3-q03-canopy-d",
+          "text": "The draft should say exactly how much to prune.",
+          "correct": false,
+          "feedback": "The supervisor determines the work from actual conditions."
+        }
+      ],
+      "feedback": "Use AI to organise observations and questions, leaving the orchard decision with the manager."
+    },
+    {
+      "id": "kiwi-m3-q04-rse",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "An AI checklist says a contractor's crew is cleared for work through the RSE scheme. What should you do?",
+      "answers": [
+        {
+          "id": "kiwi-m3-q04-rse-a",
+          "text": "Accept the claim if the contractor's name appears in the roster.",
+          "correct": false,
+          "feedback": "A roster is not evidence of work rights or scheme approvals."
+        },
+        {
+          "id": "kiwi-m3-q04-rse-b",
+          "text": "Upload workers' passports and visa documents to a general AI chat.",
+          "correct": false,
+          "feedback": "Keep identifying documents in the approved system."
+        },
+        {
+          "id": "kiwi-m3-q04-rse-c",
+          "text": "Ask for a checklist with more legal detail and trust that result.",
+          "correct": false,
+          "feedback": "Extra detail is not an official check."
+        },
+        {
+          "id": "kiwi-m3-q04-rse-d",
+          "text": "Check current INZ guidance and have the responsible employer verify approvals and actual visa conditions.",
+          "correct": true,
+          "feedback": "The original evidence is required; scheme requirements can change."
+        }
+      ],
+      "feedback": "AI may format a checklist, but the responsible employer checks documentation and current INZ requirements."
+    },
+    {
+      "id": "kiwi-m3-q05-roster",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "C1 is a confirmed lead. C2 is a helper whose Wednesday availability is unconfirmed. C3 is away. The shift needs both roles. What should the Wednesday row say?",
+      "answers": [
+        {
+          "id": "kiwi-m3-q05-roster-a",
+          "text": "C1 and C2, because C2 may confirm later.",
+          "correct": false,
+          "feedback": "Unconfirmed availability is not confirmed cover."
+        },
+        {
+          "id": "kiwi-m3-q05-roster-b",
+          "text": "C1 and UNCOVERED helper.",
+          "correct": true,
+          "feedback": "The manager needs to confirm a helper or arrange suitable cover."
+        },
+        {
+          "id": "kiwi-m3-q05-roster-c",
+          "text": "C1 and C3, since C3 is a helper.",
+          "correct": false,
+          "feedback": "C3 is unavailable."
+        },
+        {
+          "id": "kiwi-m3-q05-roster-d",
+          "text": "C1 working alone.",
+          "correct": false,
+          "feedback": "The supplied pairing rule requires a helper and lead."
+        }
+      ],
+      "feedback": "A roster should expose gaps rather than hide them with guesses."
+    },
+    {
+      "id": "kiwi-m3-q06-hours",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A changed roster looks correct against availability. What else should the responsible manager check before publishing?",
+      "answers": [
+        {
+          "id": "kiwi-m3-q06-hours-a",
+          "text": "Agreed hours, breaks, work rights, skills and supervision requirements.",
+          "correct": true,
+          "feedback": "Availability is one part of the decision. Check the applicable agreement and current requirements."
+        },
+        {
+          "id": "kiwi-m3-q06-hours-b",
+          "text": "Whether the AI table uses the same font as last week.",
+          "correct": false,
+          "feedback": "Presentation does not establish compliant or suitable work."
+        },
+        {
+          "id": "kiwi-m3-q06-hours-c",
+          "text": "The workers' personal reasons for taking time off.",
+          "correct": false,
+          "feedback": "Personal reasons are not needed to check availability."
+        },
+        {
+          "id": "kiwi-m3-q06-hours-d",
+          "text": "Whether AI rated the roster highly.",
+          "correct": false,
+          "feedback": "A model rating is not evidence of an employment or safety check."
+        }
+      ],
+      "feedback": "Confirm the actual roster against the rules and records before communicating it."
+    },
+    {
+      "id": "kiwi-m3-q07-restriction",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "The site procedure says stay out of restricted rows until the supervisor clears access. The AI message says enter if the row looks clear. What do you do?",
+      "answers": [
+        {
+          "id": "kiwi-m3-q07-restriction-a",
+          "text": "Send it because it is shorter.",
+          "correct": false,
+          "feedback": "It changes a condition that controls access."
+        },
+        {
+          "id": "kiwi-m3-q07-restriction-b",
+          "text": "Ask AI to add a friendly greeting.",
+          "correct": false,
+          "feedback": "Tone does not repair the changed instruction."
+        },
+        {
+          "id": "kiwi-m3-q07-restriction-c",
+          "text": "Restore the supervisor clearance condition and check the rest against the approved procedure.",
+          "correct": true,
+          "feedback": "Preserve the safety condition and have the supervisor approve the message."
+        },
+        {
+          "id": "kiwi-m3-q07-restriction-d",
+          "text": "Replace both versions with a generic safety reminder.",
+          "correct": false,
+          "feedback": "The specific access control needs to be communicated."
+        }
+      ],
+      "feedback": "Compare every safety restriction and condition with the approved wording."
+    },
+    {
+      "id": "kiwi-m3-q08-translation",
+      "questionNumber": 8,
+      "type": "MULTIPLE_CHOICE",
+      "question": "AI translates the induction into a new worker's language. What should happen before relying on it?",
+      "answers": [
+        {
+          "id": "kiwi-m3-q08-translation-a",
+          "text": "Send it and record induction complete.",
+          "correct": false,
+          "feedback": "Sending a message is not training or a check of comprehension."
+        },
+        {
+          "id": "kiwi-m3-q08-translation-b",
+          "text": "Request a simpler translation from the same tool and assume agreement.",
+          "correct": false,
+          "feedback": "Two drafts from the tool do not verify meaning."
+        },
+        {
+          "id": "kiwi-m3-q08-translation-c",
+          "text": "Use the English master even if the worker cannot understand it.",
+          "correct": false,
+          "feedback": "Arrange training in a form the worker can understand."
+        },
+        {
+          "id": "kiwi-m3-q08-translation-d",
+          "text": "Arrange competent bilingual review, deliver the induction and check understanding in person.",
+          "correct": true,
+          "feedback": "Verify the meaning, then confirm the worker understands the instructions."
+        }
+      ],
+      "feedback": "Use understandable instruction with a real check of understanding and suitable supervision."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "ai-for-kiwifruit-orchards-nz-records-and-reports",
+  "title": "Orchard records and reports",
+  "description": "Turn orchard notes, grower and packhouse reports and canopy photos into checked drafts that preserve the original evidence.",
+  "estimatedDuration": "25-30 minutes",
+  "tags": [
+    "orchard records",
+    "spray diary",
+    "packhouse reports",
+    "photo notes"
+  ],
+  "lessons": [
+    {
+      "id": "video-overview",
+      "title": "Video: From orchard notes to checked reports",
+      "type": "content",
+      "markdownPath": "00-video-overview.md"
+    },
+    {
+      "id": "orchard-records",
+      "title": "Tidy your orchard records",
+      "type": "content",
+      "markdownPath": "01-orchard-records.md"
+    },
+    {
+      "id": "grower-and-packhouse-reports",
+      "title": "Read grower and packhouse reports",
+      "type": "content",
+      "markdownPath": "02-grower-and-packhouse-reports.md"
+    },
+    {
+      "id": "photo-notes",
+      "title": "Turn photos into orchard notes",
+      "type": "content",
+      "markdownPath": "03-photo-notes.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Quiz: Orchard records and reports",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

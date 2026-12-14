@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the numbers</title>
+<style>
+:root{color-scheme:light;--paper:#f4f1ea;--ink:#263341;--accent:#244a35;--line:#cec8ba;--surface:#fff}
+[data-theme="dark"]{color-scheme:dark;--paper:#18222d;--ink:#eef1f4;--accent:#8fd3aa;--line:#65788b;--surface:#1f2b38}
+*{box-sizing:border-box}html,body{margin:0}body{font:16px/1.25 system-ui,sans-serif;color:var(--ink)}
+#app{display:flow-root;max-width:640px;margin:auto;padding:8px;background:var(--paper);border-radius:12px}
+h1,p,dl{margin:0}h1{font:600 1.125rem/1.25 Georgia,serif}p{font-size:.875rem;margin-top:6px}
+form{display:grid;gap:4px;margin:6px 0}
+label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;font-size:.875rem}
+input,button{font:inherit;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:7px;background:var(--surface);color:var(--ink)}
+input{width:100%}button{cursor:pointer;font-weight:600}button.primary{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+:focus-visible{outline:3px solid #036da0;outline-offset:2px}
+dl{background:var(--surface);padding:6px;border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;align-items:start;font-size:.875rem}
+dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-weight:650}
+.actions{display:flex;gap:6px;margin-top:6px}.actions button{flex:1}
+[hidden]{display:none!important}.focus h1{display:none}.focus #app{border-radius:0}
+</style>
+</head>
+<body>
+<main id="app">
+<h1>Check the numbers</h1>
+<p>Use public or approved figures on the same season and tray basis.</p>
+<form id="inputs">
+<label for="rate">OGR (NZ$/tray)<input id="rate" type="number" step="any" placeholder="Rate" inputmode="decimal"></label>
+<label for="trays">Gross submit trays<input id="trays" type="number" min="0" step="1" placeholder="Count" inputmode="numeric"></label>
+<label for="area">Productive hectares<input id="area" type="number" min="0" step="any" placeholder="Area" inputmode="decimal"></label>
+</form>
+<dl aria-live="polite" aria-atomic="true">
+<dt>Rate ($/tray)</dt><dd id="perTray">blank</dd>
+<dt>Total (rate × trays)</dt><dd id="total">blank</dd>
+<dt>Per ha (total ÷ ha)</dt><dd id="perHa">blank</dd>
+</dl>
+<p id="status" role="status">Enter the three figures. Hectares must be greater than zero.</p>
+<div class="actions"><button type="button" id="reset">Reset</button><button type="button" id="done" class="primary" hidden>Done</button></div>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=new Intl.NumberFormat('en-NZ',{style:'currency',currency:'NZD',minimumFractionDigits:2,maximumFractionDigits:2});
+let lastH=0;
+function height(){
+  const h=Math.ceil($('app').getBoundingClientRect().height);
+  if(h!==lastH){lastH=h;window.parent.postMessage({type:'widget-resize',height:h},'*');}
+}
+function calc(){
+  const r=$('rate').valueAsNumber,t=$('trays').valueAsNumber,a=$('area').valueAsNumber;
+  const sum=r*t,ha=sum/a;
+  const ok=Number.isFinite(r)&&Number.isSafeInteger(t)&&t>=0&&Number.isFinite(a)&&a>0&&Number.isFinite(sum)&&Number.isFinite(ha)&&Math.max(Math.abs(r),Math.abs(sum),Math.abs(ha))<=Number.MAX_SAFE_INTEGER/100;
+  $('perTray').textContent=ok?fmt.format(r):'blank';
+  $('total').textContent=ok?fmt.format(sum):'blank';
+  $('perHa').textContent=ok?fmt.format(ha):'blank';
+  const empty=!$('rate').value&&!$('trays').value&&!$('area').value;
+  $('status').textContent=ok?'Compare with the AI answer. Rounded to cents.':empty?'Enter the three figures. Hectares must be greater than zero.':'Enter all three figures: whole tray count and area above zero.';
+}
+$('inputs').addEventListener('input',calc);
+$('inputs').addEventListener('submit',ev=>ev.preventDefault());
+$('reset').addEventListener('click',()=>{$('inputs').reset();calc();$('rate').focus();});
+$('done').addEventListener('click',()=>window.parent.postMessage({type:'widget-focus-exit'},'*'));
+window.addEventListener('message',ev=>{
+  if(ev.source!==window.parent)return;
+  const d=ev.data||{};
+  if(d.type==='widget-mode'){
+    const focus=d.mode==='focus';
+    document.documentElement.classList.toggle('focus',focus);$('done').hidden=!focus;
+    lastH=0;height();
+  }
+  if(d.type==='widget-theme'&&(d.theme==='light'||d.theme==='dark'))document.documentElement.dataset.theme=d.theme;
+});
+if(typeof ResizeObserver==='function')new ResizeObserver(height).observe($('app'));
+height();
+window.parent.postMessage({type:'widget-ready',title:'Check the numbers'},'*');
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+{
+  "title": "Quiz: Numbers and safe use",
+  "type": "quiz",
+  "questions": [
+    {
+      "id": "kiwi-nz-m4-q01",
+      "questionNumber": 1,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A return statement gives dollars per gross submit tray. What do you need to convert it to dollars per productive hectare?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m4-q01-a",
+          "text": "Matching trays per productive hectare",
+          "correct": true,
+          "feedback": "Rate multiplied by matching gross submit trays per productive hectare gives dollars per productive hectare."
+        },
+        {
+          "id": "kiwi-nz-m4-q01-b",
+          "text": "Total farm land area including non-productive land",
+          "correct": false,
+          "feedback": "Using all land would mix the source's productive area with other land."
+        },
+        {
+          "id": "kiwi-nz-m4-q01-c",
+          "text": "The packing cost alone",
+          "correct": false,
+          "feedback": "Packing cost alone does not supply the yield needed for this conversion."
+        }
+      ],
+      "feedback": "Multiply the rate by the matching yield in trays per productive hectare."
+    },
+    {
+      "id": "kiwi-nz-m4-q02",
+      "questionNumber": 2,
+      "type": "MULTIPLE_CHOICE",
+      "question": "Your recalculation from rounded public Zespri figures differs slightly from the published per-hectare return. What do you do?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m4-q02-a",
+          "text": "Change the published return to match your result",
+          "correct": false,
+          "feedback": "The calculated and published figures must remain separate; never overwrite the source."
+        },
+        {
+          "id": "kiwi-nz-m4-q02-b",
+          "text": "Label both results and investigate the difference, checking the rounding note",
+          "correct": true,
+          "feedback": "The rounding caveat explains why a small discrepancy is possible. Check the inputs and keep both labels."
+        },
+        {
+          "id": "kiwi-nz-m4-q02-c",
+          "text": "Assume the difference is an extra fee",
+          "correct": false,
+          "feedback": "The difference is not evidence of a particular charge."
+        }
+      ],
+      "feedback": "A rounded per-tray rate may not reproduce the published calculation exactly. Keep both clearly labelled and investigate."
+    },
+    {
+      "id": "kiwi-nz-m4-q03",
+      "questionNumber": 3,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You have an OGR figure. Which statement is sound when building your orchard budget?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m4-q03-a",
+          "text": "OGR is the final cash profit",
+          "correct": false,
+          "feedback": "Growing costs and other commitments may still have to be accounted for."
+        },
+        {
+          "id": "kiwi-nz-m4-q03-b",
+          "text": "Deduct all post-harvest charges again",
+          "correct": false,
+          "feedback": "The published OGR calculation already deducts post-harvest costs; check what your own statement includes."
+        },
+        {
+          "id": "kiwi-nz-m4-q03-c",
+          "text": "Check growing costs and other commitments separately, avoiding double-counting",
+          "correct": true,
+          "feedback": "Correct. Budget for remaining orchard costs without counting an expense twice."
+        }
+      ],
+      "feedback": "OGR as published by Zespri already deducts post-harvest costs. Check what your own return and budget include."
+    },
+    {
+      "id": "kiwi-nz-m4-q04",
+      "questionNumber": 4,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A colleague wants to paste a worker's passport and signed grower contract into an unapproved AI chat. What should you suggest?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m4-q04-a",
+          "text": "Use a blank template instead and work on the records locally",
+          "correct": true,
+          "feedback": "A blank form lets you do the work locally without transferring the sensitive documents."
+        },
+        {
+          "id": "kiwi-nz-m4-q04-b",
+          "text": "Use a private browser window",
+          "correct": false,
+          "feedback": "A private window does not prevent the AI provider receiving a prompt."
+        },
+        {
+          "id": "kiwi-nz-m4-q04-c",
+          "text": "Remove the file names but keep the contents",
+          "correct": false,
+          "feedback": "Removing a file name does not remove personal or confidential information from the file."
+        }
+      ],
+      "feedback": "Neither a private browser window nor removing a file name prevents the provider receiving the contents."
+    },
+    {
+      "id": "kiwi-nz-m4-q05",
+      "questionNumber": 5,
+      "type": "MULTIPLE_CHOICE",
+      "question": "You need help comparing negotiated packing charges. Which prompt avoids exposing the confidential terms?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m4-q05-a",
+          "text": "Read the signed agreement and calculate the cheapest rate",
+          "correct": false,
+          "feedback": "The signed agreement may be confidential; keep it out of the chat."
+        },
+        {
+          "id": "kiwi-nz-m4-q05-b",
+          "text": "Create a blank comparison table with clause, service, unit, timing and exclusions",
+          "correct": true,
+          "feedback": "The template gives you a structure without revealing actual charges or contract terms."
+        },
+        {
+          "id": "kiwi-nz-m4-q05-c",
+          "text": "Guess the standard rates for my orchard",
+          "correct": false,
+          "feedback": "A guess is not a contract rate. Use the signed agreement locally."
+        }
+      ],
+      "feedback": "Ask for structure rather than sending restricted documents or inventing rates."
+    },
+    {
+      "id": "kiwi-nz-m4-q06",
+      "questionNumber": 6,
+      "type": "MULTIPLE_CHOICE",
+      "question": "An AI budget draft mixes per-tray and per-hectare figures. What checks should happen before sending it?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m4-q06-a",
+          "text": "Send it with a disclaimer",
+          "correct": false,
+          "feedback": "A disclaimer does not fix incorrect figures or inappropriate sharing."
+        },
+        {
+          "id": "kiwi-nz-m4-q06-b",
+          "text": "Ask the same AI to say it is accurate",
+          "correct": false,
+          "feedback": "The same AI can repeat the original calculation mistake."
+        },
+        {
+          "id": "kiwi-nz-m4-q06-c",
+          "text": "Recompute from the source, check recipients and approval",
+          "correct": true,
+          "feedback": "Recalculate using the original records and confirm that the recipients may see them."
+        }
+      ],
+      "feedback": "Review the original numbers and sharing permissions independently before sending."
+    },
+    {
+      "id": "kiwi-nz-m4-q07",
+      "questionNumber": 7,
+      "type": "MULTIPLE_CHOICE",
+      "question": "A private grower statement was pasted into an AI chat by mistake. What is the next action?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m4-q07-a",
+          "text": "Stop sharing it and report the incident to the workplace privacy contact",
+          "correct": true,
+          "feedback": "The workplace privacy contact can assess and respond to the incident."
+        },
+        {
+          "id": "kiwi-nz-m4-q07-b",
+          "text": "Delete the chat and assume nothing was retained",
+          "correct": false,
+          "feedback": "Removing a chat from your screen does not establish what the provider retained."
+        },
+        {
+          "id": "kiwi-nz-m4-q07-c",
+          "text": "Ask the AI to promise confidentiality",
+          "correct": false,
+          "feedback": "A chat response cannot establish the provider's obligations or data handling."
+        }
+      ],
+      "feedback": "The privacy contact needs to assess the incident and what steps are required."
+    },
+    {
+      "id": "kiwi-nz-m4-q08",
+      "questionNumber": 8,
+      "type": "MULTIPLE_CHOICE",
+      "question": "An AI answer recommends a spray rate that differs from the current approved source. What should staff follow?",
+      "answers": [
+        {
+          "id": "kiwi-nz-m4-q08-a",
+          "text": "The AI answer if it sounds confident",
+          "correct": false,
+          "feedback": "A confident AI answer is not evidence that a rate is allowed."
+        },
+        {
+          "id": "kiwi-nz-m4-q08-b",
+          "text": "The current label and approved spray plan, with advice from the responsible person if unclear",
+          "correct": true,
+          "feedback": "The applicable label and approved plan control the decision. Ask the responsible person if there is a conflict."
+        },
+        {
+          "id": "kiwi-nz-m4-q08-c",
+          "text": "An average of the two",
+          "correct": false,
+          "feedback": "An averaged rate has no authority. Check the applicable label and plan."
+        }
+      ],
+      "feedback": "AI cannot authorise a rate or override the applicable label or approved plan."
+    }
+  ]
+}

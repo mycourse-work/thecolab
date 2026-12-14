@@ -1,0 +1,38 @@
+{
+  "id": "ai-for-kiwifruit-orchards-nz-biosecurity-and-compliance",
+  "title": "Biosecurity and compliance",
+  "description": "Use AI to organise compliance questions and audit evidence, with current official sources open and decisions remaining with the responsible person.",
+  "estimatedDuration": "25-30 minutes",
+  "tags": [
+    "biosecurity",
+    "compliance",
+    "source checking",
+    "audit preparation"
+  ],
+  "lessons": [
+    {
+      "id": "who-to-check-with",
+      "title": "Who to check with",
+      "type": "content",
+      "markdownPath": "01-who-to-check-with.md"
+    },
+    {
+      "id": "check-the-label-and-source",
+      "title": "Check the label and source",
+      "type": "content",
+      "markdownPath": "02-check-the-label-and-source.md"
+    },
+    {
+      "id": "prepare-for-your-audit",
+      "title": "Prepare for your audit",
+      "type": "content",
+      "markdownPath": "03-prepare-for-your-audit.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Quiz: Biosecurity and compliance",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

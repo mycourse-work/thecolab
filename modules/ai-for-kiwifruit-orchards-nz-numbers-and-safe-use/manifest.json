@@ -1,0 +1,44 @@
+{
+  "id": "ai-for-kiwifruit-orchards-nz-numbers-and-safe-use",
+  "title": "Numbers and safe use",
+  "description": "Check budgets and orchard gate returns, protect grower and staff information, and agree an orchard AI policy.",
+  "estimatedDuration": "25-30 minutes",
+  "tags": [
+    "orchard numbers",
+    "orchard gate return",
+    "data privacy",
+    "AI policy"
+  ],
+  "lessons": [
+    {
+      "id": "check-the-numbers",
+      "title": "Check the numbers before you budget",
+      "type": "content",
+      "markdownPath": "01-check-the-numbers.md"
+    },
+    {
+      "id": "what-not-to-paste",
+      "title": "What not to paste into an AI chat",
+      "type": "content",
+      "markdownPath": "02-what-not-to-paste.md"
+    },
+    {
+      "id": "your-orchard-ai-policy",
+      "title": "Make a one-page orchard AI policy",
+      "type": "content",
+      "markdownPath": "03-your-orchard-ai-policy.md"
+    },
+    {
+      "id": "numbers-and-safe-use-video",
+      "title": "Watch: Check the numbers and protect the records",
+      "type": "content",
+      "markdownPath": "04-numbers-and-safe-use-video.md"
+    },
+    {
+      "id": "quiz",
+      "title": "Quiz: Numbers and safe use",
+      "type": "quiz",
+      "quizPath": "quiz.json"
+    }
+  ]
+}

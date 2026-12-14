@@ -1,0 +1,17 @@
+{
+  "id": "ai-for-kiwifruit-orchards-nz",
+  "title": "AI for NZ kiwifruit orchards",
+  "coverImage": "cover.jpg",
+  "description": "Use AI to organise orchard records, prepare for audits, plan seasonal work and check orchard numbers while protecting private information.",
+  "estimatedDuration": "About 2 hours",
+  "welcomePath": "welcome.md",
+  "quizPassingThreshold": 80,
+  "quizRevealMode": "immediate",
+  "modules": [
+    "ai-for-kiwifruit-orchards-nz-records-and-reports",
+    "ai-for-kiwifruit-orchards-nz-biosecurity-and-compliance",
+    "ai-for-kiwifruit-orchards-nz-season-planning-and-labour",
+    "ai-for-kiwifruit-orchards-nz-numbers-and-safe-use"
+  ],
+  "quizMaxAttempts": 10
+}
